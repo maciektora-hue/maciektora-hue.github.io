@@ -2,14 +2,14 @@
 
 # Lista zadań
 
-Wersja 01.06 · 2026-09-28
+Wersja 01.07 · 2026-12-14
 
 Aktualna lista zadań dla całego repozytorium.
 
 > **2026-09-20:** źródła prawdy całego systemu zebrane w `SOT-SOA-AKTUALNA.md`,
-> instrukcja pracy w `INSTRUKCJA-DLA-AGENTOW.md`, spis wszystkich wejść WWW
+> instrukcja pracy w `AGENTS.md`, spis wszystkich wejść WWW
 > w `SOL_DOKUMENTACJA-STUBY-AKTUALNA.md`.
-> **Te trzy pliki czytać jako pierwsze, przed jakąkolwiek operacją.**
+> **Na starcie czytać `AGENTS.md`; pozostałe dwa według jego sekcji 0, gdy zadanie ich dotyczy.**
 >
 > **2026-09-19:** posprzątane adresy WWW w całym repozytorium. Uwaga: reguła nazw plików
 > została 2026-09-20 odwrócona — obowiązuje `SOL_DOKUMENTACJA-KATALOGI-AKTUALNA.md` 0.1.
