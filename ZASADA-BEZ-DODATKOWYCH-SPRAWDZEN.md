@@ -1,7 +1,5 @@
 # Zasada pracy z ChatGPT
 
-Nie wykonywać żadnych dodatkowych wyszukiwań, sprawdzeń, audytów, walidacji ani czynności „na wszelki wypadek”.
+Wersja: 02.00 · Data: 2026-12-14
 
-Wykonywać wyłącznie działania, o które użytkownik poprosił wprost.
-
-Nie rozszerzać zakresu zadania bez wyraźnego polecenia użytkownika.
+Treść przeniesiona do [AGENTS.md](AGENTS.md) — jednej instrukcji dla wszystkich agentów. Plik zostaje pod tym adresem jako odsyłacz, bo stały jest adres.

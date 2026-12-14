@@ -1,7 +1,7 @@
 # SOT / SOA — ŹRÓDŁA PRAWDY CAŁEGO SYSTEMU
 
-Wersja: 01.05 · Data: 2026-09-20
-Status: **DOKUMENT NADRZĘDNY — CZYTAĆ PRZED PIERWSZĄ OPERACJĄ NA CZYMKOLWIEK**
+Wersja: 01.06 · Data: 2026-12-14
+Status: **DOKUMENT NADRZĘDNY — ROZSTRZYGA PRZY SPRZECZNOŚCI; KIEDY CZYTAĆ: `AGENTS.md`, SEKCJA 0**
 Zakres: repozytorium `maciektora-hue/maciektora-hue.github.io` i usługi, z których korzysta
 
 ---
@@ -35,7 +35,7 @@ pokazuje, gdzie plik konfiguracyjny w repo opisuje coś, czego na serwerze nie m
 |---|---|---|
 | 1 | **stan faktyczny usługi** (Supabase, Render, GitHub Actions) | co naprawdę działa i z czym |
 | 2 | **ten dokument** | który plik jest aktualny, co jest czym |
-| 2a | **`INSTRUKCJA-DLA-AGENTOW.md`** | jak pracować w tym repozytorium |
+| 2a | **`AGENTS.md`** | jak pracować w tym repozytorium (jedna instrukcja dla wszystkich agentów) |
 | 3 | `ZASADA-*.md` w roocie | twarde zakazy i nakazy pracy |
 | 4 | `*-AKTUALNA.md`, także w `techniczne/` | reguły dziedzinowe swoich obszarów |
 | 5 | strażnik CI `check_stable_www.py` | konwencja adresów, egzekwowana maszynowo |
@@ -45,7 +45,7 @@ pokazuje, gdzie plik konfiguracyjny w repo opisuje coś, czego na serwerze nie m
 
 ## 1. Dane — SOT: Supabase, projekt `maciekGithubHue`
 
-**Jedyne źródło danych. Bez wyjątków** — patrz `ZASADA-TYLKO-SQL.md`.
+**Jedyne źródło danych. Bez wyjątków** — patrz `AGENTS.md`, sekcja 1.
 
 | | |
 |---|---|
@@ -268,10 +268,8 @@ Trzynaście plików, które o czymś rozstrzygają. Trzy z nich **nie leżą w r
 | plik | rozstrzyga o |
 |---|---|
 | `SOT-SOA-AKTUALNA.md` | źródła prawdy, hierarchia — **nadrzędny** |
-| `INSTRUKCJA-DLA-AGENTOW.md` | jak pracować w tym repozytorium |
-| `ZASADA-TYLKO-SQL.md` | jedyne dozwolone źródło danych |
+| `AGENTS.md` | jak pracować w tym repozytorium, jedyne źródło danych (sekcja 1), zakres (sekcja 2); `CLAUDE.md` go importuje |
 | `piosenki/ZASADA-TYLKO-SQL.md` | ta sama zasada, kopia w katalogu aplikacji |
-| `ZASADA-BEZ-DODATKOWYCH-SPRAWDZEN.md` | zakaz rozszerzania zakresu |
 | `SOL_DOKUMENTACJA-KATALOGI-AKTUALNA.md` | konwencja adresów, sekcja 0.1 |
 | `SOL_DOKUMENTACJA-STUBY-AKTUALNA.md` | spis wejść, procedura wydania |
 | `SOL_INFORMACJA-PO-SPRZATANIU-AKTUALNA.md` | co zmieniono 2026-09-19; sekcja 1 **odwrócona** |

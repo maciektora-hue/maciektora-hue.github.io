@@ -1,7 +1,3 @@
 ZASADA NADRZĘDNA — TYLKO SQL
 
-W projekcie dotyczącym piosenek domyślnym i jedynym dozwolonym źródłem danych jest SQL.
-
-Bez wyraźnej zgody użytkownika NIE WOLNO korzystać z XLS, XLSX, CSV, TSV ani innych plików jako źródła danych zastępującego SQL. Nie wolno ich otwierać, czytać, analizować, porównywać ani używać do uzupełniania braków w SQL.
-
-Z innego źródła niż SQL wolno skorzystać wyłącznie wtedy, gdy użytkownik wyraźnie zezwoli na to w konkretnym poleceniu.
+Treść przeniesiona do AGENTS.md, sekcja 1. Plik zostaje pod tym adresem jako odsyłacz.
