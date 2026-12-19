@@ -1,6 +1,6 @@
 # Instrukcja dla wszystkich agentów
 
-Wersja: 02.00 · Data: 2026-12-14
+Wersja: 02.01 · Data: 2026-12-19
 
 Jeden plik dla Claude, SOL (ChatGPT, Codex) i każdego kolejnego modelu. `CLAUDE.md` tylko go
 importuje, bo Claude Code czyta `CLAUDE.md`, a Codex `AGENTS.md`. Zastępuje
@@ -110,3 +110,15 @@ razy tak nie było: jedno zadanie-zombie odpalało się bez efektu przez 78 comm
 `bledy-AI/` — szuflady Claude, SOL i Maciek. Błąd, który kosztował czas albo wymagał cofania
 zmian, **dopisz**: z liczbą, z cytatem polecenia w brzmieniu, w jakim padło, i z regułą, która
 z niego wynika.
+
+---
+
+## 10. Sieć — Firecrawl tylko wtedy, gdy jest potrzebny
+
+Do sieci sięgaj najpierw darmowymi drogami: wbudowanym wyszukiwaniem WWW, pobieraniem strony
+pod adresem, `curl`/`wget`/Pythonem z kontenera, a stronę składaną w JavaScripcie wyrenderuj
+Playwrightem. Firecrawla używaj dopiero, gdy te drogi zawiodą albo zadanie wymaga tego, co ma
+tylko on: katalogu źródeł danych, wyszukiwarki prac naukowych, strony blokującej boty. Sięgając
+po Firecrawla, napisz w jednym zdaniu dlaczego. Powód: Firecrawl płaci się kredytami z konta
+użytkownika, a opisy jego umiejętności zachęcają do używania go odruchowo. Polecenie Maćka
+z 2026-12-19: „żeby Firecrawl używać tylko wtedy, gdy jest rzeczywiście potrzebny”.
