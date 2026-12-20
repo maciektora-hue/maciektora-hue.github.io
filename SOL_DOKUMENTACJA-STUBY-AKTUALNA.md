@@ -1,6 +1,6 @@
 # STUBY I STAŁE ADRESY — REJESTR
 
-Wersja: 01.01 · Data: 2026-12-20
+Wersja: 01.02 · Data: 2026-12-20
 Status: AKTUALNY SPIS WSZYSTKICH WEJŚĆ
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` · reguła: `SOL_DOKUMENTACJA-KATALOGI-AKTUALNA.md` 0.1
 
@@ -70,6 +70,9 @@ po cichu serwuje stary tekst. To jedyny błąd w tym zestawie niewidoczny z zewn
 | `audhd/publikacje/` | `dluga-lista-publikacji-4.01-2026-08-26.html` | Długa lista publikacji — 4.01 |
 | `audhd/rdzen-czy-maskowanie/` | `63-cechy-rdzen-czy-maskowanie-01_01-2026-08-26.html` | 63 cechy — rdzeń czy maskowanie — 01.01 |
 | `cv/cv/` | `CLAUDE_Maciej-Tora-AI-CV.html` | Maciej Tora — CV |
+| `cv/business-analyst/` | `CLAUDE_Maciej-Tora-BA-CV.html` | Maciej Tora — Business Analyst CV |
+| `cv/hands-on/` | `CLAUDE_Maciej-Tora-BA-CV.html` | Hands-on scalone z Business Analyst CV (2026-12-20) |
+| `cv/industry/` | `CLAUDE_Maciej-Tora-Industry-CV.html` | Maciej Tora — Industry and Operations CV |
 | `cv/seventeen-and-seventeen/` | `CLAUDE_seventeen-and-seventeen-ai-concepts-EN.html` | Seventeen &amp; Seventeen — AI concepts from the postings and  |
 | `cv/ai-financial-crime/` | `CLAUDE_AI-financial-crime-who-decides-EN.html` | AI Financial Crime — who decides what’s suspicious? (artykuł, tylko po angielsku) |
 | `piosenki/brzmienie/index-en.html` | `audio-en.html` | Sound map — Depth, Light and Motion |
