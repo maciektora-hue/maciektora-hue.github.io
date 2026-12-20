@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Financial Crime — who decides what’s suspicious?</title>
+<meta name="description" content="AI Financial Crime: who decides what’s suspicious? An article by Maciej Tora on AI in anti-money laundering (AML) — regulation, bank policy, model limits and a multi-agent architecture that turns the friction into an advantage.">
+<style>
+body{max-width:46em;margin:0 auto;padding:1em;font-family:sans-serif;font-size:17px;line-height:1.6;overflow-wrap:break-word}
+h1{font-size:1.5em;line-height:1.25}h2{font-size:1.25em;margin-top:1.6em;line-height:1.3}h3{font-size:1.1em;line-height:1.3}
+table{border-collapse:collapse;width:100%;margin:1em 0}td,th{border:1px solid #bbb;padding:.4em .5em;vertical-align:top;text-align:left}
+caption{font-weight:bold;text-align:left;margin-bottom:.3em}
+blockquote{border-left:3px solid #999;margin:1em 0;padding-left:1em}
+li{margin-bottom:.3em}code{overflow-wrap:anywhere}
+@media (max-width:700px){
+body{font-size:16px;padding:.8em}
+caption{display:block}
+table.stos,table.stos tbody,table.stos tr,table.stos td,table.stos th{display:block;width:auto}
+table.stos tr{border:1px solid #bbb;margin:0 0 .8em;padding:.3em .6em}
+table.stos tr.naglowek{display:none}
+table.stos td,table.stos th{border:0;padding:.25em 0}
+table.stos td[data-label]::before{content:attr(data-label);display:block;font-weight:bold;font-size:.85em;color:#555}
+}
+@media print{h1,h2,h3{break-after:avoid;page-break-after:avoid}p,li{orphans:3;widows:3}li{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<img src="ai-financial-crime-cover.png" alt="Multi-agent proposal for AML: signal agent, policy engine, three output classes and the loop for the edge case" style="width:100%;display:block;margin:0 0 1em">
+<h1>AI and financial crime: who decides what’s suspicious?</h1>
+<p><b>Regulation, bank policy, model limits and the friction between stakeholders in detecting suspicious transactions. A proposal for turning that friction into an advantage</b></p>
+<p>Author: Maciej Tora, with Claude Code</p>
+<p class="docver">Version: 01.11 · 2026-12-14 · AI Financial Crime · also published on <a href="https://www.linkedin.com/posts/maciektora_ai-and-financial-crime-who-decides-what-activity-7538263108927238144-_zKJ">LinkedIn</a> · <a href="index-en.html">back to the CV</a></p>
+
+<h2>Why this article</h2>
+<p>AI in anti-money laundering (AML) is moving faster than the procedures around it. This article is for anyone who deals with that from any side: AML and compliance teams, model risk, AML officers, auditors, and the people who build AI systems for financial crime prevention. I describe a problem that I think gets too little attention, the case where the model sees more than the bank’s process can absorb, and I propose one way of solving it. It’s an invitation to discuss: comments, counterarguments and examples from practice are welcome.</p>
+
+<h2>Summary</h2>
+<p>AI agents now close AML alerts and attach a rationale to each decision. This note is about an edge case: the model rates a transaction as highly suspicious but can’t point to a law, a policy clause or a typology. Polish law doesn’t require such a point. It does require a written rationale for the report, and that’s where the friction comes from: the model sees more than the bank’s process can absorb. The friction has three consequences. Rationales get written after the fact, model validation loses its object, and the bank may have to answer for signals it ignored. A bank that deploys a model that detects more than its own process can explain takes on a new kind of liability, and the cost of any fix lands on six parties, not two.</p>
+<p>I propose turning that friction into an advantage with a multi-agent architecture. Narrow roles would split duties the way a bank splits them between people, and the database would enforce the boundaries, not the prompt. Decisions would come from code and a tamper-evident record rather than from the model’s story. The edge case would get its own output class with a statistically calibrated threshold. Roles that don’t need to write text would go to decision models that can’t tell stories at all. The core idea: an AI-based AML system can’t require everything it detects to be described in policy first, and it can’t treat everything it detects as grounds for a decision either.</p>
+
+<h2>1. The idea: a decision with a rationale</h2>
+<p>An AI agent for AML could make decisions with a full rationale, inside the bank’s policy, with reasoning that adapts to new typologies without anyone rewriting rules.</p>
+<p>Such agents are usually split by domain: screening, customer due diligence (CDD) and enhanced due diligence (EDD), trade surveillance, adverse media. I cut across that split here and look at the roles inside a single decision, and at the case the bank’s policy doesn’t cover yet.</p>
+<p>Two features of such a system are the subject here: the <i>rationale</i> and <i>reasoning without rules</i>. Each is valuable on its own. Together they create a tension that current procedures, as far as I know, don’t resolve. Designed well, that tension can become a source of value for the bank.</p>
+
+<h2>2. The edge case</h2>
+<p>The model looks at a transaction and rates it as highly suspicious. Maybe it’s drawing on history, on general knowledge, or on a pattern it picked up by itself. Whatever the source, it can’t put its view in the bank’s terms: no law, no policy clause, no typology. It sees something the chain <b>law → policy → typology → rule → alert → review → report</b> never anticipated.</p>
+<p>Anomaly detection isn’t new. What’s new is that a large language model (LLM) <i>talks</i> about the anomaly. It writes a rationale that reads as if an analyst wrote it. That’s where the trouble starts.</p>
+<p>It helps to keep three levels apart, because in practice they blur: <i>detection</i> (is there an unusual pattern?), <i>suspicion</i> (are there grounds to suspect money laundering or terrorist financing?) and <i>action</i> (close, escalate, report, hold the transaction). An anomaly isn’t a suspicion yet, and failing to match policy isn’t the same as having no grounds. The edge case sits right where the first two levels meet.</p>
+
+<h2>3. The law doesn’t ask for a point, but it does ask for a rationale. That’s where the friction is</h2>
+<p>I use Polish law as the worked example, because Poland is where I’m based. The Polish AML Act has no closed list of suspicious transactions. Article 74(1) requires a report to GIIF, the Polish financial intelligence unit (FIU), on “circumstances that may indicate a suspicion” (my translation), and the suspicion itself is the institution’s own judgment. The EU Anti-Money Laundering Regulation, AMLR (Article 69, applying from 10 July 2027) covers cases where the institution “knows, suspects or has reasonable grounds to suspect”, whatever the amount.</p>
+<p>So a report without a typology is allowed. But Article 74(3) lists what the report must contain, including “information held on the identified risk (…) and on the prohibited act” (point 7) and “the reasons for submitting the report” (point 8). By a “point” I mean a predefined typology, a bank scenario or a rule matched to the alert. The report doesn’t need one, but it does need what the bank knows about the risk and the possible underlying offence. <b>The law accepts a suspicion without a point. It doesn’t accept a suspicion without a rationale.</b> For example, a probability score of 0.94 presented by an AI model isn’t enough.</p>
+<p>Article 86 is a separate procedure, not a continuation of the Article 74 report, and it has immediate consequences for the customer. Once the bank has notified GIIF of a justified suspicion about a specific transaction, it may not carry out that transaction, or other transactions debiting the account holding the funds, for up to 24 hours. At GIIF’s request, the transaction can be suspended or the account blocked for up to 96 hours. A false positive can therefore cut a customer off from their money.</p>
+<p>Reports go out on the institution’s behalf through the AML officer (AMLO) appointed under Article 8, who is also responsible for the compliance of the whole process. Handing the analysis to a model doesn’t make that responsibility go away. The AMLO needs material showing what the report was actually based on, not just text that describes it nicely.</p>
+
+<h2>4. The rationale written after the fact</h2>
+<p>An LLM will always produce a rationale that sounds good. Nothing guarantees it describes what actually drove the output, and the faithfulness research says so plainly (Turpin et al., 2023; Anthropic, 2025).</p>
+<p>In the edge case this gets dangerous. A model that “knows” but has no point may make one up: a plausible provision, or a typology that had nothing to do with its assessment. That’s worse than an honest “I don’t know why”. A fake rationale gets through quality assurance (QA) that a missing one would have stopped, and the AMLO ends up signing off on a reason that never existed.</p>
+<p>Multi-agent setups make it worse. One component reaches the decision, another writes the narrative knowing only the result. The rationale is then a reconstruction by design, not a record of the cause. <b>So here’s the problem to solve: how does a multi-agent system tell the rationale that actually led to a decision from one written afterwards to make the decision look well-founded?</b></p>
+<p>The industry sees the need for explanations, just not this problem. Wolfsberg (<i>Part II</i>, 2025) recommends using LLMs to pull out the most predictive features behind an alert and write risk summaries for analysts. It doesn’t mention that such a summary may not match what actually drove the result. The only paper I know of that sits between AML and faithfulness (Torres, Cheng, Hu, 2026) uses counterfactual tests and reaches 0.76 on synthetic data. Known problem, still open.</p>
+
+<h2>5. Validation with nothing to validate</h2>
+<p>“Reasoning without rules” leaves model risk management (MRM) with nothing to validate. When a new typology shows up, something changes (the policy, the prompt, the few-shot examples, the model version), or nothing does, because the agent “just picks it up”. That last option is the hardest one for audit: the system behaves differently and there’s no change request. On top of that, the same case run twice may come back with two different rationales.</p>
+<p>The regulators don’t help much. SR 26-2 (17 April 2026) is guidance from the US federal banking supervisors, so it applies to US banks, not to a Polish one. It replaced SR 11-7 and the 2021 statement on models in BSA/AML (Bank Secrecy Act and anti-money laundering), and it excludes generative and agentic models in footnote 3 as new and fast-moving. It doesn’t exempt excluded tools from general governance, though. Still, MRM is asked to validate an agent no supervisor has written specific rules for. What exactly it signs off (the policy version, the prompt, a set of cases compared before and after) is an open question.</p>
+<p>Why Polish law in section 3 and a US document here? The Polish AML Act and the EU AMLR are the law a Polish bank actually works under. SR 26-2 is quoted because it’s a recent supervisory document on model risk that addresses generative and agentic models directly, even if only to leave them out. Rules on suspicious transaction reporting and model risk are similar across jurisdictions, but not the same: what a report must contain, who signs it, how long a transaction can be held, which models need validation and how. The proposal in section 8 addresses that too. The type catalogue in 8.2 tags every condition by its source, and policy lives in code with clause IDs and versions, so another jurisdiction means a separate, versioned set of rules, not a rewrite of the agents.</p>
+
+<h2>6. The reverse effect: the model flagged it, the bank closed the case</h2>
+<p>The friction cuts both ways. If the model flagged a transaction as highly suspicious and the bank closed the alert because “there’s no point”, the file shows that the bank’s own system flagged it. A logged model output doesn’t by itself establish that the bank knew, or that it formed a suspicion in the legal sense. But when supervisors assess whether monitoring and escalation were adequate, it may become relevant evidence, and a miss starts to look like an ignored warning. I haven’t found any AI analysis that puts that question next to a logged model output.</p>
+<p><b>A bank that deploys a model that detects more than its own process can explain also takes on a new kind of liability.</b> The question stops being “could the bank have caught this?” and becomes “why did it close a case its own system flagged?”. The answer depends on how the signal was documented, presented and handled.</p>
+<p>Reporting everything the model finds suspicious is a dead end. Back in 2024 Wolfsberg wrote that “No SAR/STR left behind” (suspicious activity or transaction report) makes for an ineffective system, and defensive filing protects the bank at the FIU’s expense.</p>
+
+<h2>7. A six-party conflict, not a two-party one</h2>
+<p>The conflict around AML models is usually told as a two-party dispute. Wolfsberg (2025, the “Model risk vs financial crime risk” pillar) presents MRM as a “significant barrier” and argues that an imperfect model that catches more is worth running. That’s financial crime compliance (FCC) versus MRM. The edge case brings in more parties:</p>
+<ul>
+<li><b>Supervisor</b> (in Poland, the Polish Financial Supervision Authority, KNF). Wants: effective controls and risk management, nothing slipping through. The edge case means: an ignored signal is the bank’s failing.</li>
+<li><b>GIIF</b> (the FIU). Wants: reports that work as financial intelligence rather than bulk. The edge case means: an empty report is noise.</li>
+<li><b>FCC</b>. Wants: fewer alerts, faster handling, fewer full-time staff on false positives. The edge case means: work with no rule to do it by.</li>
+<li><b>MRM</b>. Wants: predictability, controlled change, something it can validate. The edge case means: model behaviour nobody can describe or approve.</li>
+<li><b>AMLO (Art. 8)</b>. Wants: a report with a rationale they can defend. The edge case means: a signature under a rationale that may have been written after the fact.</li>
+<li><b>Whoever builds the AI system</b> (in-house team or supplier). Wants: showing the system can do more and replaces human work. The edge case means: “can do more” is convincing until someone has to validate and justify it.</li>
+</ul>
+<p>A fix that suits two parties pushes the cost onto a third. Softer validation, which FCC wants, shifts risk to the AMLO. Reporting everything protects the bank and buries GIIF.</p>
+
+<h2>8. How it could be done: my proposal</h2>
+<p>Such a system could be built in many ways. I propose one that takes the friction on board instead of hiding it.</p>
+<p>I propose a multi-agent setup, and not because that’s fashionable. The friction from sections 3–6 splits the process into stages that need different skills and different permissions: extracting signals, assessing grounds, writing the rationale, checking it, and finding new patterns. One agent doing all of that is witness, judge and court reporter at once, and nobody checks whether the transcript matches the hearing. Narrow roles give you what a bank already requires from people: segregation of duties.</p>
+<ul>
+<li><b>signal agent</b> (8.2): reads data and returns signals, each pointing to evidence; no verdict;</li>
+<li><b>policy engine</b> (8.2): code, not an agent; decides based on the type catalogue;</li>
+<li><b>data completion agent</b> (8.3): fetches missing sources in “not enough evidence” cases;</li>
+<li><b>rationale agent</b> (8.4): builds claims only from items in the trace, with evidence for and against;</li>
+<li><b>discovery agent</b> (8.6): clusters third-class cases and proposes candidate typologies; doesn’t set rules;</li>
+<li><b>verifier</b> (8.8): a model from a different family, read-only, with no view into the others’ reasoning.</li>
+</ul>
+<p><img src="ai-financial-crime-architecture.png" alt="Multi-agent architecture: agents, policy engine, decision trace, sign-off package and monitoring" style="width:100%;max-width:85%;margin:0 auto;display:block;break-inside:avoid"></p>
+<p>Only one of these roles has to write text. The rest can use decision models that don’t generate text at all (more in 8.9).</p>
+<p>I’d give each agent a narrow input, an output contract and its own data permissions, and have them all write to one trace. Data stays consistent because everyone works on the same recorded evidence instead of their own copy of the context. Decisions get better because no agent grades its own work, so one agent’s mistake shows up at the next one’s input. Each agent is versioned and tested separately in the package from 8.5, so MRM validates a few narrow roles instead of one agent that does everything.</p>
+<p>I’d have the database enforce role boundaries, not the prompt. Each agent connects as its own database role, with permissions granted through GRANT and narrowed by RLS (Row-Level Security) to the cases assigned to it. The signal agent reads transactions and customer data for its case and can only append to the trace. The verifier reads only the trace and the rationale and never sees raw data. Application roles can only append to the trace: UPDATE and DELETE are revoked from them, and a trigger blocks any attempt. That stops the agents, not the database administrators, since a superuser or the table owner can bypass RLS and disable triggers. So the trace is also tamper-evident (8.1), and its hashes are periodically anchored outside the database, beyond the reach of its administrators. Application roles can’t rewrite history, and anyone else’s change becomes detectable. Each trace record carries the name of the role that wrote it, so “which agent did this?” is answered by the database, not by the agent’s own account. A bug in a prompt, or an instruction injected into customer data, can’t exceed permissions the role doesn’t have.</p>
+
+<h3>8.1. Decision trace at decision time</h3>
+<p>I propose that at decision time the system records what the decision was built from, append-only and in a hash chain so that any later change is detectable, with the chain’s hashes anchored outside the database: IDs of the data and evidence retrieved, tool calls with their results, and the versions of the policy, the model and the prompt. The rationale comes afterwards and may cite only items in the trace. A validator rejects any rationale that cites evidence outside the trace or a provision that wasn’t in the context.</p>
+<p>This doesn’t fully solve section 4. The trace shows what the model <i>had</i>, not what tipped the balance. But it closes the most dangerous route: a rationale built on evidence that was never in the case.</p>
+
+<h3>8.2. The model extracts signals, code decides</h3>
+<p>In my proposal the language model doesn’t issue a verdict. It returns a structured list of risk signals, each with an evidence ID from the trace, and a deterministic policy engine computes the decision: policy as code, with clause IDs, versioned in a repository (Open Policy Agent or a custom domain-specific language, for example). The model keeps what it’s good at, spotting signals in unstructured data, and loses the right to a verdict. The rationale stops being a story written afterwards and becomes a record of rules being executed.</p>
+<p>Each signal is matched against a type catalogue, tagged by source:</p>
+<ul>
+<li><b>the AML Act</b>: the conditions in Articles 74 and 86, plus the higher-risk factors the Act ties to enhanced due diligence. The Act has no closed list of types, so this is a layer of conditions rather than typologies;</li>
+<li><b>AMLR</b>: the conditions in Article 69 and the risk factors set out in the Regulation, from 10 July 2027;</li>
+<li><b>bank policy</b>: scenarios, typologies and internal procedures, including external typologies (Financial Action Task Force, FATF; GIIF) the bank has adopted;</li>
+<li><b>patterns found by the system</b>: rules approved through the loop in 8.6, with author and approval date.</li>
+</ul>
+<p>A match has three states: <i>matches</i> a type from a given source; <i>partly matches</i>, with the missing conditions listed; <i>matches nothing</i>. The engine decides only the first two. The third state plus a high-priority model signal is by definition the edge case, and it goes to the third class in 8.3. The source of the match goes into the report, so GIIF can see whether it rests on the Act, on AMLR, on bank policy or on a pattern the system found. For the last one, the approval path is in the trace.</p>
+
+<h3>8.3. An output contract with a third class</h3>
+<p>I propose an output schema with three classes: <i>close</i>, <i>escalate</i> and <i>high-priority signal with no established basis</i>. The first two need a basis (a policy clause, a typology or a provision) that’s present in the trace. The third is the legitimate exit for the edge case. The model doesn’t have to invent a point, and the case goes to a separate queue for a senior analyst, who either finds the basis and writes the rationale Article 74(3) requires, or closes the case with a documented reason. That’s the answer to section 6: the signal isn’t ignored, a human looks at it.</p>
+<p>The third class has two subtypes, because “no basis” can mean two different things. <i>New pattern</i>: the required checks are done, the evidence is complete, and nothing in the 8.2 catalogue matches. That’s a case for an experienced analyst and a candidate for the loop in 8.6. <i>Not enough evidence</i>: some data wasn’t retrieved or is stale. That case first goes back for the missing data and only then gets assessed.</p>
+<p>The third-class threshold is set statistically, not by eye. The framework is selective classification (the model is allowed to abstain), and conformal risk control is one way to calibrate the threshold, with its own validation. The bank sets the acceptable miss rate among auto-closed cases, the method sets the threshold with a guarantee on the calibration set, and you immediately see the cost: how many cases land in the analyst queue. The FCC vs MRM argument stops being about gut feeling and turns into picking a point on a curve. The guarantee is only as good as the labels, though, and AML labels are late and incomplete: you rarely know whether a closed case was really clean. It also holds only if the data is exchangeable, so calibration is redone after every package from 8.5 and whenever 8.7 picks up drift.</p>
+
+<h3>8.4. The rationale as a list of checkable claims</h3>
+<p>I propose the rationale as a structure (JSON), not prose: a list of claims, each with an evidence ID from the trace and, where relevant, a type from the 8.2 catalogue. A template turns it into text for the analyst and the AMLO. Every claim goes through an entailment check (natural language inference, NLI) against the cited evidence, and amounts, dates, counts and transaction volumes are recalculated by code from source data, not by the model. A claim that doesn’t check out is dropped from the rationale or blocks the case for review.</p>
+<p>The entailment check tells you whether the evidence supports the claim, not whether the interpretation is right. “150 transactions in a month” is a fact, and code checks it. “Activity typical of layering” is an interpretation, and a human owns it. So the schema keeps factual and interpretive claims apart, and it also makes the model list evidence against its hypothesis and the data it couldn’t retrieve. Otherwise the agent only collects what supports its own theory.</p>
+
+<h3>8.5. A package for MRM sign-off</h3>
+<p>I’d treat a change to the model, the prompt or the policy as one versioned package, not three separate changes. Every package goes through a continuous integration (CI) pipeline:</p>
+<ul>
+<li><b>golden set</b>: a versioned set of labelled cases, with a diff of decisions before and after; every changed decision goes to review;</li>
+<li><b>counterfactual tests</b>: perturbing the facts should change the decision and the rationale in a predictable way; no change, or a change unrelated to the facts, points to an unfaithful explanation;</li>
+<li><b>repeatability test</b>: the same case run many times, to measure how stable the decision and its basis are.</li>
+</ul>
+<p>MRM signs the package together with the test results. That answers the question from section 5 about what you validate when there are no rules.</p>
+
+<h3>8.6. The loop from signal to rule</h3>
+<p>I propose clustering third-class cases periodically. Recurring clusters go to an analyst as typology candidates. A single high-severity case or an external alert can also trigger the loop, so rare patterns don’t have to wait until there are enough of them to form a cluster. An approved typology goes back into the rules layer as a deterministic rule with content, version and author, and from then on the model has something to point to. The model doesn’t go around the process, it teaches it. The friction from section 3 becomes a source of new rules.</p>
+
+<h3>8.7. Monitoring</h3>
+<p>What I’d monitor:</p>
+<ul>
+<li>PSI (Population Stability Index) on the class distribution: a shift without a package change means data or model drift;</li>
+<li>a p control chart for the third-class share: going outside the limits means the model is seeing something new or has stopped understanding the policy, and either way it needs review;</li>
+<li>the share of rationales and claims rejected by the 8.1 validator, the 8.4 entailment check and the 8.8 verifier: how often a rationale relies on something the model didn’t have, or describes work that wasn’t done;</li>
+<li>the share of matches by source from 8.2: a growing share of system-found patterns relative to bank policy shows how fast the policy is falling behind.</li>
+</ul>
+
+<h3>8.8. The verifier: what was actually checked</h3>
+<p>In my proposal the verifier sees only the trace and the rationale. For each case it produces three lists: what was checked (source, query, result); what the rationale says was checked but the trace doesn’t show; and what wasn’t checked even though the policy requires it.</p>
+<p>Example: AI flagged a customer for review. The rationale talks about “unusual counterparties and inconsistency with the business profile”. The verifier shows that the agent pulled the transaction history and the counterparties’ registry data, but never pulled the declared profile from KYC (know your customer) data. The claim about the profile has nothing behind it in the trace, and the analyst sees that on page one, before reading the polished narrative.</p>
+<p>The same list becomes the draft report to GIIF: only items from the “checked” list, each linked to the trace. The report says what the bank knew and how it knew it, not what the model told it. Splitting the agents is maker-checker moved into the system.</p>
+<p>Where possible, the verifier is deterministic. For each type in the 8.2 catalogue, the policy defines the required checks in code: KYC profile, registries, sanctions lists, beneficial owners, counterparty history. “What wasn’t checked” is then a set difference between the required checks and the calls recorded in the trace, not a second model’s opinion. The verifying model is left with what a rule can’t cover: whether a query result really supports a claim.</p>
+<p>A different model family is a start, not proof of independence. Two models can make the same mistake when they get the same evidence, the same badly framed task or the same retrieval error. So I’d test that too, by measuring how often the verifier and the agents fail on the same cases.</p>
+
+<h3>8.9. Not every agent has to write: System One decision models</h3>
+<p>The roles other than the rationale ask questions with closed answers: does it match, which type, does the evidence support the claim, was the required source retrieved. There’s now a separate class of models for exactly this: discriminative decision models that don’t generate text. They take a state (text or JSON) and typed questions (yes/no, pick from a list, scale) and return a calibrated probability distribution over the allowed answers. You pass the categories in the request, with no training on task data.</p>
+<p>Two examples mark the two ends of this class. <b>Jev</b> (TypeSafe AI, early access since 15 September 2026) is closed and available through an API. It’s trained on synthetic data with a method its makers call RLCD (Reinforcement Learning for Calibrated Decisions), and neither the architecture nor the weights are published. <b>Basal</b> (Remigiusz Kinas, since 29 September 2026) is openly modelled on Jev, but its weights and inference engine are open under Apache-2.0. It runs locally, handles Polish and English (the text models are built on Bielik), lets you calibrate on your own data since engine version 2.2, and comes with a published technical report.</p>
+<p>What matters in AML:</p>
+<ul>
+<li><b>no text</b>: a model that returns only typed answers can’t write a free-form rationale after the fact. That removes one failure mode by design, verbal rationalisation by that component, but not classification errors, poor calibration or systematic bias, which still need validation;</li>
+<li><b>independent questions</b>: questions in one request are answered in parallel and don’t depend on each other, so each policy condition gets its own auditable record, and code combines them;</li>
+<li><b>cost and speed</b>: cheap, fast calls mean you can run the model on every alert and repeat runs, which makes the 8.5 repeatability test trivial (the makers’ claims, still to be verified);</li>
+<li><b>a different family from LLMs</b>: likely different failure modes, which helps the 8.8 verifier, though shared errors still have to be tested.</li>
+</ul>
+<p>How I’d fit them to the roles:</p>
+<ul>
+<li><b>best fit</b>: matching the type catalogue (8.2), the three classes and their subtypes (8.3), the entailment check (8.4) and the verifier’s checklist (8.8). Each is a series of yes/no or choice questions with calibrated confidence;</li>
+<li><b>partly</b>: the signal agent, for unstructured data only (KYC notes, payment references, adverse media), while amounts and transaction sequences stay with code and classic anomaly or graph models; the policy conditions that need judgment, with code putting the result together; judging clusters in discovery (8.6); and routing in the data completion agent;</li>
+<li><b>as a second opinion</b>: monitoring (8.7), where growing disagreement between the decision model and the language agent is a drift signal;</li>
+<li><b>no</b>: the rationale agent, which has to write text, though its input becomes typed answers from the trace.</li>
+</ul>
+<p>Picking between the two ends is a design choice. A closed model behind an API adds one more supplier, which the bank has to assess anyway under third-party risk rules (DORA, the EU Digital Operational Resilience Act), and customer data leaves the environment. An open model can be fine-tuned and calibrated on the bank’s data and maintained as part of the system; the risk that Basal is developed by one person then moves to whoever maintains it.</p>
+<p>Caveats: both families date from autumn 2026; the benchmarks come from the authors; Jev’s calibration is its makers’ claim on synthetic data, and calibrating Basal on bank data inherits the late, incomplete label problem from 8.3; and a probability still isn’t a rationale, so the reason has to be built from answers to narrow questions, not from a single score.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>Polish Act of 1 March 2018 on Counteracting Money Laundering and Terrorist Financing (consolidated text, Journal of Laws 2025, item 644), Articles 8, 74, 86.</li>
+<li>Regulation (EU) 2024/1624 of the European Parliament and of the Council (AMLR), Article 69.</li>
+<li>Wolfsberg Group, <i>Statement on Effective Monitoring for Suspicious Activity</i> (July 2024) and <i>Part II: Transitioning to Innovation</i> (2025), <a href="https://wolfsberg-group.org/resources/202/202">wolfsberg-group.org</a>.</li>
+<li>Board of Governors of the Federal Reserve System, OCC, FDIC, <i>SR 26-2: Revised Guidance on Model Risk Management</i>, 17 April 2026, <a href="https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm">federalreserve.gov</a>.</li>
+<li>M. Turpin, J. Michael, E. Perez, S. Bowman, <i>Language Models Don’t Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting</i>, NeurIPS 2023.</li>
+<li>Anthropic, <i>Reasoning Models Don’t Always Say What They Think</i>, arXiv:2505.05410, 2025.</li>
+<li>D. Torres, W. Cheng, K. Hu, <i>Explainable AML Triage with LLMs: Evidence Retrieval and Counterfactual Checks</i>, arXiv:2604.19755, 2026.</li>
+<li>TypeSafe AI, <i>Introducing System One Models &amp; Jev</i>, <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">typesafe.ai</a>; <i>Jev (AI model)</i>, <a href="https://en.wikipedia.org/wiki/Jev_(AI_model)">Wikipedia</a>, accessed 2026-12-10.</li>
+<li>R. Kinas, <i>basal-1.0: Reliable, Highly Optimized Typed Decisions for Polish</i>, technical report, 2026, <a href="https://doi.org/10.5281/zenodo.23022986">doi:10.5281/zenodo.23022986</a>; repository <a href="https://github.com/rkinas/basal">github.com/rkinas/basal</a>, accessed 2026-12-10.</li>
+</ul>
+
+</body>
+</html>

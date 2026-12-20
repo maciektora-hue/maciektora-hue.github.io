@@ -2,7 +2,7 @@
 
 # Lista zadań
 
-Wersja 01.07 · 2026-12-14
+Wersja 01.08 · 2026-12-20
 
 Aktualna lista zadań dla całego repozytorium.
 
@@ -39,6 +39,11 @@ Link do nienapisanej jeszcze sekcji to niedokończony tekst, nie awaria.
 Pełne uzasadnienie: `SOL_DOKUMENTACJA-KATALOGI-AKTUALNA.md`, sekcja 0.3.
 
 ## DO ZROBIENIA
+
+- **DZIAŁ TECHNICZNE: OPIS ROSJI I AUDHD DO POPRAWY** (zgłosił Maciek 2026-12-20).
+  `techniczne/index.html`, `techniczne/index-en.html` i `techniczne/content-explorer.html`
+  opisują Content Explorer jako „Rosja + AuDHD”, a dział AuDHD jest obecnie ukryty. Decyzja,
+  co z tym zrobić, należy do Maćka — „potem się zastanowimy”. Do tego czasu nic nie zmieniać.
 
 - ~~**PODTRZYMANIE BAZY `hue-nexus-sql`.**~~ — **zrobione**, sprawdzone 2026-09-28.
   Repozytorium `hue-nexus/happy-hue-ledger` ma własny cron `.github/workflows/podtrzymanie-bazy.yml`:
