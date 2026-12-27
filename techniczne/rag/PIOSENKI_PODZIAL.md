@@ -1,6 +1,6 @@
 # Jak dzielić piosenki dłuższe niż chunk
 
-Wersja: 01.00 · Data: 2026-12-27
+Wersja: 01.01 · Data: 2026-12-27
 
 Decyzja: długie teksty dzielimy na możliwie równe części, na granicy zwrotek.
 Skrypt: [`chunki_piosenek.py`](chunki_piosenek.py). Model ten sam co przy prozie:
@@ -43,3 +43,39 @@ Razem: **1058 chunków** z 939 tekstów. Skrypt sprawdza, że żaden znak tekstu
 
 Słów piosenek nie zapisujemy w repozytorium, bo jest publiczne. Chunk to numer tekstu i pozycje
 znaków; sam tekst zostaje w SQL.
+
+## Wektory w SQL
+
+Tabela `lyrics_chunks` w `maciekGithubHue`: 1058 wektorów po 384 liczby, wszystkie 939 tekstów, 2,2 MB.
+Policzone 2026-12-27 w 57 sekund na procesorze kontenera skryptem
+[`wektory_piosenek.py`](wektory_piosenek.py). Migracja `create_lyrics_chunks_with_vectors`.
+
+- **Tekst części** to `substr(lyrics.lyrics_text, char_start, char_length)`; słów nie powielamy.
+- **Nieaktualny wektor:** `source_md5` inny niż `md5(lyrics.lyrics_text)`. Trzeba go policzyć od nowa.
+- **Tytuł** w `title_prefix`. Sześć tekstów nie ma przypisanego utworu, więc nie ma też tytułu.
+- **Dostęp:** RLS włączone, bez polityk; role `anon` i `authenticated` nie mają uprawnień.
+- **Sprawdzone:** suma kontrolna importu, komplet tekstów i części, zgodność tekstu wszystkich części
+  oraz najbliższy sąsiad każdego z 1058 wektorów: baza i kontener dają to samo.
+
+Pytanie zamienia się na wektor tym samym modelem, z przedrostkiem `query: `. Potem:
+
+```sql
+select lyrics_id, max(1 - (embedding <=> '[...]'::vector)) as podobienstwo
+from lyrics_chunks group by lyrics_id order by podobienstwo desc limit 20;
+```
+
+## Uwaga: model trzyma się języka pytania
+
+Dwanaście pytań zadanych po polsku i te same po angielsku, pierwsza dziesiątka na każde:
+
+| | Pytania po polsku | Pytania po angielsku |
+|---|---|---|
+| Polskie piosenki na 120 miejsc | 110 | 0 |
+| Różne piosenki na 120 miejsc | 70 | 102 |
+
+- Polskich tekstów jest ok. 252 z 939 (liczone po polskich znakach).
+- Listy dla tego samego pytania w dwóch językach prawie się nie pokrywają: razem 2 wspólne pozycje na 120.
+- Po polsku jedna piosenka (`lyrics-000103`) weszła do dziesiątki przy 11 z 12 pytań.
+
+**Pytaj w obu językach** i bierz początek każdej listy osobno. Podobieństw z dwóch list nie porównuj
+wprost. To pomiar zachowania modelu, a nie test trafności: tego dla piosenek jeszcze nie było.

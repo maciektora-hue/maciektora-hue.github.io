@@ -25,8 +25,8 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <header>
     <div class="eyebrow">Vectors versus tags · prose versus songs</div>
     <h1>RAG, Two Ways</h1>
-    <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia got vectors. The song lyrics have tags. This page shows what came of it, where each method wins, and why RAG does not need vectors.</p>
-    <p class="ver">Version: 01.02 · Date: 2026-12-27</p>
+    <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia got vectors. The song lyrics have tags and, recently, vectors as well. This page shows what came of it, where each method wins, and why RAG does not need vectors.</p>
+    <p class="ver">Version: 01.03 · Date: 2026-12-27</p>
   </header>
 
   <h2 class="section-title" id="co-to-rag">Search first, talk later</h2>
@@ -38,7 +38,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="tool"><div class="no">04</div><div class="name">Reranker</div><div class="desc">A second model reads the question together with each of the best results and puts them in a better order.</div></div>
   </div>
 
-  <div class="flow"><strong>Two ways:</strong><br>The Russia texts have RAG with vectors. The songs have RAG on tags, with no vectors and no splitting of text. In both cases something is retrieved first, and only then is the answer built on it.</div>
+  <div class="flow"><strong>Two ways:</strong><br>The Russia texts have RAG with vectors. The songs have RAG on tags, and vectors have only just been added. In both cases something is retrieved first, and only then is the answer built on it.</div>
 
   <h2 class="section-title" id="dostep">How to reach this RAG</h2>
   <p class="lead">Through a conversation with Claude, which has access to the database. The website has no question box, because there is no API behind it to handle one.</p>
@@ -58,8 +58,8 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <tr><th scope="row">Unit</th><td>a passage: 1,186 pieces split by section</td><td>the whole song: only 39 lyrics exceed 2,000 characters</td></tr>
       <tr><th scope="row">How it speaks</th><td>directly: a claim, a number, an argument</td><td>in images: it rarely names what it is about</td></tr>
       <tr><th scope="row">Typical question</th><td>“where does it say that?”</td><td>“what is it about, and how often?”</td></tr>
-      <tr><th scope="row">What we have today</th><td>vectors, plus titles, summaries and tags</td><td>tags: 936 tagged lyrics, 11 tags each on average</td></tr>
-      <tr><th scope="row">What is missing</th><td>nothing on this list</td><td>vectors</td></tr>
+      <tr><th scope="row">What we have today</th><td>vectors, plus titles, summaries and tags</td><td>tags: 936 tagged lyrics, 11 each on average; plus vectors</td></tr>
+      <tr><th scope="row">What is missing</th><td>nothing on this list</td><td>a test of accuracy</td></tr>
     </tbody>
   </table></div>
 
@@ -100,7 +100,7 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
       <tr><th scope="row">“How often?”, “since when?”, “what goes with what?”</th><td>tags in SQL</td><td>counting needs fixed labels</td></tr>
       <tr><th scope="row">“Where do you write that…?”</th><td>vectors with a reranker</td><td>meaning matches more often than words</td></tr>
       <tr><th scope="row">A proper name or an exact phrase</th><td>word matching</td><td>you want exactly what was written</td></tr>
-      <tr><th scope="row">“Something in the mood of this song”</th><td>vectors (not there yet)</td><td>a mood rarely fits into one label</td></tr>
+      <tr><th scope="row">“Something in the mood of this song”</th><td>vectors (not tested yet)</td><td>a mood rarely fits into one label</td></tr>
       <tr><th scope="row">“Sad but hopeful, and how many are there”</th><td>both</td><td>tags narrow down and count, vectors look for shades</td></tr>
     </tbody>
   </table></div>
@@ -119,13 +119,24 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
 
   <div class="flow"><strong>The rule:</strong><br>A song is cut at a pause it already has: between stanzas, or between lines in the 16 lyrics without stanzas. This gives 1,058 pieces in all. In the results the best part counts, so a long song does not take two places. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Full analysis (in Polish)</a> and <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/chunki_piosenek.py">script</a>.</div>
 
-  <h2 class="section-title" id="co-dalej">Next: vectors for the songs</h2>
-  <p class="lead">This is a plan, not the current state. There are no vectors for the lyrics yet.</p>
+  <h2 class="section-title" id="wektory-piosenek">The songs now have vectors</h2>
+  <p class="lead">1,058 vectors for 939 lyrics, the same model as for the prose, 57 seconds of computing. The first measurement showed that the model sticks to the language of the question. Twelve questions in Polish and the same ones in English, ten results each:</p>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col"></th><th scope="col">Questions in Polish</th><th scope="col">Questions in English</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Polish songs in the results</th><td>110 of 120</td><td>0 of 120</td></tr>
+      <tr><th scope="row">Different songs in the results</th><td>70</td><td>102</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="flow"><strong>Conclusion:</strong><br>The library is bilingual, so a question has to be asked in both languages, taking the top of each list separately. Tags do not have this problem: <code>samotnosc</code> (loneliness) means the same for a Polish and an English song. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Details of the measurement (in Polish)</a>.</div>
+
+  <h2 class="section-title" id="co-dalej">Next: a test of accuracy</h2>
+  <p class="lead">The vectors are there, but it is not yet known whether they find the right things. Only a test will show that.</p>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">Questions first</div><div class="desc">As with the prose: the list of questions and answers comes before the computing, so that the test is not fitted to the result.</div></div>
-    <div class="tool"><div class="no">02</div><div class="name">No splitting where possible</div><div class="desc">One lyric is one vector, and only the longest songs are split, <a href="#podzial-piosenek">by the rule above</a>.</div></div>
-    <div class="tool"><div class="no">03</div><div class="name">Three variants</div><div class="desc">Tags alone, vectors alone, and both together, on the same questions.</div></div>
-    <div class="tool"><div class="no">04</div><div class="name">What to expect</div><div class="desc">The result may be the reverse of the prose one: metaphor is hard for a model too. That is what the test is for.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Three variants</div><div class="desc">Tags alone, vectors alone, and both together, on the same questions.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">What to expect</div><div class="desc">The result may be the reverse of the prose one: metaphor is hard for a model too. That is what the test is for.</div></div>
   </div>
 
   <h2 class="section-title" id="materialy">Materials</h2>

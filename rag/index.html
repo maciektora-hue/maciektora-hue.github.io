@@ -25,8 +25,8 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <header>
     <div class="eyebrow">Wektory kontra tagi · proza kontra piosenki</div>
     <h1>RAG na dwa sposoby</h1>
-    <p class="lead">Dwa zbiory tekstów i dwa sposoby, żeby coś w nich znaleźć. Długa proza o Rosji dostała wektory. Słowa piosenek mają tagi. Strona pokazuje, co z tego wyszło, gdzie który sposób wygrywa i dlaczego RAG nie musi mieć wektorów.</p>
-    <p class="ver">Wersja: 01.02 · Data: 2026-12-27</p>
+    <p class="lead">Dwa zbiory tekstów i dwa sposoby, żeby coś w nich znaleźć. Długa proza o Rosji dostała wektory. Słowa piosenek mają tagi, a od niedawna także wektory. Strona pokazuje, co z tego wyszło, gdzie który sposób wygrywa i dlaczego RAG nie musi mieć wektorów.</p>
+    <p class="ver">Wersja: 01.03 · Data: 2026-12-27</p>
   </header>
 
   <h2 class="section-title" id="co-to-rag">Najpierw szukaj, potem mów</h2>
@@ -38,7 +38,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="tool"><div class="no">04</div><div class="name">Reranker</div><div class="desc">Drugi model czyta pytanie razem z każdym z najlepszych wyników i ustawia je w lepszej kolejności.</div></div>
   </div>
 
-  <div class="flow"><strong>Dwa sposoby:</strong><br>Teksty o Rosji mają RAG z wektorami. Piosenki mają RAG na tagach, bez wektorów i bez krojenia tekstu. W obu przypadkach najpierw coś zostaje wyszukane, a dopiero na tej podstawie powstaje odpowiedź.</div>
+  <div class="flow"><strong>Dwa sposoby:</strong><br>Teksty o Rosji mają RAG z wektorami. Piosenki mają RAG na tagach, a wektory dopiero co doszły. W obu przypadkach najpierw coś zostaje wyszukane, a dopiero na tej podstawie powstaje odpowiedź.</div>
 
   <h2 class="section-title" id="dostep">Którędy do tego RAG-a</h2>
   <p class="lead">Przez rozmowę z Claude, który ma dostęp do bazy. Na stronie WWW nie ma okienka na pytania, bo nie ma API, które by je obsłużyło.</p>
@@ -58,8 +58,8 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <tr><th scope="row">Jednostka</th><td>fragment: 1186 kawałków ciętych po sekcjach</td><td>cały utwór: tylko 39 tekstów ma ponad 2000 znaków</td></tr>
       <tr><th scope="row">Jak mówi</th><td>wprost: teza, liczba, argument</td><td>obrazem: rzadko nazywa to, o czym jest</td></tr>
       <tr><th scope="row">Typowe pytanie</th><td>„gdzie to jest napisane?”</td><td>„o czym to jest i jak często?”</td></tr>
-      <tr><th scope="row">Co mamy dziś</th><td>wektory, a do tego tytuły, streszczenia i tagi</td><td>tagi: 936 otagowanych tekstów, średnio 11 tagów na tekst</td></tr>
-      <tr><th scope="row">Czego brakuje</th><td>niczego z tej listy</td><td>wektorów</td></tr>
+      <tr><th scope="row">Co mamy dziś</th><td>wektory, a do tego tytuły, streszczenia i tagi</td><td>tagi: 936 otagowanych tekstów, średnio 11 na tekst; do tego wektory</td></tr>
+      <tr><th scope="row">Czego brakuje</th><td>niczego z tej listy</td><td>testu trafności</td></tr>
     </tbody>
   </table></div>
 
@@ -100,7 +100,7 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
       <tr><th scope="row">„Ile razy?”, „od kiedy?”, „co z czym?”</th><td>tagów w SQL</td><td>liczenie wymaga stałych etykiet</td></tr>
       <tr><th scope="row">„Gdzie piszesz, że…?”</th><td>wektorów z rerankerem</td><td>sens zgadza się częściej niż słowa</td></tr>
       <tr><th scope="row">Nazwa własna albo dokładny zwrot</th><td>dopasowania słów</td><td>szuka się dokładnie tego, co napisano</td></tr>
-      <tr><th scope="row">„Coś w klimacie tej piosenki”</th><td>wektorów (jeszcze ich nie ma)</td><td>klimat trudno zamknąć w jednej etykiecie</td></tr>
+      <tr><th scope="row">„Coś w klimacie tej piosenki”</th><td>wektorów (jeszcze bez testu)</td><td>klimat trudno zamknąć w jednej etykiecie</td></tr>
       <tr><th scope="row">„Smutne, ale z nadzieją, i ile ich jest”</th><td>obu naraz</td><td>tagi zawężają i liczą, wektory szukają odcieni</td></tr>
     </tbody>
   </table></div>
@@ -119,13 +119,24 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
 
   <div class="flow"><strong>Reguła:</strong><br>Piosenka jest cięta w przerwie, którą ma sama: między zwrotkami, a w 16 tekstach bez zwrotek między wersami. Razem wychodzi 1058 kawałków. W wynikach liczy się najlepsza część, więc długa piosenka nie zajmuje dwóch miejsc. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Cała analiza</a> i <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/chunki_piosenek.py">skrypt</a>.</div>
 
-  <h2 class="section-title" id="co-dalej">Co dalej: wektory do piosenek</h2>
-  <p class="lead">To plan, a nie stan. Wektorów słów piosenek jeszcze nie ma.</p>
+  <h2 class="section-title" id="wektory-piosenek">Piosenki mają już wektory</h2>
+  <p class="lead">1058 wektorów dla 939 tekstów, ten sam model co przy prozie, 57 sekund liczenia. Pierwszy pomiar pokazał, że model trzyma się języka pytania. Dwanaście pytań po polsku i te same po angielsku, po dziesięć wyników na każde:</p>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col"></th><th scope="col">Pytania po polsku</th><th scope="col">Pytania po angielsku</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Polskie piosenki w wynikach</th><td>110 ze 120</td><td>0 ze 120</td></tr>
+      <tr><th scope="row">Różne piosenki w wynikach</th><td>70</td><td>102</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="flow"><strong>Wniosek:</strong><br>Biblioteka jest dwujęzyczna, więc pytać trzeba w obu językach i brać początek każdej listy osobno. Tagi tego kłopotu nie mają: <code>samotnosc</code> znaczy to samo przy polskiej i angielskiej piosence. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Szczegóły pomiaru</a>.</div>
+
+  <h2 class="section-title" id="co-dalej">Co dalej: test trafności</h2>
+  <p class="lead">Wektory są, ale nie wiadomo jeszcze, czy znajdują to, co trzeba. To sprawdzi dopiero test.</p>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">Najpierw pytania</div><div class="desc">Tak jak przy prozie: lista pytań z odpowiedziami powstaje przed liczeniem, żeby nie dopasować testu do wyniku.</div></div>
-    <div class="tool"><div class="no">02</div><div class="name">Bez krojenia, gdzie się da</div><div class="desc">Jeden tekst to jeden wektor, a dzielone są tylko najdłuższe piosenki, <a href="#podzial-piosenek">według reguły wyżej</a>.</div></div>
-    <div class="tool"><div class="no">03</div><div class="name">Trzy warianty</div><div class="desc">Same tagi, same wektory i oba sposoby razem, na tych samych pytaniach.</div></div>
-    <div class="tool"><div class="no">04</div><div class="name">Czego się spodziewać</div><div class="desc">Wynik może być odwrotny niż przy prozie: metafora jest trudna także dla modelu. Po to jest test.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Trzy warianty</div><div class="desc">Same tagi, same wektory i oba sposoby razem, na tych samych pytaniach.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Czego się spodziewać</div><div class="desc">Wynik może być odwrotny niż przy prozie: metafora jest trudna także dla modelu. Po to jest test.</div></div>
   </div>
 
   <h2 class="section-title" id="materialy">Materiały</h2>
