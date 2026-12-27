@@ -3,7 +3,7 @@
 # SOL — DOKUMENTACJA SŁOWA / LYRICS / TAGI — AKTUALNA
 
 Status: AKTUALNA DOKUMENTACJA OPERACYJNA  
-Wersja: 01.01 · Data: 2026-12-27
+Wersja: 01.02 · Data: 2026-12-27
 
 ## 0. ZASADA PIERWSZEŃSTWA
 
@@ -124,7 +124,8 @@ W istniejącej dokumentacji używane są statusy:
 - `full` — pełny tekst przypisany do konkretnej wersji;
 - `canonicaltext` — kanoniczny / bazowy tekst dzieła, niekoniecznie zgodny 1:1 z konkretnym nagraniem;
 - `partial` — tylko część tekstu;
-- `paraphase` — robocza parafraza sensu, nie transkrypcja 1:1;
+- `paraphase` — robocza parafraza sensu, nie transkrypcja 1:1; w analizach podobieństwa pomijana, bo
+  streszczenia są podobne do siebie stylem (`techniczne/rag/PODOBNE_PIOSENKI.md`);
 - `instrumental` — brak tekstu, bo nagranie jest instrumentalne;
 - `missing` — tekst nie został znaleziony lub rozstrzygnięty.
 

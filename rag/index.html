@@ -26,7 +26,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Wektory kontra tagi · proza kontra piosenki</div>
     <h1>RAG na dwa sposoby</h1>
     <p class="lead">Dwa zbiory tekstów i dwa sposoby, żeby coś w nich znaleźć. Długa proza o Rosji dostała wektory. Słowa piosenek mają tagi, a od niedawna także wektory. Strona pokazuje, co z tego wyszło, gdzie który sposób wygrywa i dlaczego RAG nie musi mieć wektorów.</p>
-    <p class="ver">Wersja: 01.05 · Data: 2026-12-27</p>
+    <p class="ver">Wersja: 01.06 · Data: 2026-12-27</p>
   </header>
 
   <h2 class="section-title" id="co-to-rag">Najpierw szukaj, potem mów</h2>
@@ -146,7 +146,10 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
   <h3>Ta sama piosenka, inne wykonanie</h3>
   <p class="lead">Wektory same zebrały wersje i covery: „Your Woman” w czterech wersjach, „Jolene” w trzech, „Summer Wine” w trzech, „The Sound of Silence” od Carmen McRae i od Disturbed. Znalazły też „La Vie en rose” po angielsku i po francusku.</p>
 
-  <div class="flow"><strong>Wystarczy sam SQL:</strong><br>Pytanie słowami trzeba zamienić na wektor poza bazą. Piosenka swój wektor już ma, więc podobnych można szukać od razu, także z telefonu. Pominięte są streszczenia: 49 tekstów to opis piosenki, a nie jej słowa. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PODOBNE_PIOSENKI.md">Zapytania i pełna lista</a>.</div>
+  <div class="flow"><strong>Wystarczy sam SQL:</strong><br>Pytanie słowami trzeba zamienić na wektor poza bazą. Piosenka swój wektor już ma, więc podobnych można szukać od razu, także z telefonu. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PODOBNE_PIOSENKI.md">Zapytania i pełna lista</a>.</div>
+
+  <h3 id="streszczenia">Streszczenia to nie słowa</h3>
+  <p class="lead">Przy 49 piosenkach w bazie jest krótki opis zamiast słów. Takie opisy wychodzą podobne do siebie nawzajem, bo są pisane tym samym stylem: 84% ich najbliższych sąsiadów to inne streszczenia. Dlatego analizy robimy na 890 tekstach ze słowami. To w zupełności wystarcza.</p>
 
   <h2 class="section-title" id="co-dalej">Co dalej: test trafności</h2>
   <p class="lead">Wektory są, ale nie wiadomo jeszcze, czy znajdują to, co trzeba. To sprawdzi dopiero test.</p>

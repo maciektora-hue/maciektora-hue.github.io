@@ -26,7 +26,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Vectors versus tags · prose versus songs</div>
     <h1>RAG, Two Ways</h1>
     <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia got vectors. The song lyrics have tags and, recently, vectors as well. This page shows what came of it, where each method wins, and why RAG does not need vectors.</p>
-    <p class="ver">Version: 01.05 · Date: 2026-12-27</p>
+    <p class="ver">Version: 01.06 · Date: 2026-12-27</p>
   </header>
 
   <h2 class="section-title" id="co-to-rag">Search first, talk later</h2>
@@ -146,7 +146,10 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
   <h3>The same song, a different recording</h3>
   <p class="lead">The vectors gathered versions and covers by themselves: “Your Woman” in four versions, “Jolene” in three, “Summer Wine” in three, “The Sound of Silence” by Carmen McRae and by Disturbed. They also found “La Vie en rose” in English and in French.</p>
 
-  <div class="flow"><strong>SQL alone is enough:</strong><br>A question in words has to be turned into a vector outside the database. A song already has its vector, so similar ones can be searched for straight away, also from a phone. Summaries are left out: 49 texts describe a song instead of giving its lyrics. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PODOBNE_PIOSENKI.md">Queries and the full list (in Polish)</a>.</div>
+  <div class="flow"><strong>SQL alone is enough:</strong><br>A question in words has to be turned into a vector outside the database. A song already has its vector, so similar ones can be searched for straight away, also from a phone. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PODOBNE_PIOSENKI.md">Queries and the full list (in Polish)</a>.</div>
+
+  <h3 id="streszczenia">Summaries are not lyrics</h3>
+  <p class="lead">For 49 songs the database has a short description instead of the lyrics. These descriptions come out similar to one another because they are written in the same style: 84% of their nearest neighbours are other summaries. That is why the analyses use the 890 texts with actual lyrics, which is more than enough.</p>
 
   <h2 class="section-title" id="co-dalej">Next: a test of accuracy</h2>
   <p class="lead">The vectors are there, but it is not yet known whether they find the right things. Only a test will show that.</p>
