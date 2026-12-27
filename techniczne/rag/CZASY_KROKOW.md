@@ -1,6 +1,6 @@
 # RAG — czasy kroków i stan prac
 
-Wersja: 01.04 · Data: 2026-12-27
+Wersja: 01.05 · Data: 2026-12-27
 
 Wszystkie kroki z 2026-12-27. Godziny w UTC; w Polsce o godzinę później. Źródło: zapis sesji
 i znaczniki czasu plików w kontenerze.
@@ -90,25 +90,36 @@ Pierwsza piątka na każde pytanie: `WYNIKI_PYTAN.md`. Wektory pytań: `wektory_
   nie jest pobrany, reranker jest.
 - Skrypty `chunki.py` i `test_rag.py`: napisane, w tym katalogu. `test_rag.py` przeszedł
   w całości bez rerankera i z nim.
-- Baza SQL `maciekGithubHue`: chunki wariantu B z wektorami są w tabeli `content_chunks`, opis niżej.
+- Baza SQL `maciekGithubHue`: chunki wariantów A i B z wektorami są w tabeli `content_chunks`, opis niżej.
 - Strona WWW: bez zmian, niczego z tej tabeli nie czyta.
 
 ## Wektory w SQL
 
-Tabela `content_chunks` (migracja `create_content_chunks_with_vectors`, rozszerzenie `vector` 0.8.2):
-1186 chunków z 16 dokumentów, 588 sekcji, 3,7 MB. W wierszu: dokument, sekcja, ścieżka nagłówków,
-tekst, liczba tokenów, nazwa modelu i wektor `vector(384)`. Wariantu A nie wgrano, bo przegrał.
+Tabela `content_chunks`: 2103 chunki z 16 dokumentów, ok. 9 MB. Migracje
+`create_content_chunks_with_vectors` i `content_chunks_add_variant`, rozszerzenie `vector` 0.8.2.
+
+| `chunk_variant` | Wariant | Chunki |
+|---|---|---|
+| `sections` | B, po sekcjach (lepszy w teście) | 1186 |
+| `fixed` | A, stała długość | 917 |
+
+W wierszu: numer w wariancie (`chunk_no`, jak „nr” w `WYNIKI_PYTAN.md`), dokument, sekcja, w której
+chunk się zaczyna, wszystkie objęte sekcje (`section_ids`), ścieżka nagłówków, tekst, liczba tokenów,
+nazwa modelu i wektor `vector(384)`. W wariancie A 465 chunków obejmuje więcej niż jedną sekcję.
+
+**Zawsze filtruj po `chunk_variant`.** Bez tego ten sam fragment wróci dwa razy, raz z każdego cięcia.
 
 - **Sprawdzone:** suma kontrolna importu, liczba wierszy, zgodność sekcji z dokumentem. Pierwsza
-  piątka dla wszystkich 10 pytań policzona w SQL jest identyczna z `WYNIKI_PYTAN.md`.
+  piątka dla wszystkich 10 pytań policzona w SQL jest w obu wariantach identyczna z `WYNIKI_PYTAN.md`.
 - **Dostęp:** RLS włączone, bez polityk; role `anon` i `authenticated` nie mają uprawnień.
-- **Indeks wektorowy:** brak; przy 1186 wierszach baza porównuje wszystkie.
+- **Indeks wektorowy:** brak; przy 2103 wierszach baza porównuje wszystkie.
 - **Zapytanie:** pytanie trzeba najpierw zamienić na wektor tym samym modelem, z przedrostkiem
   `query: `. Baza tego nie robi. Potem:
 
 ```sql
 select chunk_id, heading_path, 1 - (embedding <=> '[...]'::vector) as podobienstwo
-from content_chunks order by embedding <=> '[...]'::vector limit 20;
+from content_chunks where chunk_variant = 'sections'
+order by embedding <=> '[...]'::vector limit 20;
 ```
 
 - **Tekst i wektory są pochodną plików HTML.** Po zmianie tekstu trzeba je policzyć i wgrać od nowa.
