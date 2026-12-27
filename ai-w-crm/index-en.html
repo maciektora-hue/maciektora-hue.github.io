@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in CRM, or Nail Soup</title>
+<meta name="author" content="Maciej Tora">
+<meta name="description" content="AI models are plentiful and keep getting better. The hard part is data, habits and procedures. An essay with links to the research.">
+<link rel="canonical" href="https://maciektora-hue.github.io/ai-w-crm/index-en.html">
+<link rel="alternate" hreflang="pl" href="https://maciektora-hue.github.io/ai-w-crm/">
+<link rel="alternate" hreflang="en" href="https://maciektora-hue.github.io/ai-w-crm/index-en.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="AI in CRM, or Nail Soup">
+<meta property="og:description" content="AI models are plentiful and keep getting better. The hard part is data, habits and procedures. An essay with links to the research.">
+<meta property="og:url" content="https://maciektora-hue.github.io/ai-w-crm/index-en.html">
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 34rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; font: 1.125rem/1.65 Georgia, serif; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .5rem; text-wrap: balance; }
+h2 { font-size: 1.125rem; margin: 2.25rem 0 .25rem; }
+p { margin: 0 0 1rem; }
+a { color: inherit; }
+.meta { font-size: .875rem; opacity: .7; margin-bottom: 2.5rem; }
+.zrodla { font-size: .875rem; line-height: 1.5; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid; overflow-wrap: anywhere; }
+.zrodla li { margin-bottom: .4rem; }
+</style>
+</head>
+<body>
+<h1>AI in CRM, or Nail Soup</h1>
+<p class="meta">The models are fine. The rest is hard · Version 01.00 · 2026-12-27 · <a href="index.html" lang="pl">Polski</a></p>
+
+<h2>Who moved the icons</h2>
+<p>All it takes is an Outlook or Excel update that puts the icons somewhere else, and experienced people slow down for a few days. The program does what it did before. Only the buttons have moved. Research on interface changes describes the same thing: performance drops suddenly, and users may give up on a tool even when it is a good one.<sup>1</sup> Adding AI to a CRM is a far bigger change, yet the conversation usually starts with which model to pick.</p>
+<p>I think that is the easiest question of the lot. There are plenty of models, anyone can get them, and a better one comes out every few weeks. Three other things are hard: the state of the data, people's habits and skills, and fitting AI into the way work gets done. That is where the trouble is.</p>
+
+<h2>We have the models</h2>
+<p>The top models are now so close that, according to Stanford's AI Index, competition is shifting to cost and reliability.<sup>2</sup> Progress is quick. In a test built on real freelance jobs, the best system did 2.5% of projects to a human standard in October 2025. By the end of 2026 it was about 53%.<sup>3</sup></p>
+<p>Company results show no such jump. In this year's McKinsey survey, 80% of respondents say AI makes them more productive, but only 37% see any effect on operating profit, almost the same as a year ago.<sup>4</sup> In customer service, which is close to CRM, Gartner found that 4% of organisations got the return they expected from AI.<sup>5</sup> Some of the benefits may still be on their way. But if all we lacked was a better model, I would expect to see a clear change by now.</p>
+
+<h2>Better at what?</h2>
+<p>There are tests for coding, for proving theorems and for breaking into computer systems. Hardly anyone gets excited about a test for running a CRM or an ERP, or for writing sales proposals. A review of 43 benchmarks found that they concentrate on programming and mathematics, fields that employ fewer than 8% of American workers.<sup>6</sup></p>
+<p>Tests of office work do exist, though, and they are worth a look. In a 2025 test of CRM tasks, the best systems handled 58% of simple requests and 35% of those that needed a longer conversation.<sup>7</sup> In a test published in December 2026, AI works full days in a simulated company, with a CRM, an accounting system and email. The best model passed 70% of those days. Most of the others passed fewer than 20%.<sup>8</sup></p>
+<p>But the simulated company has something many real ones don't: a handbook with all 127 of its rules written down. Its co-workers also answer from a script. So the test shows what AI can do in a company that knows how it works.</p>
+
+<h2>Problem one: the data</h2>
+<p>What a company knows about a customer is usually scattered across the CRM, spreadsheets, email and a salesperson's memory. The same customer may be entered several times, and some fields get filled in only because the system insists. AI will write a smooth, convincing summary of all this. It will not decide for you which record is true.</p>
+<p>Try a thought experiment. A company hands one model everything it has, as is: emails, documents, databases. The token budget is unlimited. I don't think it will work as long as the data is a mess. In a test on private company databases, a system based on GPT-5.2 got 10.8% of queries right.<sup>9</sup> In another study, models that had been answering correctly were given an out-of-date document, and in about a third of cases they switched to a wrong answer.<sup>10</sup> Company archives are full of such documents, and people rarely know which ones they are.</p>
+<p>Klarna is often cited as the company that replaced its CRM with AI. In fact it first pulled its scattered data into a system of its own, and only then built AI on top.<sup>11</sup> More often it goes the other way round. In a survey of companies that use SAP, 31% planned to clean up their data in 2026 and 12% did it.<sup>12</sup> Tokens pay for reading the data. They don't make it true.</p>
+
+<h2>Problem two: habits and skills</h2>
+<p>The internet is full of superb presentations and apps supposedly made with a single prompt. But whoever wrote that prompt knew what they wanted, what the model would do well and what it had to be told. Most users don't. They get something correct but average, and have no idea how to ask for better. The model is the same. The person giving it the job has different experience.</p>
+<p>Mistakes are even harder to spot. I use an application that analyses accounts with the help of AI. Sometimes the amounts are right and the description of the item is wrong. I catch it because I know accounting, not because I know prompts. Someone without that knowledge will see a tidy table and a total that adds up, and will approve it. CRM is worse in this respect: a sales forecast is an opinion, and it can take months to find out it was wrong.</p>
+<p>An experiment with consultants showed something similar. On a task deliberately chosen to be beyond the AI, 84.5% of those working without it got the right answer. Among those using AI the figure was 19 percentage points lower, and a short introduction to prompting did not help.<sup>13</sup> In a survey of 127 people who work with AI in a CRM, having the tool was not directly linked to better sales. The link appeared only when people thought the AI's answers were good and actually used them.<sup>14</sup></p>
+<p>A one-off prompt course won't fix that. People need time to find out, on their own work, where AI helps and where it needs watching.</p>
+
+<h2>Problem three: procedures</h2>
+<p>The strongest evidence comes from an experiment at an international pharmaceutical company. When procedures, permissions, training and incentives were adjusted to the way the salespeople worked, working with AI improved sales. Without that, results were worse than in the control group.<sup>15</sup> So badly fitted AI can do more than fail to help. It can do damage.</p>
+<p>Meanwhile, only 18% of respondents in one survey say AI in their company is mostly built into processes. For 34% it sits next to them as a separate tool.<sup>16</sup> That is what I mean by bolted-on AI: it is there in the program, but nobody has settled who uses it, at what point, who checks the result and who answers for it.</p>
+
+<h2>What if it isn't the AI making the money?</h2>
+<p>Which brings me to my hypothesis: what if the gains from AI are really gains from tidying up the data or fixing the process? The project forces a company to do the cleaning it never had the time or budget for, and then AI gets the credit for everything.</p>
+<p>It is the old tale of nail soup, which you may know as stone soup. A traveller promises to make soup from nothing but a nail, and his hostess adds vegetables, barley and seasoning to the pot, one by one. The soup is delicious and everybody praises the nail. In a company, AI is the nail. The flavour comes from clean data, skilled people and sound procedures. To be fair to the nail, though, without it nobody would have put the pot on the fire.</p>
+<p>A study of Canadian companies points the same way. Firms that use AI are more productive, but the authors say AI alone can't take the credit, because it comes together with wider digitalisation, including data analysis and training.<sup>17</sup> That is not the whole story, though. An AI assistant in customer service raised the number of cases handled by 15%, and helped less experienced staff the most.<sup>18</sup> In European companies AI raises labour productivity by 4% on average, and by more where the company also invests in data or training.<sup>19</sup></p>
+<p>How much of the gain is AI and how much is the tidying up? Nobody knows. I have not found a study that separates the two. A company can check for itself, though: sort out the data and the process, measure the effect, then add AI and measure again.</p>
+
+<h2>KPIs versus common sense</h2>
+<p>If tidying up pays, why do so few companies start there? Because the results usually don't fit into a quarter. When KPIs and common sense collide head-on, who walks away? KPIs, I'm afraid, at least in the short run, and the short run is how results are judged these days.</p>
+<p>You can see it in how the money is handed out. There is no budget for “cleaning up the customer database”. For “implementing AI” there is, right away. In a survey of US and UK companies, 62% of executives admitted they had tied a software purchase to AI at least once to get it approved.<sup>20</sup> The cleaning bill arrives anyway: almost four in ten companies spend at least a quarter of their AI budget on fixing data problems.<sup>21</sup></p>
+<p>None of this is new. In a survey from over twenty years ago, 55% of finance chiefs said they would avoid starting a very profitable project if it meant missing the current quarter's earnings forecast.<sup>22</sup> AI has supplied a fresh example. Some companies began measuring AI use by the number of tokens burned, and a few turned that into employee rankings. In a survey this year, 58% of respondents said their company measures the impact of AI this way, and 57% said the figure does not show its real value. Meta and Amazon have already shut their rankings down.<sup>23</sup></p>
+<p>In the longer run, common sense has better odds. Companies that tied executive pay to the long term gained in value and improved their results.<sup>24</sup> So keep the KPIs, but also measure the things success depends on: the share of records that are correct, how long the process takes, how often people have to correct the AI.</p>
+
+<h2>One step at a time</h2>
+<p>A mid-sized company may be better off with a management application written from scratch around its own processes than with AI bolted onto a CRM or ERP. Some are already moving that way: according to McKinsey, 32% of organisations have dropped at least one software purchase or feature because they could build it themselves with AI.<sup>25</sup> Your own application does not get you out of any of the three problems, though. Once a company has reliable data and knows how it works, the application is the easier part.</p>
+<p>That is why I don't believe in the company that switches to a brilliant new AI-written system the day after tomorrow. A study of more than 5,000 IT projects found that most go slightly over budget, but some go over by a huge margin, possibly because of the way parts of a system depend on each other.<sup>26</sup> The more you replace at once, the more of those dependencies you have. You can take it one step at a time instead: pick one process, clean up its data, train the people, and only then move on to the next.</p>
+<p>Before asking which model to choose, I would ask four other questions:</p>
+<ol>
+<li>Do we know which data is true, and where it is?</li>
+<li>Will people get time to learn on their own work?</li>
+<li>At which step of the procedure does AI come in, and who answers for the result?</li>
+<li>Have we measured how long this process takes today, and what it costs?</li>
+</ol>
+<p>Without an answer to the last one, you can't honestly show a return later, or a loss.</p>
+
+<p>We get used to moved icons fairly quickly, because a click always does the same thing. AI can give a different answer to the same request. You can swap a model in an afternoon. You can't do that with data, habits and procedures, so that is where most of the budget should go. A better nail is no substitute for vegetables.</p>
+
+<div class="zrodla">
+<ol>
+<li>B. Rosman et al., <a href="https://doi.org/10.1145/2557500.2557535">On user behaviour adaptation under interface change</a>, 2014.</li>
+<li>Stanford HAI, <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance">AI Index 2026, Technical Performance</a>.</li>
+<li><a href="https://www.remotelabor.ai/">Remote Labor Index</a>, as of 24 December 2026, and the <a href="https://arxiv.org/abs/2510.26787">October 2025 paper</a>. The jobs include design, data analysis and animation, not CRM work.</li>
+<li>McKinsey, State of AI 2026, 1,719 people in 97 countries, May and June 2026, as reported <a href="https://www.thelangfordinstitute.org/articles/ai-productivity-gains-operating-profit/">here</a>. These are respondents' own statements, not figures from the books.</li>
+<li>Gartner, survey of 275 customer service leaders, July and August 2026, as reported <a href="https://it-online.co.za/2026/11/05/ai-roi-falls-short-for-customer-service/">here</a>.</li>
+<li><a href="https://arxiv.org/abs/2603.01203">Analysis of 43 benchmarks and 72,342 tasks</a>, 2026. Computer and mathematical occupations make up 7.6% of US employment.</li>
+<li><a href="https://arxiv.org/abs/2505.18878">CRMArena-Pro</a>, 2025. I found no newer results for this test.</li>
+<li><a href="https://arxiv.org/abs/2612.04464">ORGWorld</a>, December 2026. 56 simulated working days, 18 models; 13 of them passed fewer than 20% of the days.</li>
+<li><a href="https://arxiv.org/abs/2409.02038">BEAVER: An Enterprise Benchmark for Text-to-SQL</a>.</li>
+<li>M. S. Ahmed et al., <a href="https://arxiv.org/abs/2609.31342">Stale-Document Poisoning</a>, 2026. Llama (30%) and Qwen (37%) models.</li>
+<li>Statement by Klarna's CEO, via <a href="https://finance.yahoo.com/news/klarna-ceo-doubts-other-companies-193051205.html">Yahoo Finance</a>, March 2025.</li>
+<li>SAPinsider, survey of technology leaders, 2026, as reported <a href="https://erp.today/sap-technology-leaders-planned-2026-around-growth-and-ai-but-pivoted-to-protecting-the-business-sapinsider-research-finds">here</a>.</li>
+<li>F. Dell'Acqua et al., <a href="https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf">Navigating the Jagged Technological Frontier</a>, 2023. The group given a prompting introduction dropped by 24 points, the group with AI alone by 13. The difference between them is statistically weak.</li>
+<li>A. Saadé, O. Sabri, <a href="https://doi.org/10.1016/j.jik.2026.101073">GAI-enabled CRM and sales unit performance</a>, 2026. CRM users in France.</li>
+<li><a href="https://doi.org/10.1287/mnsc.2022.03849">Human-Centered Artificial Intelligence: A Field Experiment</a>, Management Science, 2026.</li>
+<li>Harvard Business Review Analytic Services, <a href="https://appian.com/about/explore/press-releases/2026/new-survey-from-harvard-business-review-analytic-services-finds-ai-adoption-remains-high">survey from April 2026</a>. The sponsor, Appian, sells process automation.</li>
+<li><a href="https://doi.org/10.3138/cpp.2025-065">Role of Complementary Capabilities in Artificial Intelligence Adoption and Productivity</a>, Canadian Public Policy, 2026.</li>
+<li>E. Brynjolfsson et al., <a href="https://arxiv.org/abs/2304.11771">Generative AI at Work</a>. 5,172 customer support agents.</li>
+<li><a href="https://www.bis.org/publications/working-paper-1325-ai-adoption-productivity-and-employment-evidence-european-firms.pdf">AI adoption, productivity and employment: evidence from European firms</a>, BIS, Working Paper 1325.</li>
+<li>Emburse, December 2025, via <a href="https://www.itbrew.com/stories/2025/12/23/what-s-the-magic-word-when-it-comes-to-budget-approvals-it-s-ai">IT Brew</a>. Emburse sells expense management software.</li>
+<li>Fivetran, <a href="https://www.financialcontent.com/article/bizwire-2026-11-12-the-cost-of-ai-without-connected-data-nearly-4-in-10-companies-spend-25-or-more-of-ai-budgets-fixing-data-problems-fivetran-study-finds">press release, November 2026</a>. Fivetran sells data integration tools.</li>
+<li>J. Graham, C. Harvey, S. Rajgopal, <a href="https://www.nber.org/papers/w10550">The Economic Implications of Corporate Financial Reporting</a>, 2004. 401 people, US.</li>
+<li>LeadDev, <a href="https://leaddev.com/reporting/the-tokenmaxxing-hype-didnt-last-long">The tokenmaxxing hype didn't last long</a>, August 2026.</li>
+<li>C. Flammer, P. Bansal, <a href="https://doi.org/10.1002/smj.2629">Does a long-term orientation create value?</a>, Strategic Management Journal, 2017.</li>
+<li>McKinsey, State of AI 2026, as reported <a href="https://startupfortune.com/mckinsey-survey-finds-32-of-firms-now-building-software-instead-of-buying-it/">here</a>.</li>
+<li>B. Flyvbjerg et al., <a href="https://arxiv.org/abs/2210.01573">The Empirical Reality of IT Project Cost Overruns</a>, 2022.</li>
+</ol>
+</div>
+<p class="meta" style="margin:2rem 0 0">Maciej Tora · <a href="../index-en.html">Main page</a></p>
+</body>
+</html>
