@@ -25,8 +25,8 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <header>
     <div class="eyebrow">Wektory kontra tagi · proza kontra piosenki</div>
     <h1>RAG na dwa sposoby</h1>
-    <p class="lead">Dwa zbiory tekstów i dwa sposoby, żeby coś w nich znaleźć. Długa proza o Rosji dostała wektory. Słowa piosenek mają tagi, a od niedawna także wektory. Strona pokazuje, co z tego wyszło, gdzie który sposób wygrywa i dlaczego RAG nie musi mieć wektorów.</p>
-    <p class="ver">Wersja: 01.06 · Data: 2026-12-27</p>
+    <p class="lead">Dwa zbiory tekstów i dwa sposoby, żeby coś w nich znaleźć. Długą prozę o Rosji i słowa piosenek można przeszukiwać tak samo: po słowach kluczowych (tagach) albo po znaczeniu (wektorach). Strona pokazuje, gdzie który sposób wygrywa i dlaczego RAG nie musi mieć wektorów.</p>
+    <p class="ver">Wersja: 01.07 · Data: 2026-12-27</p>
   </header>
 
   <h2 class="section-title" id="co-to-rag">Najpierw szukaj, potem mów</h2>
@@ -38,17 +38,22 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="tool"><div class="no">04</div><div class="name">Reranker</div><div class="desc">Drugi model czyta pytanie razem z każdym z najlepszych wyników i ustawia je w lepszej kolejności.</div></div>
   </div>
 
-  <div class="flow"><strong>Dwa sposoby:</strong><br>Teksty o Rosji mają RAG z wektorami. Piosenki mają RAG na tagach, a wektory dopiero co doszły. W obu przypadkach najpierw coś zostaje wyszukane, a dopiero na tej podstawie powstaje odpowiedź.</div>
+  <div class="flow"><strong>Dwa sposoby:</strong><br>Oba zbiory, teksty o Rosji i piosenki, mają jeden i drugi: słowa kluczowe (przy piosenkach zwane tagami) oraz wektory. W obu przypadkach najpierw coś zostaje wyszukane, a dopiero na tej podstawie powstaje odpowiedź.</div>
 
-  <h2 class="section-title" id="dostep">Którędy do tego RAG-a</h2>
-  <p class="lead">Przez rozmowę z Claude, który ma dostęp do bazy. Na stronie WWW nie ma okienka na pytania, bo nie ma API, które by je obsłużyło.</p>
-  <div class="tools">
-    <div class="tool"><div class="no">01</div><div class="name">Telefon</div><div class="desc">Aplikacja Claude.</div></div>
-    <div class="tool"><div class="no">02</div><div class="name">Przeglądarka</div><div class="desc">claude.ai.</div></div>
-    <div class="tool"><div class="no">03</div><div class="name">Komputer</div><div class="desc">Aplikacja Claude na komputer.</div></div>
-  </div>
+  <h2 class="section-title" id="dostep">Gdzie można zadać pytanie</h2>
+  <p class="lead">Na tej stronie nie można. Pytania zwykłym językiem działają tylko w rozmowie z Claude na prywatnym koncie autora, na jego telefonie albo laptopie, bo tylko tam Claude ma dostęp do bazy.</p>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col"></th><th scope="col">Co robi</th><th scope="col">Czy to RAG</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="../techniczne/content-explorer.html?ui=pl">Przeglądarka treści na WWW</a></th><td>klikasz dokumenty, sekcje i słowa kluczowe, a baza SQL je pokazuje</td><td>nie: nikt nie odpowiada na pytanie</td></tr>
+      <tr><th scope="row">Rozmowa z Claude na koncie autora</th><td>piszesz pytanie zwykłym językiem, Claude dobiera słowa kluczowe, wyszukuje w bazie właściwe sekcje albo piosenki i odpowiada na ich podstawie</td><td>tak</td></tr>
+      <tr><th scope="row">Okienko „Wyszukaj” na WWW</th><td>to samo co rozmowa, ale dostępne dla każdego</td><td>byłby, ale nie jest podłączony</td></tr>
+    </tbody>
+  </table></div>
 
-  <div class="flow"><strong>Różnica między sposobami:</strong><br>Przy tagach wystarczy zapytanie SQL. Przy wektorach pytanie trzeba najpierw zamienić na wektor tym samym modelem, poza bazą, i dopiero wtedy szukać. Wyjątek: <a href="#podobne-piosenki">podobne piosenki</a>, bo te mają już wektory w bazie.</div>
+  <div class="flow"><strong>Czego brakuje do okienka na WWW:</strong><br>Klucza do API z wykupionymi tokenami i małego programu na serwerze, który ten klucz ukryje i przekaże pytanie do Claude. API jest rozliczane osobno od zwykłego abonamentu, a za każde pytanie odwiedzającego płaciłby autor.</div>
+
+  <div class="flow"><strong>Różnica między sposobami:</strong><br>Przy słowach kluczowych i tagach wystarczy zapytanie SQL, które Claude układa sam. Przy wektorach pytanie trzeba najpierw zamienić na wektor tym samym modelem, poza bazą, i dopiero wtedy szukać. Wyjątek: <a href="#podobne-piosenki">podobne piosenki</a>, bo te mają już wektory w bazie.</div>
 
   <h2 class="section-title" id="proza-i-piosenki">Proza i piosenka to różne zwierzęta</h2>
   <div class="wrap"><table>
@@ -58,7 +63,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <tr><th scope="row">Jednostka</th><td>fragment: 1186 kawałków ciętych po sekcjach</td><td>cały utwór: tylko 39 tekstów ma ponad 2000 znaków</td></tr>
       <tr><th scope="row">Jak mówi</th><td>wprost: teza, liczba, argument</td><td>obrazem: rzadko nazywa to, o czym jest</td></tr>
       <tr><th scope="row">Typowe pytanie</th><td>„gdzie to jest napisane?”</td><td>„o czym to jest i jak często?”</td></tr>
-      <tr><th scope="row">Co mamy dziś</th><td>wektory, a do tego tytuły, streszczenia i tagi</td><td>tagi: 936 otagowanych tekstów, średnio 11 na tekst; do tego wektory</td></tr>
+      <tr><th scope="row">Co mamy dziś</th><td>słowa kluczowe: 298 pojęć przy 629 sekcjach, tytuły i streszczenia; wektory</td><td>tagi: 936 otagowanych tekstów, średnio 11 na tekst; wektory</td></tr>
       <tr><th scope="row">Czego brakuje</th><td>niczego z tej listy</td><td>testu trafności</td></tr>
     </tbody>
   </table></div>
@@ -119,8 +124,8 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
 
   <div class="flow"><strong>Reguła:</strong><br>Piosenka jest cięta w przerwie, którą ma sama: między zwrotkami, a w 16 tekstach bez zwrotek między wersami. Razem wychodzi 1058 kawałków. W wynikach liczy się najlepsza część, więc długa piosenka nie zajmuje dwóch miejsc. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Cała analiza</a> i <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/chunki_piosenek.py">skrypt</a>.</div>
 
-  <h2 class="section-title" id="wektory-piosenek">Piosenki mają już wektory</h2>
-  <p class="lead">1058 wektorów dla 939 tekstów, ten sam model co przy prozie, 57 sekund liczenia. Pierwszy pomiar pokazał, że model trzyma się języka pytania. Dwanaście pytań po polsku i te same po angielsku, po dziesięć wyników na każde:</p>
+  <h2 class="section-title" id="wektory-piosenek">Wektory piosenek: trzymają się języka pytania</h2>
+  <p class="lead">1058 wektorów dla 939 tekstów, ten sam model co przy prozie, 57 sekund liczenia. Pomiar pokazał, że model trzyma się języka pytania. Dwanaście pytań po polsku i te same po angielsku, po dziesięć wyników na każde:</p>
   <div class="wrap"><table>
     <thead><tr><th scope="col"></th><th scope="col">Pytania po polsku</th><th scope="col">Pytania po angielsku</th></tr></thead>
     <tbody>

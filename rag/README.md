@@ -1,6 +1,6 @@
 # RAG na dwa sposoby
 
-Wersja: 01.05 · Data: 2026-12-27
+Wersja: 01.06 · Data: 2026-12-27
 
 Wektory kontra tagi: różne podejścia do przeszukiwania i analizy prozy oraz słów piosenek.
 
@@ -12,15 +12,20 @@ Wektory kontra tagi: różne podejścia do przeszukiwania i analizy prozy oraz s
 | | Proza: teksty o Rosji | Słowa piosenek |
 |---|---|---|
 | Zbiór | 16 tekstów, 1186 kawałków po sekcjach | 939 tekstów |
-| Sposób szukania | wektory, tabela `content_chunks` | tagi, tabele `tag_snapshots` i `tag_catalog`; wektory, tabela `lyrics_chunks` |
+| Sposób szukania | słowa kluczowe, tabele `content_section_keywords` i `content_keyword_*`; wektory, tabela `content_chunks` | tagi, tabele `tag_snapshots` i `tag_catalog`; wektory, tabela `lyrics_chunks` |
 | Test | 7 z 9 cytatów w pierwszej piątce; tagi, tytuły i streszczenia: 3 z 9 | jeszcze nie było |
-| Wektory | są | są od 2026-12-27; pytaj po polsku i po angielsku |
+| Uwaga | słowa kluczowe wystarczą do rozmowy, wektory wymagają zamiany pytania na wektor | przy wektorach pytaj po polsku i po angielsku |
 
 RAG to wyszukanie i odpowiedź na jego podstawie. Wektory są jednym ze sposobów szukania, a nie
 warunkiem. Statystyki i wykresy tagów RAG-iem nie są, bo żaden model nie pisze tam odpowiedzi.
 
-Dostęp: rozmowa z Claude, który ma dostęp do bazy (aplikacja na telefon, claude.ai, aplikacja na komputer).
-Strona WWW nie ma API do zadawania pytań.
+## Gdzie można zadać pytanie
+
+- **Strona WWW:** nie można. Przeglądarka treści pokazuje dokumenty, sekcje i słowa kluczowe z SQL, ale to nie RAG.
+- **Rozmowa z Claude:** można, ale tylko na prywatnym koncie autora (telefon, laptop). Claude dobiera słowa
+  kluczowe do pytania, wyszukuje w bazie właściwe sekcje i odpowiada na ich podstawie.
+- **Okienko „Wyszukaj” na WWW:** nie jest podłączone. Wymagałoby klucza do API z wykupionymi tokenami
+  (rozliczane osobno od abonamentu) i programu na serwerze, który ten klucz ukryje.
 
 ## Źródła
 
