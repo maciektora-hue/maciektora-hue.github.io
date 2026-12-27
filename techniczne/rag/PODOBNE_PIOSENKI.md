@@ -1,6 +1,6 @@
 # Podobne piosenki: szukanie wektorami
 
-Wersja: 01.00 · Data: 2026-12-27
+Wersja: 01.01 · Data: 2026-12-27
 
 Podobnych piosenek szukaj wektorami, nie tagami. Tagi obejmują tylko te pojęcia, które człowiek i AI
 uznali za potrzebne; wektor powstaje z całego tekstu.
@@ -106,12 +106,22 @@ Pozostałe grupy to remiksy i wersje tego samego wykonawcy. **Cover w innym jęz
 
 ## Co psuje wyniki
 
-- **Streszczenia zamiast słów:** 49 tekstów ma status `paraphase` w `middle_end.lyrics_status`. Są do
-  siebie podobne stylem opisu, a nie piosenką, więc oba zapytania je pomijają.
+- **Streszczenia zamiast słów:** patrz niżej. Oba zapytania je pomijają.
 - **Tytuł** wchodzi do wektora, więc dopiski „Remaster” i „Live” trochę zbliżają. Pary z tabeli wyżej
   sprawdzono także na wektorach bez tytułów: są na pierwszym lub drugim miejscu, a „Royals” na trzecim.
 - **Powtarzane słowa:** „Smalltown Boy” i „Barricades” łączy głównie refren „run away”.
 - **Rzadkie języki** skupiają się razem niezależnie od treści.
+
+## Streszczenia: analizy rób na piosenkach ze słowami
+
+49 tekstów to streszczenia, a nie słowa (`middle_end.lyrics_status = 'paraphase'`). Wychodzą podobne do
+siebie nawzajem ze względu na styl, w jakim są pisane: 84% ich najbliższych sąsiadów to inne streszczenia.
+
+**Analizy rób na piosenkach, które mają słowa.** Jest ich 890 i to w zupełności wystarcza. Streszczeń nie
+doklejaj na siłę.
+
+Treść w streszczeniach jest, tylko zasłania ją styl. W próbie na 12 piosenkach streszczenie wskazało
+właściwą piosenkę w pierwszej piątce raz, a po odjęciu średniej stylu i języka 7 razy.
 
 ## Do sprawdzenia w danych
 
