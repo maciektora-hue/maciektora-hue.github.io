@@ -1,6 +1,6 @@
 # RAG — czasy kroków i stan prac
 
-Wersja: 01.00 · Data: 2026-12-27
+Wersja: 01.01 · Data: 2026-12-27
 
 Wszystkie kroki z 2026-12-27. Godziny w UTC; w Polsce o godzinę później. Źródło: zapis sesji
 i znaczniki czasu plików w kontenerze.
@@ -28,6 +28,6 @@ był na dysku o 11:11:10; czasu wczytania i samego liczenia A nie zmierzono osob
 - Pytania z `PYTANIA_TESTOWE.md`: zatwierdzone przez Maćka o 11:08:45.
 - Model: `intfloat/multilingual-e5-small`, wybrany przez Maćka o 11:10:08. Duży model i reranker
   nie są pobrane.
-- Skrypty `chunki.py` i `test_rag.py`: napisane, tylko w kontenerze. `test_rag.py` nie przeszedł
+- Skrypty `chunki.py` i `test_rag.py`: napisane, w tym katalogu. `test_rag.py` nie przeszedł
   jeszcze ani razu do końca.
 - Baza SQL i strona WWW: bez zmian.
