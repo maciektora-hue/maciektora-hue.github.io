@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>RAG bez RAG-a · Maciej Tora</title>
+<title>RAG na dwa sposoby · Maciej Tora</title>
 <meta name="description" content="Wektory kontra tagi: różne podejścia do przeszukiwania i analizy prozy oraz słów piosenek, z wynikami testu.">
 <style>
 :root{--bg:#0b1815;--bg2:#10251f;--panel:#13241e;--ink:#f2e7cf;--muted:#b7aa91;--amber:#e0aa43;--hot:#f1c363;--line:rgba(224,170,67,.28);--soft:rgba(242,231,207,.10)}
@@ -24,9 +24,9 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <div class="top"><a href="../">← strona główna</a><a class="lang lang-switch" href="index-en.html" lang="en">English</a></div>
   <header>
     <div class="eyebrow">Wektory kontra tagi · proza kontra piosenki</div>
-    <h1>RAG bez RAG-a</h1>
+    <h1>RAG na dwa sposoby</h1>
     <p class="lead">Dwa zbiory tekstów i dwa sposoby, żeby coś w nich znaleźć. Długa proza o Rosji dostała wektory. Słowa piosenek mają tagi. Strona pokazuje, co z tego wyszło, gdzie który sposób wygrywa i dlaczego RAG nie musi mieć wektorów.</p>
-    <p class="ver">Wersja: 01.00 · Data: 2026-12-27</p>
+    <p class="ver">Wersja: 01.01 · Data: 2026-12-27</p>
   </header>
 
   <h2 class="section-title" id="co-to-rag">Najpierw szukaj, potem mów</h2>
@@ -38,7 +38,17 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="tool"><div class="no">04</div><div class="name">Reranker</div><div class="desc">Drugi model czyta pytanie razem z każdym z najlepszych wyników i ustawia je w lepszej kolejności.</div></div>
   </div>
 
-  <div class="flow"><strong>Skąd tytuł:</strong><br>Pytanie do piosenek idzie przez tagi, bez wektorów i bez krojenia tekstu. Wygląda, jakby RAG-a nie było, a jest: coś zostało wyszukane i dopiero na tej podstawie powstaje odpowiedź.</div>
+  <div class="flow"><strong>Dwa sposoby:</strong><br>Teksty o Rosji mają RAG z wektorami. Piosenki mają RAG na tagach, bez wektorów i bez krojenia tekstu. W obu przypadkach najpierw coś zostaje wyszukane, a dopiero na tej podstawie powstaje odpowiedź.</div>
+
+  <h2 class="section-title" id="dostep">Którędy do tego RAG-a</h2>
+  <p class="lead">Przez rozmowę z Claude, który ma dostęp do bazy. Na stronie WWW nie ma okienka na pytania, bo nie ma API, które by je obsłużyło.</p>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">Telefon</div><div class="desc">Aplikacja Claude.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Przeglądarka</div><div class="desc">claude.ai.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Komputer</div><div class="desc">Aplikacja Claude na komputer.</div></div>
+  </div>
+
+  <div class="flow"><strong>Różnica między sposobami:</strong><br>Przy tagach wystarczy zapytanie SQL. Przy wektorach pytanie trzeba najpierw zamienić na wektor tym samym modelem, poza bazą, i dopiero wtedy szukać.</div>
 
   <h2 class="section-title" id="proza-i-piosenki">Proza i piosenka to różne zwierzęta</h2>
   <div class="wrap"><table>
@@ -112,7 +122,7 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
     <div class="tool"><div class="no">04</div><div class="name">Ta strona na GitHubie</div><div class="desc"><a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/rag/README.md">Krótki opis w repozytorium</a>.</div></div>
   </div>
 
-  <footer>RAG bez RAG-a · liczby z bazy i z testu, stan na 2026-12-27</footer>
+  <footer>RAG na dwa sposoby · liczby z bazy i z testu, stan na 2026-12-27</footer>
 </div>
 </body>
 </html>

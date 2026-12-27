@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>RAG Without the RAG · Maciej Tora</title>
+<title>RAG, Two Ways · Maciej Tora</title>
 <meta name="description" content="Vectors versus tags: different ways of searching and analysing prose and song lyrics, with test results.">
 <style>
 :root{--bg:#0b1815;--bg2:#10251f;--panel:#13241e;--ink:#f2e7cf;--muted:#b7aa91;--amber:#e0aa43;--hot:#f1c363;--line:rgba(224,170,67,.28);--soft:rgba(242,231,207,.10)}
@@ -24,9 +24,9 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <div class="top"><a href="../index-en.html">← main page</a><a class="lang lang-switch" href="index.html" lang="pl">Polski</a></div>
   <header>
     <div class="eyebrow">Vectors versus tags · prose versus songs</div>
-    <h1>RAG Without the RAG</h1>
+    <h1>RAG, Two Ways</h1>
     <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia got vectors. The song lyrics have tags. This page shows what came of it, where each method wins, and why RAG does not need vectors.</p>
-    <p class="ver">Version: 01.00 · Date: 2026-12-27</p>
+    <p class="ver">Version: 01.01 · Date: 2026-12-27</p>
   </header>
 
   <h2 class="section-title" id="co-to-rag">Search first, talk later</h2>
@@ -38,7 +38,17 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="tool"><div class="no">04</div><div class="name">Reranker</div><div class="desc">A second model reads the question together with each of the best results and puts them in a better order.</div></div>
   </div>
 
-  <div class="flow"><strong>Why the title:</strong><br>A question to the songs goes through tags, with no vectors and no splitting of text. It looks as if there were no RAG, but there is: something was retrieved, and the answer is built on it.</div>
+  <div class="flow"><strong>Two ways:</strong><br>The Russia texts have RAG with vectors. The songs have RAG on tags, with no vectors and no splitting of text. In both cases something is retrieved first, and only then is the answer built on it.</div>
+
+  <h2 class="section-title" id="dostep">How to reach this RAG</h2>
+  <p class="lead">Through a conversation with Claude, which has access to the database. The website has no question box, because there is no API behind it to handle one.</p>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">Phone</div><div class="desc">The Claude app.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Browser</div><div class="desc">claude.ai.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Computer</div><div class="desc">The Claude desktop app.</div></div>
+  </div>
+
+  <div class="flow"><strong>The difference between the two ways:</strong><br>With tags, an SQL query is enough. With vectors, the question must first be turned into a vector by the same model, outside the database, and only then can the search run.</div>
 
   <h2 class="section-title" id="proza-i-piosenki">Prose and songs are different animals</h2>
   <div class="wrap"><table>
@@ -112,7 +122,7 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
     <div class="tool"><div class="no">04</div><div class="name">This page on GitHub</div><div class="desc"><a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/rag/README.md">Short description in the repository (in Polish)</a>.</div></div>
   </div>
 
-  <footer>RAG Without the RAG · figures from the database and the test, as of 2026-12-27</footer>
+  <footer>RAG, Two Ways · figures from the database and the test, as of 2026-12-27</footer>
 </div>
 </body>
 </html>

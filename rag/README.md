@@ -1,6 +1,6 @@
-# RAG bez RAG-a
+# RAG na dwa sposoby
 
-Wersja: 01.00 · Data: 2026-12-27
+Wersja: 01.01 · Data: 2026-12-27
 
 Wektory kontra tagi: różne podejścia do przeszukiwania i analizy prozy oraz słów piosenek.
 
@@ -18,6 +18,9 @@ Wektory kontra tagi: różne podejścia do przeszukiwania i analizy prozy oraz s
 
 RAG to wyszukanie i odpowiedź na jego podstawie. Wektory są jednym ze sposobów szukania, a nie
 warunkiem. Statystyki i wykresy tagów RAG-iem nie są, bo żaden model nie pisze tam odpowiedzi.
+
+Dostęp: rozmowa z Claude, który ma dostęp do bazy (aplikacja na telefon, claude.ai, aplikacja na komputer).
+Strona WWW nie ma API do zadawania pytań.
 
 ## Źródła
 
