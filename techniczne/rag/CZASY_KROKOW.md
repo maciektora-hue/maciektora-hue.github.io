@@ -1,6 +1,6 @@
 # RAG — czasy kroków i stan prac
 
-Wersja: 01.03 · Data: 2026-12-27
+Wersja: 01.04 · Data: 2026-12-27
 
 Wszystkie kroki z 2026-12-27. Godziny w UTC; w Polsce o godzinę później. Źródło: zapis sesji
 i znaczniki czasu plików w kontenerze.
@@ -90,4 +90,25 @@ Pierwsza piątka na każde pytanie: `WYNIKI_PYTAN.md`. Wektory pytań: `wektory_
   nie jest pobrany, reranker jest.
 - Skrypty `chunki.py` i `test_rag.py`: napisane, w tym katalogu. `test_rag.py` przeszedł
   w całości bez rerankera i z nim.
-- Baza SQL i strona WWW: bez zmian.
+- Baza SQL `maciekGithubHue`: chunki wariantu B z wektorami są w tabeli `content_chunks`, opis niżej.
+- Strona WWW: bez zmian, niczego z tej tabeli nie czyta.
+
+## Wektory w SQL
+
+Tabela `content_chunks` (migracja `create_content_chunks_with_vectors`, rozszerzenie `vector` 0.8.2):
+1186 chunków z 16 dokumentów, 588 sekcji, 3,7 MB. W wierszu: dokument, sekcja, ścieżka nagłówków,
+tekst, liczba tokenów, nazwa modelu i wektor `vector(384)`. Wariantu A nie wgrano, bo przegrał.
+
+- **Sprawdzone:** suma kontrolna importu, liczba wierszy, zgodność sekcji z dokumentem. Pierwsza
+  piątka dla wszystkich 10 pytań policzona w SQL jest identyczna z `WYNIKI_PYTAN.md`.
+- **Dostęp:** RLS włączone, bez polityk; role `anon` i `authenticated` nie mają uprawnień.
+- **Indeks wektorowy:** brak; przy 1186 wierszach baza porównuje wszystkie.
+- **Zapytanie:** pytanie trzeba najpierw zamienić na wektor tym samym modelem, z przedrostkiem
+  `query: `. Baza tego nie robi. Potem:
+
+```sql
+select chunk_id, heading_path, 1 - (embedding <=> '[...]'::vector) as podobienstwo
+from content_chunks order by embedding <=> '[...]'::vector limit 20;
+```
+
+- **Tekst i wektory są pochodną plików HTML.** Po zmianie tekstu trzeba je policzyć i wgrać od nowa.

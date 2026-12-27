@@ -1,6 +1,6 @@
 # SOT / SOA — ŹRÓDŁA PRAWDY CAŁEGO SYSTEMU
 
-Wersja: 01.06 · Data: 2026-12-14
+Wersja: 01.07 · Data: 2026-12-27
 Status: **DOKUMENT NADRZĘDNY — ROZSTRZYGA PRZY SPRZECZNOŚCI; KIEDY CZYTAĆ: `AGENTS.md`, SEKCJA 0**
 Zakres: repozytorium `maciektora-hue/maciektora-hue.github.io` i usługi, z których korzysta
 
@@ -55,7 +55,7 @@ pokazuje, gdzie plik konfiguracyjny w repo opisuje coś, czego na serwerze nie m
 | PostgreSQL | 17.6.1.166 |
 | region | eu-central-1 |
 | status | `ACTIVE_HEALTHY` (sprawdzone 2026-09-20) |
-| tabel | 28, wszystkie z włączonym RLS |
+| tabel | 31, wszystkie z włączonym RLS (2026-12-27) |
 
 **SOA: sama baza.** Żaden CSV, XLSX, TSV ani plik `.py` w `dane-robocze/` nie rozstrzyga
 o zawartości. Pliki obok bazy są wejściem albo wyjściem, nigdy odpowiedzią.
@@ -74,7 +74,8 @@ o zawartości. Pliki obok bazy są wejściem albo wyjściem, nigdy odpowiedzią.
 
 **Korpus treści (Rosja i pozostałe)** — `content_documents` 34 · `content_sections` 967 ·
 `content_section_metrics` 958 · `content_keyword_concepts` 892 · `content_keyword_terms` 1798 ·
-`content_section_keywords` 3402 · `content_collections` 2 · `content_meta` 4
+`content_section_keywords` 3402 · `content_collections` 2 · `content_meta` 4 ·
+`content_chunks` 1186 (od 2026-12-27: chunki tekstów o Rosji z wektorami, `techniczne/rag/CZASY_KROKOW.md`)
 
 Dwie uwagi do przeczytania przed pracą na tagach: **`playlist_tag_def` ma jeden wiersz,
 a `tag_axis_polarity` zero.** Puste nie znaczy zepsute, ale znaczy, że nic się na nich nie
