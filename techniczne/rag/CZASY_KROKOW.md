@@ -1,6 +1,6 @@
 # RAG — czasy kroków i stan prac
 
-Wersja: 01.02 · Data: 2026-12-27
+Wersja: 01.03 · Data: 2026-12-27
 
 Wszystkie kroki z 2026-12-27. Godziny w UTC; w Polsce o godzinę później. Źródło: zapis sesji
 i znaczniki czasu plików w kontenerze.
@@ -21,6 +21,9 @@ i znaczniki czasu plików w kontenerze.
 | Powtórka testu w całości, mały model bez rerankera | 11:14:09 | 11:16:09 | 2 min | zrobione, wyniki niżej |
 | — w tym embeddingi A | — | 11:15:09 | 55 s | 917 wektorów |
 | — w tym embeddingi B | — | 11:16:08 | 59 s | 1186 wektorów |
+| Pobranie rerankera (2,27 GB) | 11:28:20 | 11:28:29 | 9 s | zrobione |
+| Test z rerankerem, na gotowych wektorach | 11:29:02 | 11:30:34 | 92 s | zrobione |
+| — w tym reranker: tagi / A / B | — | — | 7 s / 32 s / 28 s | 174 / 200 / 200 par pytanie–tekst |
 
 Czas obejmuje pracę poleceń, bez pisania skryptów i odpowiedzi. Plik małego modelu (471 MB)
 był na dysku o 11:11:10; czasu wczytania i samego liczenia A nie zmierzono osobno.
@@ -54,11 +57,37 @@ Pozycja cytatu na liście („—” = brak w pierwszych 200):
   Claude, który sam dobiera tagi w rozmowie.
 - Przewaga B nad A to dwa pytania z dziewięciu: wskazówka, nie dowód.
 
+## Wyniki: mały model z rerankerem
+
+Reranker `BAAI/bge-reranker-v2-m3` układa od nowa pierwsze 20 wyników każdego wariantu.
+
+| Wariant | Trafienia w piątce | Cytat na 1. miejscu | Bez rerankera na 1. miejscu |
+|---|---|---|---|
+| 0. Tagi | 4/9 | 2/9 | 2/9 |
+| A. Stałe chunki | 7/9 | 5/9 | 2/9 |
+| B. Chunki po sekcjach | 7/9 | **7/9** | 2/9 |
+
+| Pytanie | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| 0. Tagi | — | — | 2 | — | 2 | 1 | — | 1 | — |
+| A | 1 | 1 | 2 | 1 | 1 | 3 | 15 | 1 | — |
+| B | 1 | 1 | 1 | 1 | 1 | 1 | 8 | 1 | — |
+
+Tu „—” oznacza brak w dwudziestce, którą dostał reranker.
+
+- **Pytanie 10:** najwyższa ocena rerankera to 0,002 w A i w B; następne pytanie miało 0,097 w A
+  i 0,142 w B. Ocena rerankera nadaje się więc na próg „nie wiem”, ale to jedno pytanie bez odpowiedzi.
+- **Pytanie 7:** nadal pudło (B: z 11. na 8. miejsce, A: z 10. na 15.).
+- **Pytanie 9:** liczone jako pudło, choć na 1. miejscu w A i B jest polski fragment z odpowiedzią.
+- Koszt rerankera to ok. 3 sekundy na pytanie na procesorze kontenera (4 rdzenie).
+
+Pierwsza piątka na każde pytanie: `WYNIKI_PYTAN.md`. Wektory pytań: `wektory_pytan.json`.
+
 ## Stan
 
 - Pytania z `PYTANIA_TESTOWE.md`: zatwierdzone przez Maćka o 11:08:45.
-- Model: `intfloat/multilingual-e5-small`, wybrany przez Maćka o 11:10:08. Duży model i reranker
-  nie są pobrane.
+- Model: `intfloat/multilingual-e5-small`, wybrany przez Maćka o 11:10:08. Duży model
+  nie jest pobrany, reranker jest.
 - Skrypty `chunki.py` i `test_rag.py`: napisane, w tym katalogu. `test_rag.py` przeszedł
-  w całości bez rerankera; opcja `--reranker` nie była uruchamiana.
+  w całości bez rerankera i z nim.
 - Baza SQL i strona WWW: bez zmian.

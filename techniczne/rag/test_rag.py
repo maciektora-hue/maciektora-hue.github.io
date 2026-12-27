@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Porownuje wyszukiwanie po tagach (0) z chunkami A i B na PYTANIA_TESTOWE.md.
 
-Wersja: 01.00 · Data: 2026-12-27
+Wersja: 01.01 · Data: 2026-12-27
 
     pip install sentence-transformers 'tokenizers<1' lxml
     python chunki.py KATALOG_ROBOCZY
     python test_rag.py KATALOG_ROBOCZY [--reranker]
+
+Wektory chunkow sa liczone raz i brane z pliku, dopoki chunki.json sie nie zmieni.
+Do katalogu skryptu trafiaja: wektory_pytan.json i WYNIKI_PYTAN.md (pierwsza piatka na pytanie).
 
 Trafienie = w pierwszych pieciu wynikach jest tekst z doslownym cytatem.
 Koszt = tokeny do przeczytania od pierwszego wyniku do tego z cytatem wlacznie.
@@ -65,6 +68,10 @@ def main(kat, z_rerankerem):
     opis = [" ".join(sql[c["d"], c["sekcje"][0]].get(p) or "" for p in pola) for c in zb["0 tagi"]]
     m = SentenceTransformer(MODEL, device="cpu")
     q = m.encode(["query: " + p for p in P], normalize_embeddings=True)
+    json.dump({"wersja": "01.00", "data": time.strftime("%Y-%m-%d"), "model": MODEL, "przedrostek": "query: ",
+               "pytania": [{"nr": i + 1, "pytanie": p, "wektor": [round(float(x), 6) for x in v]}
+                           for i, (p, v) in enumerate(zip(P, q))]},
+              open(os.path.join(TU, "wektory_pytan.json"), "w"), ensure_ascii=False)
     oc, teksty = {"0 tagi": bm25(opis, P)}, {"0 tagi": opis}
     for w in ("A stale", "B sekcje"):
         teksty[w] = [c["sciezka"] + "\n" + c["tresc"] for c in zb[w]]
@@ -72,19 +79,25 @@ def main(kat, z_rerankerem):
         wejscie = ["passage: " + t for t in teksty[w]]
         dl = max(len(x) for x in m.tokenizer(wejscie)["input_ids"])
         assert dl <= m.max_seq_length, f"{w}: chunk ma {dl} tokenow, model czyta {m.max_seq_length}"
-        e = m.encode(wejscie, normalize_embeddings=True, batch_size=16)
-        np.save(os.path.join(kat, f"wektory_{w[0]}.npy"), e)
+        plik = os.path.join(kat, f"wektory_{w[0]}.npy")
+        if os.path.exists(plik) and os.path.getmtime(plik) > os.path.getmtime(os.path.join(kat, "chunki.json")):
+            e = np.load(plik)
+            assert len(e) == len(wejscie), plik
+            print(f"{w}: {len(e)} gotowych wektorow z pliku")
+        else:
+            e = m.encode(wejscie, normalize_embeddings=True, batch_size=16)
+            np.save(plik, e)
+            print(f"{w}: {len(e)} wektorow w {time.time() - t0:.0f} s")
         oc[w] = q @ e.T
-        print(f"{w}: {len(e)} wektorow w {time.time() - t0:.0f} s")
     for w in zb:
         assert all(any(c in x["tresc"].replace("\n", " ") for x in zb[w]) for _, cy in pyt for c in cy), w
     # przy remisie w tagach decyduje kolejnosc w tekscie; wynik 0 = brak dopasowania
     kol = {w: [[int(i) for i in np.argsort(-s, kind="stable")[:max(KANDYDACI, 200)] if s[i] > 0] for s in oc[w]] for w in zb}
     top1 = {w: [float(s.max()) for s in oc[w]] for w in zb}
     if z_rerankerem:
-        t0 = time.time()
-        ce = CrossEncoder(RERANKER, device="cpu", max_length=1024, model_kwargs={"torch_dtype": torch.bfloat16})
+        ce = CrossEncoder(RERANKER, device="cpu", max_length=1024, model_kwargs={"dtype": torch.bfloat16})
         for w in list(zb):
+            t0 = time.time()
             nowe, sz = [], []
             for p, k in zip(P, kol[w]):
                 k = k[:KANDYDACI]
@@ -92,7 +105,7 @@ def main(kat, z_rerankerem):
                 nowe.append([k[j] for j in np.argsort(-np.asarray(s, dtype=float), kind="stable")])
                 sz.append(float(max(s, default=0)))
             zb[w + " + reranker"], kol[w + " + reranker"], top1[w + " + reranker"] = zb[w], nowe, sz
-        print(f"reranker: {time.time() - t0:.0f} s")
+            print(f"reranker, {w}: {sum(len(k) for k in nowe)} par w {time.time() - t0:.0f} s", flush=True)
     wyn = {}
     for w in zb:
         r = []
@@ -110,6 +123,19 @@ def main(kat, z_rerankerem):
         print("  koszt dojscia: ", [x["koszt"] for x in r])
         print("  najwyzszy wynik:", [round(x, 3) for x in top1[w]])
     json.dump(wyn, open(os.path.join(kat, "wyniki.json"), "w"), ensure_ascii=False, indent=1)
+    with open(os.path.join(TU, "WYNIKI_PYTAN.md"), "w", encoding="utf-8") as f:
+        f.write(f"# RAG — co wyszło do pytań\n\nWersja: 01.00 · Data: {time.strftime('%Y-%m-%d')}\n\n"
+                "Plik tworzy `test_rag.py`. Pierwsza piątka na pytanie: dokument, sekcja, numer w wariancie.\n"
+                "**Gwiazdka** oznacza tekst z cytatem. Wektory pytań: `wektory_pytan.json`.\n")
+        for j, (p, cy) in enumerate(pyt):
+            f.write(f"\n## {j + 1}. {p}\n\n| Wariant | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n")
+            for w in zb:
+                kom = []
+                for i in kol[w][j][:ILE]:
+                    c = zb[w][i]
+                    kom.append(f"{c['d']} `{c['sekcje'][0]}` nr {i + 1}"
+                               + (" **★**" if any(x in c["tresc"].replace("\n", " ") for x in cy) else ""))
+                f.write(f"| {w} | " + " | ".join(kom + [""] * (ILE - len(kom))) + " |\n")
 
 
 if __name__ == "__main__":
