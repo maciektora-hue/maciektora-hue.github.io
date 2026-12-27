@@ -26,7 +26,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Vectors versus tags · prose versus songs</div>
     <h1>RAG, Two Ways</h1>
     <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia got vectors. The song lyrics have tags and, recently, vectors as well. This page shows what came of it, where each method wins, and why RAG does not need vectors.</p>
-    <p class="ver">Version: 01.03 · Date: 2026-12-27</p>
+    <p class="ver">Version: 01.04 · Date: 2026-12-27</p>
   </header>
 
   <h2 class="section-title" id="co-to-rag">Search first, talk later</h2>
@@ -89,7 +89,7 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
   <p class="lead">Loneliness (<code>samotnosc</code>) has 149 lyrics, relief (<code>ulga</code>) has 21, and only three have both: “Easy” (Son Lux), “2015” (Hey) and “Dream a Little Dream of Me” (The Mamas &amp; the Papas). When a language model receives those three lyrics and answers from them, that is RAG without vectors.</p>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">What tags give</div><div class="desc">It is clear why a song was returned. You can also count: how often, since when, paired with what. Vector search alone does not do that.</div></div>
-    <div class="tool"><div class="no">02</div><div class="name">What they do not give</div><div class="desc">They cannot find anything that has no tag. They also depend on how consistently someone tagged. 71 of the 165 tags have a written definition. Some of the others were obvious when the system was built: at that time, to the author and to the AI model that helped build it.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">What they do not give</div><div class="desc">They cover only the concepts that a human and an AI considered necessary. They cannot find anything that has no tag. They also depend on how consistently someone tagged. 71 of the 165 tags have a written definition. Some of the others were obvious when the system was built: at that time, to the author and to the AI model that helped build it.</div></div>
     <div class="tool"><div class="no">03</div><div class="name">What is not RAG</div><div class="desc">Charts and tag statistics. That is data analysis: no model writes an answer there.</div></div>
   </div>
 
