@@ -1,6 +1,6 @@
 # STUBY I STAŁE ADRESY — REJESTR
 
-Wersja: 01.03 · Data: 2026-12-20
+Wersja: 01.04 · Data: 2026-12-27
 Status: AKTUALNY SPIS WSZYSTKICH WEJŚĆ
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` · reguła: `SOL_DOKUMENTACJA-KATALOGI-AKTUALNA.md` 0.1
 
@@ -68,7 +68,7 @@ po cichu serwuje stary tekst. To jedyny błąd w tym zestawie niewidoczny z zewn
 | `audhd/pomaganie/` | `adhd-pomaganie-kosztem-siebie-v01.00-2026-05-14.html` | ADHD i pomaganie kosztem siebie — teza i mechanizm |
 | `audhd/psychodynamika-cbt/` | `psychodynamika-kopie-cbt-tresuje-01_03.html` | Psychodynamika kopie, CBT tresuje, pacjent płaci — 01.03 |
 | `audhd/publikacje/` | `dluga-lista-publikacji-4.01-2026-08-26.html` | Długa lista publikacji — 4.01 |
-| `audhd/rdzen-czy-maskowanie/` | `63-cechy-rdzen-czy-maskowanie-01_01-2026-08-26.html` | 63 cechy — rdzeń czy maskowanie — 01.01 |
+| `audhd/rdzen-czy-maskowanie/` | `audhd_opracowanie_v6_0_2026-07-01-2.html` | Wersja robocza wycofana, odesłanie do pełnego opracowania (2026-12-27) |
 | `cv/cv/` | `CLAUDE_Maciej-Tora-AI-CV.html` | Maciej Tora — CV |
 | `cv/business-analyst/` | `CLAUDE_Maciej-Tora-BA-CV.html` | Maciej Tora — Business Analyst CV |
 | `cv/hands-on/` | `CLAUDE_Maciej-Tora-BA-CV.html` | Hands-on scalone z Business Analyst CV (2026-12-20) |
@@ -122,7 +122,7 @@ po cichu serwuje stary tekst. To jedyny błąd w tym zestawie niewidoczny z zewn
 
 ---
 
-## 5. Łatki na adresy rozesłane — 4
+## 5. Łatki na adresy rozesłane — 5
 
 Stuby stojące pod **starą, wersjonowaną nazwą pliku**. Nie są wejściami i strażnik ich
 za wejścia nie liczy. Istnieją wyłącznie dlatego, że te konkretne adresy zostały wysłane
@@ -131,8 +131,12 @@ ludziom, zanim powstały wejścia katalogowe — i nie mogą umrzeć.
 **Nowych takich nie tworzymy.** Pozostałe 17 zostało skasowanych 2026-09-20, bo tamtych
 adresów nikt nigdy nie dostał.
 
+Wyjątek z 2026-12-27: `audhd/63-cechy-…`. Dokument wycofany jako wersja robocza, a mapa sekcji
+(`audhd/mapa/`) bierze z SQL trzy linki wprost do tego pliku — bez łatki dawałyby 404.
+
 | stary adres | prowadzi do |
 |---|---|
+| `audhd/63-cechy-rdzen-czy-maskowanie-01_01-2026-08-26.html` | `audhd_opracowanie_v6_0_2026-07-01-2.html` |
 | `rownania/CLAUDE_equations-metaphysics-and-rigged-jury-EN-v01_03-2026-09-07.html` | `CLAUDE_equations-metaphysics-and-rigged-jury-EN.html` |
 | `rownania/CLAUDE_rownania-metafizyka-i-komisja-v01_02-2026-09-03.html` | `CLAUDE_rownania-metafizyka-i-komisja.html` |
 | `rownania/navier-stokes-esej-dla-niematematyka-v02_00-2026-09-09.html` | `navier-stokes-esej-dla-niematematyka.html` |
