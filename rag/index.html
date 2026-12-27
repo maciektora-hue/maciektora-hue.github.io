@@ -26,7 +26,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Wektory kontra tagi · proza kontra piosenki</div>
     <h1>RAG na dwa sposoby</h1>
     <p class="lead">Dwa zbiory tekstów i dwa sposoby, żeby coś w nich znaleźć. Długa proza o Rosji dostała wektory. Słowa piosenek mają tagi. Strona pokazuje, co z tego wyszło, gdzie który sposób wygrywa i dlaczego RAG nie musi mieć wektorów.</p>
-    <p class="ver">Wersja: 01.01 · Data: 2026-12-27</p>
+    <p class="ver">Wersja: 01.02 · Data: 2026-12-27</p>
   </header>
 
   <h2 class="section-title" id="co-to-rag">Najpierw szukaj, potem mów</h2>
@@ -105,11 +105,25 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
     </tbody>
   </table></div>
 
+  <h2 class="section-title" id="podzial-piosenek">Jak podzielić za długą piosenkę</h2>
+  <p class="lead">Model czyta naraz ograniczony kawałek tekstu. Przy limicie 450 tokenów (token to słowo albo jego część) w całości mieszczą się 822 z 939 tekstów. Pozostałe 117 trzeba podzielić.</p>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col">Sposób</th><th scope="col">Co wychodzi</th><th scope="col">Ocena</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Do pełna, reszta dalej</th><td>w 47 ze 101 tekstów ze zwrotkami zostaje ogon poniżej 100 tokenów</td><td>odrzucone: wektor z resztek</td></tr>
+      <tr><th scope="row">Równe części, między zwrotkami</th><td>115 tekstów na 2 części, 2 na 3; najmniejsza część ma 155 tokenów</td><td><strong>wybrane</strong></td></tr>
+      <tr><th scope="row">Bez powtórzonych zwrotek i refrenów</th><td>45 ze 117 mieści się wtedy w całości</td><td>odrzucone: powtórzenie też coś znaczy</td></tr>
+      <tr><th scope="row">Ucięcie po limicie</th><td>znika koniec piosenki</td><td>odrzucone: puenta bywa na końcu</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="flow"><strong>Reguła:</strong><br>Piosenka jest cięta w przerwie, którą ma sama: między zwrotkami, a w 16 tekstach bez zwrotek między wersami. Razem wychodzi 1058 kawałków. W wynikach liczy się najlepsza część, więc długa piosenka nie zajmuje dwóch miejsc. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Cała analiza</a> i <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/chunki_piosenek.py">skrypt</a>.</div>
+
   <h2 class="section-title" id="co-dalej">Co dalej: wektory do piosenek</h2>
   <p class="lead">To plan, a nie stan. Wektorów słów piosenek jeszcze nie ma.</p>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">Najpierw pytania</div><div class="desc">Tak jak przy prozie: lista pytań z odpowiedziami powstaje przed liczeniem, żeby nie dopasować testu do wyniku.</div></div>
-    <div class="tool"><div class="no">02</div><div class="name">Bez krojenia, gdzie się da</div><div class="desc">Większość piosenek jest krótka, więc na początek jeden tekst to jeden wektor. Dzielić trzeba tylko najdłuższe.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Bez krojenia, gdzie się da</div><div class="desc">Jeden tekst to jeden wektor, a dzielone są tylko najdłuższe piosenki, <a href="#podzial-piosenek">według reguły wyżej</a>.</div></div>
     <div class="tool"><div class="no">03</div><div class="name">Trzy warianty</div><div class="desc">Same tagi, same wektory i oba sposoby razem, na tych samych pytaniach.</div></div>
     <div class="tool"><div class="no">04</div><div class="name">Czego się spodziewać</div><div class="desc">Wynik może być odwrotny niż przy prozie: metafora jest trudna także dla modelu. Po to jest test.</div></div>
   </div>

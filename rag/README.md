@@ -1,6 +1,6 @@
 # RAG na dwa sposoby
 
-Wersja: 01.01 · Data: 2026-12-27
+Wersja: 01.02 · Data: 2026-12-27
 
 Wektory kontra tagi: różne podejścia do przeszukiwania i analizy prozy oraz słów piosenek.
 
@@ -25,6 +25,7 @@ Strona WWW nie ma API do zadawania pytań.
 ## Źródła
 
 - Test na prozie: [pytania](../techniczne/rag/PYTANIA_TESTOWE.md), [wyniki i czasy](../techniczne/rag/CZASY_KROKOW.md), [pytanie po pytaniu](../techniczne/rag/WYNIKI_PYTAN.md)
+- Podział długich piosenek: [analiza i reguły](../techniczne/rag/PIOSENKI_PODZIAL.md), [`chunki_piosenek.py`](../techniczne/rag/chunki_piosenek.py)
 - Skrypty: [`chunki.py`](../techniczne/rag/chunki.py), [`test_rag.py`](../techniczne/rag/test_rag.py)
 - Tagi: [dokumentacja słów i tagów](../SOL_DOKUMENTACJA-SLOWA-LYRICS-TAGI-AKTUALNA.md)
 
