@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>RAG bez RAG-a · Maciej Tora</title>
+<meta name="description" content="Wektory kontra tagi: różne podejścia do przeszukiwania i analizy prozy oraz słów piosenek, z wynikami testu.">
+<style>
+:root{--bg:#0b1815;--bg2:#10251f;--panel:#13241e;--ink:#f2e7cf;--muted:#b7aa91;--amber:#e0aa43;--hot:#f1c363;--line:rgba(224,170,67,.28);--soft:rgba(242,231,207,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% 8%,rgba(224,170,67,.09),transparent 30%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}.shell{width:min(1050px,calc(100% - 30px));margin:auto;padding:26px 0 56px}a{color:inherit}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--soft)}.top a{color:var(--hot);text-decoration:none}.lang{padding:7px 11px;border:1px solid var(--line);border-radius:999px;font-size:.78rem;font-weight:800}header{padding:58px 0 34px}.eyebrow{color:var(--hot);font-size:.76rem;font-weight:850;letter-spacing:.17em;text-transform:uppercase}h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(3.2rem,9vw,6.8rem);line-height:.92;font-weight:500;letter-spacing:-.045em;margin:8px 0 20px}.lead{max-width:790px;color:var(--muted);font-size:1.08rem}.section-title{margin:42px 0 14px;font-family:Georgia,"Times New Roman",serif;font-size:2rem;font-weight:500}.viewer{display:block;padding:24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));text-decoration:none}.viewer+.viewer{margin-top:10px}.viewer strong{display:block;color:var(--hot);font-size:1.35rem;margin-bottom:5px}.viewer span{color:var(--muted)}.tools{display:grid;gap:10px}.tool{display:grid;grid-template-columns:54px 180px 1fr;gap:14px;padding:16px 18px;border:1px solid var(--soft);border-radius:12px;background:rgba(255,255,255,.025)}.no{color:var(--hot);font-weight:850}.name{font-weight:800}.desc{color:var(--muted)}code{color:var(--hot)}.flow{margin-top:18px;padding:18px;border-left:2px solid var(--amber);background:rgba(255,255,255,.025);color:var(--muted)}footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--soft);color:var(--muted);font-size:.82rem}@media(max-width:720px){.tool{grid-template-columns:40px 1fr}.desc{grid-column:2}.top{align-items:flex-start}header{padding-top:42px}}
+.ver{color:var(--muted);font-size:.85rem}.lead strong,.desc strong{color:var(--ink)}
+.wrap{overflow-x:auto;border:1px solid var(--soft);border-radius:12px;background:rgba(255,255,255,.025)}table{border-collapse:collapse;width:100%;min-width:560px}th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--soft)}tr:last-child td{border-bottom:0}thead th{color:var(--hot);font-size:.85rem}tbody th{font-weight:800}td{color:var(--muted)}
+pre{overflow-x:auto;padding:16px 18px;border:1px solid var(--soft);border-radius:12px;background:rgba(0,0,0,.25);font-size:.88rem;line-height:1.5}h3{margin:26px 0 8px;font-size:1.1rem}
+</style>
+<style id="lang-switch-big">
+/* Duży, jednolity przełącznik języka na stronach głównych kafelków — 2026-09-28 */
+a.lang-switch{display:inline-flex!important;align-items:center;justify-content:center;padding:10px 18px!important;margin:0!important;border:2px solid currentColor!important;border-radius:999px!important;font:800 1rem/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.04em;text-transform:none!important;text-decoration:none!important;white-space:nowrap}
+a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top"><a href="../">← strona główna</a><a class="lang lang-switch" href="index-en.html" lang="en">English</a></div>
+  <header>
+    <div class="eyebrow">Wektory kontra tagi · proza kontra piosenki</div>
+    <h1>RAG bez RAG-a</h1>
+    <p class="lead">Dwa zbiory tekstów i dwa sposoby, żeby coś w nich znaleźć. Długa proza o Rosji dostała wektory. Słowa piosenek mają tagi. Strona pokazuje, co z tego wyszło, gdzie który sposób wygrywa i dlaczego RAG nie musi mieć wektorów.</p>
+    <p class="ver">Wersja: 01.00 · Data: 2026-12-27</p>
+  </header>
+
+  <h2 class="section-title" id="co-to-rag">Najpierw szukaj, potem mów</h2>
+  <p class="lead">RAG (Retrieval-Augmented Generation) to dwa kroki: system wyszukuje fragmenty, a model językowy odpowiada na ich podstawie. O wektorach nie ma tu ani słowa. Są jednym ze sposobów szukania, a nie warunkiem.</p>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">Tagi w SQL</div><div class="desc">Ktoś wcześniej nazwał, o czym jest tekst. Baza wybiera teksty z daną etykietą i umie je policzyć.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Dopasowanie słów (BM25)</div><div class="desc">Szuka tych samych słów co w pytaniu. Bez sztucznej inteligencji i bez rozumienia sensu.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Wektory</div><div class="desc">Model zamienia tekst i pytanie na liczby opisujące znaczenie. Wygrywa to, co leży najbliżej, nawet gdy użyto innych słów.</div></div>
+    <div class="tool"><div class="no">04</div><div class="name">Reranker</div><div class="desc">Drugi model czyta pytanie razem z każdym z najlepszych wyników i ustawia je w lepszej kolejności.</div></div>
+  </div>
+
+  <div class="flow"><strong>Skąd tytuł:</strong><br>Pytanie do piosenek idzie przez tagi, bez wektorów i bez krojenia tekstu. Wygląda, jakby RAG-a nie było, a jest: coś zostało wyszukane i dopiero na tej podstawie powstaje odpowiedź.</div>
+
+  <h2 class="section-title" id="proza-i-piosenki">Proza i piosenka to różne zwierzęta</h2>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col"></th><th scope="col">Proza: teksty o Rosji</th><th scope="col">Słowa piosenek</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Ile tego jest</th><td>16 długich tekstów</td><td>939 krótkich tekstów</td></tr>
+      <tr><th scope="row">Jednostka</th><td>fragment: 1186 kawałków ciętych po sekcjach</td><td>cały utwór: tylko 39 tekstów ma ponad 2000 znaków</td></tr>
+      <tr><th scope="row">Jak mówi</th><td>wprost: teza, liczba, argument</td><td>obrazem: rzadko nazywa to, o czym jest</td></tr>
+      <tr><th scope="row">Typowe pytanie</th><td>„gdzie to jest napisane?”</td><td>„o czym to jest i jak często?”</td></tr>
+      <tr><th scope="row">Co mamy dziś</th><td>wektory, a do tego tytuły, streszczenia i tagi</td><td>tagi: 936 otagowanych tekstów, średnio 11 tagów na tekst</td></tr>
+      <tr><th scope="row">Czego brakuje</th><td>niczego z tej listy</td><td>wektorów</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 class="section-title" id="proza">Proza: tu wygrały wektory</h2>
+  <p class="lead">Dziewięć pytań z odpowiedzią i jedno celowo bez niej. Trafienie oznacza, że właściwy cytat jest w pierwszych pięciu wynikach.</p>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col">Sposób szukania</th><th scope="col">Cytat w pierwszej piątce</th><th scope="col">Cytat na 1. miejscu</th><th scope="col">Na 1. miejscu z rerankerem</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Tagi, tytuły i streszczenia</th><td>3 z 9</td><td>2 z 9</td><td>2 z 9</td></tr>
+      <tr><th scope="row">Wektory, stała długość kawałka</th><td>5 z 9</td><td>2 z 9</td><td>5 z 9</td></tr>
+      <tr><th scope="row">Wektory, cięcie po sekcjach</th><td><strong>7 z 9</strong></td><td>2 z 9</td><td><strong>7 z 9</strong></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Gdzie tagi przegrały</h3>
+  <p class="lead">„Czemu Rosjanie przestali zasłaniać się cywilami na drogach?” Tekst mówi o tarczy i przepustowości, więc słowa się nie spotkały. Tagi: miejsce 23. Wektory po sekcjach: miejsce 2, a z rerankerem 1.</p>
+  <h3>Gdzie tagi wygrały</h3>
+  <p class="lead">„Dlaczego Saudyjczycy nie mogą już wykończyć konkurencji tanią ropą?” Temat miał dobrą nazwę, więc tagi, tytuły i streszczenia dały właściwy tekst od razu na 1. miejscu. Wektory: miejsce 2.</p>
+
+  <div class="flow"><strong>Uczciwie:</strong><br>Dziewięć pytań to wskazówka, a nie dowód. Tagi sprawdzał tu automat dopasowujący słowa, a nie model, który sam dobiera tagi w rozmowie. Ten drugi wariant nie był testowany.</div>
+
+  <h2 class="section-title" id="piosenki">Piosenki: tu pracują tagi</h2>
+  <p class="lead">Piosenka o samotności potrafi ani razu nie użyć słowa „samotność”. Dlatego ktoś musiał ją najpierw przeczytać i nazwać. Słownik ma 165 tagów ułożonych na 17 osiach znaczeń, w 5 rodzinach.</p>
+  <h3>Przykład: samotność i ulga naraz</h3>
+  <pre><code>select lyrics_id from tag_snapshots
+where tags ~ '(^|; *)samotnosc(:|;|$)'
+  and tags ~ '(^|; *)ulga(:|;|$)';</code></pre>
+  <p class="lead">Samotność ma 149 tekstów, ulgę 21, a oba tagi razem tylko trzy: „Easy” (Son Lux), „2015” (Hey) i „Dream a Little Dream of Me” (The Mamas &amp; the Papas). Gdy model językowy dostanie te trzy teksty i na ich podstawie odpowie, mamy RAG bez wektorów.</p>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">Co dają tagi</div><div class="desc">Wiadomo, dlaczego utwór trafił do wyniku. Da się też liczyć: ile razy, od kiedy, z czym w parze. Samo szukanie po wektorach tego nie robi.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Czego nie dają</div><div class="desc">Nie znajdą niczego, na co nie ma tagu. Zależą też od tego, jak równo ktoś tagował. Zapisaną definicję ma 71 ze 165 tagów. Część pozostałych była oczywista, gdy powstawał system: wtedy, dla autora i dla modelu AI, który przy tym pracował.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Co nie jest RAG-iem</div><div class="desc">Wykresy i statystyki tagów. To analiza danych: żaden model nie pisze tam odpowiedzi.</div></div>
+  </div>
+
+  <h2 class="section-title" id="kiedy-co">Kiedy co wybrać</h2>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col">Pytanie</th><th scope="col">Lepiej zacząć od</th><th scope="col">Dlaczego</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">„Ile razy?”, „od kiedy?”, „co z czym?”</th><td>tagów w SQL</td><td>liczenie wymaga stałych etykiet</td></tr>
+      <tr><th scope="row">„Gdzie piszesz, że…?”</th><td>wektorów z rerankerem</td><td>sens zgadza się częściej niż słowa</td></tr>
+      <tr><th scope="row">Nazwa własna albo dokładny zwrot</th><td>dopasowania słów</td><td>szuka się dokładnie tego, co napisano</td></tr>
+      <tr><th scope="row">„Coś w klimacie tej piosenki”</th><td>wektorów (jeszcze ich nie ma)</td><td>klimat trudno zamknąć w jednej etykiecie</td></tr>
+      <tr><th scope="row">„Smutne, ale z nadzieją, i ile ich jest”</th><td>obu naraz</td><td>tagi zawężają i liczą, wektory szukają odcieni</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 class="section-title" id="co-dalej">Co dalej: wektory do piosenek</h2>
+  <p class="lead">To plan, a nie stan. Wektorów słów piosenek jeszcze nie ma.</p>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">Najpierw pytania</div><div class="desc">Tak jak przy prozie: lista pytań z odpowiedziami powstaje przed liczeniem, żeby nie dopasować testu do wyniku.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Bez krojenia, gdzie się da</div><div class="desc">Większość piosenek jest krótka, więc na początek jeden tekst to jeden wektor. Dzielić trzeba tylko najdłuższe.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Trzy warianty</div><div class="desc">Same tagi, same wektory i oba sposoby razem, na tych samych pytaniach.</div></div>
+    <div class="tool"><div class="no">04</div><div class="name">Czego się spodziewać</div><div class="desc">Wynik może być odwrotny niż przy prozie: metafora jest trudna także dla modelu. Po to jest test.</div></div>
+  </div>
+
+  <h2 class="section-title" id="materialy">Materiały</h2>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">Test na prozie</div><div class="desc"><a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PYTANIA_TESTOWE.md">Pytania</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/CZASY_KROKOW.md">wyniki i czasy</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/WYNIKI_PYTAN.md">odpowiedzi pytanie po pytaniu</a>.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Zaplecze</div><div class="desc"><a href="../techniczne/#modele-rag">Co czym zrobiono: embedder, reranker i reszta</a>.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Zbiory</div><div class="desc"><a href="../rosja/">Teksty o Rosji</a> i <a href="../piosenki/">analiza piosenek</a>.</div></div>
+    <div class="tool"><div class="no">04</div><div class="name">Ta strona na GitHubie</div><div class="desc"><a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/rag/README.md">Krótki opis w repozytorium</a>.</div></div>
+  </div>
+
+  <footer>RAG bez RAG-a · liczby z bazy i z testu, stan na 2026-12-27</footer>
+</div>
+</body>
+</html>

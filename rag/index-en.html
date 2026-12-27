@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>RAG Without the RAG · Maciej Tora</title>
+<meta name="description" content="Vectors versus tags: different ways of searching and analysing prose and song lyrics, with test results.">
+<style>
+:root{--bg:#0b1815;--bg2:#10251f;--panel:#13241e;--ink:#f2e7cf;--muted:#b7aa91;--amber:#e0aa43;--hot:#f1c363;--line:rgba(224,170,67,.28);--soft:rgba(242,231,207,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% 8%,rgba(224,170,67,.09),transparent 30%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}.shell{width:min(1050px,calc(100% - 30px));margin:auto;padding:26px 0 56px}a{color:inherit}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--soft)}.top a{color:var(--hot);text-decoration:none}.lang{padding:7px 11px;border:1px solid var(--line);border-radius:999px;font-size:.78rem;font-weight:800}header{padding:58px 0 34px}.eyebrow{color:var(--hot);font-size:.76rem;font-weight:850;letter-spacing:.17em;text-transform:uppercase}h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(3.2rem,9vw,6.8rem);line-height:.92;font-weight:500;letter-spacing:-.045em;margin:8px 0 20px}.lead{max-width:790px;color:var(--muted);font-size:1.08rem}.section-title{margin:42px 0 14px;font-family:Georgia,"Times New Roman",serif;font-size:2rem;font-weight:500}.viewer{display:block;padding:24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));text-decoration:none}.viewer+.viewer{margin-top:10px}.viewer strong{display:block;color:var(--hot);font-size:1.35rem;margin-bottom:5px}.viewer span{color:var(--muted)}.tools{display:grid;gap:10px}.tool{display:grid;grid-template-columns:54px 180px 1fr;gap:14px;padding:16px 18px;border:1px solid var(--soft);border-radius:12px;background:rgba(255,255,255,.025)}.no{color:var(--hot);font-weight:850}.name{font-weight:800}.desc{color:var(--muted)}code{color:var(--hot)}.flow{margin-top:18px;padding:18px;border-left:2px solid var(--amber);background:rgba(255,255,255,.025);color:var(--muted)}footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--soft);color:var(--muted);font-size:.82rem}@media(max-width:720px){.tool{grid-template-columns:40px 1fr}.desc{grid-column:2}.top{align-items:flex-start}header{padding-top:42px}}
+.ver{color:var(--muted);font-size:.85rem}.lead strong,.desc strong{color:var(--ink)}
+.wrap{overflow-x:auto;border:1px solid var(--soft);border-radius:12px;background:rgba(255,255,255,.025)}table{border-collapse:collapse;width:100%;min-width:560px}th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--soft)}tr:last-child td{border-bottom:0}thead th{color:var(--hot);font-size:.85rem}tbody th{font-weight:800}td{color:var(--muted)}
+pre{overflow-x:auto;padding:16px 18px;border:1px solid var(--soft);border-radius:12px;background:rgba(0,0,0,.25);font-size:.88rem;line-height:1.5}h3{margin:26px 0 8px;font-size:1.1rem}
+</style>
+<style id="lang-switch-big">
+/* Duży, jednolity przełącznik języka na stronach głównych kafelków — 2026-09-28 */
+a.lang-switch{display:inline-flex!important;align-items:center;justify-content:center;padding:10px 18px!important;margin:0!important;border:2px solid currentColor!important;border-radius:999px!important;font:800 1rem/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.04em;text-transform:none!important;text-decoration:none!important;white-space:nowrap}
+a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top"><a href="../index-en.html">← main page</a><a class="lang lang-switch" href="index.html" lang="pl">Polski</a></div>
+  <header>
+    <div class="eyebrow">Vectors versus tags · prose versus songs</div>
+    <h1>RAG Without the RAG</h1>
+    <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia got vectors. The song lyrics have tags. This page shows what came of it, where each method wins, and why RAG does not need vectors.</p>
+    <p class="ver">Version: 01.00 · Date: 2026-12-27</p>
+  </header>
+
+  <h2 class="section-title" id="co-to-rag">Search first, talk later</h2>
+  <p class="lead">RAG (Retrieval-Augmented Generation) has two steps: the system retrieves passages, and a language model answers from them. Nothing in that says “vectors”. They are one way of searching, not a requirement.</p>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">Tags in SQL</div><div class="desc">Someone has already named what a text is about. The database selects the texts with that label and can count them.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Word matching (BM25)</div><div class="desc">Looks for the same words as in the question. No AI and no grasp of meaning.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Vectors</div><div class="desc">A model turns the text and the question into numbers describing meaning. The closest match wins, even when the words differ.</div></div>
+    <div class="tool"><div class="no">04</div><div class="name">Reranker</div><div class="desc">A second model reads the question together with each of the best results and puts them in a better order.</div></div>
+  </div>
+
+  <div class="flow"><strong>Why the title:</strong><br>A question to the songs goes through tags, with no vectors and no splitting of text. It looks as if there were no RAG, but there is: something was retrieved, and the answer is built on it.</div>
+
+  <h2 class="section-title" id="proza-i-piosenki">Prose and songs are different animals</h2>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col"></th><th scope="col">Prose: the Russia texts</th><th scope="col">Song lyrics</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">How much</th><td>16 long texts</td><td>939 short texts</td></tr>
+      <tr><th scope="row">Unit</th><td>a passage: 1,186 pieces split by section</td><td>the whole song: only 39 lyrics exceed 2,000 characters</td></tr>
+      <tr><th scope="row">How it speaks</th><td>directly: a claim, a number, an argument</td><td>in images: it rarely names what it is about</td></tr>
+      <tr><th scope="row">Typical question</th><td>“where does it say that?”</td><td>“what is it about, and how often?”</td></tr>
+      <tr><th scope="row">What we have today</th><td>vectors, plus titles, summaries and tags</td><td>tags: 936 tagged lyrics, 11 tags each on average</td></tr>
+      <tr><th scope="row">What is missing</th><td>nothing on this list</td><td>vectors</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 class="section-title" id="proza">Prose: vectors won here</h2>
+  <p class="lead">Nine questions with an answer and one deliberately without. A hit means that the right quotation is among the first five results.</p>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col">Search method</th><th scope="col">Quotation in the top five</th><th scope="col">Quotation in 1st place</th><th scope="col">In 1st place with a reranker</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Tags, titles and summaries</th><td>3 of 9</td><td>2 of 9</td><td>2 of 9</td></tr>
+      <tr><th scope="row">Vectors, fixed-length pieces</th><td>5 of 9</td><td>2 of 9</td><td>5 of 9</td></tr>
+      <tr><th scope="row">Vectors, split by section</th><td><strong>7 of 9</strong></td><td>2 of 9</td><td><strong>7 of 9</strong></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Where tags lost</h3>
+  <p class="lead">“Why did the Russians stop hiding behind civilians on the roads?” The text speaks of a shield and of throughput, so the words never met. Tags: 23rd place. Vectors by section: 2nd place, and 1st with the reranker.</p>
+  <h3>Where tags won</h3>
+  <p class="lead">“Why can the Saudis no longer finish off competitors with cheap oil?” The topic had a good name, so tags, titles and summaries put the right text in 1st place straight away. Vectors: 2nd place.</p>
+
+  <div class="flow"><strong>To be fair:</strong><br>Nine questions are a hint, not proof. The questions and most of the texts are in Polish. The tags were searched by an automatic word matcher, not by a model choosing tags in a conversation. That second variant was not tested.</div>
+
+  <h2 class="section-title" id="piosenki">Songs: tags do the work here</h2>
+  <p class="lead">A song about loneliness may never use the word “loneliness”. That is why someone had to read it and name it first. The dictionary has 165 tags arranged on 17 semantic axes, in 5 families.</p>
+  <h3>Example: loneliness and relief together</h3>
+  <pre><code>select lyrics_id from tag_snapshots
+where tags ~ '(^|; *)samotnosc(:|;|$)'
+  and tags ~ '(^|; *)ulga(:|;|$)';</code></pre>
+  <p class="lead">Loneliness (<code>samotnosc</code>) has 149 lyrics, relief (<code>ulga</code>) has 21, and only three have both: “Easy” (Son Lux), “2015” (Hey) and “Dream a Little Dream of Me” (The Mamas &amp; the Papas). When a language model receives those three lyrics and answers from them, that is RAG without vectors.</p>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">What tags give</div><div class="desc">It is clear why a song was returned. You can also count: how often, since when, paired with what. Vector search alone does not do that.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">What they do not give</div><div class="desc">They cannot find anything that has no tag. They also depend on how consistently someone tagged. 71 of the 165 tags have a written definition. Some of the others were obvious when the system was built: at that time, to the author and to the AI model that helped build it.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">What is not RAG</div><div class="desc">Charts and tag statistics. That is data analysis: no model writes an answer there.</div></div>
+  </div>
+
+  <h2 class="section-title" id="kiedy-co">When to use what</h2>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col">Question</th><th scope="col">Better start with</th><th scope="col">Why</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">“How often?”, “since when?”, “what goes with what?”</th><td>tags in SQL</td><td>counting needs fixed labels</td></tr>
+      <tr><th scope="row">“Where do you write that…?”</th><td>vectors with a reranker</td><td>meaning matches more often than words</td></tr>
+      <tr><th scope="row">A proper name or an exact phrase</th><td>word matching</td><td>you want exactly what was written</td></tr>
+      <tr><th scope="row">“Something in the mood of this song”</th><td>vectors (not there yet)</td><td>a mood rarely fits into one label</td></tr>
+      <tr><th scope="row">“Sad but hopeful, and how many are there”</th><td>both</td><td>tags narrow down and count, vectors look for shades</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 class="section-title" id="co-dalej">Next: vectors for the songs</h2>
+  <p class="lead">This is a plan, not the current state. There are no vectors for the lyrics yet.</p>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">Questions first</div><div class="desc">As with the prose: the list of questions and answers comes before the computing, so that the test is not fitted to the result.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">No splitting where possible</div><div class="desc">Most songs are short, so to begin with one lyric is one vector. Only the longest need splitting.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Three variants</div><div class="desc">Tags alone, vectors alone, and both together, on the same questions.</div></div>
+    <div class="tool"><div class="no">04</div><div class="name">What to expect</div><div class="desc">The result may be the reverse of the prose one: metaphor is hard for a model too. That is what the test is for.</div></div>
+  </div>
+
+  <h2 class="section-title" id="materialy">Materials</h2>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">The prose test</div><div class="desc"><a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PYTANIA_TESTOWE.md">Questions</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/CZASY_KROKOW.md">results and timings</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/WYNIKI_PYTAN.md">results question by question</a> (all in Polish).</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Behind the scenes</div><div class="desc"><a href="../techniczne/index-en.html#modele-rag">What did what: embedder, reranker and the rest</a>.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">The collections</div><div class="desc"><a href="../rosja/index-en.html">The Russia texts</a> and <a href="../piosenki/index-en.html">song analysis</a>.</div></div>
+    <div class="tool"><div class="no">04</div><div class="name">This page on GitHub</div><div class="desc"><a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/rag/README.md">Short description in the repository (in Polish)</a>.</div></div>
+  </div>
+
+  <footer>RAG Without the RAG · figures from the database and the test, as of 2026-12-27</footer>
+</div>
+</body>
+</html>
