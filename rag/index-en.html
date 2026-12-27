@@ -26,7 +26,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Vectors versus tags · prose versus songs</div>
     <h1>RAG, Two Ways</h1>
     <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia got vectors. The song lyrics have tags and, recently, vectors as well. This page shows what came of it, where each method wins, and why RAG does not need vectors.</p>
-    <p class="ver">Version: 01.04 · Date: 2026-12-27</p>
+    <p class="ver">Version: 01.05 · Date: 2026-12-27</p>
   </header>
 
   <h2 class="section-title" id="co-to-rag">Search first, talk later</h2>
@@ -48,7 +48,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="tool"><div class="no">03</div><div class="name">Computer</div><div class="desc">The Claude desktop app.</div></div>
   </div>
 
-  <div class="flow"><strong>The difference between the two ways:</strong><br>With tags, an SQL query is enough. With vectors, the question must first be turned into a vector by the same model, outside the database, and only then can the search run.</div>
+  <div class="flow"><strong>The difference between the two ways:</strong><br>With tags, an SQL query is enough. With vectors, the question must first be turned into a vector by the same model, outside the database, and only then can the search run. The exception: <a href="#podobne-piosenki">similar songs</a>, because those already have vectors in the database.</div>
 
   <h2 class="section-title" id="proza-i-piosenki">Prose and songs are different animals</h2>
   <div class="wrap"><table>
@@ -100,7 +100,7 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
       <tr><th scope="row">“How often?”, “since when?”, “what goes with what?”</th><td>tags in SQL</td><td>counting needs fixed labels</td></tr>
       <tr><th scope="row">“Where do you write that…?”</th><td>vectors with a reranker</td><td>meaning matches more often than words</td></tr>
       <tr><th scope="row">A proper name or an exact phrase</th><td>word matching</td><td>you want exactly what was written</td></tr>
-      <tr><th scope="row">“Something in the mood of this song”</th><td>vectors (not tested yet)</td><td>a mood rarely fits into one label</td></tr>
+      <tr><th scope="row">“Something in the mood of this song”</th><td>vectors, with SQL alone</td><td>a mood rarely fits into one label</td></tr>
       <tr><th scope="row">“Sad but hopeful, and how many are there”</th><td>both</td><td>tags narrow down and count, vectors look for shades</td></tr>
     </tbody>
   </table></div>
@@ -130,6 +130,23 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
   </table></div>
 
   <div class="flow"><strong>Conclusion:</strong><br>The library is bilingual, so a question has to be asked in both languages, taking the top of each list separately. Tags do not have this problem: <code>samotnosc</code> (loneliness) means the same for a Polish and an English song. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Details of the measurement (in Polish)</a>.</div>
+
+  <h2 class="section-title" id="podobne-piosenki">Similar songs: vectors win here</h2>
+  <p class="lead">Tags see only the concepts that someone put in the dictionary. A vector is made from the whole text, so it connects songs for which nobody invented a common label, even in two languages.</p>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col">Pair</th><th scope="col">What connects them</th><th scope="col">Words in common</th><th scope="col">Place by tags</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">“Major Tom” (Peter Schilling) and “Space Oddity” (David Bowie)</th><td>the same Major Tom, in German and in English</td><td>3%</td><td>2 and 2</td></tr>
+      <tr><th scope="row">“A Horse with No Name” (America) and “Nie ma wody na pustyni” (Bajm; “There is no water in the desert”)</th><td>a journey through the desert</td><td>0%</td><td>152 and 97</td></tr>
+      <tr><th scope="row">“Army Dreamers” (Gotye and others) and “Orszaki, dworaki” (Osiecka, Satanowski)</th><td>the young who die in war</td><td>0%</td><td>53 and 59</td></tr>
+      <tr><th scope="row">“Royals” (Lorde) and “Damą Być” (Maja Kleszcz; “To be a lady”)</th><td>dreaming of luxury without money</td><td>0%</td><td>1 and 1</td></tr>
+      <tr><th scope="row">“Zegarmistrz światła” (Woźniak) and “Noc komety” (Andrzejczak)</th><td>a vision of the end, and light</td><td>14%</td><td>72 and 89</td></tr>
+    </tbody>
+  </table></div>
+  <h3>The same song, a different recording</h3>
+  <p class="lead">The vectors gathered versions and covers by themselves: “Your Woman” in four versions, “Jolene” in three, “Summer Wine” in three, “The Sound of Silence” by Carmen McRae and by Disturbed. They also found “La Vie en rose” in English and in French.</p>
+
+  <div class="flow"><strong>SQL alone is enough:</strong><br>A question in words has to be turned into a vector outside the database. A song already has its vector, so similar ones can be searched for straight away, also from a phone. Summaries are left out: 49 texts describe a song instead of giving its lyrics. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PODOBNE_PIOSENKI.md">Queries and the full list (in Polish)</a>.</div>
 
   <h2 class="section-title" id="co-dalej">Next: a test of accuracy</h2>
   <p class="lead">The vectors are there, but it is not yet known whether they find the right things. Only a test will show that.</p>

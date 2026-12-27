@@ -187,8 +187,8 @@ Tagi obejmują tylko te pojęcia, które człowiek i AI uznali za potrzebne. Wyn
 - definicję ma 71 ze 165 tagów (stan na 2026-12-27); część pozostałych była oczywista, gdy powstawał
   system, dla człowieka i dla AI.
 
-Podobnych piosenek szukaj wektorami, tabela `lyrics_chunks`: nie potrzebują gotowych pojęć. Tagami
-licz i filtruj. Opis: `techniczne/rag/PIOSENKI_PODZIAL.md`.
+Podobnych piosenek szukaj wektorami, tabela `lyrics_chunks`: nie potrzebują gotowych pojęć
+i wystarcza sam SQL. Tagami licz i filtruj. Opis: `techniczne/rag/PODOBNE_PIOSENKI.md`.
 
 ---
 

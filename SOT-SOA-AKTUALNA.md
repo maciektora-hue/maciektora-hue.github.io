@@ -1,6 +1,6 @@
 # SOT / SOA — ŹRÓDŁA PRAWDY CAŁEGO SYSTEMU
 
-Wersja: 01.08 · Data: 2026-12-27
+Wersja: 01.09 · Data: 2026-12-27
 Status: **DOKUMENT NADRZĘDNY — ROZSTRZYGA PRZY SPRZECZNOŚCI; KIEDY CZYTAĆ: `AGENTS.md`, SEKCJA 0**
 Zakres: repozytorium `maciektora-hue/maciektora-hue.github.io` i usługi, z których korzysta
 
@@ -75,7 +75,8 @@ o zawartości. Pliki obok bazy są wejściem albo wyjściem, nigdy odpowiedzią.
 **Korpus treści (Rosja i pozostałe)** — `content_documents` 34 · `content_sections` 967 ·
 `content_section_metrics` 958 · `content_keyword_concepts` 892 · `content_keyword_terms` 1798 ·
 `content_section_keywords` 3402 · `content_collections` 2 · `content_meta` 4 ·
-`content_chunks` 2103 (od 2026-12-27: chunki tekstów o Rosji z wektorami, dwa warianty cięcia, `techniczne/rag/CZASY_KROKOW.md`)
+`content_chunks` 2103 (od 2026-12-27: chunki tekstów o Rosji z wektorami, dwa warianty cięcia, `techniczne/rag/CZASY_KROKOW.md`),
+`lyrics_chunks` 1058 (od 2026-12-27: wektory słów piosenek, `techniczne/rag/PIOSENKI_PODZIAL.md`; podobne piosenki: `techniczne/rag/PODOBNE_PIOSENKI.md`)
 
 Dwie uwagi do przeczytania przed pracą na tagach: **`playlist_tag_def` ma jeden wiersz,
 a `tag_axis_polarity` zero.** Puste nie znaczy zepsute, ale znaczy, że nic się na nich nie
