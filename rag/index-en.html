@@ -25,8 +25,8 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <header>
     <div class="eyebrow">Vectors versus tags · prose versus songs</div>
     <h1>RAG, Two Ways</h1>
-    <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia got vectors. The song lyrics have tags and, recently, vectors as well. This page shows what came of it, where each method wins, and why RAG does not need vectors.</p>
-    <p class="ver">Version: 01.06 · Date: 2026-12-27</p>
+    <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia and the song lyrics can be searched in the same two ways: by keyword (tag) or by meaning (vector). This page shows where each method wins, and why RAG does not need vectors.</p>
+    <p class="ver">Version: 01.07 · Date: 2026-12-27</p>
   </header>
 
   <h2 class="section-title" id="co-to-rag">Search first, talk later</h2>
@@ -38,17 +38,22 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="tool"><div class="no">04</div><div class="name">Reranker</div><div class="desc">A second model reads the question together with each of the best results and puts them in a better order.</div></div>
   </div>
 
-  <div class="flow"><strong>Two ways:</strong><br>The Russia texts have RAG with vectors. The songs have RAG on tags, and vectors have only just been added. In both cases something is retrieved first, and only then is the answer built on it.</div>
+  <div class="flow"><strong>Two ways:</strong><br>Both collections, the Russia texts and the songs, have both: keywords (called tags for the songs) and vectors. In both cases something is retrieved first, and only then is the answer built on it.</div>
 
-  <h2 class="section-title" id="dostep">How to reach this RAG</h2>
-  <p class="lead">Through a conversation with Claude, which has access to the database. The website has no question box, because there is no API behind it to handle one.</p>
-  <div class="tools">
-    <div class="tool"><div class="no">01</div><div class="name">Phone</div><div class="desc">The Claude app.</div></div>
-    <div class="tool"><div class="no">02</div><div class="name">Browser</div><div class="desc">claude.ai.</div></div>
-    <div class="tool"><div class="no">03</div><div class="name">Computer</div><div class="desc">The Claude desktop app.</div></div>
-  </div>
+  <h2 class="section-title" id="dostep">Where you can ask a question</h2>
+  <p class="lead">Not on this website. Questions in plain language work only in a conversation with Claude on the author’s private account, phone or laptop, because only there does Claude have access to the database.</p>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col"></th><th scope="col">What it does</th><th scope="col">Is it RAG</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="../techniczne/content-explorer.html?ui=en">Content browser on the website</a></th><td>you click through documents, sections and keywords, and the SQL database shows them</td><td>no: nothing answers a question</td></tr>
+      <tr><th scope="row">A conversation with Claude on the author’s account</th><td>you ask in plain language; Claude picks the keywords, finds the right sections or songs in the database and answers from them</td><td>yes</td></tr>
+      <tr><th scope="row">A “Search” box on the website</th><td>the same as the conversation, but open to everyone</td><td>it would be, but it is not connected</td></tr>
+    </tbody>
+  </table></div>
 
-  <div class="flow"><strong>The difference between the two ways:</strong><br>With tags, an SQL query is enough. With vectors, the question must first be turned into a vector by the same model, outside the database, and only then can the search run. The exception: <a href="#podobne-piosenki">similar songs</a>, because those already have vectors in the database.</div>
+  <div class="flow"><strong>What a search box on the website would need:</strong><br>An API key with paid tokens and a small program on a server that keeps the key hidden and passes the question to Claude. The API is billed separately from a regular subscription, and the author would pay for every visitor’s question.</div>
+
+  <div class="flow"><strong>The difference between the two ways:</strong><br>With keywords and tags, an SQL query is enough, and Claude writes it. With vectors, the question must first be turned into a vector by the same model, outside the database, and only then can the search run. The exception: <a href="#podobne-piosenki">similar songs</a>, because those already have vectors in the database.</div>
 
   <h2 class="section-title" id="proza-i-piosenki">Prose and songs are different animals</h2>
   <div class="wrap"><table>
@@ -58,7 +63,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <tr><th scope="row">Unit</th><td>a passage: 1,186 pieces split by section</td><td>the whole song: only 39 lyrics exceed 2,000 characters</td></tr>
       <tr><th scope="row">How it speaks</th><td>directly: a claim, a number, an argument</td><td>in images: it rarely names what it is about</td></tr>
       <tr><th scope="row">Typical question</th><td>“where does it say that?”</td><td>“what is it about, and how often?”</td></tr>
-      <tr><th scope="row">What we have today</th><td>vectors, plus titles, summaries and tags</td><td>tags: 936 tagged lyrics, 11 each on average; plus vectors</td></tr>
+      <tr><th scope="row">What we have today</th><td>keywords: 298 concepts across 629 sections, titles and summaries; vectors</td><td>tags: 936 tagged lyrics, 11 each on average; vectors</td></tr>
       <tr><th scope="row">What is missing</th><td>nothing on this list</td><td>a test of accuracy</td></tr>
     </tbody>
   </table></div>
@@ -119,8 +124,8 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
 
   <div class="flow"><strong>The rule:</strong><br>A song is cut at a pause it already has: between stanzas, or between lines in the 16 lyrics without stanzas. This gives 1,058 pieces in all. In the results the best part counts, so a long song does not take two places. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Full analysis (in Polish)</a> and <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/chunki_piosenek.py">script</a>.</div>
 
-  <h2 class="section-title" id="wektory-piosenek">The songs now have vectors</h2>
-  <p class="lead">1,058 vectors for 939 lyrics, the same model as for the prose, 57 seconds of computing. The first measurement showed that the model sticks to the language of the question. Twelve questions in Polish and the same ones in English, ten results each:</p>
+  <h2 class="section-title" id="wektory-piosenek">Song vectors: they stick to the language of the question</h2>
+  <p class="lead">1,058 vectors for 939 lyrics, the same model as for the prose, 57 seconds of computing. The measurement showed that the model sticks to the language of the question. Twelve questions in Polish and the same ones in English, ten results each:</p>
   <div class="wrap"><table>
     <thead><tr><th scope="col"></th><th scope="col">Questions in Polish</th><th scope="col">Questions in English</th></tr></thead>
     <tbody>
