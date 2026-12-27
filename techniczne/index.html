@@ -56,6 +56,28 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
 
   <div class="flow"><strong>Po ludzku:</strong><br>HTML pokazuje treść człowiekowi. SQL pamięta, co jest czym, co do czego należy, co z czym się łączy i co potem można policzyć albo porównać.</div>
 
+  <h2 class="section-title" id="wektory">Jak powstały wektory</h2>
+  <p class="lead">Wektory policzono raz, 27 grudnia 2026, poza stroną i poza bazą: w tymczasowym kontenerze w chmurze, w którym pracował agent AI (Claude Code). Na zwykłym procesorze, bez karty graficznej i bez płatnego API.</p>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">Cięcie tekstów</div><div class="desc">Skrypt <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/chunki.py"><code>chunki.py</code></a> wziął 16 tekstów o Rosji z plików HTML i pociął je na dwa sposoby, do 450 tokenów na kawałek (token to słowo albo jego część).</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Liczenie wektorów</div><div class="desc">Mały, otwarty model <code>multilingual-e5-small</code> zamienił każdy kawałek na 384 liczby. Zajęło to 59 sekund dla cięcia po sekcjach i 55 sekund dla stałej długości, na 4 rdzeniach procesora.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Test</div><div class="desc">Dziesięć pytań, w tym jedno celowo bez odpowiedzi. Sprawdzaliśmy, czy właściwy fragment jest w pierwszej piątce, bez rerankera i z nim (<code>bge-reranker-v2-m3</code>). <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/WYNIKI_PYTAN.md">Wyniki pytanie po pytaniu</a>.</div></div>
+    <div class="tool"><div class="no">04</div><div class="name">Zapis w SQL</div><div class="desc">Baza sama pobrała gotowy plik z tego repozytorium, sprawdziła jego sumę kontrolną i zapisała całość w tabeli <code>content_chunks</code> (PostgreSQL z rozszerzeniem pgvector). Plik był tymczasowy i został usunięty.</div></div>
+    <div class="tool"><div class="no">05</div><div class="name">Kontrola</div><div class="desc">Te same 10 pytań zadane już w SQL dało identyczne pierwsze piątki jak test w kontenerze, w obu wariantach cięcia.</div></div>
+  </div>
+
+  <div class="flow"><strong>Czego baza nie robi:</strong><br>Nie liczy wektorów. Każde nowe pytanie trzeba najpierw zamienić na wektor tym samym modelem, poza bazą. Po zmianie tekstu wektory trzeba policzyć i wgrać od nowa.</div>
+
+  <h2 class="section-title" id="modele-rag">Co czym zrobiono: embedder, reranker i reszta</h2>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">Chunker (krajacz)</div><div class="desc">Tnie tekst na kawałki. To nie model, tylko nasz skrypt <code>chunki.py</code>. Długość mierzy tokenizerem embeddera, żeby żaden kawałek nie był dla niego za długi.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Embedder</div><div class="desc">Model <a href="https://huggingface.co/intfloat/multilingual-e5-small"><code>multilingual-e5-small</code></a>. Zamienia tekst na wektor, czyli 384 liczby opisujące znaczenie. Każdy kawałek liczy się raz, a pytanie przy każdym szukaniu. Teksty o podobnym sensie dostają podobne liczby.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Baza wektorowa</div><div class="desc">PostgreSQL z rozszerzeniem <code>pgvector</code>. Przechowuje wektory i znajduje kawałki najbliższe pytaniu. Robi to szybko, ale z grubsza.</div></div>
+    <div class="tool"><div class="no">04</div><div class="name">Reranker (układacz od nowa)</div><div class="desc">Model <a href="https://huggingface.co/BAAI/bge-reranker-v2-m3"><code>bge-reranker-v2-m3</code></a>. Czyta pytanie razem z każdym z 20 najlepszych kawałków i ustawia je w lepszej kolejności. Jest dokładniejszy, ale wolniejszy: ok. 3 sekundy na pytanie. Przy cięciu po sekcjach właściwy fragment trafił dzięki niemu na pierwsze miejsce w 7 z 9 pytań zamiast w 2. Użyty tylko w teście, w kontenerze.</div></div>
+    <div class="tool"><div class="no">05</div><div class="name">BM25</div><div class="desc">Klasyczne dopasowanie słów, bez sztucznej inteligencji. W teście przeszukiwało tagi, tytuły i streszczenia jako punkt odniesienia dla wektorów: 3 z 9 pytań w pierwszej piątce.</div></div>
+    <div class="tool"><div class="no">06</div><div class="name">Model piszący odpowiedź</div><div class="desc">W teście go nie było: sprawdzaliśmy samo wyszukiwanie. W pełnym RAG (Retrieval-Augmented Generation) znalezione kawałki dostaje model językowy i na ich podstawie odpowiada.</div></div>
+  </div>
+
   <h2 class="section-title">Co jest do czego podłączone</h2>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">GitHub</div><div class="desc">Główne repozytorium plików projektu: HTML, Python, konfiguracja, dane pomocnicze i historia zmian.</div></div>
