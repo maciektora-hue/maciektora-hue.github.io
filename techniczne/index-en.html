@@ -56,6 +56,18 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
 
   <div class="flow"><strong>In plain English:</strong><br>HTML shows the content to a person. SQL remembers what each thing is, what it belongs to, what it connects to, and what can later be counted or compared.</div>
 
+  <h2 class="section-title" id="wektory">How the vectors were made</h2>
+  <p class="lead">The vectors were computed once, on 27 December 2026, outside the website and outside the database: in a temporary cloud container where an AI agent (Claude Code) was working. On an ordinary processor, with no graphics card and no paid API.</p>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">Splitting the texts</div><div class="desc">The script <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/chunki.py"><code>chunki.py</code></a> took 16 Russia texts from their HTML files and split them in two ways, up to 450 tokens per piece (a token is a word or part of one).</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Computing the vectors</div><div class="desc">A small open model, <code>multilingual-e5-small</code>, turned each piece into 384 numbers. This took 59 seconds for the split by section and 55 seconds for the fixed length, on 4 processor cores.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Test</div><div class="desc">Ten questions, one of them deliberately without an answer. We checked whether the right passage was in the top five, without a reranker and with one (<code>bge-reranker-v2-m3</code>). <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/WYNIKI_PYTAN.md">Results question by question (in Polish)</a>.</div></div>
+    <div class="tool"><div class="no">04</div><div class="name">Saving to SQL</div><div class="desc">The database itself downloaded the finished file from this repository, verified its checksum and saved everything in the <code>content_chunks</code> table (PostgreSQL with the pgvector extension). The file was temporary and has been removed.</div></div>
+    <div class="tool"><div class="no">05</div><div class="name">Check</div><div class="desc">The same 10 questions asked in SQL returned exactly the same top fives as the test in the container, for both ways of splitting.</div></div>
+  </div>
+
+  <div class="flow"><strong>What the database does not do:</strong><br>It does not compute vectors. Every new question must first be turned into a vector by the same model, outside the database. After a text changes, its vectors have to be computed and loaded again.</div>
+
   <h2 class="section-title">How the pieces are connected</h2>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">GitHub</div><div class="desc">The main project repository: HTML, Python, configuration, supporting data and version history.</div></div>
