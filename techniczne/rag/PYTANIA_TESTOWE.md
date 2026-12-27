@@ -1,6 +1,6 @@
 # Pytania testowe do RAG — teksty o Rosji
 
-Wersja: 01.00 · Data: 2026-12-27
+Wersja: 01.01 · Data: 2026-12-27
 
 Dziesięć pytań do porównania trzech sposobów wyszukiwania w 16 tekstach z `rosja/`:
 
@@ -8,8 +8,8 @@ Dziesięć pytań do porównania trzech sposobów wyszukiwania w 16 tekstach z `
 - **A. Stałe chunki** — okna po 500 tokenów z zakładką 75,
 - **B. Chunki po sekcjach** — całe akapity do ok. 500 tokenów, nigdy przez granicę sekcji.
 
-A i B także z rerankerem. Pytania ułożył Claude 2026-12-27; Maciek kazał je zapisać, ale jeszcze ich
-nie zatwierdził.
+A i B także z rerankerem. Pytania ułożył Claude 2026-12-27; Maciek zatwierdził je
+tego samego dnia.
 
 ## Jak liczyć
 
