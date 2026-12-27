@@ -1,6 +1,6 @@
 # Instrukcja dla wszystkich agentów
 
-Wersja: 02.01 · Data: 2026-12-19
+Wersja: 02.02 · Data: 2026-12-27
 
 Jeden plik dla Claude, SOL (ChatGPT, Codex) i każdego kolejnego modelu. `CLAUDE.md` tylko go
 importuje, bo Claude Code czyta `CLAUDE.md`, a Codex `AGENTS.md`. Zastępuje
@@ -102,6 +102,21 @@ Zielone CI znaczy tylko, że reguły strażnika nie zostały złamane, a nie że
 
 Workflow, skrypt albo import wykonany raz **ma się sam wyłączyć albo zostać usunięty**. Dwa
 razy tak nie było: jedno zadanie-zombie odpalało się bez efektu przez 78 commitów.
+
+**Stare skrypty importu i przeróbek są historyczne. Nie uruchamiaj ich, nie poprawiaj i nie
+bierz za wzór** — zrobiły swoje, a baza i pliki od tego czasu się zmieniły, więc ponowne
+uruchomienie może nadpisać aktualny stan starym. Polecenie Maćka z 2026-12-27.
+
+| stare, nie używać | co to było |
+|---|---|
+| `dane-archiwalne/walkaosql/` — całość | hurtowy import do Supabase, zakończony 2026-09-12 |
+| `piosenki/SOL-import-danych.sql`, `piosenki/schema.sql`, `piosenki/SOL_audio-schema-v01.sql` | zasilenie i schematy z czasów Turso |
+| `piosenki/SOL_parse-audio-filenames-v02.py`, `piosenki/SOL_match-audio-middleend-0151-0200-v01.py`, `piosenki/SOL_split-audio-middleend-candidates-0151-0200-v01.py`, `sol-audio-parse-0151-0200-once.yml` | import audio: starsza wersja i jednorazowa paczka |
+| `SOL_dodaj-*`, `SOL_popraw-*`, `SOL_przepnij-*`, `SOL_scal-*`, `SOL_wyciagnij-*` w `audhd/` i `rosja/`, `audhd/SOL_audyt-anchorow.py` oraz ich workflow | jednorazowe kotwice, opisy i linki |
+| `unzip-audhd.yml`, `unzip-cv.yml`, `unzip-piosenki.yml`, `unzip-rosja.yml` | rozpakowanie ZIP-ów; `unzip-audhd.yml` nadpisze poprawione opracowanie AuDHD starą kopią |
+
+**Nie edytuj tych plików nawet po to, żeby dopisać „stare”.** Większość workflow rusza po
+samej zmianie swojego pliku albo skryptu, więc dopisek by je uruchomił. Dlatego lista jest tutaj.
 
 ---
 
