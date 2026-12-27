@@ -3,7 +3,7 @@
 # SOL — DOKUMENTACJA SŁOWA / LYRICS / TAGI — AKTUALNA
 
 Status: AKTUALNA DOKUMENTACJA OPERACYJNA  
-Data: 2026-09-10
+Wersja: 01.01 · Data: 2026-12-27
 
 ## 0. ZASADA PIERWSZEŃSTWA
 
@@ -177,6 +177,18 @@ Historycznym/importowym źródłem definicji jest:
 `piosenki/sol-definicje-tagow-CSV-v01-02.csv`
 
 Bieżącego stanu SQL nie należy jednak rekonstruować wyłącznie z tego CSV bez sprawdzenia aktualnego schematu/danych.
+
+### Granica słownika
+
+Tagi obejmują tylko te pojęcia, które człowiek i AI uznali za potrzebne. Wynikają z tego trzy rzeczy:
+
+- brak tagu nie znaczy, że piosenka o czymś nie mówi: może nie było na to pojęcia w słowniku;
+- statystyki tagów opisują bibliotekę widzianą przez ten słownik, a nie całą jej treść;
+- definicję ma 71 ze 165 tagów (stan na 2026-12-27); część pozostałych była oczywista, gdy powstawał
+  system, dla człowieka i dla AI.
+
+Podobnych piosenek szukaj wektorami, tabela `lyrics_chunks`: nie potrzebują gotowych pojęć
+i wystarcza sam SQL. Tagami licz i filtruj. Opis: `techniczne/rag/PODOBNE_PIOSENKI.md`.
 
 ---
 

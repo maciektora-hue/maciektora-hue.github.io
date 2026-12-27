@@ -1,6 +1,6 @@
 # Jak dzielić piosenki dłuższe niż chunk
 
-Wersja: 01.01 · Data: 2026-12-27
+Wersja: 01.02 · Data: 2026-12-27
 
 Decyzja: długie teksty dzielimy na możliwie równe części, na granicy zwrotek.
 Skrypt: [`chunki_piosenek.py`](chunki_piosenek.py). Model ten sam co przy prozie:
@@ -57,7 +57,10 @@ Policzone 2026-12-27 w 57 sekund na procesorze kontenera skryptem
 - **Sprawdzone:** suma kontrolna importu, komplet tekstów i części, zgodność tekstu wszystkich części
   oraz najbliższy sąsiad każdego z 1058 wektorów: baza i kontener dają to samo.
 
-Pytanie zamienia się na wektor tym samym modelem, z przedrostkiem `query: `. Potem:
+Podobne piosenki znajdziesz samym SQL, bez modelu: [`PODOBNE_PIOSENKI.md`](PODOBNE_PIOSENKI.md).
+49 tekstów to streszczenia (`lyrics_status = 'paraphase'`), przy podobieństwach je pomijaj.
+
+Pytanie słowami zamienia się na wektor tym samym modelem, z przedrostkiem `query: `. Potem:
 
 ```sql
 select lyrics_id, max(1 - (embedding <=> '[...]'::vector)) as podobienstwo
