@@ -68,6 +68,16 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
 
   <div class="flow"><strong>Czego baza nie robi:</strong><br>Nie liczy wektorów. Każde nowe pytanie trzeba najpierw zamienić na wektor tym samym modelem, poza bazą. Po zmianie tekstu wektory trzeba policzyć i wgrać od nowa.</div>
 
+  <h2 class="section-title" id="modele-rag">Co czym zrobiono: embedder, reranker i reszta</h2>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">Chunker (krajacz)</div><div class="desc">Tnie tekst na kawałki. To nie model, tylko nasz skrypt <code>chunki.py</code>. Długość mierzy tokenizerem embeddera, żeby żaden kawałek nie był dla niego za długi.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Embedder</div><div class="desc">Model <a href="https://huggingface.co/intfloat/multilingual-e5-small"><code>multilingual-e5-small</code></a>. Zamienia tekst na wektor, czyli 384 liczby opisujące znaczenie. Każdy kawałek liczy się raz, a pytanie przy każdym szukaniu. Teksty o podobnym sensie dostają podobne liczby.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Baza wektorowa</div><div class="desc">PostgreSQL z rozszerzeniem <code>pgvector</code>. Przechowuje wektory i znajduje kawałki najbliższe pytaniu. Robi to szybko, ale z grubsza.</div></div>
+    <div class="tool"><div class="no">04</div><div class="name">Reranker (układacz od nowa)</div><div class="desc">Model <a href="https://huggingface.co/BAAI/bge-reranker-v2-m3"><code>bge-reranker-v2-m3</code></a>. Czyta pytanie razem z każdym z 20 najlepszych kawałków i ustawia je w lepszej kolejności. Jest dokładniejszy, ale wolniejszy: ok. 3 sekundy na pytanie. Przy cięciu po sekcjach właściwy fragment trafił dzięki niemu na pierwsze miejsce w 7 z 9 pytań zamiast w 2. Użyty tylko w teście, w kontenerze.</div></div>
+    <div class="tool"><div class="no">05</div><div class="name">BM25</div><div class="desc">Klasyczne dopasowanie słów, bez sztucznej inteligencji. W teście przeszukiwało tagi, tytuły i streszczenia jako punkt odniesienia dla wektorów: 3 z 9 pytań w pierwszej piątce.</div></div>
+    <div class="tool"><div class="no">06</div><div class="name">Model piszący odpowiedź</div><div class="desc">W teście go nie było: sprawdzaliśmy samo wyszukiwanie. W pełnym RAG (Retrieval-Augmented Generation) znalezione kawałki dostaje model językowy i na ich podstawie odpowiada.</div></div>
+  </div>
+
   <h2 class="section-title">Co jest do czego podłączone</h2>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">GitHub</div><div class="desc">Główne repozytorium plików projektu: HTML, Python, konfiguracja, dane pomocnicze i historia zmian.</div></div>

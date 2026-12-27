@@ -68,6 +68,16 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
 
   <div class="flow"><strong>What the database does not do:</strong><br>It does not compute vectors. Every new question must first be turned into a vector by the same model, outside the database. After a text changes, its vectors have to be computed and loaded again.</div>
 
+  <h2 class="section-title" id="modele-rag">What did what: embedder, reranker and the rest</h2>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">Chunker</div><div class="desc">Splits the text into pieces. It is not a model but our own script, <code>chunki.py</code>. It measures length with the embedder’s tokenizer, so that no piece is too long for it.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Embedder</div><div class="desc">The <a href="https://huggingface.co/intfloat/multilingual-e5-small"><code>multilingual-e5-small</code></a> model. It turns text into a vector, 384 numbers describing its meaning. Each piece is computed once, the question at every search. Texts with a similar sense get similar numbers.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Vector database</div><div class="desc">PostgreSQL with the <code>pgvector</code> extension. It stores the vectors and finds the pieces closest to the question. It is fast but approximate in judging what fits.</div></div>
+    <div class="tool"><div class="no">04</div><div class="name">Reranker</div><div class="desc">The <a href="https://huggingface.co/BAAI/bge-reranker-v2-m3"><code>bge-reranker-v2-m3</code></a> model. It reads the question together with each of the 20 best pieces and puts them in a better order. It is more accurate but slower: about 3 seconds per question. With the split by section, it put the right passage first for 7 of 9 questions instead of 2. Used only in the test, in the container.</div></div>
+    <div class="tool"><div class="no">05</div><div class="name">BM25</div><div class="desc">Classic word matching, with no AI. In the test it searched tags, titles and summaries as a baseline for the vectors: 3 of 9 questions in the top five.</div></div>
+    <div class="tool"><div class="no">06</div><div class="name">The model that writes the answer</div><div class="desc">Not part of the test: we checked the search only. In full RAG (Retrieval-Augmented Generation), a language model receives the retrieved pieces and answers from them.</div></div>
+  </div>
+
   <h2 class="section-title">How the pieces are connected</h2>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">GitHub</div><div class="desc">The main project repository: HTML, Python, configuration, supporting data and version history.</div></div>
