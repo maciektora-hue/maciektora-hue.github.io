@@ -78,6 +78,18 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="tool"><div class="no">06</div><div class="name">The model that writes the answer</div><div class="desc">Not part of the test: we checked the search only. In full RAG (Retrieval-Augmented Generation), a language model receives the retrieved pieces and answers from them.</div></div>
   </div>
 
+  <h2 class="section-title" id="rag-bez-wektorow">RAG without vectors: song tags</h2>
+  <p class="lead">RAG does not require vectors. It is enough that the system first retrieves something and a language model then answers from what was found. Searching by tags in SQL counts too, but not all work with tags is RAG.</p>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">Tag statistics</div><div class="desc"><strong>Not RAG.</strong> Charts, correlations and time windows are data analysis: no model writes an answer.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Tagging the lyrics</div><div class="desc"><strong>Not RAG.</strong> Assigning tags to lyrics is classification, which prepares the data for later retrieval.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">A question to the library</div><div class="desc"><strong>RAG without vectors.</strong> For example: “what did I listen to about loneliness and relief?”. SQL selects songs by tag, and a language model reads the result and answers. When the model writes the queries itself, it is also agentic RAG.</div></div>
+    <div class="tool"><div class="no">04</div><div class="name">What tags give</div><div class="desc">It is clear why a song was returned, because tags have definitions, families and semantic axes. SQL can also count how often something occurs, which vector search alone does not do.</div></div>
+    <div class="tool"><div class="no">05</div><div class="name">What tags do not give</div><div class="desc">They cannot find anything that has no tag. Searching by meaning, with vectors, is better there.</div></div>
+  </div>
+
+  <div class="flow"><strong>Where this works:</strong><br>In a conversation with an AI agent that has access to the database. The website has no such feature: the song statistics pages are data analysis, not RAG.</div>
+
   <h2 class="section-title">How the pieces are connected</h2>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">GitHub</div><div class="desc">The main project repository: HTML, Python, configuration, supporting data and version history.</div></div>

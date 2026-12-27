@@ -78,6 +78,18 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="tool"><div class="no">06</div><div class="name">Model piszący odpowiedź</div><div class="desc">W teście go nie było: sprawdzaliśmy samo wyszukiwanie. W pełnym RAG (Retrieval-Augmented Generation) znalezione kawałki dostaje model językowy i na ich podstawie odpowiada.</div></div>
   </div>
 
+  <h2 class="section-title" id="rag-bez-wektorow">RAG bez wektorów: tagi piosenek</h2>
+  <p class="lead">RAG nie wymaga wektorów. Wystarczy, że system najpierw coś wyszuka, a potem model językowy odpowie na podstawie tego, co znalazł. Wyszukiwanie po tagach w SQL też się liczy, ale nie każda praca na tagach jest RAG-iem.</p>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">Statystyki tagów</div><div class="desc"><strong>To nie RAG.</strong> Wykresy, korelacje i okna czasowe to analiza danych: żaden model nie pisze odpowiedzi.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Tagowanie tekstów</div><div class="desc"><strong>To nie RAG.</strong> Przypisanie tagów do tekstu to klasyfikacja, czyli przygotowanie danych pod późniejsze wyszukiwanie.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Pytanie do biblioteki</div><div class="desc"><strong>To RAG bez wektorów.</strong> Na przykład: „czego słuchałem o samotności i uldze?”. SQL wybiera piosenki po tagach, a model językowy czyta wynik i odpowiada. Gdy model sam układa zapytania, jest to także RAG agentowy.</div></div>
+    <div class="tool"><div class="no">04</div><div class="name">Co dają tagi</div><div class="desc">Wiadomo, dlaczego utwór trafił do wyniku, bo tagi mają definicje, rodziny i osie znaczeń. SQL potrafi też policzyć, ile razy coś wystąpiło, czego samo szukanie po wektorach nie robi.</div></div>
+    <div class="tool"><div class="no">05</div><div class="name">Czego tagi nie dają</div><div class="desc">Nie znajdą tego, na co nie ma tagu. Tu lepsze jest szukanie po znaczeniu, czyli wektory.</div></div>
+  </div>
+
+  <div class="flow"><strong>Gdzie to działa:</strong><br>W rozmowie z agentem AI, który ma dostęp do bazy. Na stronie WWW takiej funkcji nie ma: strony ze statystykami piosenek to analiza danych, nie RAG.</div>
+
   <h2 class="section-title">Co jest do czego podłączone</h2>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">GitHub</div><div class="desc">Główne repozytorium plików projektu: HTML, Python, konfiguracja, dane pomocnicze i historia zmian.</div></div>
