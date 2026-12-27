@@ -26,7 +26,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Vectors versus tags · prose versus songs</div>
     <h1>RAG, Two Ways</h1>
     <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia got vectors. The song lyrics have tags. This page shows what came of it, where each method wins, and why RAG does not need vectors.</p>
-    <p class="ver">Version: 01.01 · Date: 2026-12-27</p>
+    <p class="ver">Version: 01.02 · Date: 2026-12-27</p>
   </header>
 
   <h2 class="section-title" id="co-to-rag">Search first, talk later</h2>
@@ -105,11 +105,25 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
     </tbody>
   </table></div>
 
+  <h2 class="section-title" id="podzial-piosenek">How to split a song that is too long</h2>
+  <p class="lead">The model reads a limited piece of text at a time. With a limit of 450 tokens (a token is a word or part of one), 822 of the 939 lyrics fit whole. The other 117 have to be split.</p>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col">Method</th><th scope="col">What comes out</th><th scope="col">Verdict</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Fill up, the rest goes on</th><td>in 47 of the 101 lyrics with stanzas, a tail of under 100 tokens is left</td><td>rejected: a vector made of leftovers</td></tr>
+      <tr><th scope="row">Equal parts, between stanzas</th><td>115 lyrics in 2 parts, 2 in 3; the smallest part has 155 tokens</td><td><strong>chosen</strong></td></tr>
+      <tr><th scope="row">Without repeated stanzas and choruses</th><td>45 of the 117 then fit whole</td><td>rejected: repetition means something too</td></tr>
+      <tr><th scope="row">Cut off at the limit</th><td>the end of the song disappears</td><td>rejected: the point is sometimes at the end</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="flow"><strong>The rule:</strong><br>A song is cut at a pause it already has: between stanzas, or between lines in the 16 lyrics without stanzas. This gives 1,058 pieces in all. In the results the best part counts, so a long song does not take two places. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Full analysis (in Polish)</a> and <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/chunki_piosenek.py">script</a>.</div>
+
   <h2 class="section-title" id="co-dalej">Next: vectors for the songs</h2>
   <p class="lead">This is a plan, not the current state. There are no vectors for the lyrics yet.</p>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">Questions first</div><div class="desc">As with the prose: the list of questions and answers comes before the computing, so that the test is not fitted to the result.</div></div>
-    <div class="tool"><div class="no">02</div><div class="name">No splitting where possible</div><div class="desc">Most songs are short, so to begin with one lyric is one vector. Only the longest need splitting.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">No splitting where possible</div><div class="desc">One lyric is one vector, and only the longest songs are split, <a href="#podzial-piosenek">by the rule above</a>.</div></div>
     <div class="tool"><div class="no">03</div><div class="name">Three variants</div><div class="desc">Tags alone, vectors alone, and both together, on the same questions.</div></div>
     <div class="tool"><div class="no">04</div><div class="name">What to expect</div><div class="desc">The result may be the reverse of the prose one: metaphor is hard for a model too. That is what the test is for.</div></div>
   </div>
