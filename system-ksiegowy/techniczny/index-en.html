@@ -25,7 +25,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">PostgreSQL · Python · LangGraph</div>
     <h1>Inside the accounting system</h1>
     <p class="lead">How a document becomes an entry, an entry becomes a balance sheet, and an invoice becomes a JPK_VAT file. The SQL excerpts come from the working system.</p>
-    <p class="ver">Version: 01.01 · Date: 2026-12-28</p>
+    <p class="ver">Version: 01.02 · Date: 2026-12-28</p>
   </header>
   <main>
   <h2 class="section-title" id="architecture">Architecture</h2>
@@ -91,12 +91,13 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <tr><th scope="row"><code>czyj</code>, <code>bank</code>, <code>typ</code></th><td>whose account it is, at which bank and of what type</td></tr>
       <tr><th scope="row"><code>kierunek</code></th><td>inflow or outflow; always exactly one value</td></tr>
       <tr><th scope="row"><code>kontrahent</code></th><td>who the other party is</td></tr>
-      <tr><th scope="row"><code>koszt</code>, <code>przychod</code></th><td>what the money is for: cost or income</td></tr>
+      <tr><th scope="row"><code>koszt</code></th><td>what type of cost it is: rent, payroll, social security, taxes, materials, fixed assets, IT services, advisory, marketing, bank fees, interest</td></tr>
+      <tr><th scope="row"><code>przychod</code></th><td>what type of income it is: sales of services, goods, fixed assets or premises, rental, interest, tax refunds</td></tr>
       <tr><th scope="row"><code>finansowe</code></th><td>whether it is a loan, a share issue or an internal transfer</td></tr>
       <tr><th scope="row"><code>operacja</code></th><td>which larger undertaking it belongs to</td></tr>
     </tbody>
   </table></div>
-  <p class="lead">For cash flow, this means grouping by meaning instead of by the bank’s description. An internal transfer does not pose as income, and a loan instalment does not blend into costs.</p>
+  <p class="lead">For cash flow, this means grouping by meaning instead of by the bank’s description. It shows not only whether a flow is operating or financing, but exactly what the money goes to and where it comes from. An internal transfer does not pose as income, and a loan instalment does not blend into costs.</p>
   <h3>Tag inheritance</h3>
   <p class="lead">A voucher’s tag applies to all its lines unless a line has its own tag with the same key. The database resolves this on the fly, without copying data.</p>
   <pre><code>create view public.pkr_v_tagi_zapisow_obowiazujace with (security_invoker = true) as

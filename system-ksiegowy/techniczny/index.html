@@ -25,7 +25,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">PostgreSQL · Python · LangGraph</div>
     <h1>System księgowy od środka</h1>
     <p class="lead">Jak z dokumentu powstaje zapis, z zapisu bilans, a z faktury plik JPK VAT. Fragmenty SQL pochodzą z działającego systemu.</p>
-    <p class="ver">Wersja: 01.01 · Data: 2026-12-28</p>
+    <p class="ver">Wersja: 01.02 · Data: 2026-12-28</p>
   </header>
   <main>
   <h2 class="section-title" id="architektura">Architektura</h2>
@@ -91,12 +91,13 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <tr><th scope="row"><code>czyj</code>, <code>bank</code>, <code>typ</code></th><td>czyj to rachunek, w jakim banku i jakiego rodzaju</td></tr>
       <tr><th scope="row"><code>kierunek</code></th><td>wpływ czy wypływ; zawsze dokładnie jedna wartość</td></tr>
       <tr><th scope="row"><code>kontrahent</code></th><td>kto jest drugą stroną</td></tr>
-      <tr><th scope="row"><code>koszt</code>, <code>przychod</code></th><td>za co są te pieniądze</td></tr>
+      <tr><th scope="row"><code>koszt</code></th><td>jaki to rodzaj kosztu: czynsz, płace, ZUS, podatki, materiały, środki trwałe, usługi informatyczne, doradztwo, marketing, prowizje bankowe, odsetki</td></tr>
+      <tr><th scope="row"><code>przychod</code></th><td>jaki to rodzaj przychodu: sprzedaż usług, towarów, środków trwałych lub lokali, czynsz najmu, odsetki, zwroty podatków</td></tr>
       <tr><th scope="row"><code>finansowe</code></th><td>czy to kredyt, pożyczka, emisja albo przepływ wewnętrzny</td></tr>
       <tr><th scope="row"><code>operacja</code></th><td>do jakiego większego przedsięwzięcia należy</td></tr>
     </tbody>
   </table></div>
-  <p class="lead">Dla cashflow oznacza to podział według znaczenia, a nie według opisu z banku. Przelew wewnętrzny nie udaje przychodu, a rata kredytu nie miesza się z kosztami.</p>
+  <p class="lead">Dla cashflow oznacza to podział według znaczenia, a nie według opisu z banku. Widać nie tylko, czy przepływ jest zwykły, czy finansowy, ale też na co dokładnie idą pieniądze i skąd przychodzą. Przelew wewnętrzny nie udaje przychodu, a rata kredytu nie miesza się z kosztami.</p>
   <h3>Dziedziczenie tagów</h3>
   <p class="lead">Tag dowodu obowiązuje wszystkie jego zapisy, chyba że zapis ma własny tag z tym samym kluczem. Baza ustala to w locie, bez kopiowania danych.</p>
   <pre><code>create view public.pkr_v_tagi_zapisow_obowiazujace with (security_invoker = true) as
