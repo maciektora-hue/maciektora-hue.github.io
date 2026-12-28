@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Accounting system: technical description · Maciej Tora</title>
+<meta name="description" content="Architecture, data model, tags, controls and SQL excerpts from an accounting system built from scratch.">
+<style>
+:root{--bg:#0b1815;--bg2:#10251f;--panel:#13241e;--ink:#f2e7cf;--muted:#b7aa91;--amber:#e0aa43;--hot:#f1c363;--line:rgba(224,170,67,.28);--soft:rgba(242,231,207,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% 8%,rgba(224,170,67,.09),transparent 30%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}.shell{width:min(1050px,calc(100% - 30px));margin:auto;padding:26px 0 56px}a{color:inherit}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--soft)}.top a{color:var(--hot);text-decoration:none}.lang{padding:7px 11px;border:1px solid var(--line);border-radius:999px;font-size:.78rem;font-weight:800}header{padding:58px 0 34px}.eyebrow{color:var(--hot);font-size:.76rem;font-weight:850;letter-spacing:.17em;text-transform:uppercase}h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(3.2rem,9vw,6.8rem);line-height:.92;font-weight:500;letter-spacing:-.045em;margin:8px 0 20px}.lead{max-width:790px;color:var(--muted);font-size:1.08rem}.section-title{margin:42px 0 14px;font-family:Georgia,"Times New Roman",serif;font-size:2rem;font-weight:500}.viewer{display:block;padding:24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));text-decoration:none}.viewer+.viewer{margin-top:10px}.viewer strong{display:block;color:var(--hot);font-size:1.35rem;margin-bottom:5px}.viewer span{color:var(--muted)}.tools{display:grid;gap:10px}.tool{display:grid;grid-template-columns:54px 180px 1fr;gap:14px;padding:16px 18px;border:1px solid var(--soft);border-radius:12px;background:rgba(255,255,255,.025)}.no{color:var(--hot);font-weight:850}.name{font-weight:800}.desc{color:var(--muted)}code{color:var(--hot)}.flow{margin-top:18px;padding:18px;border-left:2px solid var(--amber);background:rgba(255,255,255,.025);color:var(--muted)}footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--soft);color:var(--muted);font-size:.82rem}@media(max-width:720px){.tool{grid-template-columns:40px 1fr}.desc{grid-column:2}.top{align-items:flex-start}header{padding-top:42px}}
+.ver{color:var(--muted);font-size:.85rem}.lead strong,.desc strong{color:var(--ink)}
+.wrap{overflow-x:auto;border:1px solid var(--soft);border-radius:12px;background:rgba(255,255,255,.025)}table{border-collapse:collapse;width:100%;min-width:560px}th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--soft)}tr:last-child td{border-bottom:0}thead th{color:var(--hot);font-size:.85rem}tbody th{font-weight:800}td{color:var(--muted)}
+pre{overflow-x:auto;padding:16px 18px;border:1px solid var(--soft);border-radius:12px;background:rgba(0,0,0,.25);font-size:.88rem;line-height:1.5}h3{margin:26px 0 8px;font-size:1.1rem}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025))}.tile h3{margin:0 0 8px;color:var(--hot);font-size:1.2rem}.tile p{margin:0;color:var(--muted)}.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:s}.steps li{counter-increment:s;padding:16px;border-top:2px solid var(--amber);background:rgba(255,255,255,.025);color:var(--muted);font-size:.92rem}.steps li::before{content:counter(s);display:block;color:var(--hot);font-weight:850}.steps strong{display:block;color:var(--ink);margin:2px 0 6px}h1{text-wrap:balance;font-size:clamp(2.6rem,7vw,5.2rem)!important;line-height:1!important}@media(max-width:820px){.tiles,.steps{grid-template-columns:1fr}}pre{white-space:pre;tab-size:2}</style><style id="lang-switch-big">
+/* Duży, jednolity przełącznik języka na stronach głównych kafelków — 2026-09-28 */
+a.lang-switch{display:inline-flex!important;align-items:center;justify-content:center;padding:10px 18px!important;margin:0!important;border:2px solid currentColor!important;border-radius:999px!important;font:800 1rem/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.04em;text-transform:none!important;text-decoration:none!important;white-space:nowrap}
+a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top"><a href="../index-en.html">← accounting system</a><a class="lang lang-switch" href="index.html" lang="pl">Polski</a></div>
+  <header>
+    <div class="eyebrow">PostgreSQL · Python · LangGraph</div>
+    <h1>Inside the accounting system</h1>
+    <p class="lead">How a document becomes an entry, an entry becomes a balance sheet, and an invoice becomes a JPK_VAT file. The SQL excerpts come from the working system.</p>
+    <p class="ver">Version: 01.00 · Date: 2026-12-28</p>
+  </header>
+  <main>
+  <h2 class="section-title" id="architecture">Architecture</h2>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col">Layer</th><th scope="col">Technology</th><th scope="col">Role</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Database</th><td>PostgreSQL (Supabase)</td><td>single source of data; holds the consistency rules, views and controls</td></tr>
+      <tr><th scope="row">Application</th><td>Python, Flask, Render</td><td>private view of the ledger, invoices and returns, plus invoice import</td></tr>
+      <tr><th scope="row">Invoice import</th><td>LangGraph</td><td>unpacking, reading, checking and waiting for approval; state kept in the database</td></tr>
+      <tr><th scope="row">JPK export</th><td>Python, XSD</td><td>copies prepared values into XML and validates it against the schema</td></tr>
+      <tr><th scope="row">Code and documentation</th><td>GitHub</td><td>pull requests, automated tests, migrations and decision records</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="section-title" id="model">Data model</h2>
+  <p class="lead">Columns hold the fixed skeleton: identifiers, dates, parties and amounts. Classifications go into tags. Table names are in Polish, like the accounting rules they follow.</p>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col">Area</th><th scope="col">Main tables</th><th scope="col">What they hold</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Ledger</th><td><code>pkr_plan_kont</code>, <code>pkr_dowody</code>, <code>pkr_zapisy</code></td><td>chart of accounts per year, voucher headers, debit and credit lines</td></tr>
+      <tr><th scope="row">Statements</th><td><code>pkr_przypisania</code>, <code>pkr_sprawozdania</code></td><td>mapping of accounts to statement items; statement versions with frozen balances and amounts</td></tr>
+      <tr><th scope="row">Invoices</th><td><code>sof_faktury</code>, <code>sof_pozycje_faktur</code>, <code>sof_faktury_xml</code></td><td>invoice data, line items and the unchanged bytes of the KSeF file</td></tr>
+      <tr><th scope="row">JPK_VAT</th><td><code>jpkvat_deklaracje</code>, <code>jpkvat_faktury</code>, <code>jpkvat_pliki</code></td><td>return versions, VAT record entries and files</td></tr>
+      <tr><th scope="row">Shared dictionaries</th><td><code>dkw_podmioty</code>, <code>dkw_rachunki</code>, <code>dkw_slownik_tagow</code></td><td>entities, bank accounts and tag definitions</td></tr>
+    </tbody>
+  </table></div>
+  <h3>One journal line</h3>
+  <p class="lead">The rules live in the table itself. A line belongs to a voucher and has exactly one side: debit (<code>wn</code>) or credit (<code>ma</code>).</p>
+  <pre><code>create table public.pkr_zapisy (
+  id        bigint generated always as identity primary key,
+  dowod_id  bigint not null references public.pkr_dowody (id) on delete cascade,
+  lp        int not null,
+  konto     text not null check (konto ~ '^[0-9A-Za-z]+(-[0-9A-Za-z]+)*$'),
+  wn        numeric(15,2) not null default 0,
+  ma        numeric(15,2) not null default 0,
+  opis      text,
+  unique (dowod_id, lp),
+  check ((wn &lt;&gt; 0) &lt;&gt; (ma &lt;&gt; 0))
+);</code></pre>
+  <h2 class="section-title" id="ledger">From voucher to balance sheet</h2>
+  <ol class="steps">
+    <li><strong>Voucher</strong>Journal, number, dates and source.</li>
+    <li><strong>Lines</strong>Entries on general and subsidiary accounts.</li>
+    <li><strong>Balances</strong>A view computes turnover and balances.</li>
+    <li><strong>Items</strong>An account goes to a statement item depending on the side of its balance.</li>
+    <li><strong>Statement</strong>Balance sheet and profit and loss account, with drill-down to accounts.</li>
+  </ol>
+  <p class="lead">The same balances are summed by two templates: the financial statements and CIT. A subsidiary account inherits its mapping from the parent account, so a new counterparty account lands in the right place at once.</p>
+  <div class="flow"><strong>Statement versions:</strong><br>One function call freezes account balances, item amounts and their components. Control views then compare the frozen version with the current ledger.</div>
+  <h2 class="section-title" id="invoice">From invoice to JPK_VAT</h2>
+  <ol class="steps">
+    <li><strong>Import</strong>XML or ZIP from KSeF. A SHA-256 hash and the KSeF number prevent duplicate imports.</li>
+    <li><strong>Reading</strong>Code parses the FA(3) structure. The original stays in the database unchanged.</li>
+    <li><strong>Tags</strong>Including GTU goods and services codes and split payment, plus custom classifications.</li>
+    <li><strong>Preparation</strong>A separate step calculates the period and stores final values in SQL.</li>
+    <li><strong>Export</strong>The program copies the values into XML and checks totals and the XSD schema.</li>
+  </ol>
+  <p class="lead">Calculation and export are separate by design. The exporter computes nothing, and it stops if a value is missing or a total does not match.</p>
+  <h2 class="section-title" id="tags">Tags: one language for invoices, banks and the ledger</h2>
+  <p class="lead">A tag is its own row with a key, value, origin and author. It can be searched, counted and changed without rebuilding tables. The dictionary also defines how many tags of each family a transaction may have.</p>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col">Family</th><th scope="col">The question it answers</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>czyj</code>, <code>bank</code>, <code>typ</code></th><td>whose account it is, at which bank and of what type</td></tr>
+      <tr><th scope="row"><code>kierunek</code></th><td>inflow or outflow; always exactly one value</td></tr>
+      <tr><th scope="row"><code>kontrahent</code></th><td>who the other party is</td></tr>
+      <tr><th scope="row"><code>koszt</code>, <code>przychod</code></th><td>what the money is for: cost or income</td></tr>
+      <tr><th scope="row"><code>finansowe</code></th><td>whether it is a loan, a share issue or an internal transfer</td></tr>
+      <tr><th scope="row"><code>operacja</code></th><td>which larger undertaking it belongs to</td></tr>
+    </tbody>
+  </table></div>
+  <p class="lead">For cash flow, this means grouping by meaning instead of by the bank’s description. An internal transfer does not pose as income, and a loan instalment does not blend into costs.</p>
+  <h3>Tag inheritance</h3>
+  <p class="lead">A voucher’s tag applies to all its lines unless a line has its own tag with the same key. The database resolves this on the fly, without copying data.</p>
+  <pre><code>create view public.pkr_v_tagi_zapisow_obowiazujace with (security_invoker = true) as
+select tz.id_zapisu, tz.klucz, tz.wartosc, tz.pochodzenie, 'zapis'::text as skad
+from public.pkr_tagi_zapisow tz
+union all
+select z.id as id_zapisu, td.klucz, td.wartosc, td.pochodzenie, 'dowod'::text as skad
+from public.pkr_zapisy z
+join public.pkr_tagi_dowodow td on td.id_dowodu = z.dowod_id
+where not exists (select 1 from public.pkr_tagi_zapisow w
+                  where w.id_zapisu = z.id and w.klucz = td.klucz);</code></pre>
+  <h2 class="section-title" id="controls">Controls</h2>
+  <p class="lead">A control is a view that shows only problems. An empty result means everything agrees.</p>
+  <pre><code>create view public.pkr_v_kontrola_dowodow with (security_invoker = true) as
+select d.id, d.podmiot, d.rok, d.dziennik, d.numer,
+       sum(z.wn) as suma_wn, sum(z.ma) as suma_ma, sum(z.wn) - sum(z.ma) as roznica
+from public.pkr_dowody d join public.pkr_zapisy z on z.dowod_id = d.id
+group by d.id
+having sum(z.wn) &lt;&gt; sum(z.ma);</code></pre>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">Vouchers</div><div class="desc">Debits equal credits in every voucher.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Chart of accounts</div><div class="desc">Every account with a balance has its item in the statement.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Balance sheet</div><div class="desc">Assets equal equity and liabilities.</div></div>
+    <div class="tool"><div class="no">04</div><div class="name">CIT</div><div class="desc">The ledger is compared with the filed return, item by item.</div></div>
+    <div class="tool"><div class="no">05</div><div class="name">Versions</div><div class="desc">A frozen statement is compared with the current ledger.</div></div>
+    <div class="tool"><div class="no">06</div><div class="name">JPK_VAT</div><div class="desc">Row counts, tax totals and GTU codes are checked before the file is written.</div></div>
+  </div>
+  <h2 class="section-title" id="access">Access and security</h2>
+  <p class="lead">The pages are behind a login, with separate access to each module. The application reads ledger and invoice tables through a read-only role and saves an invoice only through a checked SQL function. The database enforces permissions too (Row Level Security).</p>
+  <h2 class="section-title" id="documentation">Documentation and changes</h2>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">Design</div><div class="desc">The data model and accounting rules, and for decisions, the reasons behind them.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Migrations</div><div class="desc">Every schema change is an SQL file in the repository.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Adjustment register</div><div class="desc">Ledger changes made after import are described and justified.</div></div>
+    <div class="tool"><div class="no">04</div><div class="name">Tests</div><div class="desc">They cover import, pages, permissions and SQL, and run when the code changes.</div></div>
+    <div class="tool"><div class="no">05</div><div class="name">Agent instructions</div><div class="desc">Shared rules for every AI model working in the repository.</div></div>
+  </div>
+  <h2 class="section-title" id="next">Next</h2>
+  <a class="viewer" href="../index-en.html"><strong>Project overview</strong><span>In short: why the system exists and what my role was.</span></a>
+  <a class="viewer" href="../../cv/business-analyst/"><strong>CV</strong><span>Business Analyst: experience, projects and contact.</span></a>
+
+  </main>
+  <footer>Maciej Tora</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>System księgowy w SQL · Maciej Tora</title>
+<meta name="description" content="System księgowy zbudowany od zera w SQL, z dokumentacją i agentem AI: zapisy, sprawozdania finansowe, JPK VAT i tagi wyciągów bankowych.">
+<style>
+:root{--bg:#0b1815;--bg2:#10251f;--panel:#13241e;--ink:#f2e7cf;--muted:#b7aa91;--amber:#e0aa43;--hot:#f1c363;--line:rgba(224,170,67,.28);--soft:rgba(242,231,207,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% 8%,rgba(224,170,67,.09),transparent 30%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}.shell{width:min(1050px,calc(100% - 30px));margin:auto;padding:26px 0 56px}a{color:inherit}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--soft)}.top a{color:var(--hot);text-decoration:none}.lang{padding:7px 11px;border:1px solid var(--line);border-radius:999px;font-size:.78rem;font-weight:800}header{padding:58px 0 34px}.eyebrow{color:var(--hot);font-size:.76rem;font-weight:850;letter-spacing:.17em;text-transform:uppercase}h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(3.2rem,9vw,6.8rem);line-height:.92;font-weight:500;letter-spacing:-.045em;margin:8px 0 20px}.lead{max-width:790px;color:var(--muted);font-size:1.08rem}.section-title{margin:42px 0 14px;font-family:Georgia,"Times New Roman",serif;font-size:2rem;font-weight:500}.viewer{display:block;padding:24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));text-decoration:none}.viewer+.viewer{margin-top:10px}.viewer strong{display:block;color:var(--hot);font-size:1.35rem;margin-bottom:5px}.viewer span{color:var(--muted)}.tools{display:grid;gap:10px}.tool{display:grid;grid-template-columns:54px 180px 1fr;gap:14px;padding:16px 18px;border:1px solid var(--soft);border-radius:12px;background:rgba(255,255,255,.025)}.no{color:var(--hot);font-weight:850}.name{font-weight:800}.desc{color:var(--muted)}code{color:var(--hot)}.flow{margin-top:18px;padding:18px;border-left:2px solid var(--amber);background:rgba(255,255,255,.025);color:var(--muted)}footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--soft);color:var(--muted);font-size:.82rem}@media(max-width:720px){.tool{grid-template-columns:40px 1fr}.desc{grid-column:2}.top{align-items:flex-start}header{padding-top:42px}}
+.ver{color:var(--muted);font-size:.85rem}.lead strong,.desc strong{color:var(--ink)}
+.wrap{overflow-x:auto;border:1px solid var(--soft);border-radius:12px;background:rgba(255,255,255,.025)}table{border-collapse:collapse;width:100%;min-width:560px}th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--soft)}tr:last-child td{border-bottom:0}thead th{color:var(--hot);font-size:.85rem}tbody th{font-weight:800}td{color:var(--muted)}
+pre{overflow-x:auto;padding:16px 18px;border:1px solid var(--soft);border-radius:12px;background:rgba(0,0,0,.25);font-size:.88rem;line-height:1.5}h3{margin:26px 0 8px;font-size:1.1rem}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025))}.tile h3{margin:0 0 8px;color:var(--hot);font-size:1.2rem}.tile p{margin:0;color:var(--muted)}.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:s}.steps li{counter-increment:s;padding:16px;border-top:2px solid var(--amber);background:rgba(255,255,255,.025);color:var(--muted);font-size:.92rem}.steps li::before{content:counter(s);display:block;color:var(--hot);font-weight:850}.steps strong{display:block;color:var(--ink);margin:2px 0 6px}h1{text-wrap:balance;font-size:clamp(2.6rem,7vw,5.2rem)!important;line-height:1!important}@media(max-width:820px){.tiles,.steps{grid-template-columns:1fr}}pre{white-space:pre;tab-size:2}</style><style id="lang-switch-big">
+/* Duży, jednolity przełącznik języka na stronach głównych kafelków — 2026-09-28 */
+a.lang-switch{display:inline-flex!important;align-items:center;justify-content:center;padding:10px 18px!important;margin:0!important;border:2px solid currentColor!important;border-radius:999px!important;font:800 1rem/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.04em;text-transform:none!important;text-decoration:none!important;white-space:nowrap}
+a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top"><a href="../">← strona główna</a><a class="lang lang-switch" href="index-en.html" lang="en">English</a></div>
+  <header>
+    <div class="eyebrow">Księgowość · SQL · AI</div>
+    <h1>System księgowy zbudowany od zera</h1>
+    <p class="lead">W SQL, z dokumentacją i agentem AI, a zatwierdzam ja. Prowadzi zapisy, liczy sprawozdania finansowe, przygotowuje JPK VAT i porządkuje przepływy pieniężne wspólnym słownikiem tagów.</p>
+    <p class="ver">Wersja: 01.00 · Data: 2026-12-28</p>
+  </header>
+  <main>
+  <h2 class="section-title" id="po-co">Po co powstał</h2>
+  <p class="lead">Księgi firm, które prowadzę, leżały w arkuszach, osobnych plikach i programie księgowym. Każde pytanie oznaczało szukanie. Dziś zapisy, faktury i deklaracje są w jednej bazie, a od kwoty w sprawozdaniu można zejść do konta i dowodu, z których powstała.</p>
+  <h2 class="section-title" id="co-robi">Co robi</h2>
+  <div class="tiles">
+    <section class="tile"><h3>Zapisy księgowe</h3><p>Każdy dowód ma swoje dekrety, a baza sprawdza, czy strony Wn i Ma się zgadzają. Z tych samych zapisów powstają zestawienie obrotów i sald oraz sprawozdania.</p></section>
+    <section class="tile"><h3>Sprawozdania finansowe</h3><p>Bilans, rachunek zysków i strat oraz przeliczenie na CIT liczą się wprost z ksiąg. Wersję sprawozdania można zamrozić i porównać z późniejszym stanem ksiąg.</p></section>
+    <section class="tile"><h3>JPK VAT</h3><p>Faktury z KSeF trafiają do bazy razem z oryginalnym plikiem XML. Tagi mówią, jak je rozliczyć, a system przygotowuje ewidencję, deklarację i plik JPK.</p></section>
+    <section class="tile"><h3>Wyciągi bankowe i cashflow</h3><p>Operacje bankowe są otagowane według wspólnego słownika: kto, komu, za co i w którą stronę. Ten sam słownik w SQL służy fakturom, bankom i księgom, więc koszt znaczy wszędzie to samo.</p></section>
+  </div>
+  <h2 class="section-title" id="jak-dziala">Jak działa</h2>
+  <ol class="steps">
+    <li><strong>Dokument</strong>Faktura, wyciąg albo inny dowód.</li>
+    <li><strong>Agent AI</strong>Czyta dokument i proponuje zapis lub tagi według spisanych reguł.</li>
+    <li><strong>Człowiek</strong>Sprawdzam i zatwierdzam.</li>
+    <li><strong>SQL</strong>Baza przechowuje dane i pilnuje ich spójności.</li>
+    <li><strong>Wynik</strong>Bilans, rachunek zysków i strat, przeliczenie na CIT, JPK VAT.</li>
+  </ol>
+  <div class="flow"><strong>Podział pracy:</strong><br>AI czyta i proponuje. Kwoty liczą SQL i zwykły kod, więc te same dane dają zawsze ten sam wynik. Decyzja należy do człowieka.</div>
+  <h2 class="section-title" id="moja-rola">Moja rola</h2>
+  <p class="lead">Określiłem wymagania, reguły księgowe, model danych i kryteria odbioru. Kod pisały Claude i Codex według moich specyfikacji, a ja sprawdzałem wynik i decydowałem o wdrożeniu.</p>
+  <p class="lead">Dokumentacja powstawała razem z systemem. Opisuje, co gdzie jest, i dlaczego wybrano takie rozwiązanie, dzięki czemu pracę może przejąć kolejna osoba albo kolejny agent AI.</p>
+  <h2 class="section-title" id="co-wnosze">Co z tego wynika dla zespołu</h2>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">Rozumiem obie strony</div><div class="desc">Znam księgowość i podatki, a wymagania potrafię zapisać tak, żeby dało się je zbudować i sprawdzić.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Doprowadzam do końca</div><div class="desc">Od problemu, przez model danych i reguły, po działający system, którego sam używam.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Używam AI z kontrolą</div><div class="desc">Spisane reguły, zatwierdzanie przez człowieka i kontrole, które wykonuje baza.</div></div>
+    <div class="tool"><div class="no">04</div><div class="name">Zostawiam porządek</div><div class="desc">Dokumentacja, historia zmian schematu i testy są częścią pracy, a nie dodatkiem.</div></div>
+  </div>
+  <h2 class="section-title" id="dalej">Dalej</h2>
+  <a class="viewer" href="techniczny/"><strong>Opis techniczny</strong><span>Architektura, model danych, kontrole i fragmenty prawdziwego SQL.</span></a>
+  <a class="viewer" href="../cv/business-analyst/"><strong>CV</strong><span>Business Analyst: doświadczenie, projekty i kontakt.</span></a>
+
+  </main>
+  <footer>Maciej Tora · <a href="mailto:maciek.tora@gmail.com">maciek.tora@gmail.com</a></footer>
+</div>
+</body>
+</html>
