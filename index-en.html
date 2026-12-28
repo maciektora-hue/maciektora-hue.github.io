@@ -54,7 +54,8 @@
       color:var(--muted);
     }
     .brand strong{color:var(--ink);font-weight:780;margin-right:.45rem}
-    .top-note{font-size:.78rem;color:var(--muted)}
+    .top-cv{margin-left:auto;padding:10px 6px;color:var(--amber-hot);font-weight:800;text-decoration:none;white-space:nowrap}
+    .top-cv:hover,.top-cv:focus-visible{text-decoration:underline}
 
     .hero{
       display:grid;
@@ -193,7 +194,6 @@
     }
     @media(max-width:560px){
       .shell{width:min(100% - 22px,1180px);padding-top:18px}
-      .top-note{display:none}
       .hero{padding-top:42px}
       h1{font-size:clamp(3.05rem,17vw,5.4rem)}
       .door{padding:22px;min-height:410px}
@@ -222,13 +222,13 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <div class="shell">
     <div class="topline">
       <div class="brand"><strong>Maciej Tora</strong> public entrance</div>
-      <div class="top-note">No menu maze.</div>
+      <a class="top-cv" href="cv/index-en.html">CV →</a>
       <a class="lang-switch" href="index.html?lang=pl" lang="pl">Polski</a>
     </div>
 
     <header class="hero">
       <div>
-        <p class="eyebrow">Work · Mathematics · E'co Terrazzo · AI Financial Crime · Strategy · Music · Technical · RAG · Engineering</p>
+        <p class="eyebrow">Accounting System · RAG · AI Financial Crime · CV · E'co Terrazzo · Mathematics · Music · Engineering · Strategy</p>
         <h1>Different doors,<br>the same head.</h1>
         <p class="hero-copy">A professional profile, a handful of equations worth keeping, E'co Terrazzo, an AI Financial Crime article, strategic writing about Russia, song analysis, technical tools, vectors versus tags and engineering projects from home. Same machinery underneath.</p>
       </div>

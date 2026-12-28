@@ -67,7 +67,8 @@
       color:var(--muted);
     }
     .brand strong{color:var(--ink);font-weight:780;margin-right:.45rem}
-    .top-note{font-size:.78rem;color:var(--muted)}
+    .top-cv{margin-left:auto;padding:10px 6px;color:var(--amber-hot);font-weight:800;text-decoration:none;white-space:nowrap}
+    .top-cv:hover,.top-cv:focus-visible{text-decoration:underline}
 
     .hero{
       display:grid;
@@ -206,7 +207,6 @@
     }
     @media(max-width:560px){
       .shell{width:min(100% - 22px,1180px);padding-top:18px}
-      .top-note{display:none}
       .hero{padding-top:42px}
       h1{font-size:clamp(3.05rem,17vw,5.4rem)}
       .door{padding:22px;min-height:410px}
@@ -235,13 +235,13 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <div class="shell">
     <div class="topline">
       <div class="brand"><strong>Maciej Tora</strong> wejście publiczne</div>
-      <div class="top-note">Bez labiryntu menu.</div>
+      <a class="top-cv" href="cv/">CV →</a>
       <a class="lang-switch" href="index-en.html" lang="en" onclick="try{localStorage.setItem('jezyk','en')}catch(e){}">English</a>
     </div>
 
     <header class="hero">
       <div>
-        <p class="eyebrow">Praca · Matematyka · E'co Terrazzo · AI Financial Crime · Strategia · Muzyka · Techniczne · RAG · Inżynieria</p>
+        <p class="eyebrow">System księgowy · RAG · AI Financial Crime · CV · E'co Terrazzo · Matematyka · Muzyka · Inżynieria · Strategia</p>
         <h1>Różne drzwi,<br>ta sama głowa.</h1>
         <p class="hero-copy">Profil zawodowy, kilka równań wartych zachowania, E'co Terrazzo, artykuł AI Financial Crime, teksty strategiczne o Rosji, analiza piosenek, narzędzia techniczne, wektory kontra tagi i projekty inżynierskie z domu. Pod spodem ta sama maszynownia.</p>
       </div>
