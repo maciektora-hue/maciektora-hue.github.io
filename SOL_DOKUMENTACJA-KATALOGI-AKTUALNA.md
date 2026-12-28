@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.03 · 2026-12-28
+Wersja 02.04 · 2026-12-28
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -289,7 +289,7 @@ Dzięki temu stałe są oba adresy naraz: publiczny `/cv/cv/` i bezpośredni adr
 
 `cv/seventeen-and-seventeen/index.html` jest osobnym, stabilnym wejściem do materiału pogłębiającego profil zawodowy.
 
-Wskazuje na `CLAUDE_seventeen-and-seventeen-ai-concepts-EN.html`.
+Wskazuje na `seventeen-and-seventeen-ai-concepts-EN.html`.
 
 Do 2026-09-19 ten plik nie był przekierowaniem, tylko pełną kopią treści pod stabilnym adresem.
 Oznaczało to dwa źródła prawdy gotowe rozjechać się przy pierwszej edycji jednego z nich.

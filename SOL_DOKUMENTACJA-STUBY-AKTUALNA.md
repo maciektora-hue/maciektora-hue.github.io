@@ -1,6 +1,6 @@
 # STUBY I STAŁE ADRESY — REJESTR
 
-Wersja: 01.05 · Data: 2026-12-28
+Wersja: 01.07 · Data: 2026-12-28
 Status: AKTUALNY SPIS WSZYSTKICH WEJŚĆ
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` · reguła: `SOL_DOKUMENTACJA-KATALOGI-AKTUALNA.md` 0.1
 
@@ -73,9 +73,11 @@ po cichu serwuje stary tekst. To jedyny błąd w tym zestawie niewidoczny z zewn
 | `cv/business-analyst/` | `Maciej-Tora-BA-CV.html` | Maciej Tora — Business Analyst CV |
 | `cv/hands-on/` | `Maciej-Tora-BA-CV.html` | Hands-on scalone z Business Analyst CV (2026-12-20) |
 | `cv/industry/` | `Maciej-Tora-Industry-CV.html` | Maciej Tora — Industry and Operations CV |
-| `cv/publications/` | `CLAUDE_Maciej-Tora-publications-EN.html` | Maciej Tora — Publications (pełna lista, tylko po angielsku) |
-| `cv/seventeen-and-seventeen/` | `CLAUDE_seventeen-and-seventeen-ai-concepts-EN.html` | Seventeen &amp; Seventeen — AI concepts from the postings and  |
-| `cv/ai-financial-crime/` | `CLAUDE_AI-financial-crime-who-decides-EN.html` | AI Financial Crime — who decides what’s suspicious? (artykuł, tylko po angielsku) |
+| `cv/publications/` | `Maciej-Tora-publications-EN.html` | Maciej Tora — Publications (pełna lista, tylko po angielsku) |
+| `cv/seventeen-and-seventeen/` | `seventeen-and-seventeen-ai-concepts-EN.html` | Seventeen &amp; Seventeen — AI concepts from the postings and  |
+| `cv/ai-financial-crime/` | `AI-financial-crime-who-decides-EN.html` | AI Financial Crime — who decides what’s suspicious? (artykuł, tylko po angielsku) |
+| `cv/CLAUDE_AI-financial-crime-who-decides-EN.html` | `AI-financial-crime-who-decides-EN.html` | Dawna nazwa pliku, przekierowanie (2026-12-28) |
+| `cv/CLAUDE_LinkedIn-teksty.html` | `LinkedIn-teksty.html` | Dawna nazwa pliku, przekierowanie (2026-12-28) |
 | `piosenki/brzmienie/index-en.html` | `audio-en.html` | Sound map — Depth, Light and Motion |
 | `piosenki/brzmienie/` | `audio.html` | Mapa brzmienia — Głębia, Światło i Ruch |
 | `piosenki/dlaczego-trzy-wyspy/` | `SOL-klastrowanie-audio-dlaczego-3-wyspy.html` | Dlaczego trzy wyspy? — mapa brzmienia |
