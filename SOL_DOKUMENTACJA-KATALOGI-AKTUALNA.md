@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.02 · 2026-09-20
+Wersja 02.03 · 2026-12-28
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -279,7 +279,7 @@ Główny katalog ma:
 
 W obecnym stanie wskazuje:
 
-`CLAUDE_Maciej-Tora-AI-CV.html`
+`Maciej-Tora-AI-CV.html`
 
 Nazwa pliku docelowego jest stała i nie zmienia się przy kolejnych wersjach CV.
 Numer wersji i data żyją w nagłówku wewnątrz dokumentu.

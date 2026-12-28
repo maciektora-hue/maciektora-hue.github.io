@@ -1,6 +1,6 @@
 # STUBY I STAŁE ADRESY — REJESTR
 
-Wersja: 01.04 · Data: 2026-12-27
+Wersja: 01.05 · Data: 2026-12-28
 Status: AKTUALNY SPIS WSZYSTKICH WEJŚĆ
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` · reguła: `SOL_DOKUMENTACJA-KATALOGI-AKTUALNA.md` 0.1
 
@@ -69,10 +69,10 @@ po cichu serwuje stary tekst. To jedyny błąd w tym zestawie niewidoczny z zewn
 | `audhd/psychodynamika-cbt/` | `psychodynamika-kopie-cbt-tresuje-01_03.html` | Psychodynamika kopie, CBT tresuje, pacjent płaci — 01.03 |
 | `audhd/publikacje/` | `dluga-lista-publikacji-4.01-2026-08-26.html` | Długa lista publikacji — 4.01 |
 | `audhd/rdzen-czy-maskowanie/` | `audhd_opracowanie_v6_0_2026-07-01-2.html` | Wersja robocza wycofana, odesłanie do pełnego opracowania (2026-12-27) |
-| `cv/cv/` | `CLAUDE_Maciej-Tora-AI-CV.html` | Maciej Tora — CV |
-| `cv/business-analyst/` | `CLAUDE_Maciej-Tora-BA-CV.html` | Maciej Tora — Business Analyst CV |
-| `cv/hands-on/` | `CLAUDE_Maciej-Tora-BA-CV.html` | Hands-on scalone z Business Analyst CV (2026-12-20) |
-| `cv/industry/` | `CLAUDE_Maciej-Tora-Industry-CV.html` | Maciej Tora — Industry and Operations CV |
+| `cv/cv/` | `Maciej-Tora-AI-CV.html` | Maciej Tora — CV |
+| `cv/business-analyst/` | `Maciej-Tora-BA-CV.html` | Maciej Tora — Business Analyst CV |
+| `cv/hands-on/` | `Maciej-Tora-BA-CV.html` | Hands-on scalone z Business Analyst CV (2026-12-20) |
+| `cv/industry/` | `Maciej-Tora-Industry-CV.html` | Maciej Tora — Industry and Operations CV |
 | `cv/publications/` | `CLAUDE_Maciej-Tora-publications-EN.html` | Maciej Tora — Publications (pełna lista, tylko po angielsku) |
 | `cv/seventeen-and-seventeen/` | `CLAUDE_seventeen-and-seventeen-ai-concepts-EN.html` | Seventeen &amp; Seventeen — AI concepts from the postings and  |
 | `cv/ai-financial-crime/` | `CLAUDE_AI-financial-crime-who-decides-EN.html` | AI Financial Crime — who decides what’s suspicious? (artykuł, tylko po angielsku) |
