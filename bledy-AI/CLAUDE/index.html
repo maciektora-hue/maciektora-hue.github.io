@@ -30,7 +30,9 @@
     table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
     th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--border)}
     th{color:var(--muted);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
-    td.n{text-align:right;font-variant-numeric:tabular-nums}
+    td code{overflow-wrap:anywhere}
+    @media(max-width:600px){section{padding:20px 16px} table{font-size:.88rem} th,td{padding:.4rem .35rem} th{font-size:.72rem}}
+    td.n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
     .zero{color:var(--bad);font-weight:700}
     .big{font-size:clamp(2.4rem,8vw,4rem);color:var(--bad);font-weight:700;
       line-height:1;margin:.2rem 0 .4rem;font-variant-numeric:tabular-nums}
