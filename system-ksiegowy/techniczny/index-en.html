@@ -25,7 +25,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">PostgreSQL · Python · LangGraph</div>
     <h1>Inside the accounting system</h1>
     <p class="lead">Full accounting: chart of accounts, double entry, balance sheet and profit and loss account, not a simplified tax ledger (KPiR). This page shows how a document becomes an entry, an entry becomes a balance sheet, and an invoice becomes a JPK_VAT file. The SQL excerpts come from the working system.</p>
-    <p class="ver">Version: 01.03 · Date: 2026-12-28</p>
+    <p class="ver">Version: 01.04 · Date: 2026-12-28</p>
   </header>
   <main>
   <h2 class="section-title" id="architecture">Architecture</h2>
@@ -84,17 +84,17 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   </ol>
   <p class="lead">Calculation and export are separate by design. The exporter computes nothing, and it stops if a value is missing or a total does not match.</p>
   <h2 class="section-title" id="tags">Tags: one language for invoices, banks and the ledger</h2>
-  <p class="lead">A tag is its own row with a key, value, origin and author. It can be searched, counted and changed without rebuilding tables. The dictionary also defines how many tags of each family a transaction may have.</p>
+  <p class="lead">A tag is its own row with a key, value, origin and author. It can be searched, counted and changed without rebuilding tables. The dictionary also defines how many tags of each family a transaction may have. The names below are translated; in the database they are in Polish.</p>
   <div class="wrap"><table>
     <thead><tr><th scope="col">Family</th><th scope="col">The question it answers</th></tr></thead>
     <tbody>
-      <tr><th scope="row"><code>czyj</code>, <code>bank</code>, <code>typ</code></th><td>whose account it is, at which bank and of what type</td></tr>
-      <tr><th scope="row"><code>kierunek</code></th><td>inflow or outflow; always exactly one value</td></tr>
-      <tr><th scope="row"><code>kontrahent</code></th><td>who the other party is</td></tr>
-      <tr><th scope="row"><code>koszt</code></th><td>what type of cost it is: rent, payroll, social security, taxes, materials, fixed assets, IT services, advisory, marketing, bank fees, interest</td></tr>
-      <tr><th scope="row"><code>przychod</code></th><td>what type of income it is: sales of services, goods, fixed assets or premises, rental, interest, tax refunds</td></tr>
-      <tr><th scope="row"><code>finansowe</code></th><td>whether it is a loan, a share issue or an internal transfer</td></tr>
-      <tr><th scope="row"><code>operacja</code></th><td>which larger undertaking it belongs to</td></tr>
+      <tr><th scope="row"><code>owner</code>, <code>bank</code>, <code>type</code></th><td>whose account it is, at which bank and of what type</td></tr>
+      <tr><th scope="row"><code>direction</code></th><td>inflow or outflow; always exactly one value</td></tr>
+      <tr><th scope="row"><code>counterparty</code></th><td>who the other party is</td></tr>
+      <tr><th scope="row"><code>cost</code></th><td>what type of cost it is: rent, payroll, social security, taxes, materials, fixed assets, IT services, advisory, marketing, bank fees, interest</td></tr>
+      <tr><th scope="row"><code>income</code></th><td>what type of income it is: sales of services, goods, fixed assets or premises, rental, interest, tax refunds</td></tr>
+      <tr><th scope="row"><code>financing</code></th><td>whether it is a loan, a share issue or an internal transfer</td></tr>
+      <tr><th scope="row"><code>operation</code></th><td>which larger undertaking it belongs to</td></tr>
     </tbody>
   </table></div>
   <p class="lead">For cash flow, this means grouping by meaning instead of by the bank’s description. It shows not only whether a flow is operating or financing, but exactly what the money goes to and where it comes from. An internal transfer does not pose as income, and a loan instalment does not blend into costs.</p>
