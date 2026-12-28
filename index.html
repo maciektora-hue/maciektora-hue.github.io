@@ -110,6 +110,11 @@
     .row:hover .arrow,.row:focus-visible .arrow{transform:translateX(5px)}
     .row:focus-visible,.more a:focus-visible{outline:2px solid var(--amber-hot);outline-offset:4px}
 
+    .bits{list-style:none;display:flex;flex-wrap:wrap;gap:2px 26px;margin:-18px 0 0;padding:0 64px 26px 236px}
+    .bits a{display:inline-block;padding:7px 0;color:var(--amber-hot);font-size:.95rem;text-decoration-color:var(--line);text-underline-offset:5px}
+    .bits a:hover,.bits a:focus-visible{text-decoration-color:currentColor}
+    .bits a:focus-visible{outline:2px solid var(--amber-hot);outline-offset:3px}
+
     .more{
       display:grid;
       grid-template-columns:200px minmax(0,1fr);
@@ -136,6 +141,7 @@
     footer strong{color:var(--ink)}
 
     @media(max-width:720px){
+      .bits{margin-top:-14px;padding:0 0 22px}
       .hero{padding:46px 0 40px}
       .row{grid-template-columns:minmax(0,1fr) 24px;gap:8px 14px;padding:26px 0}
       .field{grid-column:1/-1;padding-top:0}
@@ -190,52 +196,90 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
           <div class="field"><b>Księgowość</b> System księgowy</div>
           <div><h2>Czy AI może prowadzić pełne księgi?</h2><p>Może, jeśli AI proponuje, SQL liczy, a zatwierdza człowiek. Wyniki zgadzają się ze złożonymi deklaracjami.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
-        </a></li>
+        </a>
+        <ul class="bits" aria-label="Fragmenty">
+          <li><a href="system-ksiegowy/techniczny/#zapis">Od dowodu do bilansu</a></li>
+          <li><a href="system-ksiegowy/techniczny/#kontrole">Kontrola, która milczy, gdy jest dobrze</a></li>
+        </ul></li>
         <li><a class="row" href="cv/seventeen-and-seventeen/">
           <div class="field"><b>Praca z AI</b> Seventeen &amp; Seventeen</div>
           <div><h2>Jak pracować z AI, żeby dało się jej ufać?</h2><p>Najpierw specyfikacja, potem model, który buduje tylko na jej podstawie, a na końcu mój odbiór. 17 pojęć z rynku AI zestawionych z 17 z mojej praktyki. Tekst po angielsku.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
-        </a></li>
+        </a>
+        <ul class="bits" aria-label="Fragmenty">
+          <li><a href="cv/seventeen-and-seventeen/#spec-driven-development-how-we-worked">Najpierw specyfikacja</a></li>
+          <li><a href="cv/seventeen-and-seventeen/#copilot-the-microsoft-stack-how-we-worked">Czego nie umiemy i co z tym robimy</a></li>
+        </ul></li>
         <li><a class="row" href="rosja/">
           <div class="field"><b>Geopolityka</b> Rosyjska Kolumbryna</div>
           <div><h2>Jak rozpada się zdolność państwa?</h2><p>Model układu zbudowany z AI na otwartych źródłach: paliwo, logistyka, finanse, ludzie, elity. 24 ryzyka rozliczone z rzeczywistością w dwóch datowanych rewizjach.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
-        </a></li>
+        </a>
+        <ul class="bits" aria-label="Fragmenty">
+          <li><a href="rosja/kolumbryna/#r7">24 szare nosorożce</a></li>
+          <li><a href="rosja/jak-koncza-sie-panstwa/#osiem-trybow">Osiem sposobów na koniec państwa</a></li>
+          <li><a href="rosja/przejscie-na-hurt/#milczenie-strategiczne">O czym Zachód milczy</a></li>
+        </ul></li>
         <li><a class="row" href="cv/ai-financial-crime/">
           <div class="field"><b>Finanse i AML</b> AI Financial Crime</div>
           <div><h2>Kto decyduje, co jest podejrzane?</h2><p>O tym, co zrobić, gdy model przeciwdziałania praniu pieniędzy widzi więcej, niż proces banku potrafi uzasadnić. Artykuł po angielsku, napisany z Claude Code.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
-        </a></li>
+        </a>
+        <ul class="bits" aria-label="Fragmenty">
+          <li><a href="cv/ai-financial-crime/#rationale-after-the-fact">Uzasadnienie dopisane po fakcie</a></li>
+          <li><a href="cv/ai-financial-crime/#six-party-conflict">Sześć stron jednego sporu</a></li>
+        </ul></li>
         <li><a class="row" href="bledy-AI/">
           <div class="field"><b>Kontrola AI</b> Półka wstydu</div>
           <div><h2>Co robić, gdy AI się myli?</h2><p>Zapisywać publicznie. Rejestr błędów Claude i ChatGPT z liczbami, cytatami i regułami, które z nich wynikły.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
-        </a></li>
+        </a>
+        <ul class="bits" aria-label="Fragmenty">
+          <li><a href="bledy-AI/CLAUDE/#blad-01">„W całości”, czyli 20,4%</a></li>
+          <li><a href="bledy-AI/SOL/#misja-na-marsa">Misja na Marsa zamiast jednego UPDATE</a></li>
+          <li><a href="bledy-AI/CLAUDE/#ai-018">Zgadywanie przy 230 V</a></li>
+        </ul></li>
         <li><a class="row" href="piosenki/">
           <div class="field"><b>Dźwięk</b> Analiza piosenek</div>
           <div><h2>Czy ulubiona muzyka ma geografię?</h2><p>Ma: 856 nagrań układa się w trzy wyspy brzmienia. Dzieli je głównie pasmo, w którym siedzi energia, a tempo prawie wcale. Policzone z AI w Pythonie, od analizy Fouriera po klastrowanie.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
-        </a></li>
+        </a>
+        <ul class="bits" aria-label="Fragmenty">
+          <li><a href="piosenki/wyniki-dwa-glosy/">Posłuchaj trzech wysp</a></li>
+          <li><a href="piosenki/wyniki-dwa-glosy/#barwa-nie-tempo">Główny wynik: barwa, nie tempo</a></li>
+          <li><a href="piosenki/wyniki-dwa-glosy/#swiatlo-czy-szum">Światło czy szum?</a></li>
+        </ul></li>
         <li><a class="row" href="ai-w-crm/">
           <div class="field"><b>Wdrażanie AI</b> AI w CRM, czyli zupa z gwoździa</div>
           <div><h2>Dlaczego AI w CRM rzadko się zwraca?</h2><p>Modele są, i to coraz lepsze. Wyzwaniem są dane, nawyki ludzi i procedury. Esej z przypisami do badań.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
-        </a></li>
+        </a>
+        <ul class="bits" aria-label="Fragmenty">
+          <li><a href="ai-w-crm/#zupa-z-gwozdzia">A jeśli to nie AI zarabia?</a></li>
+          <li><a href="ai-w-crm/#kpi-kontra-rozsadek">KPI kontra zdrowy rozsądek</a></li>
+        </ul></li>
         <li><a class="row" href="rag/">
           <div class="field"><b>Wyszukiwanie</b> RAG na dwa sposoby</div>
           <div><h2>Czy maszyna usłyszy, że dwie piosenki są o tym samym?</h2><p>Tak, nawet w dwóch językach i bez jednego wspólnego słowa. Wektory łączą „A Horse with No Name” z „Nie ma wody na pustyni”, a tagi tego nie widzą.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
-        </a></li>
+        </a>
+        <ul class="bits" aria-label="Fragmenty">
+          <li><a href="rag/#podobne-piosenki">Pary podobnych piosenek</a></li>
+          <li><a href="rag/#kiedy-co">Kiedy tagi, kiedy wektory</a></li>
+        </ul></li>
         <li><a class="row" href="eco-terrazzo/">
           <div class="field"><b>Materiały</b> E'co Terrazzo</div>
           <div><h2>Co zrobić ze szkłem, którego huty nie chcą?</h2><p>Terrazzo. Zanieczyszczenia, przez które szkło odrzucono, stają się wzorem. Koncepcja, tekst po angielsku.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
-        </a></li>
+        </a>
+        <ul class="bits" aria-label="Fragmenty">
+          <li><a href="eco-terrazzo/#proven">Co już przeszło testy</a></li>
+        </ul></li>
       </ul>
 
       <dl class="more">
         <dt>Teksty</dt>
-        <dd><a href="rownania/">Równania</a></dd>
+        <dd><a href="rownania/">Równania</a><a href="rownania/navier-stokes/#praktyka">Czemu samoloty latają?</a><a href="rownania/dziesiec-rownan/#komisja-konkursowa">Komisja ustawiona od początku</a></dd>
         <dt>Z domu</dt>
         <dd><a href="inzynieria/">Inżynieria: woda, prąd, filtracja</a></dd>
         <dt>Zaplecze</dt>

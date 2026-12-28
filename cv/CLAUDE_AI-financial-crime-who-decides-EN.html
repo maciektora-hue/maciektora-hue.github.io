@@ -55,7 +55,7 @@ table.stos td[data-label]::before{content:attr(data-label);display:block;font-we
 <p>Article 86 is a separate procedure, not a continuation of the Article 74 report, and it has immediate consequences for the customer. Once the bank has notified GIIF of a justified suspicion about a specific transaction, it may not carry out that transaction, or other transactions debiting the account holding the funds, for up to 24 hours. At GIIF’s request, the transaction can be suspended or the account blocked for up to 96 hours. A false positive can therefore cut a customer off from their money.</p>
 <p>Reports go out on the institution’s behalf through the AML officer (AMLO) appointed under Article 8, who is also responsible for the compliance of the whole process. Handing the analysis to a model doesn’t make that responsibility go away. The AMLO needs material showing what the report was actually based on, not just text that describes it nicely.</p>
 
-<h2>4. The rationale written after the fact</h2>
+<h2 id="rationale-after-the-fact">4. The rationale written after the fact</h2>
 <p>An LLM will always produce a rationale that sounds good. Nothing guarantees it describes what actually drove the output, and the faithfulness research says so plainly (Turpin et al., 2023; Anthropic, 2025).</p>
 <p>In the edge case this gets dangerous. A model that “knows” but has no point may make one up: a plausible provision, or a typology that had nothing to do with its assessment. That’s worse than an honest “I don’t know why”. A fake rationale gets through quality assurance (QA) that a missing one would have stopped, and the AMLO ends up signing off on a reason that never existed.</p>
 <p>Multi-agent setups make it worse. One component reaches the decision, another writes the narrative knowing only the result. The rationale is then a reconstruction by design, not a record of the cause. <b>So here’s the problem to solve: how does a multi-agent system tell the rationale that actually led to a decision from one written afterwards to make the decision look well-founded?</b></p>
@@ -71,7 +71,7 @@ table.stos td[data-label]::before{content:attr(data-label);display:block;font-we
 <p><b>A bank that deploys a model that detects more than its own process can explain also takes on a new kind of liability.</b> The question stops being “could the bank have caught this?” and becomes “why did it close a case its own system flagged?”. The answer depends on how the signal was documented, presented and handled.</p>
 <p>Reporting everything the model finds suspicious is a dead end. Back in 2024 Wolfsberg wrote that “No SAR/STR left behind” (suspicious activity or transaction report) makes for an ineffective system, and defensive filing protects the bank at the FIU’s expense.</p>
 
-<h2>7. A six-party conflict, not a two-party one</h2>
+<h2 id="six-party-conflict">7. A six-party conflict, not a two-party one</h2>
 <p>The conflict around AML models is usually told as a two-party dispute. Wolfsberg (2025, the “Model risk vs financial crime risk” pillar) presents MRM as a “significant barrier” and argues that an imperfect model that catches more is worth running. That’s financial crime compliance (FCC) versus MRM. The edge case brings in more parties:</p>
 <ul>
 <li><b>Supervisor</b> (in Poland, the Polish Financial Supervision Authority, KNF). Wants: effective controls and risk management, nothing slipping through. The edge case means: an ignored signal is the bank’s failing.</li>
