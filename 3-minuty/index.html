@@ -89,8 +89,13 @@
     .go a{display:inline-block;margin-right:26px;padding:6px 0;color:var(--amber-hot);text-underline-offset:5px;text-decoration-color:var(--line)}
     .go a:hover,.go a:focus-visible{text-decoration-color:currentColor}
     a:focus-visible{outline:2px solid var(--amber-hot);outline-offset:3px}
+    .steps{list-style:none;counter-reset:k;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin:0;padding:0;border-top:1px solid var(--line-soft)}
+    .steps li{counter-increment:k;padding:26px 0 20px}
+    .steps li::before{content:counter(k);color:var(--amber-hot);font-weight:700;font-size:.95rem}
+    .steps h3{margin-top:4px}
+    .steps p{margin:8px 0 0;max-width:480px}
     footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:.9rem}
-    @media(max-width:720px){.hero{padding:40px 0 32px}article{grid-template-columns:1fr;padding:24px 0}.state{padding-top:0}}
+    @media(max-width:720px){.steps{grid-template-columns:1fr}.hero{padding:40px 0 32px}article{grid-template-columns:1fr;padding:24px 0}.state{padding-top:0}}
     @media(max-width:560px){.shell{width:min(100% - 32px,1180px);padding-top:18px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
@@ -109,7 +114,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <header class="hero">
       <h1>Masz 3 minuty?</h1>
       <p class="hero-copy">Pięć rzeczy, każda w kilku zdaniach. Najpierw to, co działa, potem teksty. Przy każdej piszę, co zrobiłem ja, a co AI.</p>
-      <p class="ver">Wersja: 01.02 · Data: 2026-12-28</p>
+      <p class="ver">Wersja: 01.03 · Data: 2026-12-28</p>
     </header>
     <main>
     <section>
@@ -162,6 +167,31 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
           <p class="go"><a href="../bledy-AI/CLAUDE/#blad-01">20,4%</a><a href="../bledy-AI/">Cała półka</a></p>
         </div>
       </article>
+    </section>
+    <section>
+      <h2 class="group">Jak pracuję</h2>
+      <ol class="steps">
+        <li>
+          <h3>Rozkładam na części</h3>
+          <p>Najpierw ustalam, z czego układ się składa i co od czego zależy.</p>
+          <p class="go"><a href="../rosja/mapa/">Rosja w częściach</a></p>
+        </li>
+        <li>
+          <h3>Buduję model</h3>
+          <p>Zapisuję reguły i dane tak, żeby dało się na nich liczyć.</p>
+          <p class="go"><a href="../system-ksiegowy/techniczny/#model">Model danych księgowości</a></p>
+        </li>
+        <li>
+          <h3>Sprawdzam</h3>
+          <p>Wynik musi zgodzić się z czymś z zewnątrz: z deklaracją, z rzeczywistością, z uchem.</p>
+          <p class="go"><a href="../system-ksiegowy/techniczny/#kontrole">Kontrole, które milczą, gdy jest dobrze</a></p>
+        </li>
+        <li>
+          <h3>Zapisuję błędy</h3>
+          <p>Z każdego robię regułę, żeby następnym razem pomylić się inaczej.</p>
+          <p class="go"><a href="../bledy-AI/">Rejestr błędów</a></p>
+        </li>
+      </ol>
     </section>
     </main>
     <footer>

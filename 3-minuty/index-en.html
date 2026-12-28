@@ -89,8 +89,13 @@
     .go a{display:inline-block;margin-right:26px;padding:6px 0;color:var(--amber-hot);text-underline-offset:5px;text-decoration-color:var(--line)}
     .go a:hover,.go a:focus-visible{text-decoration-color:currentColor}
     a:focus-visible{outline:2px solid var(--amber-hot);outline-offset:3px}
+    .steps{list-style:none;counter-reset:k;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin:0;padding:0;border-top:1px solid var(--line-soft)}
+    .steps li{counter-increment:k;padding:26px 0 20px}
+    .steps li::before{content:counter(k);color:var(--amber-hot);font-weight:700;font-size:.95rem}
+    .steps h3{margin-top:4px}
+    .steps p{margin:8px 0 0;max-width:480px}
     footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:.9rem}
-    @media(max-width:720px){.hero{padding:40px 0 32px}article{grid-template-columns:1fr;padding:24px 0}.state{padding-top:0}}
+    @media(max-width:720px){.steps{grid-template-columns:1fr}.hero{padding:40px 0 32px}article{grid-template-columns:1fr;padding:24px 0}.state{padding-top:0}}
     @media(max-width:560px){.shell{width:min(100% - 32px,1180px);padding-top:18px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
@@ -109,7 +114,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <header class="hero">
       <h1>Got 3 minutes?</h1>
       <p class="hero-copy">Five things, a few sentences each. First what works, then what is there to read. For each one I say what I did and what the AI did.</p>
-      <p class="ver">Version: 01.02 · Date: 2026-12-28</p>
+      <p class="ver">Version: 01.03 · Date: 2026-12-28</p>
     </header>
     <main>
     <section>
@@ -162,6 +167,31 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
           <p class="go"><a href="../bledy-AI/index-en.html">The whole shelf</a><a href="../bledy-AI/CLAUDE/#blad-01">20.4% (in Polish)</a></p>
         </div>
       </article>
+    </section>
+    <section>
+      <h2 class="group">How I work</h2>
+      <ol class="steps">
+        <li>
+          <h3>I take it apart</h3>
+          <p>First I work out what the system is made of and what depends on what.</p>
+          <p class="go"><a href="../rosja/mapa/index-en.html">Russia, in parts</a></p>
+        </li>
+        <li>
+          <h3>I build a model</h3>
+          <p>I write down the rules and the data so that they can be used for calculation.</p>
+          <p class="go"><a href="../system-ksiegowy/techniczny/index-en.html#model">The accounting data model</a></p>
+        </li>
+        <li>
+          <h3>I check it</h3>
+          <p>The result has to agree with something outside it: a tax return, reality, the ear.</p>
+          <p class="go"><a href="../system-ksiegowy/techniczny/index-en.html#controls">Controls that stay silent when all is well</a></p>
+        </li>
+        <li>
+          <h3>I write down mistakes</h3>
+          <p>Each one becomes a rule, so that next time I get it wrong in a new way.</p>
+          <p class="go"><a href="../bledy-AI/index-en.html">The register of mistakes</a></p>
+        </li>
+      </ol>
     </section>
     </main>
     <footer>
