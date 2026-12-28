@@ -1,6 +1,6 @@
 # Wyróżniki strony głównej
 
-Wersja: 01.00 · Data: 2026-12-28
+Wersja: 01.01 · Data: 2026-12-28
 
 Materiał do wyeksponowania na stronie, w CV i na LinkedIn. Opinia o stronie głównej pochodzi
 od ChatGPT, przekazał ją Maciek. Oceny i pomysły pod nią dopisał Claude.
@@ -29,7 +29,7 @@ słowo pasuje do każdego, dlatego lepiej pokazać konkret.
 ## 3. Propozycje, do decyzji Maćka
 
 - **13.** Jedno zdanie na stronie głównej, pod wstępem: „Przy każdym projekcie piszę, co zrobiłem ja, co AI i jak to sprawdziłem.” Najpierw trzeba dopisać to do projektów, które takiej informacji jeszcze nie mają.
-- **14.** Krótka lista „Jak pracuję” na stronie „Masz 3 minuty?”: rozkładam na części, buduję model, sprawdzam, zapisuję błędy. Każdy punkt z linkiem do dowodu.
+- **14. Zrobione 2026-12-28.** Krótka lista „Jak pracuję” na stronie „Masz 3 minuty?”: rozkładam na części, buduję model, sprawdzam, zapisuję błędy. Każdy punkt z linkiem do dowodu.
 - **15.** Te same wyróżniki w CV i na LinkedIn, zawsze z dowodem z tabeli, a nie jako przymiotniki.
 
 ## 4. Zastrzeżenia
