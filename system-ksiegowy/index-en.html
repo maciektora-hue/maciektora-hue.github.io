@@ -25,7 +25,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Accounting · SQL · AI</div>
     <h1>An accounting system built from scratch</h1>
     <p class="lead">In SQL, documented, with an AI agent doing the entry work and me approving it. It keeps the ledger, computes financial statements, prepares Polish VAT files and brings order to cash flows with a shared tag dictionary.</p>
-    <p class="ver">Version: 01.01 · Date: 2026-12-28</p>
+    <p class="ver">Version: 01.02 · Date: 2026-12-28</p>
   </header>
   <main>
   <h2 class="section-title" id="why">Why I built it</h2>
@@ -35,7 +35,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <section class="tile"><h3>General ledger</h3><p>Every voucher has its journal lines, and the database checks that debits equal credits. The trial balance and the financial statements come from those same lines.</p></section>
     <section class="tile"><h3>Financial statements</h3><p>The balance sheet, the profit and loss account and the corporate income tax (CIT) calculation are computed directly from the ledger. A statement version can be frozen and compared with the ledger later.</p></section>
     <section class="tile"><h3>VAT reporting (JPK_VAT)</h3><p>Invoices from KSeF, the Polish national e-invoicing system, are stored with their original XML. Tags say how to settle them, and the system prepares the VAT records, the return and the JPK file.</p></section>
-    <section class="tile"><h3>Bank statements and cash flow</h3><p>Bank transactions are tagged from a shared dictionary: who, to whom, what for and in which direction. The same SQL dictionary serves invoices, banks and the ledger, so a cost means the same thing everywhere.</p></section>
+    <section class="tile"><h3>Bank statements and cash flow</h3><p>Bank transactions are tagged from a shared dictionary. Tags say who pays whom and name the type of cost (such as rent, payroll, materials, marketing) or the type of income (such as sales of services or goods, rental). Financing flows, such as loans, are marked separately. The same SQL dictionary serves invoices, banks and the ledger, so a cost means the same thing everywhere.</p></section>
   </div>
   <h2 class="section-title" id="how">How it works</h2>
   <ol class="steps">
