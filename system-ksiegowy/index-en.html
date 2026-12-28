@@ -25,7 +25,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Accounting · SQL · AI</div>
     <h1>An accounting system built from scratch</h1>
     <p class="lead">In SQL, documented, with an AI agent doing the entry work and me approving it. It keeps the ledger, computes financial statements, prepares Polish VAT files and brings order to cash flows with a shared tag dictionary.</p>
-    <p class="ver">Version: 01.00 · Date: 2026-12-28</p>
+    <p class="ver">Version: 01.01 · Date: 2026-12-28</p>
   </header>
   <main>
   <h2 class="section-title" id="why">Why I built it</h2>
@@ -40,15 +40,17 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <h2 class="section-title" id="how">How it works</h2>
   <ol class="steps">
     <li><strong>Document</strong>An invoice, bank statement or other voucher.</li>
-    <li><strong>AI agent</strong>Reads the document and proposes an entry or tags, following written rules.</li>
+    <li><strong>Any AI agent</strong>Reads the document and proposes an entry or tags, following the documentation.</li>
     <li><strong>Human</strong>I check and approve.</li>
     <li><strong>SQL</strong>The database stores the data and enforces consistency.</li>
     <li><strong>Result</strong>Balance sheet, profit and loss account, CIT calculation, JPK_VAT.</li>
   </ol>
   <div class="flow"><strong>Who does what:</strong><br>AI reads and proposes. SQL and ordinary code do the arithmetic, so the same data always gives the same result. The decision belongs to a human.</div>
   <h2 class="section-title" id="role">My role</h2>
-  <p class="lead">I defined the requirements, accounting rules, data model and acceptance criteria. Claude and Codex wrote the code to my specifications; I checked the results and decided what went live.</p>
-  <p class="lead">The documentation grew with the system. It says what is where and why each solution was chosen, so another person or another AI agent can take over the work.</p>
+  <p class="lead">I defined the requirements, accounting rules, data model and acceptance criteria. AI agents, Claude and Codex, wrote the code; I checked the results and decided what went live.</p>
+  <h2 class="section-title" id="documentation">Documentation that has to work</h2>
+  <p class="lead">The system was built module by module: one AI agent prepared the documentation and another wrote the code from it. The documentation had to be enough for someone who had not seen the earlier conversations.</p>
+  <p class="lead">As a result, any AI agent can enter the data. It reads the rules and prepares an entry, and I approve it. The system is not tied to one model or one vendor.</p>
   <h2 class="section-title" id="team">What this means for a team</h2>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">I understand both sides</div><div class="desc">I know accounting and tax, and I can write requirements that can be built and tested.</div></div>

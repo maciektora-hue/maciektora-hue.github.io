@@ -25,7 +25,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">PostgreSQL · Python · LangGraph</div>
     <h1>System księgowy od środka</h1>
     <p class="lead">Jak z dokumentu powstaje zapis, z zapisu bilans, a z faktury plik JPK VAT. Fragmenty SQL pochodzą z działającego systemu.</p>
-    <p class="ver">Wersja: 01.00 · Data: 2026-12-28</p>
+    <p class="ver">Wersja: 01.01 · Data: 2026-12-28</p>
   </header>
   <main>
   <h2 class="section-title" id="architektura">Architektura</h2>
@@ -127,6 +127,7 @@ having sum(z.wn) &lt;&gt; sum(z.ma);</code></pre>
   <h2 class="section-title" id="dostep">Dostęp i bezpieczeństwo</h2>
   <p class="lead">Strony są za logowaniem, z osobnym przydziałem do każdego modułu. Aplikacja czyta tabele ksiąg i faktur rolą tylko do odczytu, a fakturę zapisuje wyłącznie przez sprawdzoną funkcję SQL. Uprawnień pilnuje też baza (Row Level Security).</p>
   <h2 class="section-title" id="dokumentacja">Dokumentacja i zmiany</h2>
+  <p class="lead">Dany moduł pisał jeden agent AI na podstawie dokumentacji przygotowanej przez drugiego. Ta sama dokumentacja pozwala dowolnemu agentowi wprowadzać dane: opisuje tabele, reguły, tagi i kontrole, które zapis musi przejść.</p>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">Projekt</div><div class="desc">Model danych i reguły księgowe, a przy decyzjach także ich powody.</div></div>
     <div class="tool"><div class="no">02</div><div class="name">Migracje</div><div class="desc">Każda zmiana schematu jest plikiem SQL w repozytorium.</div></div>

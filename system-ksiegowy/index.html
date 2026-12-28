@@ -25,7 +25,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Księgowość · SQL · AI</div>
     <h1>System księgowy zbudowany od zera</h1>
     <p class="lead">W SQL, z dokumentacją i agentem AI, a zatwierdzam ja. Prowadzi zapisy, liczy sprawozdania finansowe, przygotowuje JPK VAT i porządkuje przepływy pieniężne wspólnym słownikiem tagów.</p>
-    <p class="ver">Wersja: 01.00 · Data: 2026-12-28</p>
+    <p class="ver">Wersja: 01.01 · Data: 2026-12-28</p>
   </header>
   <main>
   <h2 class="section-title" id="po-co">Po co powstał</h2>
@@ -40,15 +40,17 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <h2 class="section-title" id="jak-dziala">Jak działa</h2>
   <ol class="steps">
     <li><strong>Dokument</strong>Faktura, wyciąg albo inny dowód.</li>
-    <li><strong>Agent AI</strong>Czyta dokument i proponuje zapis lub tagi według spisanych reguł.</li>
+    <li><strong>Dowolny agent AI</strong>Czyta dokument i proponuje zapis lub tagi według dokumentacji.</li>
     <li><strong>Człowiek</strong>Sprawdzam i zatwierdzam.</li>
     <li><strong>SQL</strong>Baza przechowuje dane i pilnuje ich spójności.</li>
     <li><strong>Wynik</strong>Bilans, rachunek zysków i strat, przeliczenie na CIT, JPK VAT.</li>
   </ol>
   <div class="flow"><strong>Podział pracy:</strong><br>AI czyta i proponuje. Kwoty liczą SQL i zwykły kod, więc te same dane dają zawsze ten sam wynik. Decyzja należy do człowieka.</div>
   <h2 class="section-title" id="moja-rola">Moja rola</h2>
-  <p class="lead">Określiłem wymagania, reguły księgowe, model danych i kryteria odbioru. Kod pisały Claude i Codex według moich specyfikacji, a ja sprawdzałem wynik i decydowałem o wdrożeniu.</p>
-  <p class="lead">Dokumentacja powstawała razem z systemem. Opisuje, co gdzie jest, i dlaczego wybrano takie rozwiązanie, dzięki czemu pracę może przejąć kolejna osoba albo kolejny agent AI.</p>
+  <p class="lead">Określiłem wymagania, reguły księgowe, model danych i kryteria odbioru. Kod pisały agenty AI, Claude i Codex, a ja sprawdzałem wynik i decydowałem o wdrożeniu.</p>
+  <h2 class="section-title" id="dokumentacja">Dokumentacja, która naprawdę działa</h2>
+  <p class="lead">System powstawał moduł po module: jeden agent AI przygotowywał dokumentację, a drugi na jej podstawie pisał kod. Dokumentacja musiała więc wystarczyć komuś, kto nie znał wcześniejszych rozmów.</p>
+  <p class="lead">Dzięki temu dane może wprowadzać dowolny agent AI. Czyta reguły, przygotowuje zapis, a ja go zatwierdzam. System nie jest przywiązany do jednego modelu ani jednego dostawcy.</p>
   <h2 class="section-title" id="co-wnosze">Co z tego wynika dla zespołu</h2>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">Rozumiem obie strony</div><div class="desc">Znam księgowość i podatki, a wymagania potrafię zapisać tak, żeby dało się je zbudować i sprawdzić.</div></div>

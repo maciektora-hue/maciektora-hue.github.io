@@ -25,7 +25,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">PostgreSQL · Python · LangGraph</div>
     <h1>Inside the accounting system</h1>
     <p class="lead">How a document becomes an entry, an entry becomes a balance sheet, and an invoice becomes a JPK_VAT file. The SQL excerpts come from the working system.</p>
-    <p class="ver">Version: 01.00 · Date: 2026-12-28</p>
+    <p class="ver">Version: 01.01 · Date: 2026-12-28</p>
   </header>
   <main>
   <h2 class="section-title" id="architecture">Architecture</h2>
@@ -127,6 +127,7 @@ having sum(z.wn) &lt;&gt; sum(z.ma);</code></pre>
   <h2 class="section-title" id="access">Access and security</h2>
   <p class="lead">The pages are behind a login, with separate access to each module. The application reads ledger and invoice tables through a read-only role and saves an invoice only through a checked SQL function. The database enforces permissions too (Row Level Security).</p>
   <h2 class="section-title" id="documentation">Documentation and changes</h2>
+  <p class="lead">Each module was written by one AI agent from documentation prepared by another. The same documentation lets any agent enter data: it describes the tables, rules, tags and the controls an entry must pass.</p>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">Design</div><div class="desc">The data model and accounting rules, and for decisions, the reasons behind them.</div></div>
     <div class="tool"><div class="no">02</div><div class="name">Migrations</div><div class="desc">Every schema change is an SQL file in the repository.</div></div>
