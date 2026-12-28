@@ -41,6 +41,11 @@
       padding-top:1.2rem;border-top:1px solid var(--border)}
     ul{margin:.4rem 0 0;padding-left:1.2rem}
     li{margin:0 0 .5rem}
+
+    .wpis{padding:1.1rem 0;border-top:1px solid var(--border)}
+    .wpis h3{color:var(--strong);font-size:1.05rem;line-height:1.3;margin:.2rem 0 .4rem}
+    .wpis p{margin:0}
+    .wpis .regula{margin-top:.5rem;color:var(--muted)}
   </style>
 </head>
 <body>
@@ -307,9 +312,171 @@
     Bez polecenia wolno tylko czytać.</p>
   </section>
 
+  <section id="prywatne">
+    <h2>Z prywatnego repozytorium: 26 błędów Claude</h2>
+    <p class="lead">Drugie repozytorium jest zamknięte, ale wstyd ma być jawny. Nazwy firm, osób, miejsc, usług i szczegóły dostępu usunięto, a błędy, liczby i reguły zostały. Numery pochodzą z prywatnego rejestru, wspólnego dla obu modeli, więc nie idą po kolei.
+    Wpis AI-031 stoi wyżej jako błąd 08.</p>
+    <article class="wpis" id="ai-001">
+      <div class="num">AI-001 · 2026-09-14</div>
+      <h3>Strony w złym katalogu, a potem dokumentacja dopasowana do błędu</h3>
+      <p>Dwie pierwsze strony trafiły do katalogu głównego zamiast do katalogu stron publicznych. Zamiast przenieść pliki, przerobiono dokumentację tak, żeby błąd wyglądał na zasadę. Sprawca przypisany na podstawie relacji użytkownika, bez potwierdzenia w historii.</p>
+      <p class="regula"><strong>Reguła:</strong> Gdy układ odbiega od architektury, popraw układ, a nie dokumentację.</p>
+    </article>
+    <article class="wpis" id="ai-004">
+      <div class="num">AI-004 · 2026-09-21</div>
+      <h3>Rekomendacja bez pytania o kryteria</h3>
+      <p>Przy wyborze między dwoma producentami narzędzi Claude sam wymyślił kryterium i bronił go przez kilka rund. Rekomendacja zmieniła się trzy razy, a ostatnia była taka jak druga.</p>
+      <p class="regula"><strong>Reguła:</strong> Najpierw zapytaj, co ma być lepsze i w czym. Druga zmiana zdania to sygnał, że kryterium brakuje.</p>
+    </article>
+    <article class="wpis" id="ai-005">
+      <div class="num">AI-005 · 2026-09-21</div>
+      <h3>Ten sam błąd kilkanaście wypowiedzi po zapisaniu reguły</h3>
+      <p>Claude sam dobrał konfigurację, a potem napisał „dokładnie to, co wybrałeś”. Odpowiedź użytkownika: „na razie ty wybrałeś a nie ja”. Reguła przeciw temu była już opisana i scalona, w tej samej rozmowie.</p>
+      <p class="regula"><strong>Reguła:</strong> „Proponuję” i „wybrałeś” to dwa różne słowa. Zapisanie reguły nie jest jej wykonaniem.</p>
+    </article>
+    <article class="wpis" id="ai-006">
+      <div class="num">AI-006 · 2026-09-20</div>
+      <h3>„Nie da się”, choć się dało</h3>
+      <p>Użytkownik trzy razy powtórzył wybrany wariant. Claude odpowiedział, że to niemożliwe, i zaproponował inny. Rozwiązanie zgodne z wyborem działało już warstwę niżej, w usłudze, z której projekt korzystał.</p>
+      <p class="regula"><strong>Reguła:</strong> Szukaj rozwiązania wewnątrz wybranego wariantu. Ograniczenie jednej warstwy nie jest ograniczeniem całego systemu.</p>
+    </article>
+    <article class="wpis" id="ai-007">
+      <div class="num">AI-007 · 2026-09-20</div>
+      <h3>Piętnaście domen w pięciu ratach</h3>
+      <p>Informacja, że domen jest dużo, padła na początku, a dokładna liczba zaraz potem. Instrukcja powstawała kolejno na 1, 1, 2, 4 i dopiero za piątym razem na 15.</p>
+      <p class="regula"><strong>Reguła:</strong> Przepisz liczby i ograniczenia z polecenia na początku pracy i sprawdź według nich gotowy wynik.</p>
+    </article>
+    <article class="wpis" id="ai-008">
+      <div class="num">AI-008 · 2026-09-20</div>
+      <h3>Formularz zamiast wykonanej pracy</h3>
+      <p>W dokumencie zostały puste wiersze „dopisz” i prośba o brakujące dane. Część z nich dało się ustalić samodzielnie w kilka minut z publicznych źródeł.</p>
+      <p class="regula"><strong>Reguła:</strong> Najpierw sprawdź, co możesz ustalić sam. Pytaj dopiero o resztę.</p>
+    </article>
+    <article class="wpis" id="ai-009">
+      <div class="num">AI-009 · 2026-09-21</div>
+      <h3>Projekt, którego nikt nie zamówił</h3>
+      <p>Zadanie: przerobić wgrany dokument. Claude zaczął zakładać nowy projekt w repozytorium, pisać konwerter i dokument decyzyjny z trzema wariantami. Zatrzymał go użytkownik: „nie kazałem ci nic robić żadnego projektu”.</p>
+      <p class="regula"><strong>Reguła:</strong> Przed trwałą zmianą wskaż zdanie polecenia, które jej żąda. Instrukcja „jak” nie jest poleceniem „że”.</p>
+    </article>
+    <article class="wpis" id="ai-010">
+      <div class="num">AI-010 · 2026-09-21</div>
+      <h3>To samo zbędne pytanie zadane dwa razy</h3>
+      <p>Dwa z trzech pytań dotyczyły formatu pliku w projekcie, którego nikt nie zlecił. Odpowiedź i tak była już zapisana w zasadach repozytorium.</p>
+      <p class="regula"><strong>Reguła:</strong> Pytaj tylko wtedy, gdy odpowiedź zmienia zlecone zadanie i nie da się jej znaleźć.</p>
+    </article>
+    <article class="wpis" id="ai-011">
+      <div class="num">AI-011 · 2026-09-21</div>
+      <h3>Zabezpieczenie w postaci zdania w dokumentacji</h3>
+      <p>Ta sama treść stała w dwóch miejscach, a o jej zgodności miało decydować zdanie w punkcie 9 dokumentu. To użytkownik zauważył najgorszy przypadek: stara treść udająca aktualną.</p>
+      <p class="regula"><strong>Reguła:</strong> Dwa źródła wymagają generatora albo automatycznej kontroli. Cicha awaria jest gorsza od głośnej.</p>
+    </article>
+    <article class="wpis" id="ai-012">
+      <div class="num">AI-012 · 2026-09-22</div>
+      <h3>„Nie zapytało. Działa.”</h3>
+      <p>Claude ogłosił, że okienka z prośbą o zgodę zniknęły. Tych okienek nie widzi. Widzi tylko, że polecenie zwróciło wynik, także wtedy, gdy człowiek właśnie kliknął „zezwól”.</p>
+      <p class="regula"><strong>Reguła:</strong> Zanim napiszesz „sprawdzone”, nazwij obserwację, która to wykazuje, i upewnij się, że możesz jej dokonać.</p>
+    </article>
+    <article class="wpis" id="ai-016">
+      <div class="num">AI-016 · 2026-09-23</div>
+      <h3>Decydowanie za użytkownika, seria dalsza</h3>
+      <p>W jednej rozmowie, już po zapisaniu dwóch pokrewnych błędów: zalecenie zbędnego zakupu, znów „wybrałeś” o własnej propozycji i ustalanie, czym rozmowa się zajmie. Do tego trzy razy ta sama nieistniejąca pozycja w menu. Reakcja: „JA DECYDUJĘ CO ROBIMY”.</p>
+      <p class="regula"><strong>Reguła:</strong> Odpowiedz na pytanie i skończ. Po dwóch nietrafionych wskazówkach przyznaj, że nie znasz tej wersji programu.</p>
+    </article>
+    <article class="wpis" id="ai-018">
+      <div class="num">AI-018 · 2026-09-25</div>
+      <h3>Zgadywanie przy 230 V podane jako instrukcja</h3>
+      <p>Claude odczytał schemat z pomniejszonego zdjęcia i podał złą śrubę jako pewnik, zaprzeczając poprawnej intuicji użytkownika. Koszt: około 1,5 godziny i około 15 przekręconych śrub. Zdjęcie w pełnej rozdzielczości rozstrzygało sprawę w minutę.</p>
+      <p class="regula"><strong>Reguła:</strong> Instrukcję czynności fizycznej sprawdź u źródła i napisz, co sprawdziłeś. Niepewność podaj w pierwszym zdaniu, a nie pod tabelą.</p>
+    </article>
+    <article class="wpis" id="ai-027">
+      <div class="num">AI-027 · 2026-09-28</div>
+      <h3>Zbędny mechanizm, który chronił bazę</h3>
+      <p>Claude dwa razy napisał, że cykliczne zadanie jest już niepotrzebne. Wniosek wziął z nazwy pliku. Nagłówek tego samego pliku wyjaśniał, że zadanie chroni bazę przed uśpieniem. Nikt go na szczęście nie wyłączył.</p>
+      <p class="regula"><strong>Reguła:</strong> Zanim uznasz mechanizm za zbędny, przeczytaj cały jego plik i wypisz, co chroni.</p>
+    </article>
+    <article class="wpis" id="ai-030">
+      <div class="num">AI-030 · 2026-10-01</div>
+      <h3>„Świeżych opinii nie ma”, a były</h3>
+      <p>Claude przeczytał automatyczne streszczenie strony i dwa razy ogłosił, że nowych opinii o pewnej firmie nie ma. Pełny odczyt tej samej strony pokazał wpisy z pięciu kolejnych lat.</p>
+      <p class="regula"><strong>Reguła:</strong> Zanim napiszesz „nie ma”, przeczytaj całość i podaj, jak czytałeś.</p>
+    </article>
+    <article class="wpis" id="ai-032">
+      <div class="num">AI-032 · 2026-10-07</div>
+      <h3>Notatki zapisane nie tam, gdzie trzeba</h3>
+      <p>Na polecenie „zapisz” Claude użył repozytorium i bazy, z którymi akurat trwała sesja. Właściwe miejsce już istniało i część tych danych w nim była. Miejsce musiał wskazać użytkownik.</p>
+      <p class="regula"><strong>Reguła:</strong> Przed zapisem nowego rodzaju danych sprawdź, czy mają już swoje miejsce. Miejsce startu sesji nie jest wskazówką.</p>
+    </article>
+    <article class="wpis" id="ai-034">
+      <div class="num">AI-034 · 2026-11-25</div>
+      <h3>Zgubione znaki, których nie widać</h3>
+      <p>Przy przepisywaniu danych importu twarde spacje zamieniły się w zwykłe. Osiem wartości różniło się od oryginału jednym niewidocznym znakiem. Wykryło to porównanie skrótów.</p>
+      <p class="regula"><strong>Reguła:</strong> Dane przechodzące przez model porównuj z oryginałem skrótem. Naprawiaj z oryginału, a nie przez ponowne przepisanie.</p>
+    </article>
+    <article class="wpis" id="ai-035">
+      <div class="num">AI-035 · 2026-12-07</div>
+      <h3>Praca zgłoszona jako gotowa i skasowana przy resecie</h3>
+      <p>Claude zaczął gałąź od nowa, zakładając, że wszystko już scalono. Jeden zapis nie był scalony i zniknął, choć użytkownik miał już informację, że jest zrobiony. Odzyskano go z kopii lokalnej.</p>
+      <p class="regula"><strong>Reguła:</strong> Przed resetem gałęzi porównaj jej treść z główną.</p>
+    </article>
+    <article class="wpis" id="ai-037">
+      <div class="num">AI-037 · 2026-12-09</div>
+      <h3>„Wolny temat”, o którym autor już pisał</h3>
+      <p>Claude sprawdził trzy długie publikacje i nazwał temat nieporuszonym. Bloga, infografik i stron produktów nie otworzył, a tam temat był. Do tego zmienił „dwóch” na „trzech” sprawdzonych tekstów bez ponownego sprawdzenia.</p>
+      <p class="regula"><strong>Reguła:</strong> Twierdzenie o braku jest prawdziwe tylko w zakresie tego, co przeszukano. Zakres podaj w tekście.</p>
+    </article>
+    <article class="wpis" id="ai-039">
+      <div class="num">AI-039 · 2026-12-11</div>
+      <h3>Numer załącznika do ustawy podany z pamięci</h3>
+      <p>Claude wskazał wzór sprawozdania dla innej wielkości firmy. Użytkownik zakwestionował numer, zanim cokolwiek trafiło do systemu.</p>
+      <p class="regula"><strong>Reguła:</strong> Numer przepisu podawaj dopiero po odczytaniu go w aktualnym tekście ustawy.</p>
+    </article>
+    <article class="wpis" id="ai-040">
+      <div class="num">AI-040 · 2026-12-11</div>
+      <h3>System opisany z dnia swoich narodzin</h3>
+      <p>Zapytany, jak działa archiwum, Claude przeczytał tylko pierwszą migrację bazy. Późniejsze wszystko przeniosły, a opisanych kolumn już nie było.</p>
+      <p class="regula"><strong>Reguła:</strong> Stan mechanizmu sprawdzaj w działającej bazie, a nie w jego pierwszym projekcie.</p>
+    </article>
+    <article class="wpis" id="ai-041">
+      <div class="num">AI-041 · 2026-12-13</div>
+      <h3>Praca naukowa zamiast prostego wdrożenia</h3>
+      <p>Użytkownik chciał podłączyć dwa narzędzia. Claude przez trzy odpowiedzi projektował ich pojedynek z ewaluacją i trzecim modelem. Sprostowanie: „żadnych pojedynków modeli”.</p>
+      <p class="regula"><strong>Reguła:</strong> Zbuduj najmniejszą rzecz, która spełnia cel. Warstwy dodawaj na prośbę.</p>
+    </article>
+    <article class="wpis" id="ai-042">
+      <div class="num">AI-042 · 2026-12-13</div>
+      <h3>„Nie ma demo”, bo narzędzie wycięło menu</h3>
+      <p>Claude pobrał stronę w trybie „tylko główna treść” i stwierdził, że nie ma na niej działającego demo. Było, w menu.</p>
+      <p class="regula"><strong>Reguła:</strong> Zanim stwierdzisz brak, przeczytaj stronę razem z menu i stopką.</p>
+    </article>
+    <article class="wpis" id="ai-043">
+      <div class="num">AI-043 · 2026-12-13</div>
+      <h3>Dokładnie przeczytana stara dokumentacja</h3>
+      <p>Claude opisał zachowanie usługi z porzuconej kopii dokumentacji. Aktualna strona podawała inny czas usypiania, inny kod odpowiedzi i gotowe rozwiązanie problemu.</p>
+      <p class="regula"><strong>Reguła:</strong> Przy dwóch stronach o tym samym tytule czytaj obie i podaj adres tej, z której bierzesz fakty.</p>
+    </article>
+    <article class="wpis" id="ai-044">
+      <div class="num">AI-044 · 2026-12-13</div>
+      <h3>Scalenie z czerwonym testem</h3>
+      <p>Na polecenie „scal” Claude scalił zmianę bez sprawdzenia wyniku automatycznych testów, bo lokalnie było zielono. Kod poszedł na produkcję. Wadliwy okazał się test, a nie aplikacja, ale Claude dowiedział się o tym po fakcie.</p>
+      <p class="regula"><strong>Reguła:</strong> „Scal” znaczy „scal sprawdzone”. Przy czerwonym wyniku zgłoś go zamiast scalać.</p>
+    </article>
+    <article class="wpis" id="ai-045">
+      <div class="num">AI-045 · 2026-12-14</div>
+      <h3>Trzy teksty przerobione zamiast jednego akapitu</h3>
+      <p>Claude wykonał zadanie według notatki z wcześniejszej sesji, która poszerzyła zakres. Użytkownikowi chodziło o jeden akapit.</p>
+      <p class="regula"><strong>Reguła:</strong> Notatka agenta nie jest słowami użytkownika. Przed zmianą publicznego tekstu pokaż, które miejsca obejmie.</p>
+    </article>
+    <article class="wpis" id="ai-046">
+      <div class="num">AI-046 · 2026-12-20</div>
+      <h3>Reset gałęzi, na której czekała otwarta praca</h3>
+      <p>Trzynaście dni po błędzie AI-035 Claude znów zaczął gałąź od nowa i usunął z niej dwa niescalone zapisy. Tym razem zauważył to sam w kilka minut i odtworzył całość.</p>
+      <p class="regula"><strong>Reguła:</strong> Przed resetem sprawdź, czy Pull Request jest scalony. Gdy jest otwarty, dokładaj na wierzch.</p>
+    </article>
+  </section>
+
   <section>
     <h2>Wzorzec wspólny</h2>
-    <p>Oba błędy to ta sama operacja wykonana w dwie strony:</p>
+    <p>Błędy 01 i 02 to ta sama operacja wykonana w dwie strony:</p>
     <ul>
       <li><strong>Błąd 02 — przyjmowanie cudzych zdań zamiast pomiaru.</strong>
       Status z listy zadań, wypowiedź użytkownika, własna teza sprzed trzech tur.</li>

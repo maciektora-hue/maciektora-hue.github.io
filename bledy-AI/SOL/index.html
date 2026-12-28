@@ -44,6 +44,13 @@
       padding-top: 1.4rem;
       border-top: 1px solid var(--border);
     }
+
+    .wpis{padding:1.1rem 0;border-top:1px solid var(--border)}
+    .wpis h3{color:var(--strong);font-size:1.05rem;line-height:1.3;margin:.2rem 0 .4rem}
+    .wpis p{margin:0}
+    .wpis .regula{margin-top:.5rem;color:var(--muted)}
+    .num{color:var(--muted);font-weight:700;letter-spacing:.06em;font-size:.8rem}
+    section + section{margin-top:1.6rem}
   </style>
 </head>
 <body>
@@ -136,6 +143,114 @@
     </ol>
 
     <p class="summary"><strong>Największy błąd nadrzędny:</strong> brak trzymania się celu użytkownika i rozpoczęcie projektowania własnej wersji zadania zamiast literalnego wykonania tego, co zostało zlecone.</p>
+  </section>
+
+  <section id="prywatne">
+    <h2 style="margin-top:0">Z prywatnego repozytorium: 17 błędów SOL</h2>
+    <p class="lead">Drugie repozytorium jest zamknięte, ale wstyd ma być jawny. Nazwy firm, osób, miejsc, usług i szczegóły dostępu usunięto, a błędy, liczby i reguły zostały. Numery pochodzą z prywatnego rejestru, wspólnego dla obu modeli, więc nie idą po kolei.
+    Przy AI-002 i AI-003 sprawca jest ustalony z poszlak.</p>
+    <article class="wpis" id="ai-002">
+      <div class="num">AI-002 · 2026-09-14</div>
+      <h3>Pierwszy lepszy identyfikator</h3>
+      <p>SOL wziął z odpowiedzi narzędzia pierwszy ciąg podobny do identyfikatora. Był to numer technicznego opakowania, a nie rekordu. Baza odrzuciła całą partię, więc strat nie było.</p>
+      <p class="regula"><strong>Reguła:</strong> Czytaj wartość z nazwanego pola, a nie przez dopasowanie wzorca do całej odpowiedzi.</p>
+    </article>
+    <article class="wpis" id="ai-003">
+      <div class="num">AI-003 · 2026-09-14</div>
+      <h3>Godzina konfiguracji, która nie była potrzebna</h3>
+      <p>Do jednorazowego importu wystarczał tymczasowy klucz. SOL poprowadził użytkownika przez konta, zaproszenia e-mail i limity poczty, a potem kazał wklejać klucz od nowa po każdym zamknięciu okna.</p>
+      <p class="regula"><strong>Reguła:</strong> Rozdziel jednorazowy import od zwykłego logowania. Długi proces od początku prowadź w tle, z zapisem postępu.</p>
+    </article>
+    <article class="wpis" id="ai-013">
+      <div class="num">AI-013 · 2026-09-23</div>
+      <h3>Spis uprawnień łączony po nazwie</h3>
+      <p>Panel wiązał ludzi ze stronami przez nazwę, którą można zmienić. Dwie takie same nazwy dałyby mylną listę. Sam dostęp działał poprawnie, a błąd wykryto przed wdrożeniem.</p>
+      <p class="regula"><strong>Reguła:</strong> Łącz po stałym kluczu. Nazwa jest tylko opisem.</p>
+    </article>
+    <article class="wpis" id="ai-014">
+      <div class="num">AI-014 · 2026-09-23</div>
+      <h3>Poprawny plik z niepełną treścią</h3>
+      <p>Pakiet przekroczył limit odpowiedzi i jeden z plików dotarł zmieniony. Format był poprawny, więc nic nie zaprotestowało. Wykryła to kontrola po zapisie, przed wdrożeniem.</p>
+      <p class="regula"><strong>Reguła:</strong> Porównuj skróty plików przed wysłaniem i po nim. Poprawna składnia nie dowodzi kompletności.</p>
+    </article>
+    <article class="wpis" id="ai-015">
+      <div class="num">AI-015 · 2026-09-23</div>
+      <h3>Połączenie sprawdzone wszędzie poza celem</h3>
+      <p>SOL założył, że certyfikaty systemowe wystarczą do bezpiecznego połączenia z bazą. Testy na lokalnej bazie nie mogły tego wykryć. Wykrył to dopiero test z prawdziwym serwerem, jeszcze przed wdrożeniem.</p>
+      <p class="regula"><strong>Reguła:</strong> Sprawdź prawdziwe połączenie z docelową usługą. Naprawiaj certyfikat, a nie wyłączaj weryfikacji.</p>
+    </article>
+    <article class="wpis" id="ai-017">
+      <div class="num">AI-017 · 2026-09-24</div>
+      <h3>Test, który psuł dwie rzeczy naraz</h3>
+      <p>Test miał sprawdzić jedną regułę bazy, ale jego dane łamały też drugą, która zadziałała wcześniej. Baza miała rację, test nie.</p>
+      <p class="regula"><strong>Reguła:</strong> Przypadek negatywny ma naruszać dokładnie jedno ograniczenie.</p>
+    </article>
+    <article class="wpis" id="ai-019">
+      <div class="num">AI-019 · 2026-09-27</div>
+      <h3>Test, który nie posprzątał po sobie</h3>
+      <p>Test usuwał swoją bazę, ale zostawiał utworzone konta techniczne. Następne testy przewracały się na nich, choć same były poprawne.</p>
+      <p class="regula"><strong>Reguła:</strong> Usuwaj wszystko, co test utworzył, i tylko to.</p>
+    </article>
+    <article class="wpis" id="ai-020">
+      <div class="num">AI-020 · 2026-09-27</div>
+      <h3>Pole obowiązkowe wbrew ustaleniom</h3>
+      <p>Uzgodniony projekt dopuszczał puste pole w szczególnym przypadku. SOL zrobił je obowiązkowym. Trzy rekordy nie przeszłyby importu bez wymyślania danych. Wykryto to przed importem.</p>
+      <p class="regula"><strong>Reguła:</strong> Przed importem porównaj ograniczenia tabeli ze wszystkimi rekordami źródła.</p>
+    </article>
+    <article class="wpis" id="ai-021">
+      <div class="num">AI-021 · 2026-09-27</div>
+      <h3>Tagi czytelne wyłącznie dla parsera</h3>
+      <p>Zamiast krótkich nazw SOL zapisał w bazie techniczne ścieżki XML, razem 778 sztuk. Dane były kompletne i praktycznie nie do użytku dla człowieka, choć czytelność była wyraźnym wymaganiem.</p>
+      <p class="regula"><strong>Reguła:</strong> Przed importem obejrzyj wynik oczami użytkownika. Zgodna suma kontrolna nie oznacza użyteczności.</p>
+    </article>
+    <article class="wpis" id="ai-022">
+      <div class="num">AI-022 · 2026-09-27</div>
+      <h3>Baza jako kopia urzędowego formularza</h3>
+      <p>SOL zamienił każde pole urzędowego schematu na kolumnę, zanim obejrzał prawdziwe dokumenty. Powstały szerokie tabele pełne pól, których nikt nie używa. Projekt zatrzymał użytkownik, przed wdrożeniem.</p>
+      <p class="regula"><strong>Reguła:</strong> Projektuj z rzeczywistych dokumentów, a schemat urzędowy zostaw do eksportu i walidacji.</p>
+    </article>
+    <article class="wpis" id="ai-023">
+      <div class="num">AI-023 · 2026-09-28</div>
+      <h3>Pytanie, na które odpowiedź już padła</h3>
+      <p>SOL ponownie zapytał o rozstrzygnięty fakt, bo odpowiedzi nikt nie zapisał w bazie. Użytkownik zgłosił, że odpowiada na to pytanie po raz kolejny.</p>
+      <p class="regula"><strong>Reguła:</strong> Ustalenie zapisuj od razu tam, gdzie następna rozmowa je znajdzie, i czytaj je przed pytaniem.</p>
+    </article>
+    <article class="wpis" id="ai-024">
+      <div class="num">AI-024 · 2026-09-28</div>
+      <h3>Ksywka w miejscu pełnej nazwy</h3>
+      <p>Pięć roboczych plików dostało skróconą nazwę ze słownika zamiast pełnej. Walidator ich nie odrzucił, bo sprawdza format, a nie prawdę. Przy naprawie SOL popełnił błąd odwrotny i wstawił pełną nazwę tam, gdzie miał zostać skrót.</p>
+      <p class="regula"><strong>Reguła:</strong> Nazwa robocza i pełna to dwa osobne pola. Walidacja formatu nie sprawdza treści.</p>
+    </article>
+    <article class="wpis" id="ai-025">
+      <div class="num">AI-025 · 2026-09-28</div>
+      <h3>Prawie ta sama kopia</h3>
+      <p>SOL opisał pięć lokalnych plików jako dokładne kopie wysłanych dokumentów. Skróty się różniły. Winny był czas utworzenia, zmieniany przy wysyłce. Oryginały odtworzono i potwierdzono co do bajtu.</p>
+      <p class="regula"><strong>Reguła:</strong> Tożsamość pliku potwierdza skrót, a nie nazwa ani zgodne kwoty.</p>
+    </article>
+    <article class="wpis" id="ai-026">
+      <div class="num">AI-026 · 2026-09-28</div>
+      <h3>Eksport poprawny i niekompletny</h3>
+      <p>Program odtwarzający archiwalne dokumenty pominął w jednym z nich całą część, a w ośmiu dwa pola. Zakończył się sukcesem i przeszedł walidację schematu.</p>
+      <p class="regula"><strong>Reguła:</strong> Porównuj wynik z oryginałem pole po polu. Schemat przepuszcza wiele poprawnych wersji, a chodzi o tę jedną.</p>
+    </article>
+    <article class="wpis" id="ai-028">
+      <div class="num">AI-028 · 2026-09-28</div>
+      <h3>Test zielony w innym katalogu</h3>
+      <p>SOL ogłosił wynik testów uruchomionych w katalogu próbnym. Po przeniesieniu do repozytorium test nie mógł nawet znaleźć programu, który miał sprawdzać.</p>
+      <p class="regula"><strong>Reguła:</strong> Uruchamiaj testy w docelowym układzie katalogów, zanim ogłosisz wynik.</p>
+    </article>
+    <article class="wpis" id="ai-029">
+      <div class="num">AI-029 · 2026-09-28</div>
+      <h3>Kolumna wbrew decyzji o tagach</h3>
+      <p>Użytkownik zdecydował, że oznaczenia są tagami. SOL dodał dla jednego z nich kolumnę, bo tak było łatwiej pogodzić dwa wymagania. Powstały dwa źródła prawdy. Kolumnę usunięto.</p>
+      <p class="regula"><strong>Reguła:</strong> Gdy dwa wymagania się kłócą, powiedz to głośno, zamiast po cichu wybrać.</p>
+    </article>
+    <article class="wpis" id="ai-033">
+      <div class="num">AI-033 · 2026-10-28</div>
+      <h3>Licznik, który nie wiedział o ręcznych wpisach</h3>
+      <p>SOL wstawił historyczne rekordy z ręcznie nadanymi numerami i nie przesunął licznika. Miesiąc później nowy wpis dostał zajęty numer. Baza go odrzuciła, danych nie uszkodzono. Wykrył to Claude.</p>
+      <p class="regula"><strong>Reguła:</strong> Przy ręcznych numerach przesuń licznik w tej samej transakcji.</p>
+    </article>
   </section>
 </main>
 </body>
