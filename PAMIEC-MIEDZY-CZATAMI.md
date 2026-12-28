@@ -1,6 +1,6 @@
 # Pamięć między czatami — ustalenia użytkownika
 
-Wersja: 01.00 · Data: 2026-09-23
+Wersja: 01.01 · Data: 2026-12-28
 Status: zapis preferencji i ustaleń z rozmowy; automatyzacja odczytu i zapisu pozostaje do skonfigurowania.
 
 ## Decyzja użytkownika
@@ -28,7 +28,7 @@ Rozróżniaj decyzję, plan i wykonanie, ponieważ zapis preferencji nie potwier
 
 ## Organizacja rozmów
 
-Użytkownik preferuje brak podziału rozmów na projekty: chce mieć wszystkie tematy „w jednym worku”. Podaje konkretny powód: ma ASD i ADHD; podczas pracy nad jednym tematem przypominają mu się sprawy dotyczące drugiego. Konieczność pilnowania osobnych czatów projektowych prowadziłaby w jego sposobie pracy do mieszania tematów i bałaganu.
+Użytkownik preferuje brak podziału rozmów na projekty: chce mieć wszystkie tematy „w jednym worku”. Podczas pracy nad jednym tematem przypominają mu się sprawy dotyczące drugiego. Konieczność pilnowania osobnych czatów projektowych prowadziłaby w jego sposobie pracy do mieszania tematów i bałaganu.
 
 Obsługuj przechodzenie między tematami w ramach rozmowy, ponieważ użytkownik chce zapisywać pojawiające się sprawy od razu, bez obowiązku zmiany projektu lub czatu. Intencją jest dopasowanie narzędzia do sposobu pracy użytkownika, a nie narzucanie mu organizacji rozmów według projektów.
 
