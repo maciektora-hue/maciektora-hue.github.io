@@ -97,6 +97,11 @@
     .row:hover .arrow,.row:focus-visible .arrow{transform:translateX(5px)}
     .row:focus-visible,.more a:focus-visible{outline:2px solid var(--amber-hot);outline-offset:4px}
 
+    .bits{list-style:none;display:flex;flex-wrap:wrap;gap:2px 26px;margin:-18px 0 0;padding:0 64px 26px 236px}
+    .bits a{display:inline-block;padding:7px 0;color:var(--amber-hot);font-size:.95rem;text-decoration-color:var(--line);text-underline-offset:5px}
+    .bits a:hover,.bits a:focus-visible{text-decoration-color:currentColor}
+    .bits a:focus-visible{outline:2px solid var(--amber-hot);outline-offset:3px}
+
     .more{
       display:grid;
       grid-template-columns:200px minmax(0,1fr);
@@ -123,6 +128,7 @@
     footer strong{color:var(--ink)}
 
     @media(max-width:720px){
+      .bits{margin-top:-14px;padding:0 0 22px}
       .hero{padding:46px 0 40px}
       .row{grid-template-columns:minmax(0,1fr) 24px;gap:8px 14px;padding:26px 0}
       .field{grid-column:1/-1;padding-top:0}
@@ -177,52 +183,88 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
           <div class="field"><b>Accounting</b> Accounting System</div>
           <div><h2>Can AI keep full company books?</h2><p>Yes, if AI proposes, SQL does the arithmetic and a human approves. The results match the filed tax returns.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
-        </a></li>
+        </a>
+        <ul class="bits" aria-label="Highlights">
+          <li><a href="system-ksiegowy/techniczny/index-en.html#ledger">From voucher to balance sheet</a></li>
+          <li><a href="system-ksiegowy/techniczny/index-en.html#controls">A control that stays silent when all is well</a></li>
+        </ul></li>
         <li><a class="row" href="cv/seventeen-and-seventeen/">
           <div class="field"><b>Working with AI</b> Seventeen &amp; Seventeen</div>
           <div><h2>How do you work with AI so that you can trust the result?</h2><p>A specification first, then a model that builds from it alone, and my acceptance at the end. 17 concepts from the AI job market set against 17 from my own practice.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
-        </a></li>
+        </a>
+        <ul class="bits" aria-label="Highlights">
+          <li><a href="cv/seventeen-and-seventeen/#spec-driven-development-how-we-worked">Specification first</a></li>
+          <li><a href="cv/seventeen-and-seventeen/#copilot-the-microsoft-stack-how-we-worked">What we can’t do, and what we do about it</a></li>
+        </ul></li>
         <li><a class="row" href="rosja/index-en.html">
           <div class="field"><b>Geopolitics</b> Rosyjska Kolumbryna</div>
           <div><h2>How does a state lose its capacity?</h2><p>A model of the whole system, built with AI from open sources: fuel, logistics, finance, people, elites. 24 risks checked against reality in two dated reviews.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
-        </a></li>
+        </a>
+        <ul class="bits" aria-label="Highlights">
+          <li><a href="rosja/kolumbryna/#r7">24 grey rhinos (in Polish)</a></li>
+          <li><a href="rosja/jak-koncza-sie-panstwa/#osiem-trybow">Eight ways a state ends (in Polish)</a></li>
+        </ul></li>
         <li><a class="row" href="cv/ai-financial-crime/">
           <div class="field"><b>Finance and AML</b> AI Financial Crime</div>
           <div><h2>Who decides what’s suspicious?</h2><p>What to do when an anti-money laundering model sees more than the bank’s process can explain. Article, written with Claude Code.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
-        </a></li>
+        </a>
+        <ul class="bits" aria-label="Highlights">
+          <li><a href="cv/ai-financial-crime/#rationale-after-the-fact">A rationale written after the fact</a></li>
+          <li><a href="cv/ai-financial-crime/#six-party-conflict">Six sides of one conflict</a></li>
+        </ul></li>
         <li><a class="row" href="bledy-AI/index-en.html">
           <div class="field"><b>AI oversight</b> Shelf of shame</div>
           <div><h2>What do you do when AI gets it wrong?</h2><p>Write it down in public. A register of Claude and ChatGPT mistakes, with numbers, quotes and the rules that came out of them.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
-        </a></li>
+        </a>
+        <ul class="bits" aria-label="Highlights">
+          <li><a href="bledy-AI/CLAUDE/#blad-01">“In full”, meaning 20.4% (in Polish)</a></li>
+          <li><a href="bledy-AI/SOL/#misja-na-marsa">A Mars mission instead of one UPDATE (in Polish)</a></li>
+        </ul></li>
         <li><a class="row" href="piosenki/index-en.html">
           <div class="field"><b>Sound</b> Song analysis</div>
           <div><h2>Does a taste in music have a geography?</h2><p>It does: 856 recordings form three islands of sound. What separates them is mostly where in the spectrum the energy sits, and hardly the tempo. Computed with AI in Python, from Fourier analysis to clustering.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
-        </a></li>
+        </a>
+        <ul class="bits" aria-label="Highlights">
+          <li><a href="piosenki/wyniki-dwa-glosy/index-en.html">Listen to the three islands</a></li>
+          <li><a href="piosenki/wyniki-dwa-glosy/index-en.html#timbre-not-tempo">The main result: timbre, not tempo</a></li>
+          <li><a href="piosenki/wyniki-dwa-glosy/index-en.html#light-or-noise">Light or noise?</a></li>
+        </ul></li>
         <li><a class="row" href="ai-w-crm/index-en.html">
           <div class="field"><b>AI adoption</b> AI in CRM, or Nail Soup</div>
           <div><h2>Why does AI in CRM rarely pay off?</h2><p>There are plenty of models and they keep improving. The hard part is data, habits and procedures. Essay with links to research.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
-        </a></li>
+        </a>
+        <ul class="bits" aria-label="Highlights">
+          <li><a href="ai-w-crm/index-en.html#zupa-z-gwozdzia">What if it isn’t the AI making the money?</a></li>
+          <li><a href="ai-w-crm/index-en.html#kpi-kontra-rozsadek">KPIs versus common sense</a></li>
+        </ul></li>
         <li><a class="row" href="rag/index-en.html">
           <div class="field"><b>Search</b> RAG, Two Ways</div>
           <div><h2>Can a machine hear that two songs are about the same thing?</h2><p>Yes, even in two languages and without a single word in common. Vectors link “A Horse with No Name” with the Polish “Nie ma wody na pustyni” (No Water in the Desert), and tags miss it.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
-        </a></li>
+        </a>
+        <ul class="bits" aria-label="Highlights">
+          <li><a href="rag/index-en.html#podobne-piosenki">Pairs of similar songs</a></li>
+          <li><a href="rag/index-en.html#kiedy-co">When tags, when vectors</a></li>
+        </ul></li>
         <li><a class="row" href="eco-terrazzo/">
           <div class="field"><b>Materials</b> E'co Terrazzo</div>
           <div><h2>What can you do with glass that glassworks turn away?</h2><p>Terrazzo. The impurities that got the glass rejected become the pattern. Concept.</p></div>
           <span class="arrow" aria-hidden="true">→</span>
-        </a></li>
+        </a>
+        <ul class="bits" aria-label="Highlights">
+          <li><a href="eco-terrazzo/#proven">What has already passed the tests</a></li>
+        </ul></li>
       </ul>
 
       <dl class="more">
         <dt>Writing</dt>
-        <dd><a href="rownania/index-en.html">Equations</a></dd>
+        <dd><a href="rownania/index-en.html">Equations</a><a href="rownania/navier-stokes/index-en.html#praktyka">How do aeroplanes fly?</a><a href="rownania/dziesiec-rownan/index-en.html#competition-jury">A jury packed with friends</a></dd>
         <dt>From home</dt>
         <dd><a href="inzynieria/index-en.html">Engineering: water, power, filtration</a></dd>
         <dt>Behind the scenes</dt>
