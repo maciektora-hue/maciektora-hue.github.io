@@ -27,12 +27,9 @@
     .num{color:var(--bad);font-variant-numeric:tabular-nums;font-weight:700;
       letter-spacing:.06em;font-size:.8rem;text-transform:uppercase}
     strong{color:var(--strong)}
-    table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
-    th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--border)}
-    th{color:var(--muted);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
-    td code{overflow-wrap:anywhere}
-    @media(max-width:600px){section{padding:20px 16px} table{font-size:.88rem} th,td{padding:.4rem .35rem} th{font-size:.72rem}}
-    td.n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+    @media(max-width:600px){section{padding:20px 16px}}
+    .lista{margin:1rem 0}
+    .lista code{overflow-wrap:anywhere}
     .zero{color:var(--bad);font-weight:700}
     .big{font-size:clamp(2.4rem,8vw,4rem);color:var(--bad);font-weight:700;
       line-height:1;margin:.2rem 0 .4rem;font-variant-numeric:tabular-nums}
@@ -77,15 +74,14 @@
     <div class="big">20,4%</div>
     <p class="lead">10 plików ze 147 · 0,96 MB z 4,72 MB</p>
 
-    <table>
-      <tr><th>katalog</th><th class="n">HTML</th><th class="n">przeczytane</th></tr>
-      <tr><td>rosja/</td><td class="n">2384 kB</td><td class="n">27%</td></tr>
-      <tr><td>cv/</td><td class="n">1251 kB</td><td class="n zero">0%</td></tr>
-      <tr><td>audhd/</td><td class="n">647 kB</td><td class="n">41%</td></tr>
-      <tr><td>piosenki/</td><td class="n">217 kB</td><td class="n zero">0%</td></tr>
-      <tr><td>rownania/</td><td class="n">154 kB</td><td class="n">46%</td></tr>
-      <tr><td>techniczne/, bledy-AI/, dokumentacja-archiwalna/, root</td><td class="n">~180 kB</td><td class="n zero">0%</td></tr>
-    </table>
+    <ul class="lista">
+      <li><strong>rosja/</strong>: przeczytane 27% z 2384 kB HTML</li>
+      <li><strong>cv/</strong>: przeczytane <span class="zero">0%</span> z 1251 kB HTML</li>
+      <li><strong>audhd/</strong>: przeczytane 41% z 647 kB HTML</li>
+      <li><strong>piosenki/</strong>: przeczytane <span class="zero">0%</span> z 217 kB HTML</li>
+      <li><strong>rownania/</strong>: przeczytane 46% z 154 kB HTML</li>
+      <li><strong>techniczne/, bledy-AI/, dokumentacja-archiwalna/, root</strong>: przeczytane <span class="zero">0%</span> z ~180 kB HTML</li>
+    </ul>
 
     <p>Przy <code>cv/</code> i <code>piosenki/</code> w tabeli stało „przeczytane”,
     a nie przeczytano <strong>ani jednego pliku HTML w całości</strong>. Przy
@@ -113,13 +109,12 @@
     choć sprawdzenie było możliwe. Potem zmieniał stanowisko cztery razy — i za
     każdym razem na podstawie <strong>wypowiedzi, nie pomiaru</strong>:</p>
 
-    <table>
-      <tr><th>errata</th><th>na czym oparta</th><th>czy zmierzono</th></tr>
-      <tr><td>2</td><td>„i tak ten token do niczego nie służy”</td><td class="zero">nie</td></tr>
-      <tr><td>3</td><td>„albo nie wiem, do czego służy”</td><td>częściowo</td></tr>
-      <tr><td>4</td><td>probe bez tokena: 401 zamiast 404</td><td class="zero">zmierzono nie to</td></tr>
-      <tr><td>5</td><td>test z poświadczeniem</td><td>tak</td></tr>
-    </table>
+    <ul class="lista">
+      <li><strong>Errata 2</strong>, oparta na: „i tak ten token do niczego nie służy”. Czy zmierzono: <span class="zero">nie</span></li>
+      <li><strong>Errata 3</strong>, oparta na: „albo nie wiem, do czego służy”. Czy zmierzono: częściowo</li>
+      <li><strong>Errata 4</strong>, oparta na: probe bez tokena: 401 zamiast 404. Czy zmierzono: <span class="zero">tak, ale nie to</span></li>
+      <li><strong>Errata 5</strong>, oparta na: test z poświadczeniem. Czy zmierzono: tak</li>
+    </ul>
 
     <p>Błąd pomiarowy siedzi w erracie 4. Odpowiedź <code>401 empty JWT token</code>
     znaczy <strong>„serwer żąda tokena”</strong>. Nie znaczy „ten token działa”.
@@ -218,13 +213,12 @@
 
     <div class="num">Koszt</div>
 
-    <table>
-      <tr><th>skutek</th><th class="n">ile</th></tr>
-      <tr><td>commitów naprawiających konsekwencje tej jednej decyzji</td><td class="n">5</td></tr>
-      <tr><td>razy, kiedy układ adresowania był odwracany w jedną i drugą stronę</td><td class="n">3</td></tr>
-      <tr><td>dokumentacji przepisanych, żeby uzasadnić skutek</td><td class="n">2</td></tr>
-      <tr><td>pytań, które wystarczyły, żeby tego uniknąć</td><td class="n zero">1</td></tr>
-    </table>
+    <ul class="lista">
+      <li><strong>5</strong> commitów naprawiających konsekwencje tej jednej decyzji</li>
+      <li><strong>3</strong> razy, kiedy układ adresowania był odwracany w jedną i drugą stronę</li>
+      <li><strong>2</strong> dokumentacje przepisane, żeby uzasadnić skutek</li>
+      <li><strong><span class="zero">1</span></strong> pytanie, które wystarczyło, żeby tego uniknąć</li>
+    </ul>
 
     <p>Zamiast zapytać, model zbudował uzasadnienie dla wykonanego polecenia: wpisał plik na
     listę wyjątków CI, dopisał do niej „drugi dopuszczalny układ” i poprawił dwie dokumentacje
@@ -255,17 +249,16 @@
     odpytane rzetelnie, repozytorium przeliczone, ale dwie z czterech zgłoszonych
     rozbieżności były wytworem pośpiechu.</p>
 
-    <table>
-      <tr><th>zgłoszone</th><th>jak jest naprawdę</th></tr>
-      <tr><td><code>sqlite_master</code> w projekcie na PostgreSQL — „prawdopodobnie martwy
-      kod po migracji”</td><td>narzędzie walidacyjne. SQLite w pamięci wykonuje plik SQL
+    <ul class="lista">
+      <li><strong>Zgłoszone:</strong> <code>sqlite_master</code> w projekcie na PostgreSQL — „prawdopodobnie martwy
+      kod po migracji”<br><strong>Jak jest naprawdę:</strong> narzędzie walidacyjne. SQLite w pamięci wykonuje plik SQL
       z ontologią i sprawdza, czy powstały oczekiwane tabele. Nie dotyka Supabase,
-      <strong>nie wolno go usuwać</strong></td></tr>
-      <tr><td><code>playlist_tag_def</code> z jednym wierszem — „nie wiadomo, czy to stan
-      docelowy”</td><td>wiadomo od 2026-09-12. Pozycja 1 listy
+      <strong>nie wolno go usuwać</strong></li>
+      <li><strong>Zgłoszone:</strong> <code>playlist_tag_def</code> z jednym wierszem — „nie wiadomo, czy to stan
+      docelowy”<br><strong>Jak jest naprawdę:</strong> wiadomo od 2026-09-12. Pozycja 1 listy
       <code>techniczne/SOL_ZADANIA-SQL-SUPABASE.md</code>, z opisem i planem
-      uzupełnienia</td></tr>
-    </table>
+      uzupełnienia</li>
+    </ul>
 
     <p>Wspólna przyczyna: <strong>nie przeczytałem dwóch dokumentacji, bo nie leżały
     w roocie.</strong> <code>techniczne/SOL_DOKUMENTACJA-SQL-SUPABASE-AKTUALNA.md</code>
