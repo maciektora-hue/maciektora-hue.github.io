@@ -1,6 +1,6 @@
 # System księgowy w SQL
 
-Wersja: 01.02 · Data: 2026-12-28
+Wersja: 01.03 · Data: 2026-12-28
 
 Publiczny opis systemu księgowego zbudowanego od zera: zapisy, sprawozdania finansowe, JPK VAT
 oraz tagi wyciągów bankowych i cashflow. Kod systemu i dane są w prywatnym repozytorium.
