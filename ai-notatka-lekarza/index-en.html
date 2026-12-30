@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doctors' visit notes. A perfect job for AI, right?</title>
+<meta name="author" content="Maciej Tora">
+<meta name="description" content="Studies of AI that writes doctors' visit notes, with links to full texts and free abstracts.">
+<link rel="canonical" href="https://maciektora-hue.github.io/ai-notatka-lekarza/index-en.html">
+<link rel="alternate" hreflang="pl" href="https://maciektora-hue.github.io/ai-notatka-lekarza/">
+<link rel="alternate" hreflang="en" href="https://maciektora-hue.github.io/ai-notatka-lekarza/index-en.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Doctors' visit notes. A perfect job for AI, right?">
+<meta property="og:description" content="Studies of AI that writes doctors' visit notes, with links to full texts and free abstracts.">
+<meta property="og:url" content="https://maciektora-hue.github.io/ai-notatka-lekarza/index-en.html">
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 34rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; font: 1.125rem/1.65 Georgia, serif; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .5rem; text-wrap: balance; }
+h2 { font-size: 1.125rem; margin: 2.25rem 0 .5rem; }
+p { margin: 0 0 1rem; }
+a { color: inherit; }
+ul { padding-left: 1.2rem; margin: 0 0 1rem; }
+li { margin-bottom: 1.4rem; overflow-wrap: anywhere; }
+li p { margin: .25rem 0 0; }
+.zyski { list-style: "✔ "; }
+.zyski li { margin-bottom: .3rem; }
+.czesc { font-size: 1.4rem; margin-top: 3rem; }
+.narzedzia li { margin-bottom: .4rem; }
+.zrodlo, .uwaga { font-size: .875rem; opacity: .75; }
+.grafika { display: block; width: 100%; height: auto; border-radius: .5rem; margin: 0 0 2rem; }
+.meta { font-size: .875rem; opacity: .7; margin-bottom: 2.5rem; }
+</style>
+</head>
+<body>
+<h1>Doctors' visit notes. A perfect job for AI, right?</h1>
+<p class="meta">Maciej Tora · Version 01.00 · 2026-12-30 · <a href="./" hreflang="pl" lang="pl">Polski</a></p>
+
+<img class="grafika" src="grafika.jpg" width="1080" height="1350" alt="A huge smiling robot stands in a meadow with a stethoscope in its ears, listening in on a tiny doctor and patient talking at a table. The purple stethoscope tube is tangled into a giant knot. In its other hand the robot holds a very long note, full of crossed-out words and red corrections, trailing across the grass and out of the picture.">
+
+<p>Simple enough. Notes are made of language, and LLMs are language models.</p>
+<p>So what should we get out of it?</p>
+<ul class="zyski">
+<li>Doctors less worn out by paperwork.</li>
+<li>More time for patients.</li>
+<li>More complete notes.</li>
+<li>Fewer mistakes in the records!</li>
+</ul>
+<p>The tools are there. I counted over 20 in the studies and more than a dozen others online. Plus skills, RAG, agent graphs. All of it very well documented.</p>
+<p>There are already studies from real clinics, too. The results? Sometimes good, but nothing to write home about.</p>
+<p>Doctors are less tired. Time is a mixed bag: one tool cuts the writing, another barely makes a dent. And at a Norwegian hospital, doctors reported a serious error in roughly one in eight of the notes they reviewed.</p>
+<p>Complete notes? Harder than it sounds. A note has to be useful, not a transcript of the conversation. A transcript has everything, including “hello” and “goodbye”. A note should have what you'll need at the next visit. And somebody has to know what that is.</p>
+<p>So if the tools are there, what's not working?</p>
+<p>Procedures?</p>
+<p>Habits?</p>
+<p>A process nobody has fully mapped?</p>
+<p>Or maybe medical confidentiality and patient privacy? You don't just paste what was said in the exam room into any old chatbot.</p>
+<p>What's your bet?</p>
+<p>Below: <a href="#badania">the studies</a> and an (incomplete) <a href="#narzedzia">list of tools</a>.</p>
+
+<h2 id="badania" class="czesc">The studies</h2>
+<p>Each one has a link to the full text or a free abstract, the main point in plain words and, where needed, a caveat. The summaries are based on the abstracts and, for some papers, also on the conclusions, limitations and the authors' declared interests.</p>
+
+<h2 id="bledy">Mistakes in the notes</h2>
+<ul>
+<li><a href="https://europepmc.org/article/MED/43184028">Sørlandet Hospital, Norway</a>. <span class="zrodlo">NEJM AI, 2026, abstract.</span>
+<p><strong>Main point:</strong> Serious errors are common, so the doctor has to check the note before signing it, and the hospital should keep an eye on the whole path from recording to text. At least one serious error was reported in 11.8% of 355 reviews. More of the errors came from the transcript itself (45.2%) than from writing the note (33.3%).</p>
+<p class="uwaga">Only 61% of the notes were reviewed, so nobody knows how many errors there were in all of them.</p></li>
+<li><a href="https://arxiv.org/abs/2608.31017">Counting the errors of three tools</a>. <span class="zrodlo">arXiv, 2026, full text, preprint.</span>
+<p><strong>Main point:</strong> How many notes turn out to be wrong depends on who checks them and how strictly, just as much as on the tool. A confirmed error was found in 31.3% of 565 notes, but with stricter or looser rules that figure runs anywhere from 28% to 97%.</p>
+<p class="uwaga">Recorded and acted-out visits, with no comparison to doctors' own notes. The authors build tools for this kind of checking for a living.</p></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13089619/">A pilot with 31 doctors</a>. <span class="zrodlo">JMIR Medical Informatics, 2026, full text.</span>
+<p><strong>Main point:</strong> AI notes are mostly good, but a few contain an error that could seriously harm the patient if nobody fixed it (5.3% of the 356 reviewed). So run a pilot before you roll it out, and read carefully after you do.</p>
+<p class="uwaga">The doctors volunteered and rated their own notes.</p></li>
+</ul>
+
+<h2 id="kto-pisze-lepiej">Who writes better, AI or people?</h2>
+<ul>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/41996184/">11 tools, 5 acted-out visits</a>. <span class="zrodlo">Annals of Internal Medicine, 2026, abstract.</span>
+<p><strong>Main point:</strong> People write better notes than AI, in all five cases. AI loses the most points on thoroughness, organization and usefulness. Before these tools go into wide use, somebody other than the vendors should test them.</p>
+<p class="uwaga">The visits were acted out, and the people writing the notes were not under the time pressure of a real clinic.</p></li>
+<li><a href="https://www.medrxiv.org/content/10.64898/2026.08.18.26360701v1.full">A simulation in 5 countries</a>. <span class="zrodlo">medRxiv, 2026, full text, preprint.</span>
+<p><strong>Main point:</strong> AI writes better and more consistent notes than doctors earlier in their careers, with fewer errors that matter (40.6 points against 35.6). Doctors checking without help caught only about 12% of the errors, and even fewer in the AI notes.</p>
+<p class="uwaga">The authors work for Heidi Health, which makes the tool they tested. The visits were acted out, and the drafts were scored before anyone corrected them.</p></li>
+<li><a href="https://www.medrxiv.org/content/10.64898/2026.10.16.26365719v1.full">Four healthcare professions</a>. <span class="zrodlo">medRxiv, 2026, full text, preprint.</span>
+<p><strong>Main point:</strong> For dietitians, physiotherapists, occupational therapists and speech therapists, AI notes are slightly better and leave less out. The lead is clear mainly for dietitians, where almost everything gets said out loud. Where the physical exam matters, it is small or not there at all.</p>
+<p class="uwaga">Only 20 pairs of notes. The authors work for the vendor, Heidi Health.</p></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12586549/">97 visits</a>. <span class="zrodlo">Frontiers in Artificial Intelligence, 2025, full text.</span>
+<p><strong>Main point:</strong> Quality is about the same, with doctors a hair ahead (4.25 against 4.20 out of 5). AI notes are more complete and better organized, but wordier, and they make things up more often: 31% against 20% for doctors. Even so, reviewers preferred the AI note more often.</p>
+<p class="uwaga">All the authors declared ties to the vendor, Suki AI.</p></li>
+</ul>
+
+<h2 id="czas">Doctors' time</h2>
+<ul>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12768499/">Randomized trial in California, 238 doctors</a>. <span class="zrodlo">NEJM AI, 2025, full text.</span>
+<p><strong>Main point:</strong> The time savings are modest and depend on the tool: one cut writing time by 9.5%, the other made no significant difference. Both may take some of the load off doctors, but that needs bigger studies to confirm.</p>
+<p class="uwaga">Two months, one health system. Doctors used the AI in roughly one visit in three.</p></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12858090/">Randomized trial in Wisconsin, 66 people</a>. <span class="zrodlo">NEJM AI, 2025, full text.</span>
+<p><strong>Main point:</strong> AI leaves people less exhausted by work and cuts note writing by about 20 minutes a day, without making the notes worse. It does not make them significantly happier with their jobs, though.</p>
+<p class="uwaga">Participants volunteered. Nobody asked the patients what they thought.</p></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/41729180/">Two tools, same doctors</a>. <span class="zrodlo">JAMIA, 2026, abstract.</span>
+<p><strong>Main point:</strong> It matters which tool you pick: both reduced burnout, but one left doctors more satisfied and saved about 3 more minutes a day. After-hours work did not change.</p>
+<p class="uwaga">Participants volunteered and knew which tool they were using.</p></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12425613/">Pediatricians, 23 people</a>. <span class="zrodlo">Applied Clinical Informatics, 2025, full text.</span>
+<p><strong>Main point:</strong> Work feels better, even if the clock disagrees: job ratings and burnout improved, while writing time and after-hours work stayed the same.</p>
+<p class="uwaga">A very small group, three months.</p></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12844569/">167 doctors</a>. <span class="zrodlo">JAMIA, 2026, full text.</span>
+<p><strong>Main point:</strong> AI cuts the time spent writing notes, even though the notes themselves get longer. Doctors also say it takes less effort.</p>
+<p class="uwaga">A before-and-after comparison. Only 65 people filled in the survey.</p></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13354122/">Tandem Health in Sweden, 236,153 notes</a>. <span class="zrodlo">JMIR Medical Informatics, 2026, full text.</span>
+<p><strong>Main point:</strong> Doctors and other healthcare staff who use AI regularly say a note takes them 29% less time (4.72 minutes instead of 6.69), and that they have less stress and more attention for the patient. Fixing the draft usually takes a minute and a half, and it does not get faster with practice.</p>
+<p class="uwaga">The time savings are an estimate by 177 regular users, with no control group. Three of the authors are from the vendor, including its CEO.</p></li>
+</ul>
+
+<h2 id="samopoczucie">How doctors feel</h2>
+<ul>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12492056/">263 people</a>. <span class="zrodlo">JAMA Network Open, 2025, full text.</span>
+<p><strong>Main point:</strong> After just 30 days with AI, fewer doctors report burnout (38.8%, down from 51.9%), and notes weigh on them less.</p>
+<p class="uwaga">Surveys before and after, no control group. Two of the authors worked for Abridge, which makes the tool, and the company helped collect the data.</p></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13788430/">Rehabilitation, 31 doctors and psychologists</a>. <span class="zrodlo">JMIR Rehabilitation and Assistive Technologies, 2026, full text.</span>
+<p><strong>Main point:</strong> Doctors and psychologists take to the tool well: they find it easy and useful, and 80.6% think they spend less time writing. They give the lowest marks to how complete the notes are.</p>
+<p class="uwaga">This is how participants felt. The authors say themselves that it does not prove any real time savings or safety.</p></li>
+</ul>
+
+<h2 id="pacjenci">Patients</h2>
+<ul>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13882579/">Review of 20 studies</a>. <span class="zrodlo">Digital Health, 2026, full text.</span>
+<p><strong>Main point:</strong> Patients worry about AI until they try it; after that they are usually fine with it. But it comes down to trust, consent and privacy, and being recorded can make people hold back on sensitive subjects.</p>
+<p class="uwaga">Most of the studies are from the US.</p></li>
+<li><a href="https://doi.org/10.2196/105281">Three hospital systems</a>. <span class="zrodlo">JMIR Medical Informatics, 2026, abstract.</span>
+<p><strong>Main point:</strong> Patient ratings barely moved after AI came in.</p>
+<p class="uwaga">Aggregate data; the authors warn that it does not show the effect of the tool itself.</p></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/43227988/">Patient surveys and comments</a>. <span class="zrodlo">Applied Clinical Informatics, 2026, abstract.</span>
+<p><strong>Main point:</strong> There is no visible link between using AI and how patients rate the visit. In their comments they rarely mention it at all.</p>
+<p class="uwaga">An observational study in one large health system, with over 44,000 visits in the main analysis.</p></li>
+</ul>
+
+<h2 id="przeglady">Reviews of the research</h2>
+<ul>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13528325/">Review of 21 studies</a>. <span class="zrodlo">BMJ Digital Health &amp; AI, 2026, full text.</span>
+<p><strong>Main point:</strong> The evidence so far does not justify a wide rollout. There may be benefits, but the studies are short and often based on how people feel, and little is known about safety and cost.</p>
+<p class="uwaga">A rapid review, mostly of US studies.</p></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13899273/">Review of 15 studies</a>. <span class="zrodlo">Applied Clinical Informatics, 2026, full text.</span>
+<p><strong>Main point:</strong> Everyone measures success differently, so the results are hard to compare. What is needed: shared measures, longer studies, and nurses, who were not included in any of them.</p>
+<p class="uwaga">None of the studies ran longer than a year.</p></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/41533034/">Review of what gets in the way, 14 studies</a>. <span class="zrodlo">Journal of Evaluation in Clinical Practice, 2026, abstract.</span>
+<p><strong>Main point:</strong> AI takes some of the load off doctors, but frequent errors, overly long notes and poor links to the hospital's system get in the way. When there is a lot to fix, the time savings can disappear.</p></li>
+</ul>
+
+<h2 id="polska">Poland</h2>
+<ul>
+<li><a href="https://czasopisma.umlub.pl/pjph/article/view/3278">AI scribes in Poland</a>. <span class="zrodlo">Polish Journal of Public Health, 2026, full text in English.</span>
+<p><strong>Main point:</strong> Tools like these could take some of the load off Polish doctors, but there is no finished study from Poland with a control group yet.</p>
+<p class="uwaga">Most of the evidence it cites comes from the US.</p></li>
+<li><a href="https://doi.org/10.26444/monz/244987">The ADMEDVOICE system</a>. <span class="zrodlo">Medycyna Ogólna i Nauki o Zdrowiu, 2026, full text in English, abstract in Polish.</span>
+<p><strong>Main point:</strong> Polish needs a system built with Polish in mind: it has seven grammatical cases, and doctors mix Polish, Latin and English. Tuning the system to Polish medical speech cut the word error rate from 24.03% to 13.91%.</p>
+<p class="uwaga">There is no data yet from real patient care or on time saved.</p></li>
+<li><a href="https://api.sejm.gov.pl/eli/acts/DU/2024/798/text.html">Polish regulation on medical records</a>. <span class="zrodlo">consolidated text from 2024, in Polish.</span>
+<p class="uwaga">This is a regulation, not a study. Section 38 lists what an entry after a visit has to include: among other things the history and exam findings, the diagnosis and the drugs prescribed.</p></li>
+</ul>
+
+<h2 id="sprawdzanie">AI checking the notes</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2501.16672">VeriFact</a>. <span class="zrodlo">arXiv, 2025, full text, preprint.</span>
+<p><strong>Main point:</strong> AI can check a medical text sentence by sentence against the patient's records, and it agrees with the doctors' settled verdict more often (up to 92.7%) than doctors agree with each other (88.5% at best).</p>
+<p class="uwaga">The system does not catch things left out, and it assumes the patient's records are true. It was tested on summaries of hospital stays, not visit notes.</p></li>
+</ul>
+
+<h2 id="narzedzia">Tools I found in the studies</h2>
+<p>There are 22 of them, each with a link to a sample paper. This is not a ranking, and it is not the whole market.</p>
+<ul class="narzedzia">
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12768499/">Microsoft DAX, now Dragon Copilot</a> <span class="zrodlo">(randomized trial in California)</span></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12858090/">Abridge</a> <span class="zrodlo">(randomized trial in Wisconsin)</span></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13462757/">Ambience</a> <span class="zrodlo">(rollout at Cleveland Clinic)</span></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12586549/">Suki</a> <span class="zrodlo">(97 visits)</span></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12768499/">Nabla</a> <span class="zrodlo">(randomized trial in California)</span></li>
+<li><a href="https://www.medrxiv.org/content/10.64898/2026.08.18.26360701v1.full">Heidi</a> <span class="zrodlo">(simulation in 5 countries)</span></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13354122/">Tandem</a> <span class="zrodlo">(Sweden, 236,153 notes)</span></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/42853293/">Tortus</a> <span class="zrodlo">(speech recognition test)</span></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13788430/">Noteless</a> <span class="zrodlo">(rehabilitation in Norway)</span></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13237796/">Medbric</a> <span class="zrodlo">(interviews with Norwegian GPs)</span></li>
+<li><a href="https://europepmc.org/article/PPR/PPR1268341">Autoscriber</a> <span class="zrodlo">(effect on writing and note quality)</span></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13722924/">OurMind</a> <span class="zrodlo">(test of three systems in Dutch)</span></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/42253160/">Lyrebird</a> <span class="zrodlo">(surgical clinic)</span></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/41776297/">i-scribe</a> <span class="zrodlo">(ophthalmology, simulation)</span></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/41776297/">Twofold</a> <span class="zrodlo">(ophthalmology, simulation)</span></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/41671532/">Knowtex</a> <span class="zrodlo">(oncology)</span></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/41917375/">Mutuo</a> <span class="zrodlo">(simulated emergency department)</span></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/40941470/">Scribeberry</a> <span class="zrodlo">(palliative care)</span></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13882579/">ScribeMD</a> <span class="zrodlo">(mentioned in the review of 20 studies)</span></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13528325/">Speke</a> <span class="zrodlo">(mentioned in the review of 21 studies)</span></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13750627/">Berta</a> <span class="zrodlo">(Canada, open source)</span></li>
+<li><a href="https://doi.org/10.26444/monz/244987">ADMEDVOICE</a> <span class="zrodlo">(Poland, research project)</span></li>
+</ul>
+
+<p class="meta" style="margin:2rem 0 0">Maciej Tora · <a href="../index-en.html">Main page</a></p>
+</body>
+</html>
