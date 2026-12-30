@@ -23,6 +23,9 @@ a { color: inherit; }
 ul { padding-left: 1.2rem; margin: 0 0 1rem; }
 li { margin-bottom: 1.4rem; overflow-wrap: anywhere; }
 li p { margin: .25rem 0 0; }
+.zyski { list-style: "✔ "; }
+.zyski li { margin-bottom: .3rem; }
+.czesc { font-size: 1.4rem; margin-top: 3rem; }
 .narzedzia li { margin-bottom: .4rem; }
 .zrodlo, .uwaga { font-size: .875rem; opacity: .75; }
 .meta { font-size: .875rem; opacity: .7; margin-bottom: 2.5rem; }
@@ -30,10 +33,30 @@ li p { margin: .25rem 0 0; }
 </head>
 <body>
 <h1>Notatka lekarza z wizyty pacjenta. Aż się prosi o AI, nieprawdaż?</h1>
-<p class="meta">Badania i linki · Wersja 02.05 · 2026-12-30</p>
+<p class="meta">Maciej Tora · Wersja 03.00 · 2026-12-30</p>
 
-<!-- TREŚĆ POSTA: wstawić tutaj, nad listą badań; potem usunąć zdanie „Tekst w przygotowaniu” i znacznik robots noindex. -->
-<p>Tekst w przygotowaniu. Poniżej badania, na których się oprze. Przy każdym jest link do pełnego tekstu albo do ogólnodostępnego streszczenia, teza pracy własnymi słowami i, gdzie trzeba, zastrzeżenie. Tezy powstały na podstawie streszczeń, a w części prac także wniosków, ograniczeń i informacji o powiązaniach autorów.</p>
+<p>Prosty temat. Notatki pisze się językiem, a LLM-y to modele językowe.</p>
+<p>Jakie powinny być zyski?</p>
+<ul class="zyski">
+<li>Lekarz mniej zmęczony uciążliwą biurokracją.</li>
+<li>Lekarz ma więcej czasu dla pacjenta.</li>
+<li>Notatki bardziej kompletne.</li>
+<li>Mniej błędów w dokumentacji!</li>
+</ul>
+<p>Narzędzia są. Naliczyłem ponad 20 w badaniach i kilkanaście kolejnych w sieci. Do tego skille, RAG, grafy agentów. Wszystko bardzo dobrze opisane.</p>
+<p>Są też już badania z wdrożeń. Wyniki? Bywają na plus, ale nie oszałamiają.</p>
+<p>Lekarze są mniej zmęczeni. Z czasem różnie: jedno narzędzie skraca pisanie, drugie prawie wcale. A w norweskim szpitalu lekarze zgłosili poważny błąd mniej więcej w co ósmej ocenionej notatce.</p>
+<p>Kompletność? Wbrew pozorom to jest trudne. Notatka ma być użyteczna, a nie być transkrypcją rozmowy. Transkrypcja ma wszystko, razem z „dzień dobry” i „do widzenia”. Notatka ma mieć to, co będzie potrzebne przy następnej wizycie. Ktoś musi wiedzieć, co to jest.</p>
+<p>Skoro narzędzia są, to co nie działa?</p>
+<p>Procedury?</p>
+<p>Przyzwyczajenia?</p>
+<p>Niekompletnie zmapowany proces?</p>
+<p>A może tajemnica lekarska i poufność danych medycznych? Rozmowy z gabinetu nie wrzuca się do pierwszego lepszego czata.</p>
+<p>Co obstawiacie?</p>
+<p>Poniżej <a href="#badania">badania</a> oraz (niekompletna) <a href="#narzedzia">lista narzędzi</a>.</p>
+
+<h2 id="badania" class="czesc">Badania</h2>
+<p>Przy każdym jest link do pełnego tekstu albo do ogólnodostępnego streszczenia, teza pracy własnymi słowami i, gdzie trzeba, zastrzeżenie. Tezy powstały na podstawie streszczeń, a w części prac także wniosków, ograniczeń i informacji o powiązaniach autorów.</p>
 
 <h2 id="bledy">Błędy w notatkach</h2>
 <ul>
