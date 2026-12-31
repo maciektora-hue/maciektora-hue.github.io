@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.04 · 2026-12-28
+Wersja 02.05 · 2026-12-31
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -307,14 +307,12 @@ Ten dział jest zasadniczo statyczny: HTML na GitHub Pages, bez własnej kolekcj
 
 Publiczny dział matematyka / fizyka / AI.
 
-Aktualna główna strona:
-
-- `rownania/index.html`
-- `rownania/index-en.html`
+Własnej strony działu nie ma od 2026-12-31. `rownania/index.html` i `rownania/index-en.html`
+tylko przekierowują na stronę główną, bo oba teksty mają tam własne kafelki.
 
 ## Dwa główne wejścia
 
-`rownania/index.html` prowadzi obecnie do:
+Strona główna prowadzi wprost do:
 
 1. `rownania/dziesiec-rownan/`
    - polskie i angielskie wejście,
