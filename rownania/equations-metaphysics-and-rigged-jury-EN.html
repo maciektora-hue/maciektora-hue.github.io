@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ten equations, metaphysics, and a jury packed with friends</title>
+  <style>
+    :root {
+      --green-0: #031c18;
+      --green-1: #062b24;
+      --green-2: #0b3b31;
+      --amber: #e1ad38;
+      --amber-soft: #f1cc73;
+      --cream: #f5e7c2;
+      --sage: #9bbda8;
+      --ink: #18110a;
+      --line: rgba(225, 173, 56, .34);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      color-scheme: dark;
+      background: var(--green-0);
+    }
+
+    body {
+      margin: 0;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(225, 173, 56, .08), transparent 26rem),
+        linear-gradient(145deg, var(--green-0), var(--green-1) 48%, #021410);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      line-height: 1.62;
+    }
+
+    main {
+      width: min(920px, calc(100% - 34px));
+      margin: 0 auto;
+      padding: 64px 0 92px;
+    }
+
+    header {
+      padding: 0 0 38px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow,
+    .speaker,
+    .number {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 750;
+      letter-spacing: .105em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--sage);
+      font-size: .74rem;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin: 0;
+      color: var(--amber);
+      font-size: clamp(2.45rem, 7vw, 5.6rem);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: .96;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 26px 0 0;
+      color: var(--amber-soft);
+      font-size: 1.18rem;
+    }
+
+    .docver {
+      max-width: 720px;
+      margin: 14px 0 0;
+      color: var(--sage);
+      font-size: .92rem;
+      letter-spacing: .02em;
+    }
+
+    .speaker {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--amber);
+      font-size: .68rem;
+    }
+
+    .entry {
+      position: relative;
+      margin: 42px 0;
+      padding: 28px clamp(22px, 5vw, 42px);
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(11, 59, 49, .92), rgba(4, 35, 29, .95));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, .18);
+    }
+
+    .number {
+      position: absolute;
+      top: -24px;
+      right: 18px;
+      color: rgba(225, 173, 56, .09);
+      font-size: 7.5rem;
+      line-height: 1;
+    }
+
+    h2, h3 {
+      color: var(--amber-soft);
+      font-weight: 500;
+      line-height: 1.12;
+    }
+
+    h2 {
+      position: relative;
+      margin: 0 0 19px;
+      padding-right: 70px;
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+    }
+
+    h3 {
+      margin: 34px 0 12px;
+      font-size: 1.42rem;
+    }
+
+    p { margin: 13px 0; }
+
+    .equation {
+      position: relative;
+      margin: 22px 0;
+      padding: 4px 0;
+      overflow-x: auto;
+      color: var(--amber);
+      font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
+      font-size: clamp(1.28rem, 4vw, 1.78rem);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .aside {
+      color: var(--sage);
+      font-style: italic;
+    }
+
+    .verdict {
+      margin: 40px 0;
+      padding: 26px clamp(22px, 5vw, 42px);
+      background: var(--amber);
+      color: var(--ink);
+      border-radius: 18px;
+    }
+
+    .verdict h3 {
+      margin-top: 0;
+      color: var(--ink);
+    }
+
+    .jury {
+      margin-top: 58px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .jury h2 {
+      margin-top: 38px;
+      padding: 0;
+      font-size: clamp(2rem, 5vw, 3.1rem);
+    }
+
+    .jury-member {
+      margin: 15px 0;
+    }
+
+    .jury-member strong { color: var(--amber-soft); }
+
+    .wavy-box {
+      margin: 46px 0 0;
+      padding: 30px clamp(22px, 5vw, 42px);
+      color: var(--amber-soft);
+      background: rgba(0, 0, 0, .2);
+      border-radius: 18px;
+      font-size: clamp(1.13rem, 3vw, 1.38rem);
+    }
+
+    .wavy {
+      text-decoration-line: underline;
+      text-decoration-style: wavy;
+      text-decoration-color: var(--amber);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 7px;
+    }
+
+    footer {
+      margin-top: 58px;
+      padding-top: 18px;
+      color: var(--sage);
+      border-top: 1px solid var(--line);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .77rem;
+      letter-spacing: .045em;
+    }
+
+    @media (max-width: 580px) {
+      body { font-size: 16px; }
+      main { padding-top: 42px; }
+      .entry { margin: 28px 0; }
+      .number { font-size: 5.7rem; }
+      .wavy { text-underline-offset: 5px; }
+    }
+
+    @media print {
+      html, body { background: #fff; color: #10251f; }
+      main { width: 100%; padding: 0; }
+      header, .jury { border-color: #a47616; }
+      h1, h2, h3, .equation, .speaker { color: #72500b; }
+      .entry, .wavy-box { background: #f4f0e6; box-shadow: none; }
+      .verdict { background: #ddb457; }
+      .aside, footer { color: #416157; }
+    }
+    a { color: var(--amber-soft); }
+    @media print { a { color: #72500b; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Physics only, rigged from the start</p>
+      <h1 id="ten-equations-metaphysics-and-a-jury-packed-with-friends">Ten equations, metaphysics, and a jury packed with friends</h1>
+      <p class="docver">Version 02.00 · 2026-12-31</p>
+      <p class="lead">A private selection of equations that calculate the world and also have the nerve to say what that world actually is. Supervised by demons.</p>
+    </header>
+
+    <section class="entry">
+      <span class="number">1</span>
+      <h2 id="principle-of-stationary-action">Principle of stationary action</h2>
+      <div class="equation">δS = 0</div>
+      <p>Take the whole path of a system and change it a little. If the action barely reacts, that is the real path. It does not have to be the shortest or the smallest, it has to be <em>stationary</em>. Classical physics pretends to work step by step, and underneath it describes the whole story at once.</p>
+      <p>The quantum version does not even bother to hide it:</p>
+      <div class="equation">K(B,A) = ∫ 𝒟[x] · e<sup>iS[x]/ℏ</sup></div>
+      <p>A particle takes every possible path. Each one gets a phase, and most of those histories eat one another alive. Only near the classical path do the phases stop getting in each other's way. The bit with the path is brilliant.</p>
+      <p>So the Universe checks every variant of the project, lets them kill each other off and keeps the one where further corrections change nothing. The first known case of a full options analysis finishing before the steering committee died.</p>
+    </section>
+
+    <section class="entry">
+      <span class="number">2</span>
+      <h2 id="einstein-field-equation">Einstein field equation</h2>
+      <div class="equation">G<sub>μν</sub> + Λg<sub>μν</sub> = (8πG/c<sup>4</sup>)T<sub>μν</sub></div>
+      <p>On the left the geometry of spacetime, on the right matter and energy. The actors bend the stage and the bent stage leads the actors. Gravity stops being a force and becomes architecture.</p>
+      <p>There is no chief strategy officer here, no quarterly town hall and no curvature request form, and yet the feedback loop works. Organisationally, the cosmos is scandalously immature.</p>
+    </section>
+
+    <section class="entry">
+      <span class="number">3</span>
+      <h2 id="boltzmann-and-the-second-law">Boltzmann and the second law</h2>
+      <div class="equation">S = k<sub>B</sub> ln Ω &nbsp;&nbsp;·&nbsp;&nbsp; ΔS ≥ 0</div>
+      <p>One line explains why scrambled eggs never put themselves back into the shell. There are simply incomparably more ways to be scrambled eggs than to be an egg. The second law does not forbid local miracles, but probability has a crushing advantage in numbers.</p>
+      <p>Entropy is the only KPI that always delivers above plan and never asks for a bonus. After every meeting its results get even better.</p>
+      <p class="aside">Action and entropy share the same letter S because physicists ran out of alphabet.</p>
+    </section>
+
+    <section class="entry">
+      <span class="number">4</span>
+      <h2 id="bellchsh-and-the-tsirelson-bound">Bell-CHSH and the Tsirelson bound</h2>
+      <p>An experimental detector of metaphysical fraud. It checks whether particles have their answers printed out before anyone measures them.</p>
+      <div class="equation">S = E(A₀B₀) + E(A₀B₁) + E(A₁B₀) − E(A₁B₁)</div>
+      <p>Say Alice and Bob got their instructions in advance, with results of ±1, and each sticks to them without phoning the other. Then for every pair:</p>
+      <div class="equation">A₀(B₀ + B₁) + A₁(B₀ − B₁) = ±2</div>
+      <p>One bracket has to be zero, the other is ±2. Take the average and you get the classical ceiling:</p>
+      <div class="equation">|S| ≤ 2</div>
+      <p>Quantum mechanics predicts more, and experiments find more:</p>
+      <div class="equation">|S| ≤ 2√2</div>
+      <p>Arithmetic would let you go all the way to 4, but the world stops at 2√2. It is more connected than any filing cabinet of ready answers allows, and less than the ban on faster-than-light messages alone would allow.</p>
+      <p>You cannot send a message with it anyway. Single results are random and the correlation only shows up once you compare them. Nature cheats common sense, but you will not get a quantum WhatsApp out of it.</p>
+      <p>Bell did not prove that reality does not exist. He showed that you cannot keep locality, a free choice of measurement and ready answers all at once. Something has to go out of the window.</p>
+      <p>Three hundred years of metaphysics got slapped in the face by a single line. The philosophers could have lived with being wrong. The worse part was that from then on somebody had to order detectors.</p>
+    </section>
+
+    <section class="entry">
+      <span class="number">5</span>
+      <h2 id="uncertainty-relation">Uncertainty relation</h2>
+      <div class="equation">σ<sub>A</sub>σ<sub>B</sub> ≥ ½ |⟨[A,B]⟩|</div>
+      <div class="equation">Δx · Δp ≥ ℏ/2</div>
+      <p>The lab technician's hand is not shaking and the microscope was not too cheap. A particle simply does not have an arbitrarily exact position and an arbitrarily exact momentum at the same time. It is built into the theory, in the fact that you are not allowed to swap the order of the operators.</p>
+      <p>Demand both at once and nature gives you a very elegant answer: <strong>you asked the wrong question, genius</strong>.</p>
+    </section>
+
+    <section class="entry">
+      <span class="number">6</span>
+      <h2 id="maxwell-in-two-lines">Maxwell in two lines</h2>
+      <div class="equation">dF = 0 &nbsp;&nbsp;·&nbsp;&nbsp; d★F = J</div>
+      <p>Usually there are four famous equations. In the language of differential forms they turn into two. The first holds induction and the lack of magnetic monopoles, the second holds charges and currents. Four drawers, one chest.</p>
+      <p>All of electromagnetism in two lines. A consulting firm would expand it to 64 slides, set up a symbol harmonisation workstream, and then launch a second project to simplify the results of the first. All PowerPoint people OUT, obviously.</p>
+    </section>
+
+    <section class="entry">
+      <span class="number">7</span>
+      <h2 id="dirac-equation">Dirac equation</h2>
+      <div class="equation">(iℏγ<sup>μ</sup>∂<sub>μ</sub> − mc)ψ = 0</div>
+      <p>Dirac wanted to reconcile quantum mechanics with special relativity. He got spin almost for free, and on top of that the equation spat out negative energies. That could have been swept under the rug. Physicists took it seriously and found antimatter. Mathematics sent reality an invoice, and reality paid with a positron.</p>
+      <p>The result was absurd, so Dirac corrected the picture of the world and left the equation alone. Today they would call it courage to challenge assumptions, assign him a coach and never find the positron.</p>
+    </section>
+
+    <section class="entry">
+      <span class="number">8</span>
+      <h2 id="navierstokes-equations-outside-the-competition">Navier-Stokes equations · outside the competition</h2>
+      <div class="equation">ρ(∂<sub>t</sub>u + u·∇u) = −∇p + μ∇²u + f &nbsp;&nbsp;·&nbsp;&nbsp; ∇·u = 0</div>
+      <p>Newton for a fluid, so inertia, pressure, viscosity and external forces. And then a tiny nonlinear term <span style="white-space: nowrap">u·∇u</span> opens a turbulence farm in the basement. You can use it to calculate the flow through a cyclone, but whether everything always stays smooth in three dimensions is still unknown. The model goes to work, the proof is on indefinite leave.</p>
+      <p class="aside">The N-S equations and the demons are not competing. They sit on the jury bench and snigger. They got there through connections, because I did my PhD with these equations.</p>
+      <p>They chair the jury, although in almost two hundred years they have never produced a certificate that they always stay smooth. The ideal professorship. They describe everything, guarantee little and leave the most expensive problem to the PhD students.</p>
+      <p>I did my PhD with them because apparently even then I was drawn to my natural habitat. In practice the thing works beautifully, and when you try to prove it properly, it opens a bottomless well in the floor.</p>
+      <p id="erratum-navier-stokes"><strong>Erratum.</strong> A few days after this text was written, OpenAI announced that a vortex in these equations can speed up to infinity after all. Mathematicians are still checking it, nobody has got the million, but the fight over who deserves the credit started straight away. What was announced, who was there first and why planes still fly, I explained for non-mathematicians here: <a href="navier-stokes/index-en.html">Navier-Stokes, AI, and the dispute over credit</a>.</p>
+    </section>
+
+    <section class="entry">
+      <span class="number">9</span>
+      <h2 id="landauer-s-limit">Landauer's limit</h2>
+      <div class="equation">E<sub>erase</sub> ≥ k<sub>B</sub>T ln 2</div>
+      <p>Erasing one bit has its minimum price in heat. Information always lives in something, and when you wipe it irreversibly, entropy goes up. Even a cosmic administrator cannot empty the bin for free.</p>
+      <p>So "clear history" is a thermodynamic process. The memory may be gone, but the radiator testifies.</p>
+    </section>
+
+    <section class="entry">
+      <span class="number">10</span>
+      <h2 id="wheelerdewitt">Wheeler-DeWitt</h2>
+      <div class="equation">ĤΨ = 0</div>
+      <p>An equation meant to describe the whole Universe, and there is no time in it. Time does not slow down here and it does not bend. The bugger was not even put into the equation.</p>
+      <p>It may be that the Universe as a whole has no time, and our sense of things "happening" comes from some of its pieces changing relative to others. A clock is one of those pieces too. The whole cosmos stands still, everything inside it is running.</p>
+      <p>Nobody has confirmed this. But just for asking whether time might belong only to someone sitting inside, it deserves a place in the final. I had not known it before. Fucking brilliant.</p>
+      <p>It is also the only one that has met the public project management standard from day one. The deadline was never missed, because there is no deadline in the model.</p>
+    </section>
+
+    <section class="jury">
+      <p class="eyebrow">A body entirely independent of the candidates</p>
+      <h2 id="competition-jury">Competition jury</h2>
+
+      <p class="jury-member"><strong>The Navier-Stokes equations, collective chair, outside the competition.</strong> Almost two hundred years without a smoothness certificate. In science that does not stop you from chairing a jury, and it even counts as management experience.</p>
+      <p class="jury-member"><strong>Me, jury member and a friend of the chairs from my PhD days.</strong> The conflict of interest was written into the rules as a formal requirement.</p>
+      <p class="jury-member"><strong>SOL, also known as ChatGPT, jury member and a talking multidimensional slide rule.</strong> Admitted together with me, so that the jury had someone to dictate its metaphysical minutes to.</p>
+      <p class="jury-member"><strong>Maxwell's demon, access control.</strong> Sorts the candidates at the door, so he was given HR. He is trying to pass the cost of erasing the entry log on to Landauer.</p>
+      <p class="jury-member"><strong>Laplace's demon, results forecasting.</strong> Knows the verdict before the competition, so he has every qualification of a classic peer reviewer. He also knows where each envelope is and at what speed the secretary fakes surprise.</p>
+      <p class="jury-member"><strong>Loschmidt's demon, appeals.</strong> Demands that all velocities be reversed and the proceedings run backwards. The only one proposing something that would actually help.</p>
+
+      <div class="verdict">
+        <h3 id="assessment-of-impartiality">Assessment of impartiality</h3>
+        <p>The jury is entirely independent of responsibility, the calendar and any chance of finding out who decided what. Everyone got in through connections, so there is no risk of a stranger wandering in by accident.</p>
+        <p>Chairs without a proof, a demon sorting the candidates, a demon who knows the result and a demon who wants everything undone. What conflict of interest? This is a complete audit cycle. Fuck, somebody finally did it properly.</p>
+      </div>
+    </section>
+
+    <section class="wavy-box">
+      <span class="speaker">Thesis underlined with a squiggle</span>
+      <p class="wavy"><strong>So the Universe works like this:</strong><br>
+      Consider absolutely everything.<br>
+      Let the contradictions eat one another alive.<br>
+      Build reality from whatever survives.<br>
+      <strong>Sounds familiar.</strong></p>
+      <p>That is exactly what I do with every subject I touch. Except that the Universe does it without versioning, and I use checksums.</p>
+    </section>
+
+    <footer>
+      Maciej Tora, SOL (ChatGPT) and Claude, September 3, 2026. The jury approved the document without reading it, like any decent peer reviewer.
+    </footer>
+  </main>
+</body>
+</html>

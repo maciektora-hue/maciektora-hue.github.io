@@ -1,6 +1,6 @@
 # STUBY I STAŁE ADRESY — REJESTR
 
-Wersja: 01.07 · Data: 2026-12-28
+Wersja: 01.08 · Data: 2026-12-31
 Status: AKTUALNY SPIS WSZYSTKICH WEJŚĆ
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` · reguła: `SOL_DOKUMENTACJA-KATALOGI-AKTUALNA.md` 0.1
 
@@ -115,8 +115,8 @@ po cichu serwuje stary tekst. To jedyny błąd w tym zestawie niewidoczny z zewn
 | `rosja/ropa-gaz/` | `ropa-gaz-geopolityka-analiza-v01_00-2026-03-17-anchory.html` | Ropa, gaz i geopolityka: analiza strukturalna popytu i trwałoś |
 | `rosja/rosyjskie-samobojstwa/` | `d4-zamrozone-rosyjskie-samobojstwa-taksonomia-v08_01-2026-06-13-anchory.html` | ZAMROZONE · Taksonomia rosyjskiego samobójstwa — katalog metod |
 | `rosja/zapas-kontra-strumien/` | `a6_ZAMROZONE-zapas-kontra-strumien-v02_00-2026-07-03.html` | ZAMROZONE · zapas kontra strumień · v02.00 |
-| `rownania/dziesiec-rownan/index-en.html` | `CLAUDE_equations-metaphysics-and-rigged-jury-EN.html` | Ten equations, metaphysics, and a jury packed with friends — w |
-| `rownania/dziesiec-rownan/` | `CLAUDE_rownania-metafizyka-i-komisja.html` | Dziesięć równań, metafizyka i komisja po znajomości — z uwagam |
+| `rownania/dziesiec-rownan/index-en.html` | `equations-metaphysics-and-rigged-jury-EN.html` | Ten equations, metaphysics, and a jury packed with friends |
+| `rownania/dziesiec-rownan/` | `rownania-metafizyka-i-komisja.html` | Dziesięć równań, metafizyka i komisja po znajomości |
 | `rownania/navier-stokes/index-en.html` | `navier-stokes-essay-for-non-mathematician-EN.html` | Navier–Stokes, AI, and the Dispute over Credit — an Essay for  |
 | `rownania/navier-stokes/` | `navier-stokes-esej-dla-niematematyka.html` | Navier–Stokes, AI i spór o autorstwo — esej dla niematematyka |
 | `techniczne/explorer/` | `content-explorer.html` | Content Explorer · Rosja + AuDHD |
@@ -139,8 +139,8 @@ Wyjątek z 2026-12-27: `audhd/63-cechy-…`. Dokument wycofany jako wersja roboc
 | stary adres | prowadzi do |
 |---|---|
 | `audhd/63-cechy-rdzen-czy-maskowanie-01_01-2026-08-26.html` | `audhd_opracowanie_v6_0_2026-07-01-2.html` |
-| `rownania/CLAUDE_equations-metaphysics-and-rigged-jury-EN-v01_03-2026-09-07.html` | `CLAUDE_equations-metaphysics-and-rigged-jury-EN.html` |
-| `rownania/CLAUDE_rownania-metafizyka-i-komisja-v01_02-2026-09-03.html` | `CLAUDE_rownania-metafizyka-i-komisja.html` |
+| `rownania/CLAUDE_equations-metaphysics-and-rigged-jury-EN-v01_03-2026-09-07.html` | `equations-metaphysics-and-rigged-jury-EN.html` |
+| `rownania/CLAUDE_rownania-metafizyka-i-komisja-v01_02-2026-09-03.html` | `rownania-metafizyka-i-komisja.html` |
 | `rownania/navier-stokes-esej-dla-niematematyka-v02_00-2026-09-09.html` | `navier-stokes-esej-dla-niematematyka.html` |
 | `rownania/navier-stokes-essay-for-non-mathematician-EN-v02_00-2026-09-09.html` | `navier-stokes-essay-for-non-mathematician-EN.html` |
 
