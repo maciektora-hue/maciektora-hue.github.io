@@ -18,12 +18,12 @@ p,li{max-width:78ch}strong{color:var(--strong)}.meta,.muted{color:var(--muted)}a
 </head>
 <body><main>
 <p class="meta"><a href="audio.html">← Audio</a> · <a href="SOL-klastrowanie-audio-mapa-3-wysp-opis.html">Mapa brzmienia</a> · <a href="SOL-klastrowanie-audio-analiza-hipotez.html">Porównanie hipotez</a></p>
-<h1>Dlaczego trzy wyspy?</h1>
+<h1 id="dlaczego-trzy-wyspy">Dlaczego trzy wyspy?</h1>
 <p class="meta docver">Wersja 01.01 · 2026-12-28</p>
 
 <div class="box"><strong>Wniosek:</strong> jako główną rozdzielczość mapy audio przyjmujemy <strong>3 wyspy</strong>. Nie oznacza to trzech gatunków ani trzech zamkniętych klas. To trzy najbardziej odporne rdzenie w ciągłej przestrzeni brzmienia.</div>
 
-<h2>Jak to policzono</h2>
+<h2 id="jak-to-policzono">Jak to policzono</h2>
 <ol>
 <li>Analiza objęła 856 utworów.</li>
 <li>Nie używano długości pliku, parametrów technicznych, stereo ani surowej głośności/masteringu.</li>
@@ -34,12 +34,12 @@ p,li{max-width:78ch}strong{color:var(--strong)}.meta,.muted{color:var(--muted)}a
 <li>Rdzenie sprawdzano przy pokryciu 20%, 30%, 40%, 50% i 60% zbioru. To test odporności wyniku na przesuwanie „linii brzegowej”, a nie założenie o wielkości wysp.</li>
 </ol>
 
-<h2>Trzy kryteria</h2>
+<h2 id="trzy-kryteria">Trzy kryteria</h2>
 <p><strong>Separacja rdzeni.</strong> Silhouette liczony tylko dla najbardziej jednoznacznych punktów. Im wyższy, tym wyspy bardziej od siebie oddzielone.</p>
 <p><strong>Stabilność.</strong> 30 razy losowo zostawiano 80% utworów i liczono podział ponownie. Zgodność mierzono Adjusted Rand Index (ARI).</p>
 <p><strong>Odporność na zmianę reprezentacji.</strong> Sprawdzano, czy rdzenie podobnie układają się w trzech różnych zestawach cech. Dzięki temu można odróżnić trwałą strukturę od podziału zależnego od jednego sposobu opisu audio.</p>
 
-<h2>Wyniki dla 3–7 wysp</h2>
+<h2 id="wyniki-dla-3-7-wysp">Wyniki dla 3–7 wysp</h2>
 <div class="box">
 <div class="score"><strong>3</strong><div>separacja rdzeni <strong>0,315</strong> · stabilność <strong>0,808</strong> · zgodność rdzeni między reprezentacjami <strong>0,806</strong></div></div>
 <div class="score"><strong>4</strong><div>0,306 · 0,776 · 0,760</div></div>
@@ -48,16 +48,16 @@ p,li{max-width:78ch}strong{color:var(--strong)}.meta,.muted{color:var(--muted)}a
 <div class="score"><strong>7</strong><div>0,233 · 0,656 · 0,762</div></div>
 </div>
 
-<h2>Dlaczego nie 4, 5, 6 albo 7?</h2>
+<h2 id="dlaczego-nie-4-5-6-albo-7">Dlaczego nie 4, 5, 6 albo 7?</h2>
 <p><strong>4:</strong> prawie dorównuje 3 pod względem separacji, ale jest mniej stabilne i mniej odporne na zmianę zestawu cech. Czwarta grupa wygląda raczej jak rozcięcie jednego z trzech lądów.</p>
 <p><strong>5:</strong> rdzenie są nadal sensowne i odporne, dlatego wcześniejsze „5 archetypów” nie było błędem. Jako główny poziom mapy ma jednak słabszą separację i stabilność. Lepiej traktować je jako możliwe <strong>regiony wewnątrz trzech wysp</strong>.</p>
 <p><strong>6:</strong> zgodność rdzeni pozostaje wysoka, ale separacja wyraźnie spada. Model zaczyna produkować podziały drugiego rzędu.</p>
 <p><strong>7:</strong> spadają wszystkie główne wskaźniki. To już więcej administracji niż geografii.</p>
 
-<h2>Co to znaczy</h2>
+<h2 id="co-to-znaczy">Co to znaczy</h2>
 <p>Nie znaleziono ostrej, „naturalnej” linii brzegowej. Separacja maleje płynnie, gdy poszerzamy rdzenie. Dlatego <strong>3 wyspy są poziomem roboczym mapy</strong>, nie ontologią muzyki. Reszta zbioru może tworzyć mosty, strefę przejściową i peryferia.</p>
 
-<h2>Dalsza praca</h2>
+<h2 id="dalsza-praca">Dalsza praca</h2>
 <div class="box">
 <strong>Mapa:</strong> 3 wyspy główne + mosty między nimi + strefa przejściowa + peryferia.<br>
 Dopiero wewnątrz wysp sprawdzamy, czy istnieją sensowne podwyspy lub regiony.

@@ -24,7 +24,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <div class="top"><a href="../index-en.html">← main page</a><a class="lang lang-switch" href="index.html" lang="pl">Polski</a></div>
   <header>
     <div class="eyebrow">Vectors versus tags · prose versus songs</div>
-    <h1>RAG, Two Ways</h1>
+    <h1 id="rag-na-dwa-sposoby">RAG, Two Ways</h1>
     <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia and the song lyrics can be searched in the same two ways: by keyword (tag) or by meaning (vector). This page shows where each method wins, and why RAG does not need vectors.</p>
     <p class="ver">Version: 01.07 · Date: 2026-12-27</p>
   </header>
@@ -78,16 +78,16 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <tr><th scope="row">Vectors, split by section</th><td><strong>7 of 9</strong></td><td>2 of 9</td><td><strong>7 of 9</strong></td></tr>
     </tbody>
   </table></div>
-  <h3>Where tags lost</h3>
+  <h3 id="gdzie-tagi-przegraly">Where tags lost</h3>
   <p class="lead">“Why did the Russians stop hiding behind civilians on the roads?” The text speaks of a shield and of throughput, so the words never met. Tags: 23rd place. Vectors by section: 2nd place, and 1st with the reranker.</p>
-  <h3>Where tags won</h3>
+  <h3 id="gdzie-tagi-wygraly">Where tags won</h3>
   <p class="lead">“Why can the Saudis no longer finish off competitors with cheap oil?” The topic had a good name, so tags, titles and summaries put the right text in 1st place straight away. Vectors: 2nd place.</p>
 
   <div class="flow"><strong>To be fair:</strong><br>Nine questions are a hint, not proof. The questions and most of the texts are in Polish. The tags were searched by an automatic word matcher, not by a model choosing tags in a conversation. That second variant was not tested.</div>
 
   <h2 class="section-title" id="piosenki">Songs: tags do the work here</h2>
   <p class="lead">A song about loneliness may never use the word “loneliness”. That is why someone had to read it and name it first. The dictionary has 165 tags arranged on 17 semantic axes, in 5 families.</p>
-  <h3>Example: loneliness and relief together</h3>
+  <h3 id="przyklad-samotnosc-i-ulga-naraz">Example: loneliness and relief together</h3>
   <pre><code>select lyrics_id from tag_snapshots
 where tags ~ '(^|; *)samotnosc(:|;|$)'
   and tags ~ '(^|; *)ulga(:|;|$)';</code></pre>
@@ -148,7 +148,7 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
       <tr><th scope="row">“Zegarmistrz światła” (Woźniak) and “Noc komety” (Andrzejczak)</th><td>a vision of the end, and light</td><td>14%</td><td>72 and 89</td></tr>
     </tbody>
   </table></div>
-  <h3>The same song, a different recording</h3>
+  <h3 id="ta-sama-piosenka-inne-wykonanie">The same song, a different recording</h3>
   <p class="lead">The vectors gathered versions and covers by themselves: “Your Woman” in four versions, “Jolene” in three, “Summer Wine” in three, “The Sound of Silence” by Carmen McRae and by Disturbed. They also found “La Vie en rose” in English and in French.</p>
 
   <div class="flow"><strong>SQL alone is enough:</strong><br>A question in words has to be turned into a vector outside the database. A song already has its vector, so similar ones can be searched for straight away, also from a phone. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PODOBNE_PIOSENKI.md">Queries and the full list (in Polish)</a>.</div>

@@ -58,7 +58,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
 <main>
 <p class="meta"><a href="index-en.html">← Song analysis</a> · <a href="audio-en.html">Audio</a> · <a class="lang-switch" href="slowa.html" lang="pl">Polski</a></p>
 
-<h1>Lyrics.</h1>
+<h1 id="slowa">Lyrics.</h1>
 <p class="big-question">What keeps returning in song lyrics, what disappears, what starts occurring together, and how does all of that change across successive likes?</p>
 
 <div class="hero">
@@ -66,95 +66,95 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
 <p>The lyrics, semantic tags and a series of analyses are already organised. The goal is to find patterns that are statistically strong, stable over time and meaningful in ordinary language.</p>
 </div>
 
-<h2>What are we actually analysing?</h2>
+<h2 id="co-wlasciwie-analizujemy">What are we actually analysing?</h2>
 <p>The source is one multi-year list of liked songs. For part of the library we have lyrics, and those lyrics are described with a set of <strong>semantic tags</strong>: emotions, relationships, mechanisms, states, behaviours and other elements of meaning.</p>
 <p>The point is therefore not mainly to count how often a particular word appears. What matters more is <strong>what the text is doing semantically</strong>: whether it contains anxiety, distance, closeness, agency, helplessness, movement towards something, movement away from something, regulation, conflict, hope and dozens of other motifs.</p>
 <p>The order in which songs were liked provides a natural time axis. That makes it possible to ask not only <em>what the library contains</em>, but also <strong>how its semantic profile changes over time</strong>.</p>
 
-<h2>What we have already done</h2>
+<h2 id="co-juz-zrobilismy">What we have already done</h2>
 <div class="grid">
   <div class="card">
-    <h3>1. Lyrics have their own identity</h3>
+    <h3 id="teksty-dostaly-wlasna-tozsamosc">1. Lyrics have their own identity</h3>
     <p>A song text is a separate record linked to the canonical track and it can have successive tagging results of its own.</p>
   </div>
   <div class="card">
-    <h3>2. We built a language of description</h3>
+    <h3 id="zbudowalismy-jezyk-opisu">2. We built a language of description</h3>
     <p>Tags are organised into larger structures: axes, groups and families. This makes it possible to move from an individual motif to a broader semantic region.</p>
   </div>
   <div class="card">
-    <h3>3. We separated different concepts</h3>
+    <h3 id="rozdzielilismy-rozne-warstwy-znaczenia">3. We separated different concepts</h3>
     <p>A tag, valence, direction and polarity are separate layers. “Unpleasant”, “away from something” and “the negative pole of an axis” describe different things.</p>
   </div>
   <div class="card">
-    <h3>4. We added time</h3>
+    <h3 id="dodalismy-czas">4. We added time</h3>
     <p>Analyses can be calculated in moving windows over successive likes. This lets us inspect trends using the actual sequence of events.</p>
   </div>
   <div class="card">
-    <h3>5. We calculate relationships</h3>
+    <h3 id="liczymy-relacje">5. We calculate relationships</h3>
     <p>Not only how much of each thing there is, but also what rises together, what diverges, what crosses over time and what appears together in the same lyrics.</p>
   </div>
   <div class="card">
-    <h3>6. One consistent data layer</h3>
+    <h3 id="dane-tworza-jedna-spojna-warstwe">6. One consistent data layer</h3>
     <p>Source data and tagging results are kept in one consistent data layer, while the analytical views are calculated from it.</p>
   </div>
 </div>
 
-<h2>What can already be explored</h2>
+<h2 id="co-mozna-ogladac-juz-teraz">What can already be explored</h2>
 <div class="grid routes">
   <div class="card">
-    <h3>Broad overview</h3>
+    <h3 id="szeroki-przeglad">Broad overview</h3>
     <p>Tags, axes, families, valence, direction, time and co-occurrence in one entry point.</p>
     <a href="https://piosenki-api.onrender.com/statystyki/13">→ Open the overview</a>
   </div>
   <div class="card">
-    <h3>Changes over time</h3>
+    <h3 id="zmiany-w-czasie">Changes over time</h3>
     <p>How tags, axes and families behave across successive parts of the liking history.</p>
     <a href="https://piosenki-api.onrender.com/statystyki/czas">→ Explore changes over time</a>
   </div>
   <div class="card">
-    <h3>Relationships</h3>
+    <h3 id="relacje">Relationships</h3>
     <p>Pairs and triplets of tags on a common time axis. This shows whether two things actually move together.</p>
     <a href="https://piosenki-api.onrender.com/statystyki/relacje">→ Explore relationships</a>
   </div>
   <div class="card">
-    <h3>Hypotheses</h3>
+    <h3 id="hipotezy">Hypotheses</h3>
     <p>Prepared sets of meanings to test for shared rises, falls, crossings and changes in relationships.</p>
     <a href="https://piosenki-api.onrender.com/statystyki/hipotezy">→ Explore hypotheses</a>
   </div>
 </div>
 
-<h2>What kinds of patterns are we looking for?</h2>
+<h2 id="jakich-wzorow-szukamy">What kinds of patterns are we looking for?</h2>
 <div class="grid">
   <div class="card">
-    <h3>Recurring motifs</h3>
+    <h3 id="powracajace-motywy">Recurring motifs</h3>
     <p>Whether some themes form a persistent skeleton of the library, independent of time and individual artists.</p>
   </div>
   <div class="card">
-    <h3>Changing proportions</h3>
+    <h3 id="zmiana-proporcji">Changing proportions</h3>
     <p>Whether some motifs do not simply disappear over time, but instead change their place within a larger semantic arrangement.</p>
   </div>
   <div class="card">
-    <h3>Configurations rather than isolated tags</h3>
+    <h3 id="uklady-zamiast-pojedynczych-tagow">Configurations rather than isolated tags</h3>
     <p>Whether the more interesting information is not anger, anxiety or closeness by itself, but the set of things that regularly begins to accompany it.</p>
   </div>
   <div class="card">
-    <h3>Transitions</h3>
+    <h3 id="przejscia">Transitions</h3>
     <p>Whether there are moments after which the character of the lyrics changes more clearly than would be expected from normal noise and repertoire mixing.</p>
   </div>
 </div>
 
-<h2>What would count as a genuinely interesting result?</h2>
+<h2 id="co-byloby-naprawde-ciekawym-wynikiem">What would count as a genuinely interesting result?</h2>
 <div class="note">
 <p>Not another chart with a line going slightly upwards.</p>
 <p>An interesting result should survive several ways of looking at the data at once: it should be visible at the tag level, make sense at the axis or family level, persist over time and be describable in ordinary language.</p>
 <p><strong>That is the kind of result we are looking for.</strong></p>
 </div>
 
-<h2>Older, simpler views</h2>
+<h2 id="prostsze-widoki">Older, simpler views</h2>
 <div class="grid">
-  <div class="card"><h3>Tags</h3><p>Global tag counts.</p><a href="tagi-sumy.html">→ View tags</a></div>
-  <div class="card"><h3>Axes</h3><p>Aggregation of tags into axes.</p><a href="osie-sumy.html">→ View axes</a></div>
-  <div class="card"><h3>Families</h3><p>The highest aggregation level.</p><a href="rodziny-sumy.html">→ View families</a></div>
+  <div class="card"><h3 id="tagi">Tags</h3><p>Global tag counts.</p><a href="tagi-sumy.html">→ View tags</a></div>
+  <div class="card"><h3 id="osie">Axes</h3><p>Aggregation of tags into axes.</p><a href="osie-sumy.html">→ View axes</a></div>
+  <div class="card"><h3 id="rodziny">Families</h3><p>The highest aggregation level.</p><a href="rodziny-sumy.html">→ View families</a></div>
 </div>
 
 <footer>

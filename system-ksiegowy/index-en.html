@@ -23,7 +23,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <div class="top"><a href="../index-en.html">← home</a><a class="lang lang-switch" href="index.html" lang="pl">Polski</a></div>
   <header>
     <div class="eyebrow">Full accounting · SQL · AI</div>
-    <h1>An accounting system built from scratch</h1>
+    <h1 id="an-accounting-system-built-from-scratch">An accounting system built from scratch</h1>
     <p class="lead"><strong>It works, and I use it myself.</strong> For full double-entry company accounting, not the simplified tax ledgers used by small businesses in Poland (KPiR or lump-sum tax). In SQL, documented, with an AI agent doing the entry work and me approving it. It keeps the ledger, computes financial statements, prepares Polish VAT files and brings order to cash flows with a shared tag dictionary.</p>
     <p class="ver">Version: 01.04 · Date: 2026-12-28</p>
   </header>
@@ -32,10 +32,10 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <p class="lead">The books of the companies I run were spread across spreadsheets, separate files and an accounting program. Every question meant digging. Today the entries, invoices and tax returns sit in one database, and any figure in a statement can be traced to the account and voucher behind it.</p>
   <h2 class="section-title" id="what">What it does</h2>
   <div class="tiles">
-    <section class="tile"><h3>General ledger</h3><p>Every voucher has its journal lines, and the database checks that debits equal credits. The trial balance and the financial statements come from those same lines.</p></section>
-    <section class="tile"><h3>Financial statements</h3><p>The balance sheet, the profit and loss account and the corporate income tax (CIT) calculation are computed directly from the ledger. A statement version can be frozen and compared with the ledger later.</p></section>
-    <section class="tile"><h3>VAT reporting (JPK_VAT)</h3><p>Invoices from KSeF, the Polish national e-invoicing system, are stored with their original XML. Tags say how to settle them, and the system prepares the VAT records, the return and the JPK file.</p></section>
-    <section class="tile"><h3>Bank statements and cash flow</h3><p>Bank transactions are tagged from a shared dictionary. Tags say who pays whom and name the type of cost (such as rent, payroll, materials, marketing) or the type of income (such as sales of services or goods, rental). Financing flows, such as loans, are marked separately. The same SQL dictionary serves invoices, banks and the ledger, so a cost means the same thing everywhere.</p></section>
+    <section class="tile"><h3 id="general-ledger">General ledger</h3><p>Every voucher has its journal lines, and the database checks that debits equal credits. The trial balance and the financial statements come from those same lines.</p></section>
+    <section class="tile"><h3 id="financial-statements">Financial statements</h3><p>The balance sheet, the profit and loss account and the corporate income tax (CIT) calculation are computed directly from the ledger. A statement version can be frozen and compared with the ledger later.</p></section>
+    <section class="tile"><h3 id="vat-reporting-jpk-vat">VAT reporting (JPK_VAT)</h3><p>Invoices from KSeF, the Polish national e-invoicing system, are stored with their original XML. Tags say how to settle them, and the system prepares the VAT records, the return and the JPK file.</p></section>
+    <section class="tile"><h3 id="bank-statements-and-cash-flow">Bank statements and cash flow</h3><p>Bank transactions are tagged from a shared dictionary. Tags say who pays whom and name the type of cost (such as rent, payroll, materials, marketing) or the type of income (such as sales of services or goods, rental). Financing flows, such as loans, are marked separately. The same SQL dictionary serves invoices, banks and the ledger, so a cost means the same thing everywhere.</p></section>
   </div>
   <h2 class="section-title" id="how">How it works</h2>
   <ol class="steps">

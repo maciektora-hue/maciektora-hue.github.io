@@ -91,14 +91,14 @@ def content_tsv(conn, collection_id):
             "poziom", "glebokosc", "kolejnosc", "sekcja_tytul", "anchor",
             "anchor_status", "deep_link",
         ]
-        expected = 338
+        expected = None  # kolekcja rośnie; liczbę dokumentów i sekcji zna SQL
     else:
         return None
 
     rows = conn.execute(f"SELECT {', '.join(columns)} FROM {view}").fetchall()
-    if len(rows) != expected:
+    if not rows or (expected is not None and len(rows) != expected):
         raise RuntimeError(
-            f"{collection_id}: eksport TSV: oczekiwano {expected} rekordów, jest {len(rows)}"
+            f"{collection_id}: eksport TSV: oczekiwano {expected or 'niepustej listy'} rekordów, jest {len(rows)}"
         )
 
     out = io.StringIO(newline="")

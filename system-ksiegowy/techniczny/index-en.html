@@ -23,7 +23,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <div class="top"><a href="../index-en.html">← accounting system</a><a class="lang lang-switch" href="index.html" lang="pl">Polski</a></div>
   <header>
     <div class="eyebrow">PostgreSQL · Python · LangGraph</div>
-    <h1>Inside the accounting system</h1>
+    <h1 id="inside-the-accounting-system">Inside the accounting system</h1>
     <p class="lead">Full accounting: chart of accounts, double entry, balance sheet and profit and loss account, not a simplified tax ledger (KPiR). This page shows how a document becomes an entry, an entry becomes a balance sheet, and an invoice becomes a JPK_VAT file. The SQL excerpts come from the working system.</p>
     <p class="ver">Version: 01.04 · Date: 2026-12-28</p>
   </header>
@@ -51,7 +51,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <tr><th scope="row">Shared dictionaries</th><td><code>dkw_podmioty</code>, <code>dkw_rachunki</code>, <code>dkw_slownik_tagow</code></td><td>entities, bank accounts and tag definitions</td></tr>
     </tbody>
   </table></div>
-  <h3>One journal line</h3>
+  <h3 id="one-journal-line">One journal line</h3>
   <p class="lead">The rules live in the table itself. A line belongs to a voucher and has exactly one side: debit (<code>wn</code>) or credit (<code>ma</code>).</p>
   <pre><code>create table public.pkr_zapisy (
   id        bigint generated always as identity primary key,
@@ -98,7 +98,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     </tbody>
   </table></div>
   <p class="lead">For cash flow, this means grouping by meaning instead of by the bank’s description. It shows not only whether a flow is operating or financing, but exactly what the money goes to and where it comes from. An internal transfer does not pose as income, and a loan instalment does not blend into costs.</p>
-  <h3>Tag inheritance</h3>
+  <h3 id="tag-inheritance">Tag inheritance</h3>
   <p class="lead">A voucher’s tag applies to all its lines unless a line has its own tag with the same key. The database resolves this on the fly, without copying data.</p>
   <pre><code>create view public.pkr_v_tagi_zapisow_obowiazujace with (security_invoker = true) as
 select tz.id_zapisu, tz.klucz, tz.wartosc, tz.pochodzenie, 'zapis'::text as skad

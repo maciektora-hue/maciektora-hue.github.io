@@ -34,7 +34,7 @@ td.num{text-align:right;white-space:nowrap}
 <main>
 
 <p class="meta"><a href="audio.html">← Audio</a> · <a href="SOL-klastrowanie-audio-mapa-3-wysp-opis.html">Mapa brzmienia</a> · <a href="SOL-klastrowanie-audio-wyniki-dwa-glosy.html">Wyniki</a></p>
-<h1>Sygnatury trzech wysp</h1>
+<h1 id="sygnatury-trzech-wysp">Sygnatury trzech wysp</h1>
 <p class="meta docver">Wersja 01.01 · 2026-12-28</p>
 <p class="meta">Głębia · Światło · Ruch · 343 utwory w rdzeniach wysp</p>
 
@@ -42,15 +42,15 @@ td.num{text-align:right;white-space:nowrap}
 <strong>Cel tej analizy:</strong> sprawdzić, jakie cechy dźwięku najczęściej powtarzają się wewnątrz trzech już wyznaczonych rdzeni i czym te rdzenie różnią się między sobą.
 </div>
 
-<h2>Najpierw pojęcia</h2>
+<h2 id="najpierw-pojecia">Najpierw pojęcia</h2>
 
-<h3>Częstotliwość i pasmo</h3>
+<h3 id="czestotliwosc-i-pasmo">Częstotliwość i pasmo</h3>
 <p><strong>Częstotliwość</strong> mówi, jak niski albo wysoki jest składnik dźwięku i podawana jest w hercach (Hz).
 Niskie częstotliwości to dół i bas, wysokie to góra i „powietrze”.
 <strong>Pasmo</strong> to kawałek tego zakresu, np. 20–250 Hz albo 4–12 kHz.
 <strong>Energia w paśmie</strong> mówi, jaka część całej energii nagrania siedzi właśnie tam.</p>
 
-<h3>Widmo</h3>
+<h3 id="widmo">Widmo</h3>
 <p><strong>Widmo</strong> to rozkład energii dźwięku po częstotliwościach.
 Zamiast pytać tylko „jak głośno?”, pytamy „gdzie w zakresie od basu do góry ta energia się znajduje?”.</p>
 
@@ -64,7 +64,7 @@ Zamiast pytać tylko „jak głośno?”, pytamy „gdzie w zakresie od basu do 
 <li><strong>Nachylenie widma</strong> — czy energia opada szybko wraz ze wzrostem częstotliwości, czy góra pozostaje mocna.</li>
 </ul>
 
-<h3>Chroma: C, C♯, D, E…</h3>
+<h3 id="chroma-c-cis-d-e">Chroma: C, C♯, D, E…</h3>
 <p><strong>Chroma</strong> ignoruje wysokość oktawy i pyta tylko, która z 12 klas dźwięków jest obecna:
 C, C♯/D♭, D, D♯/E♭, E, F, F♯/G♭, G, G♯/A♭, A, B♭/A♯ i H.
 W danych angielskie <code>B</code> oznacza polskie <strong>H</strong>.</p>
@@ -76,29 +76,29 @@ W danych angielskie <code>B</code> oznacza polskie <strong>H</strong>.</p>
 <li><strong>Tonacja</strong> — algorytmiczna próba wskazania np. E minor albo C major. Jest użyteczna opisowo, ale tu nie jest główną osią podziału.</li>
 </ul>
 
-<h3>Onset</h3>
+<h3 id="onset">Onset</h3>
 <p><strong>Onset</strong> to początek nowego zdarzenia dźwiękowego: uderzenia, wejścia nuty, sylaby, akordu itp.
 <strong>Siła onsetów</strong> mówi, jak wyraźne są takie wejścia, a <strong>gęstość onsetów</strong> — ile ich przypada na sekundę.</p>
 
-<h3>BPM</h3>
+<h3 id="bpm">BPM</h3>
 <p><strong>BPM</strong> to oszacowane tempo w uderzeniach na minutę. W tej bibliotece BPM prawie nie rozróżnia trzech wysp.</p>
 
-<h3>Kontrast widmowy</h3>
+<h3 id="kontrast-widmowy">Kontrast widmowy</h3>
 <p><strong>Kontrast widmowy</strong> mierzy, jak duża jest różnica między lokalnymi szczytami i dolinami widma w kolejnych pasmach częstotliwości.
 Duży kontrast oznacza bardziej wyraźną strukturę pików, mniejszy — bardziej wyrównane widmo.</p>
 
-<h3>MFCC</h3>
+<h3 id="mfcc">MFCC</h3>
 <p><strong>MFCC</strong> to zestaw liczb opisujących ogólny kształt barwy dźwięku.
 Są bardzo użyteczne dla algorytmu, ale pojedynczego MFCC nie da się sensownie przetłumaczyć na jedno słowo typu „jasny” czy „basowy”.
 Dlatego warto traktować je jako dodatkowy odcisk barwy, a nie główny język opisu.</p>
 
-<h3>Jak czytać liczby porównawcze</h3>
+<h3 id="jak-czytac-liczby-porownawcze">Jak czytać liczby porównawcze</h3>
 <p><strong>Mediana</strong> to wartość środkowa: połowa utworów jest poniżej, połowa powyżej.
 <strong>epsilon²</strong> mówi, jak mocno dana cecha różni trzy wyspy: im bliżej 1, tym mocniej.
 <strong>Balanced accuracy</strong> mówi, jak dobrze sama grupa cech potrafi odtworzyć trzy etykiety wysp przy równym traktowaniu małej i dużej wyspy.
 Przy trzech klasach przypadek daje około 0,333.</p>
 
-<h2>Co najmocniej rozróżnia trzy wyspy</h2>
+<h2 id="co-najmocniej-rozroznia-trzy-wyspy">Co najmocniej rozróżnia trzy wyspy</h2>
 <table>
 <thead><tr><th>Cecha</th><th>Co znaczy po polsku</th><th>epsilon²</th></tr></thead>
 <tbody>
@@ -115,10 +115,10 @@ Przy trzech klasach przypadek daje około 0,333.</p>
 
 <p>Najprostszy wniosek jest więc taki: <strong>wyspy powstają przede wszystkim z barwy i rozkładu energii po częstotliwościach</strong>. Tempo jest dużo mniej ważne.</p>
 
-<h2>Trzy wyspy — charakterystyka</h2>
+<h2 id="trzy-wyspy-charakterystyka">Trzy wyspy — charakterystyka</h2>
 <div class="grid">
 <section class="card">
-<h3>Wyspa Głębi · 166 utworów</h3>
+<h3 id="wyspa-glebi">Wyspa Głębi · 166 utworów</h3>
 <p><strong>Najciemniejsza i najbardziej skupiona tonalnie.</strong>
 Energia częściej siedzi w dole, góra jest słabsza, widmo zmienia się spokojniej,
 a profile chroma mają wyraźniejsze dominanty. Onsety są przeciętnie bardziej punktowe.</p>
@@ -133,7 +133,7 @@ a profile chroma mają wyraźniejsze dominanty. Onsety są przeciętnie bardziej
 </section>
 
 <section class="card">
-<h3>Wyspa Światła · 60 utworów</h3>
+<h3 id="wyspa-swiatla">Wyspa Światła · 60 utworów</h3>
 <p><strong>Najbardziej jasna i szerokopasmowa.</strong>
 Dużo energii znajduje się wysoko, szczególnie w 4–20 kHz.
 Widmo jest bardziej ruchliwe i bardziej szumowe/ziarniste, a lokalne kontrasty widmowe są słabsze.</p>
@@ -148,7 +148,7 @@ Widmo jest bardziej ruchliwe i bardziej szumowe/ziarniste, a lokalne kontrasty w
 </section>
 
 <section class="card">
-<h3>Wyspa Ruchu · 117 utworów</h3>
+<h3 id="wyspa-ruchu">Wyspa Ruchu · 117 utworów</h3>
 <p><strong>Najbardziej „środkowa” częstotliwościowo, ale nie jest tylko przejściem między dwiema pozostałymi.</strong>
 Ma własną sygnaturę: dużo energii w 1–4 kHz, dużo zmian widma i większe rozproszenie chroma,
 przy słabszej basowej masie i mniej punktowych onsetach.</p>
@@ -162,7 +162,7 @@ przy słabszej basowej masie i mniej punktowych onsetach.</p>
 </section>
 </div>
 
-<h2>Chroma literami: C, D, E, G…</h2>
+<h2 id="chroma-literami-c-d-e-g">Chroma literami: C, D, E, G…</h2>
 <p>Poniżej jest średni udział każdej z 12 klas dźwięku w profilu chroma.
 Wartości są najpierw normalizowane wewnątrz utworu, więc pokazują <strong>proporcje harmoniczne</strong>, a nie głośność.</p>
 <table>
@@ -183,7 +183,7 @@ Wartości są najpierw normalizowane wewnątrz utworu, więc pokazują <strong>p
 </tbody>
 </table>
 
-<h3>Co z tego widać</h3>
+<h3 id="co-z-tego-widac">Co z tego widać</h3>
 <ul>
 <li><strong>E, G i A są mocne na wszystkich trzech wyspach.</strong> To wspólna cecha biblioteki, nie granica między wyspami.</li>
 <li><strong>Światło ma relatywnie więcej A</strong> i trochę więcej D.</li>
@@ -192,7 +192,7 @@ Wartości są najpierw normalizowane wewnątrz utworu, więc pokazują <strong>p
 <li>Te różnice są jednak dużo słabsze niż różnice widmowe. Same litery chroma nie wystarczyłyby do zbudowania tej mapy.</li>
 </ul>
 
-<h3>Najczęstsze tonacje wykryte przez algorytm</h3>
+<h3 id="najczestsze-tonacje-wykryte-przez-algorytm">Najczęstsze tonacje wykryte przez algorytm</h3>
 <table>
 <thead><tr><th>Wyspa</th><th>Najczęstsze tonacje</th><th>minor / major</th></tr></thead>
 <tbody>
@@ -203,14 +203,14 @@ Wartości są najpierw normalizowane wewnątrz utworu, więc pokazują <strong>p
 </table>
 <p class="muted">Minor jest trochę częstszy na wszystkich wyspach, ale różnica nie jest na tyle silna, żeby traktować tryb major/minor jako główną zasadę podziału.</p>
 
-<h2>Pozostałe cechy</h2>
-<h3>Kontrast widmowy</h3>
+<h2 id="pozostale-cechy">Pozostałe cechy</h2>
+<h3 id="kontrast-widmowy-trzech-wysp">Kontrast widmowy</h3>
 <p>To jest faktyczna cecha powtarzająca się wewnątrz wysp.
 <strong>Głębia ma najwyższy kontrast widmowy</strong> szczególnie w pasmach 100–200, 200–400 i 400–800 Hz.
 <strong>Światło ma kontrast niższy</strong> prawie w całym widmie.
 Ruch jest zwykle pomiędzy, choć bliżej Światła niż Głębi w dolnych pasmach.</p>
 
-<h3>MFCC</h3>
+<h3 id="mfcc-trzech-wysp">MFCC</h3>
 <p>MFCC też powtarzalnie różnią wyspy.
 Najmocniejszy jest <strong>MFCC 1</strong>: Głębia ma medianę około 15,65,
 Ruch 12,68, a Światło 8,35.
@@ -218,22 +218,22 @@ Ruch 12,68, a Światło 8,35.
 wobec 1,19 w Głębi i −0,11 w Świetle.
 To potwierdza, że wyspy różnią się ogólną barwą, ale samych MFCC nie warto nazywać poetyckimi słowami, bo byłyby to wymysły.</p>
 
-<h3>Stereo</h3>
+<h3 id="stereo">Stereo</h3>
 <p>Stereo prawie nie tworzy wysp.
 Ruch ma przeciętnie trochę mniejszą korelację lewego i prawego kanału
 oraz trochę większą szerokość stereo, ale efekt jest mały w porównaniu z widmem.</p>
 
-<h3>Głośność i dynamika</h3>
+<h3 id="glosnosc-i-dynamika">Głośność i dynamika</h3>
 <p><strong>Praktycznie nie rozróżniają wysp.</strong>
 Średnia głośność, crest factor i typowe poziomy RMS są bardzo podobne.
 To dobrze: mapa nie wygląda na przypadkowy podział według masteringu głośniej/ciszej.</p>
 
-<h3>Tempo</h3>
+<h3 id="tempo">Tempo</h3>
 <p><strong>BPM również praktycznie nie rozróżnia wysp.</strong>
 epsilon² dla BPM wynosi około 0,008, czyli prawie nic.
 Wyspa Światła nie jest po prostu „szybsza”, a Głębia nie jest po prostu „wolniejsza”.</p>
 
-<h2>Rodziny cech — ile same potrafią odtworzyć</h2>
+<h2 id="rodziny-cech-ile-same-potrafia-odtworzyc">Rodziny cech — ile same potrafią odtworzyć</h2>
 <table>
 <thead><tr><th>Rodzina cech</th><th>Balanced accuracy</th><th>Znaczenie</th></tr></thead>
 <tbody>
@@ -252,7 +252,7 @@ Nie są drugim niezależnym dowodem, że trzy wyspy „naprawdę istnieją”.
 Mówią natomiast bardzo konkretnie, <strong>z czego każda wyspa jest zbudowana</strong>.
 </div>
 
-<h2>Subtelniejsze cechy — 1. Czy brzmienie „oddycha”?</h2>
+<h2 id="czy-brzmienie-oddycha">Subtelniejsze cechy — 1. Czy brzmienie „oddycha”?</h2>
 <p>Tu nie chodzi o tempo, tylko o to, <strong>jak bardzo utwór zmienia swój charakter w trakcie trwania</strong>.
 Może zmieniać głośność, jasność, ziarnistość albo ogólną barwę. Te rzeczy nie muszą iść razem.</p>
 <table><thead><tr><th>Wyspa</th><th>Zmiana głośności</th><th>Zmiana jasności widma</th><th>Zmiana ziarnistości</th></tr></thead><tbody>
@@ -263,7 +263,7 @@ Może zmieniać głośność, jasność, ziarnistość albo ogólną barwę. Te 
 <p><strong>Wniosek:</strong> trzy wyspy „oddychają” inaczej. <strong>Głębia</strong> częściej pracuje głośnością i większymi zmianami ogólnej barwy, ale pozostaje względnie ciemna. <strong>Światło</strong> jest mniej ruchliwe głośnościowo, za to dużo mocniej zmienia jasność i ziarnistość. <strong>Ruch</strong> jest pośredni.</p>
 <p class="muted">To jest pierwsza subtelna różnica: „zmienność” nie jest jedną cechą. Można zmieniać się mocno w jednym wymiarze i pozostawać spokojnym w innym.</p>
 
-<h2>Subtelniejsze cechy — 2. Czy góra jest „światłem”, czy „szumem”?</h2>
+<h2 id="czy-gora-jest-swiatlem-czy-szumem">Subtelniejsze cechy — 2. Czy góra jest „światłem”, czy „szumem”?</h2>
 <p>Dwa utwory mogą mieć dużo wysokich częstotliwości, ale brzmieć zupełnie inaczej. Góra może być <strong>wyraźna i uporządkowana</strong> albo <strong>ziarnista, szorstka i bardziej szumowa</strong>. Żeby to rozdzielić, zestawiłem ilość energii powyżej 4 kHz z tym, jak płaskie i „szumowe” jest widmo.</p>
 <table><thead><tr><th>Wyspa</th><th>Typowa energia 4–20 kHz</th><th>Typowa ziarnistość</th></tr></thead><tbody>
 <tr><td>Głębia</td><td>ok. 0,49%</td><td>niska</td></tr><tr><td>Ruch</td><td>ok. 1,78%</td><td>średnia</td></tr><tr><td>Światło</td><td><strong>ok. 4,68%</strong></td><td><strong>wysoka</strong></td></tr>
@@ -271,7 +271,7 @@ Może zmieniać głośność, jasność, ziarnistość albo ogólną barwę. Te 
 <p>Przy prostym podziale całych 343 rdzeni według wspólnego punktu odniesienia:</p><ul><li>w <strong>Głębi</strong> około 71% utworów jest jednocześnie ciemniejszych i uporządkowanych;</li><li>w <strong>Ruchu</strong> około 56% jest jasnych i ziarnistych, a około 32% jasnych, lecz bardziej uporządkowanych;</li><li>w <strong>Świetle</strong> aż około 90% jest jednocześnie jasnych i ziarnistych.</li></ul>
 <p><strong>Wniosek:</strong> nazwa „Światło” trochę oszukuje. To nie jest tylko czysta, błyszcząca góra. Bardzo często jest to <strong>jasność połączona z ziarnistością, szorstkością albo drobnym szumowym składnikiem</strong>. Ruch ma oba warianty, więc jest bardziej niejednorodny.</p>
 
-<h2>Subtelniejsze cechy — 3. Jak mocno harmonia jest skupiona?</h2>
+<h2 id="jak-mocno-harmonia-jest-skupiona">Subtelniejsze cechy — 3. Jak mocno harmonia jest skupiona?</h2>
 <p>Tu pytanie brzmi: czy w danej chwili kilka klas dźwięków wyraźnie dominuje, czy energia harmoniczna jest bardziej rozlana po wielu dźwiękach naraz.</p>
 <table><thead><tr><th>Wyspa</th><th>Skupienie harmoniczne</th><th>Co to znaczy słuchowo</th></tr></thead><tbody>
 <tr><td>Głębia</td><td><strong>największe</strong></td><td>kilka dźwięków częściej wyraźnie wystaje ponad resztę</td></tr><tr><td>Ruch</td><td>najmniejsze</td><td>profil harmoniczny częściej jest rozlany</td></tr><tr><td>Światło</td><td>podobne do Ruchu</td><td>również bardziej rozproszone niż Głębia</td></tr>
@@ -279,26 +279,26 @@ Może zmieniać głośność, jasność, ziarnistość albo ogólną barwę. Te 
 <p>Dla prostego, celowo czytelnego kryterium: „mało rozproszenia + wyraźne dominanty + jedna mocna klasa dźwięku”, pasuje około <strong>60% Głębi</strong>, około <strong>7% Światła</strong> i praktycznie żaden rdzeń Ruchu.</p>
 <p><strong>Wniosek:</strong> Głębia różni się nie tylko basem. Ma również <strong>bardziej zebrany, punktowy szkielet harmoniczny</strong>. Ruch i Światło częściej rozkładają energię harmoniczną szerzej.</p>
 
-<h2>Subtelniejsze cechy — 4. Czy układ harmoniczny się przemieszcza?</h2>
+<h2 id="czy-uklad-harmoniczny-sie-przemieszcza">Subtelniejsze cechy — 4. Czy układ harmoniczny się przemieszcza?</h2>
 <p>Obecny zbiór danych nie zachowuje kolejności wszystkich chwil utworu, więc nie można uczciwie powiedzieć: „najpierw było C, potem G, potem A”. Można jednak sprawdzić, <strong>jak bardzo zmienia się udział poszczególnych klas dźwięków w trakcie utworu</strong>.</p>
 <ul><li><strong>Głębia</strong> ma największe zmiany udziału pojedynczych klas dźwięków, ale jednocześnie sposób ich skupienia jest względnie stały;</li><li><strong>Ruch</strong> i <strong>Światło</strong> mają trochę mniejsze wahania poszczególnych liter chroma, ale częściej zmienia się sam stopień rozproszenia harmonii.</li></ul>
 <p><strong>Po polsku:</strong> Głębia może mocno zmieniać <em>które</em> dźwięki są ważne, a mimo to zachowywać podobny sposób organizacji: kilka mocniejszych, reszta słabsza. Ruch i Światło częściej zmieniają również <em>sam sposób organizacji</em>: raz harmonia jest bardziej skupiona, raz bardziej rozlana.</p>
 <p class="muted">To jeszcze nie jest pełna „wędrówka harmonii”. Do niej potrzebna jest kolejność kolejnych fragmentów utworu.</p>
 
-<h2>Subtelniejsze cechy — 5. Powtarzalność czy ciągła zmiana?</h2>
+<h2 id="powtarzalnosc-czy-ciagla-zmiana">Subtelniejsze cechy — 5. Powtarzalność czy ciągła zmiana?</h2>
 <p><strong>Obecny zbiór danych nie pozwala tego rozstrzygnąć.</strong></p>
 <p>Wiemy, czy barwa, jasność, głośność i harmonia zmieniają się dużo czy mało, ale nie wiemy, <strong>czy te same układy wracają</strong>. Utwór A może zmieniać się mocno, ale regularnie wracać do refrenu. Utwór B może zmieniać się równie mocno i nigdy nie wracać do wcześniejszego układu. W obecnym zestawie liczb oba mogą wyglądać podobnie.</p>
 <p>Żeby to policzyć, trzeba zachować informacje o kolejnych fragmentach utworu i porównywać je ze sobą. Wtedy można dostać bardzo ludzką oś:</p><p><strong>mantra / repetycja ←→ opowieść / ciągła zmiana</strong>.</p>
 <div class="box"><strong>Dalszy kierunek:</strong> zachowanie kolejności fragmentów pozwoli zmierzyć powtarzalność jako nową cechę, a nie kolejną wersję tego, co już mierzymy.</div>
 
-<h2>Subtelniejsze cechy — 6. Jaki jest przebieg utworu od początku do końca?</h2>
+<h2 id="jaki-jest-przebieg-utworu-od-poczatku-do-konca">Subtelniejsze cechy — 6. Jaki jest przebieg utworu od początku do końca?</h2>
 <p><strong>Tego również nie da się odtworzyć z obecnego zbioru danych.</strong> Zachowane są średnie, rozrzuty i zakresy zmian, ale nie <strong>miejsce tych zmian w utworze</strong>.</p>
 <ul><li>utworu, który stopniowo narasta,</li><li>utworu, który gaśnie,</li><li>utworu falującego,</li><li>utworu z jednym nagłym przełamaniem,</li><li>utworu prawie stałego przez cały czas.</li></ul>
 <p>Najprostsze rozwiązanie na przyszłość: <strong>podzielić każdy utwór np. na 20 równych części</strong> i dla każdej części zapisać kilka podstawowych rzeczy: głośność, jasność, ilość basu i góry, ruch widma oraz skupienie harmonii.</p>
 <ul><li><strong>narasta</strong>,</li><li><strong>opada</strong>,</li><li><strong>faluje</strong>,</li><li><strong>ma punkt zwrotny</strong>,</li><li><strong>pozostaje stały</strong>,</li><li><strong>wraca do wcześniejszych stanów</strong>.</li></ul>
 <div class="box"><strong>Najciekawszy dalszy krok:</strong> właśnie cechy 5 i 6 wymagają nowej, czasowej warstwy danych. Pierwsze cztery subtelne cechy dało się policzyć z obecnego zestawu; dwie ostatnie wymagają zachowania historii utworu, a nie tylko jego podsumowania.</div>
 
-<h2>Subtelniejsze cechy — 7. Bas: fundament czy puls?</h2>
+<h2 id="bas-fundament-czy-puls">Subtelniejsze cechy — 7. Bas: fundament czy puls?</h2>
 <p>To pytanie da się sprawdzić tylko <strong>pośrednio</strong>. Obecny zestaw mówi, ile basu jest w utworze oraz jak mocne i jak częste są wejścia dźwięków, ale nie zapisuje osobno momentów, w których uderza sam bas. Dlatego nie udajemy, że rozpoznajemy tu linię basową nuta po nucie.</p>
 <p>Mimo tego widać ciekawy wzór. W Głębi około <strong>75% rdzenia</strong> ma więcej basu niż typowy utwór z całych trzech wysp. W Ruchu jest to około 21%, a w Świetle około 40%.</p>
 <table><thead><tr><th>Basowe utwory</th><th>Mocne i gęste wejścia</th><th>Mocne, ale rzadsze</th><th>Słabsze i gęste</th><th>Słabsze i rzadsze</th></tr></thead><tbody><tr><td>Głębia</td><td>29%</td><td><strong>55%</strong></td><td>3%</td><td>13%</td></tr><tr><td>Ruch</td><td>13%</td><td>13%</td><td><strong>50%</strong></td><td>25%</td></tr><tr><td>Światło</td><td>25%</td><td>4%</td><td><strong>67%</strong></td><td>4%</td></tr></tbody></table>
@@ -306,27 +306,27 @@ Może zmieniać głośność, jasność, ziarnistość albo ogólną barwę. Te 
 <p>Ruch i Światło, jeśli już mają dużo basu, częściej łączą go z <strong>gęstszą, ale słabszą siatką zdarzeń</strong>.</p>
 <p class="muted">To jest wskazówka, nie bezpośredni pomiar linii basowej. Do pełnej odpowiedzi potrzebna byłaby osobna historia energii 20–250 Hz w czasie.</p>
 
-<h2>Subtelniejsze cechy — 8. Miękkie czy twarde wejścia dźwięków?</h2>
+<h2 id="miekkie-czy-twarde-wejscia-dzwiekow">Subtelniejsze cechy — 8. Miękkie czy twarde wejścia dźwięków?</h2>
 <p>Tutaj patrzymy nie na tempo, tylko na <strong>charakter początku zdarzeń dźwiękowych</strong>. Czy wejścia są bardziej punktowe i wyraźne, czy raczej łagodniejsze i częstsze.</p>
 <table><thead><tr><th>Wyspa</th><th>Typowa siła wejścia</th><th>Typowa liczba wejść na sekundę</th><th>Ogólny charakter</th></tr></thead><tbody><tr><td>Głębia</td><td><strong>najmocniejsze</strong></td><td>najrzadsze</td><td><strong>twardziej i bardziej punktowo</strong></td></tr><tr><td>Ruch</td><td>słabsze</td><td>średnio częste</td><td>bardziej płynnie</td></tr><tr><td>Światło</td><td>słabsze</td><td><strong>najczęstsze</strong></td><td>drobniej i gęściej</td></tr></tbody></table>
 <ul><li>Głębia: około <strong>2,55 wejścia/s</strong>, ale przeciętnie najsilniejsze;</li><li>Ruch: około <strong>2,68 wejścia/s</strong>;</li><li>Światło: około <strong>2,79 wejścia/s</strong>, ale słabsze pojedynczo.</li></ul>
 <p><strong>Wniosek:</strong> Głębia nie jest po prostu „spokojniejsza”. Ma raczej <strong>mniej zdarzeń, ale bardziej zaznaczonych</strong>. Światło ma więcej drobnych wejść, które częściej składają się w gęstszą fakturę. Ruch siedzi pomiędzy tymi dwoma sposobami organizacji.</p>
 
-<h2>Subtelniejsze cechy — 9. Kształt środka pasma</h2>
+<h2 id="ksztalt-srodka-pasma">Subtelniejsze cechy — 9. Kształt środka pasma</h2>
 <p>„Dużo środka” to za mało. Środek pasma rozciąga się bardzo szeroko, więc rozbiłem go na cztery kawałki: 250–500 Hz, 500–1000 Hz, 1–2 kHz i 2–4 kHz.</p>
 <table><thead><tr><th>Wyspa</th><th>250–500 Hz</th><th>500–1000 Hz</th><th>1–2 kHz</th><th>2–4 kHz</th></tr></thead><tbody><tr><td>Głębia</td><td><strong>51%</strong></td><td>32%</td><td>11%</td><td>3%</td></tr><tr><td>Ruch</td><td>35%</td><td><strong>35%</strong></td><td>20%</td><td>9%</td></tr><tr><td>Światło</td><td>33%</td><td>30%</td><td>21%</td><td><strong>13%</strong></td></tr></tbody></table>
 <p><strong>Głębia</strong> ma środek wyraźnie przesunięty w dół. <strong>Ruch</strong> ma najbardziej równomierny środek. <strong>Światło</strong> przesuwa środek najwyżej.</p>
 <div class="box"><strong>Najprostszy obraz:</strong><br>Głębia = <strong>dolny środek</strong><br>Ruch = <strong>środek właściwy</strong><br>Światło = <strong>górny środek</strong></div>
 <p>To jest bardzo elegancki gradient i dobrze tłumaczy, dlaczego Ruch działa jako główna droga pomiędzy Głębią i Światłem.</p>
 
-<h2>Subtelniejsze cechy — 10. Mikrodynamika</h2>
+<h2 id="mikrodynamika">Subtelniejsze cechy — 10. Mikrodynamika</h2>
 <p>Tu nie pytamy, czy utwór jest ogólnie głośny. Pytamy, <strong>jak bardzo poziom dźwięku faluje w krótkich fragmentach</strong>: czy jest prawie równy, czy często zapada się i wraca.</p>
 <table><thead><tr><th>Wyspa</th><th>Typowy zakres między cichymi i głośnymi fragmentami</th><th>Skąd głównie bierze się różnica</th></tr></thead><tbody><tr><td>Głębia</td><td><strong>ok. 14,4 dB</strong></td><td>głębsze zejścia w ciche fragmenty</td></tr><tr><td>Ruch</td><td>ok. 12,9 dB</td><td>pośrednio</td></tr><tr><td>Światło</td><td>ok. 12,0 dB</td><td>najbardziej wyrównany poziom</td></tr></tbody></table>
 <ul><li>Głębia: około <strong>9,7 dB</strong> zejścia do cichszych fragmentów,</li><li>Ruch: około 8,9 dB,</li><li>Światło: około 7,9 dB.</li></ul>
 <p>Różnica między poziomem środkowym a głośniejszymi fragmentami jest mniejsza: około 4,4 dB w Głębi, 3,8 dB w Ruchu i 3,6 dB w Świetle.</p>
 <p><strong>Wniosek:</strong> mikrodynamika Głębi polega bardziej na <strong>przestrzeni na ciszę i cofnięcie</strong> niż na agresywnych wyskokach w górę. Światło jest bardziej „ciągle obecne”, a Ruch znowu zajmuje pozycję pośrednią.</p>
 
-<h2>Subtelniejsze cechy — 11. Czy szerokość stereo zmienia się w czasie?</h2>
+<h2 id="czy-szerokosc-stereo-zmienia-sie-w-czasie">Subtelniejsze cechy — 11. Czy szerokość stereo zmienia się w czasie?</h2>
 <p><strong>Tego obecny zestaw nie zapisuje.</strong> Mamy średnią geometrię stereo całego utworu, ale nie mamy kolejnych pomiarów szerokości w czasie. Nie da się więc uczciwie powiedzieć, czy panorama rozszerza się w refrenie, zwęża w zwrotce albo pulsuje.</p>
 <p>Da się natomiast zobaczyć, <strong>jak szeroko utwory są ustawione przeciętnie</strong>.</p>
 <table><thead><tr><th>Wyspa</th><th>Typowa szerokość stereo</th><th>Podobieństwo lewego i prawego kanału</th></tr></thead><tbody><tr><td>Głębia</td><td>węższa</td><td>wysokie</td></tr><tr><td>Ruch</td><td><strong>najszersza</strong></td><td><strong>najmniejsze</strong></td></tr><tr><td>Światło</td><td>węższa</td><td>wysokie</td></tr></tbody></table>

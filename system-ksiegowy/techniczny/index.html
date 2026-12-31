@@ -23,7 +23,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <div class="top"><a href="../">← system księgowy</a><a class="lang lang-switch" href="index-en.html" lang="en">English</a></div>
   <header>
     <div class="eyebrow">PostgreSQL · Python · LangGraph</div>
-    <h1>System księgowy od środka</h1>
+    <h1 id="system-ksiegowy-od-srodka">System księgowy od środka</h1>
     <p class="lead">Pełna księgowość: plan kont, podwójny zapis, bilans oraz rachunek zysków i strat. Nie KPiR ani ryczałt. Strona pokazuje, jak z dokumentu powstaje zapis, z zapisu bilans, a z faktury plik JPK VAT. Fragmenty SQL pochodzą z działającego systemu.</p>
     <p class="ver">Wersja: 01.03 · Data: 2026-12-28</p>
   </header>
@@ -51,7 +51,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <tr><th scope="row">Wspólne słowniki</th><td><code>dkw_podmioty</code>, <code>dkw_rachunki</code>, <code>dkw_slownik_tagow</code></td><td>podmioty, rachunki bankowe i znaczenia tagów</td></tr>
     </tbody>
   </table></div>
-  <h3>Jeden zapis księgowy</h3>
+  <h3 id="jeden-zapis-ksiegowy">Jeden zapis księgowy</h3>
   <p class="lead">Reguły są w samej tabeli. Zapis należy do dowodu i ma dokładnie jedną stronę: Wn albo Ma.</p>
   <pre><code>create table public.pkr_zapisy (
   id        bigint generated always as identity primary key,
@@ -98,7 +98,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     </tbody>
   </table></div>
   <p class="lead">Dla cashflow oznacza to podział według znaczenia, a nie według opisu z banku. Widać nie tylko, czy przepływ jest zwykły, czy finansowy, ale też na co dokładnie idą pieniądze i skąd przychodzą. Przelew wewnętrzny nie udaje przychodu, a rata kredytu nie miesza się z kosztami.</p>
-  <h3>Dziedziczenie tagów</h3>
+  <h3 id="dziedziczenie-tagow">Dziedziczenie tagów</h3>
   <p class="lead">Tag dowodu obowiązuje wszystkie jego zapisy, chyba że zapis ma własny tag z tym samym kluczem. Baza ustala to w locie, bez kopiowania danych.</p>
   <pre><code>create view public.pkr_v_tagi_zapisow_obowiazujace with (security_invoker = true) as
 select tz.id_zapisu, tz.klucz, tz.wartosc, tz.pochodzenie, 'zapis'::text as skad

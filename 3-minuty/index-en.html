@@ -112,42 +112,42 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <a class="lang-switch" href="index.html" lang="pl" onclick="try{localStorage.setItem('jezyk','pl')}catch(e){}">Polski</a>
     </div>
     <header class="hero">
-      <h1>Got 3 minutes?</h1>
+      <h1 id="masz-3-minuty">Got 3 minutes?</h1>
       <p class="hero-copy">I am a mathematician. The topics differ, the way of working does not. Below are five things: first what works, then what there is to read. For each one I say what I did and what the AI did.</p>
       <p class="ver">Version: 01.04 · Date: 2026-12-28</p>
     </header>
     <main>
     <section>
-      <h2 class="group">How I work</h2>
+      <h2 id="jak-pracuje" class="group">How I work</h2>
       <ol class="steps">
         <li>
-          <h3>I take it apart</h3>
+          <h3 id="rozkladam-na-czesci">I take it apart</h3>
           <p>First I work out what the system is made of and what depends on what.</p>
           <p class="go"><a href="../rosja/mapa/index-en.html">Russia, in parts</a></p>
         </li>
         <li>
-          <h3>I build a model</h3>
+          <h3 id="buduje-model">I build a model</h3>
           <p>I write down the rules and the data so that they can be used for calculation.</p>
           <p class="go"><a href="../system-ksiegowy/techniczny/index-en.html#model">The accounting data model</a></p>
         </li>
         <li>
-          <h3>I check it</h3>
+          <h3 id="sprawdzam">I check it</h3>
           <p>The result has to agree with something outside it: a tax return, reality, the ear.</p>
           <p class="go"><a href="../system-ksiegowy/techniczny/index-en.html#controls">Controls that stay silent when all is well</a></p>
         </li>
         <li>
-          <h3>I write down mistakes</h3>
+          <h3 id="zapisuje-bledy">I write down mistakes</h3>
           <p>Each one becomes a rule, so that next time I get it wrong in a new way.</p>
           <p class="go"><a href="../bledy-AI/index-en.html">The register of mistakes</a></p>
         </li>
       </ol>
     </section>
     <section>
-      <h2 class="group">It works</h2>
+      <h2 id="dziala" class="group">It works</h2>
       <article>
         <p class="state">Works, private data</p>
         <div>
-          <h3>An accounting system built from scratch</h3>
+          <h3 id="system-ksiegowy-zbudowany-od-zera">An accounting system built from scratch</h3>
           <p>It keeps full company books: from invoices and bank statements, through ledger entries, to the balance sheet, the income statement and the Polish VAT file (JPK VAT). I use it myself, and its results match the filed tax returns. I won’t show you the books, but I will show you how it is built.</p>
           <p class="who">I set the requirements, the accounting rules and the data model, checked the results, and I approve the entries. Claude and Codex wrote the code. SQL does the sums, not AI.</p>
           <p class="go"><a href="../system-ksiegowy/index-en.html">How it works</a><a href="../system-ksiegowy/techniczny/index-en.html">Real SQL</a></p>
@@ -156,7 +156,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <article>
         <p class="state">Works, have a listen</p>
         <div>
-          <h3>Three islands in my songs</h3>
+          <h3 id="trzy-wyspy-z-moich-piosenek">Three islands in my songs</h3>
           <p>A computer listened to 856 of my favourite recordings and took the sound apart. Three islands came out: Depth, Light and Motion. What separates them is timbre, and hardly the tempo. Each has a playlist, so you can check by ear whether it’s true.</p>
           <p class="who">The songs and the idea are mine. I did the computing in Python with AI, from Fourier analysis to clustering.</p>
           <p class="go"><a href="../piosenki/wyniki-dwa-glosy/index-en.html">Listen to the islands</a><a href="../piosenki/wyniki-dwa-glosy/index-en.html#timbre-not-tempo">Timbre, not tempo</a></p>
@@ -165,7 +165,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <article>
         <p class="state">Works, partly private</p>
         <div>
-          <h3>RAG: an AI that looks things up before it answers</h3>
+          <h3 id="rag-czyli-ai-ktore-najpierw-szuka-a-potem-odpowiada">RAG: an AI that looks things up before it answers</h3>
           <p>The database found that “A Horse with No Name” and the Polish “Nie ma wody na pustyni” (No Water in the Desert) are the same walk through a desert. Two languages, no shared words. I can also ask about my own texts and songs, and Claude answers from what it finds in the database. That part works only on my account. The site shows the results.</p>
           <p class="who">An AI model turned each lyric into numbers. From there, SQL alone works out the similarity, and Claude writes the answer.</p>
           <p class="go"><a href="../rag/index-en.html#podobne-piosenki">Pairs of songs</a><a href="../rag/index-en.html">How it works</a></p>
@@ -173,11 +173,11 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       </article>
     </section>
     <section>
-      <h2 class="group">To read</h2>
+      <h2 id="do-czytania" class="group">To read</h2>
       <article>
         <p class="state">Text and model</p>
         <div>
-          <h3>How does a state lose its capacity?</h3>
+          <h3 id="jak-rozpada-sie-zdolnosc-panstwa">How does a state lose its capacity?</h3>
           <p>Russia taken apart: fuel, logistics, finance, people, elites. I don’t ask when something will happen, but what has to stop working first. I later checked 24 risks against reality, with dates.</p>
           <p class="who">The questions, the model and the conclusions are mine, and I checked the sources. Claude calculated, searched and edited.</p>
           <p class="go"><a href="../rosja/mapa/index-en.html">Map of topics</a><a href="../rosja/kolumbryna/#r7">24 risks (in Polish)</a></p>
@@ -186,7 +186,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <article>
         <p class="state">Register</p>
         <div>
-          <h3>The shelf of shame</h3>
+          <h3 id="polka-wstydu">The shelf of shame</h3>
           <p>If AI does this much here, there should be a record of how often it got things wrong. There is: with numbers, quotes and the rule that came out of each mistake. The best exhibit is “I read it in full” at 20.4% of the text.</p>
           <p class="who">Claude and ChatGPT made the mistakes. One entry is mine.</p>
           <p class="go"><a href="../bledy-AI/index-en.html">The whole shelf</a><a href="../bledy-AI/CLAUDE/#blad-01">20.4% (in Polish)</a></p>
