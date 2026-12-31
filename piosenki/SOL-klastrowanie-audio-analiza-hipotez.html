@@ -47,7 +47,7 @@ strong{color:var(--strong)}
 <main>
 
 <p class="meta"><a href="audio.html">← Audio</a> · <a href="SOL-klastrowanie-audio-wyniki-dwa-glosy.html">Mapa brzmienia</a></p>
-<h1>Krajobraz zamiast klastrów</h1>
+<h1 id="krajobraz-zamiast-klastrow">Krajobraz zamiast klastrów</h1>
 <p class="meta docver">Wersja 01.01 · 2026-12-28</p>
 <p class="meta">Porównanie dwóch sposobów opisu struktury brzmieniowej · 856 utworów</p>
 
@@ -55,7 +55,7 @@ strong{color:var(--strong)}
 <strong>Wniosek główny:</strong> twarde klastry działają jako bardzo gruby opis, ale słabo jako pełna mapa. Model „wyspy + reszta” lepiej opisuje strukturę szczegółową, jednak liczba <strong>5</strong> nie okazuje się uprzywilejowana przez dane. Najlepszy opis to <strong>ciągły krajobraz z kilkoma gęstszymi wyspami i strefami przejściowymi</strong>, a na bardzo grubym poziomie można dodatkowo mówić o kilku makroregionach.
 </div>
 
-<h2>Co dokładnie porównano</h2>
+<h2 id="co-dokladnie-porownano">Co dokładnie porównano</h2>
 <p>
 Analizę wykonano w dwóch niezależnych reprezentacjach cech: (1) 22 interpretowalne cechy wysokiego poziomu, m.in. widmo, pasma częstotliwości, aktywność, chroma i rytm; (2) szersze 43 cechy z dodatkowymi MFCC i kontrastami widmowymi. Pominięto długość pliku, parametry techniczne, stereo oraz surową głośność/mastering, żeby źródło nagrania nie udawało gustu.
 </p>
@@ -63,7 +63,7 @@ Analizę wykonano w dwóch niezależnych reprezentacjach cech: (1) 22 interpreto
 Cechy zostały przycięte na skrajnych 1%/99%, skalowane odpornie i zredukowane PCA do 90% wariancji. Sprawdzano K-means, Gaussian Mixture, stabilność na losowych próbkach 80%, rdzenie pięciu centrów oraz HDBSCAN, który sam może zostawić część danych bez klastra.
 </p>
 
-<h2>Hipoteza 1 — klastry wprost</h2>
+<h2 id="hipoteza-1-klastry-wprost">Hipoteza 1 — klastry wprost</h2>
 <p>
 Jeśli każemy <strong>każdej</strong> piosence należeć do klastra, najlepszy wynik K-means pojawia się przy <strong>k=2</strong>. W zwartej reprezentacji silhouette wynosi około <strong>0,197</strong>, w bogatszej około <strong>0,342</strong>. Podział jest stabilny przy ponownym losowaniu danych: ARI około <strong>0,92–0,94</strong>.
 </p>
@@ -84,7 +84,7 @@ Przy większej liczbie klastrów separacja szybko słabnie. Dla k=5 silhouette s
 
 <p><strong>Ocena:</strong> częściowo trafna. Istnieją szerokie osie i makroregiony, ale wymuszony pełny podział na kilka twardych klas daje granice bardziej administracyjne niż geograficzne.</p>
 
-<h2>Hipoteza 2 — wyspy + reszta</h2>
+<h2 id="hipoteza-2-wyspy-reszta">Hipoteza 2 — wyspy + reszta</h2>
 <p>
 Tu pięć centrów pozostaje, ale nie wymagamy, żeby każdy utwór dostał obywatelstwo. Do wysp wpuszczamy tylko piosenki wyraźnie bliższe jednemu centrum niż pozostałym. Próg można przesuwać, więc wielkość wysp <strong>nie jest z góry zadana</strong>.
 </p>
@@ -104,12 +104,12 @@ Efekt jest konsekwentny: im bardziej trzymamy się rdzeni, tym wyraźniejsza sep
 Nie ma jednak ostrego progu, w którym natura mówi: „od tego miejsca zaczyna się ocean”. Separacja pogarsza się <strong>płynnie</strong> wraz z poszerzaniem wysp. To jest sygnał struktury ciągłej, a nie kilku odciętych archipelagów.
 </p>
 
-<h3>Czy akurat pięć?</h3>
+<h3 id="czy-akurat-piec">Czy akurat pięć?</h3>
 <p>
 Nie. To najważniejsza korekta hipotezy. Kiedy HDBSCAN dostał swobodę samodzielnego wyboru liczby gęstych obszarów i odrzucania reszty, najczęściej znajdował <strong>bardzo mało wyraźnych rdzeni</strong>. Przy większej rozdzielczości potrafił rozbić je na 3, 4, 5 i więcej małych wysp. Dokładnie pięć jest sensowną rozdzielczością roboczą, ale nie magiczną liczbą wynikającą z danych.
 </p>
 
-<h3>A co robi reszta?</h3>
+<h3 id="a-co-robi-reszta">A co robi reszta?</h3>
 <p>
 Przy wariancie pięciu rdzeni obejmujących 40% zbioru zostaje <strong>513 utworów</strong>. W grafie 3 najbliższych sąsiadów cała ta reszta tworzy <strong>jeden połączony komponent</strong>. Wynik jest taki sam w obu reprezentacjach cech. To wspiera obraz <strong>mostów i stref przejściowych</strong>, a nie worka niezależnych odpadków pomiędzy wyspami.
 </p>
@@ -118,7 +118,7 @@ Przy wariancie pięciu rdzeni obejmujących 40% zbioru zostaje <strong>513 utwor
 <strong>Dodatkowy argument za wyspami:</strong> piosenki, które są rdzeniami w obu reprezentacjach cech, zachowują podobny podział na wyspy (ARI ≈ <strong>0,73</strong>). Pełny podział k=5 jest między reprezentacjami wyraźnie mniej zgodny (ARI ≈ <strong>0,37</strong>). Rdzenie są więc bardziej odporne na zmianę „okularów”, przez które oglądamy audio.
 </div>
 
-<h2>Werdykt</h2>
+<h2 id="werdykt">Werdykt</h2>
 <p>
 <strong>Hipoteza 1:</strong> przydaje się do bardzo grubego opisu. Zbiór ma szerokie kierunki i można go przeciąć na kilka makroregionów. Nie warto jednak traktować tych granic jako twardych klas muzyki.
 </p>
@@ -133,7 +133,7 @@ Makroregiony → wyspy / rdzenie → mosty i strefy przejściowe → peryferie.<
 Piosenkę lepiej opisywać przez <strong>odległości i powinowactwa do kilku rdzeni</strong> niż jedną nieodwołalną etykietą klastra.
 </div>
 
-<h2>Co z tego wynika</h2>
+<h2 id="co-z-tego-wynika">Co z tego wynika</h2>
 <ul>
 <li>Nie ma jednej naturalnej, bezdyskusyjnej liczby klastrów.</li>
 <li>Najwięcej informacji daje pełna geometria zbioru wraz z osobno wyróżnionymi rdzeniami o wysokiej pewności.</li>

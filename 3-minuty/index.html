@@ -112,42 +112,42 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <a class="lang-switch" href="index-en.html" lang="en" onclick="try{localStorage.setItem('jezyk','en')}catch(e){}">English</a>
     </div>
     <header class="hero">
-      <h1>Masz 3 minuty?</h1>
+      <h1 id="masz-3-minuty">Masz 3 minuty?</h1>
       <p class="hero-copy">Jestem matematykiem. Tematy są różne, sposób pracy jeden. Poniżej pięć rzeczy: najpierw te, które działają, potem teksty. Przy każdej piszę, co zrobiłem ja, a co AI.</p>
       <p class="ver">Wersja: 01.04 · Data: 2026-12-28</p>
     </header>
     <main>
     <section>
-      <h2 class="group">Jak pracuję</h2>
+      <h2 id="jak-pracuje" class="group">Jak pracuję</h2>
       <ol class="steps">
         <li>
-          <h3>Rozkładam na części</h3>
+          <h3 id="rozkladam-na-czesci">Rozkładam na części</h3>
           <p>Najpierw ustalam, z czego układ się składa i co od czego zależy.</p>
           <p class="go"><a href="../rosja/mapa/">Rosja w częściach</a></p>
         </li>
         <li>
-          <h3>Buduję model</h3>
+          <h3 id="buduje-model">Buduję model</h3>
           <p>Zapisuję reguły i dane tak, żeby dało się na nich liczyć.</p>
           <p class="go"><a href="../system-ksiegowy/techniczny/#model">Model danych księgowości</a></p>
         </li>
         <li>
-          <h3>Sprawdzam</h3>
+          <h3 id="sprawdzam">Sprawdzam</h3>
           <p>Wynik musi zgodzić się z czymś z zewnątrz: z deklaracją, z rzeczywistością, z uchem.</p>
           <p class="go"><a href="../system-ksiegowy/techniczny/#kontrole">Kontrole, które milczą, gdy jest dobrze</a></p>
         </li>
         <li>
-          <h3>Zapisuję błędy</h3>
+          <h3 id="zapisuje-bledy">Zapisuję błędy</h3>
           <p>Z każdego robię regułę, żeby następnym razem pomylić się inaczej.</p>
           <p class="go"><a href="../bledy-AI/">Rejestr błędów</a></p>
         </li>
       </ol>
     </section>
     <section>
-      <h2 class="group">Działa</h2>
+      <h2 id="dziala" class="group">Działa</h2>
       <article>
         <p class="state">Działa, dane prywatne</p>
         <div>
-          <h3>System księgowy zbudowany od zera</h3>
+          <h3 id="system-ksiegowy-zbudowany-od-zera">System księgowy zbudowany od zera</h3>
           <p>Prowadzi pełne księgi spółek: od faktury i wyciągu, przez zapisy, po bilans, rachunek zysków i strat i plik JPK VAT. Sam go używam, a wyniki zgadzają się ze złożonymi deklaracjami. Ksiąg nie pokażę, ale pokażę, jak to jest zrobione.</p>
           <p class="who">Ja określiłem wymagania, reguły księgowe i model danych, sprawdzałem wynik i zatwierdzam zapisy. Kod pisały Claude i Codex. Kwoty liczy SQL, nie AI.</p>
           <p class="go"><a href="../system-ksiegowy/">Jak działa</a><a href="../system-ksiegowy/techniczny/">Prawdziwy SQL</a></p>
@@ -156,7 +156,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <article>
         <p class="state">Działa, posłuchaj</p>
         <div>
-          <h3>Trzy wyspy z moich piosenek</h3>
+          <h3 id="trzy-wyspy-z-moich-piosenek">Trzy wyspy z moich piosenek</h3>
           <p>Komputer przesłuchał 856 moich ulubionych nagrań i rozłożył dźwięk na części. Wyszły trzy wyspy: Głębia, Światło i Ruch. Dzieli je barwa, a tempo prawie wcale. Każda ma playlistę, więc możesz sprawdzić uchem, czy to prawda.</p>
           <p class="who">Piosenki i pomysł są moje. Obliczenia w Pythonie robiłem z AI, od analizy Fouriera po klastrowanie.</p>
           <p class="go"><a href="../piosenki/wyniki-dwa-glosy/">Posłuchaj wysp</a><a href="../piosenki/wyniki-dwa-glosy/#barwa-nie-tempo">Barwa, nie tempo</a></p>
@@ -165,7 +165,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <article>
         <p class="state">Działa, część prywatnie</p>
         <div>
-          <h3>RAG, czyli AI, które najpierw szuka, a potem odpowiada</h3>
+          <h3 id="rag-czyli-ai-ktore-najpierw-szuka-a-potem-odpowiada">RAG, czyli AI, które najpierw szuka, a potem odpowiada</h3>
           <p>Baza znalazła, że „A Horse with No Name” i „Nie ma wody na pustyni” to ta sama wędrówka przez pustynię. Dwa języki, zero wspólnych słów. Mogę też zapytać o własne teksty i piosenki, a Claude odpowiada na podstawie tego, co znajdzie w bazie. Ta część działa tylko na moim koncie. Na stronie są wyniki.</p>
           <p class="who">Model AI zamienił każdy tekst na liczby. Podobieństwo liczy już sam SQL, a odpowiedź pisze Claude.</p>
           <p class="go"><a href="../rag/#podobne-piosenki">Pary piosenek</a><a href="../rag/">Jak to działa</a></p>
@@ -173,11 +173,11 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       </article>
     </section>
     <section>
-      <h2 class="group">Do czytania</h2>
+      <h2 id="do-czytania" class="group">Do czytania</h2>
       <article>
         <p class="state">Tekst i model</p>
         <div>
-          <h3>Jak rozpada się zdolność państwa?</h3>
+          <h3 id="jak-rozpada-sie-zdolnosc-panstwa">Jak rozpada się zdolność państwa?</h3>
           <p>Rosja rozłożona na części: paliwo, logistyka, finanse, ludzie, elity. Nie pytam, kiedy coś się wydarzy, tylko co musi przestać działać wcześniej. 24 ryzyka rozliczyłem potem z rzeczywistością, z datami.</p>
           <p class="who">Pytania, model i wnioski są moje, źródła też sprawdzałem ja. Claude liczył, szukał i redagował.</p>
           <p class="go"><a href="../rosja/kolumbryna/#r7">24 ryzyka</a><a href="../rosja/mapa/">Mapa tematów</a></p>
@@ -186,7 +186,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <article>
         <p class="state">Rejestr</p>
         <div>
-          <h3>Półka wstydu</h3>
+          <h3 id="polka-wstydu">Półka wstydu</h3>
           <p>Skoro AI robi tu tak dużo, to gdzieś musi być napisane, ile razy się pomyliło. Jest: z liczbami, cytatami i regułą, która z każdego błędu wynikła. Najlepszy eksponat to „przeczytałem w całości” przy 20,4% tekstu.</p>
           <p class="who">Błędy robiły Claude i ChatGPT. Jeden wpis jest mój.</p>
           <p class="go"><a href="../bledy-AI/CLAUDE/#blad-01">20,4%</a><a href="../bledy-AI/">Cała półka</a></p>

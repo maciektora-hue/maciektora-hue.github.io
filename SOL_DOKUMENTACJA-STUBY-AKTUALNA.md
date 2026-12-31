@@ -1,6 +1,6 @@
 # STUBY I STAŁE ADRESY — REJESTR
 
-Wersja: 01.08 · Data: 2026-12-31
+Wersja: 01.09 · Data: 2026-12-31
 Status: AKTUALNY SPIS WSZYSTKICH WEJŚĆ
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` · reguła: `SOL_DOKUMENTACJA-KATALOGI-AKTUALNA.md` 0.1
 
@@ -119,7 +119,7 @@ po cichu serwuje stary tekst. To jedyny błąd w tym zestawie niewidoczny z zewn
 | `rownania/dziesiec-rownan/` | `rownania-metafizyka-i-komisja.html` | Dziesięć równań, metafizyka i komisja po znajomości |
 | `rownania/navier-stokes/index-en.html` | `navier-stokes-essay-for-non-mathematician-EN.html` | Navier–Stokes, AI, and the Dispute over Credit — an Essay for  |
 | `rownania/navier-stokes/` | `navier-stokes-esej-dla-niematematyka.html` | Navier–Stokes, AI i spór o autorstwo — esej dla niematematyka |
-| `techniczne/explorer/` | `content-explorer.html` | Content Explorer · Rosja + AuDHD |
+| `techniczne/explorer/` | `content-explorer.html` | Content Explorer · Rosja, AuDHD, teksty, piosenki |
 | `techniczne/sql/` | `sql-viewer.html` | Techniczne · viewer SQL |
 
 ---
