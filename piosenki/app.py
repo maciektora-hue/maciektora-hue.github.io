@@ -22,6 +22,7 @@ from hipotezy_okna import build_hypotheses_page
 from relacje_okna import build_relations_page
 from schema_view import build_schema_snapshot
 from statystyki import build_direction_page, load_model
+from teksty_sanskryckie import load_sanskrit_text
 
 
 app = Flask(__name__)
@@ -264,6 +265,23 @@ def api_content_collection_tsv(collection_id):
         )
     except Exception as exc:
         return jsonify(status="error", error=str(exc)), 500
+    finally:
+        if conn is not None:
+            conn.close()
+
+
+@app.get("/api/teksty-sanskryckie/<slug>")
+def api_sanskrit_text(slug):
+    conn = None
+    try:
+        conn = get_connection()
+        payload = load_sanskrit_text(conn, slug)
+        if payload is None:
+            return jsonify(status="not_found", slug=slug), 404
+        return jsonify(payload), 200
+    except Exception:
+        app.logger.exception("Nie udało się odczytać tekstu %s", slug)
+        return jsonify(status="error"), 500
     finally:
         if conn is not None:
             conn.close()
