@@ -156,6 +156,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .landscape { position: absolute; inset: 0; width: 100%; height: 100%; }
     .star { animation: twinkle 4s ease-in-out infinite alternate; }
+    .yak-head { transform-box: fill-box; transform-origin: 90% 30%; animation: graze 7s ease-in-out infinite alternate; }
+    .yak-tail { transform-box: fill-box; transform-origin: 20% 0; animation: swish 1.8s ease-in-out infinite alternate; }
+    @keyframes graze { 0%, 45% { transform: rotate(0); } 75%, 100% { transform: rotate(-16deg); } }
+    @keyframes swish { from { transform: rotate(-5deg); } to { transform: rotate(9deg); } }
     @keyframes twinkle { from { opacity: .25; } to { opacity: 1; } }
     .scroller { position: absolute; inset: 0; overflow-x: auto; overflow-y: hidden; scrollbar-color: var(--gold) rgba(255,255,255,.08); }
     .scene { position: relative; height: 100%; }
@@ -200,7 +204,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .inspector { grid-template-columns: 1fr; }
       .big-glyph { min-height: 7rem; }
     }
-    @media (prefers-reduced-motion: reduce) { .syllable, .star { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .syllable, .star, .yak-head, .yak-tail { animation: none; } }
   </style>
 </head>
 <body>
@@ -208,7 +212,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <a href="../">← Sutra Serca</a>
     <p class="eyebrow">Unicode + relacyjna baza + przeglądarka</p>
     <h1>Tybetański sznurek</h1>
-    <p class="ver">Wersja: 01.01 · Data: 2027-01-01</p>
+    <p class="ver">Wersja: 01.02 · Data: 2027-01-01</p>
     <p class="lede">Każde „pranie” jest osobnym rekordem sylaby. W bazie mieszka cała tybetańska Sutra Serca wraz z dodatkiem liturgicznym i literalną polską transliteracją z pasków Bencien. Font wykonuje całą tę podejrzanie kompetentną robotę typograficzną.</p>
 
     <section class="controls" aria-label="Sterowanie sznurkiem">
@@ -244,6 +248,72 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <path fill="#8d3b35" d="M-7 17V4a7 8 0 0 1 14 0v13z"/><path fill="none" stroke="#c8932f" stroke-width="2" d="M-28 6q28 8 56 0"/>
           </g>
         <path fill="#0a1a1f" d="M0 462Q160 424 350 448T720 444T1200 440V500H0Z"/>
+        <g>
+          <g transform="translate(596 452) scale(0.92 0.92)">
+            <ellipse cy="1" rx="44" ry="4" fill="#03090d" opacity=".45"/>
+            <path fill="#1a100d" d="M-25-16h8V0h-9zM-13-16h7V0h-7zM15-16h7V0h-7zM26-16h8V0h-8z"/>
+            <path class="yak-tail" style="animation-delay:-1s" fill="#84583c" d="M38-45Q49-43 49-27Q52-13 46-7L43-12L40-7Q36-16 40-27Z"/>
+            <path fill="#4a2e22" d="M-30-34Q-32-56-17-61Q-5-66 6-55Q22-58 35-50Q44-42 41-26L39-15L35.9 -7L32.8 -15L29.7 -6L26.6 -15L23.5 -5L20.5 -15L17.4 -7L14.3 -15L11.2 -6L8.1 -15L5.0 -5L1.9 -15L-1.2 -7L-4.3 -15L-7.4 -6L-10.5 -15L-13.5 -5L-16.6 -15L-19.7 -7L-22.8 -15L-25.9 -6L-29.0 -15Q-32-24-30-34Z"/>
+            <path fill="none" stroke="#84583c" stroke-width="1.4" stroke-linecap="round" opacity=".75" d="M-22-32q-1 9 1 16M-12-28q-2 8 0 15M0-26q-1 7 1 13M12-26q-2 7 0 13M23-28q-1 8 1 15M32-32q0 9 1 17M-22-54q8-7 17-4"/>
+            <path fill="#b73a33" d="M-3-57Q3-60 7-55Q15-57 21-56Q24-42 22-29H-3Q-6-43-3-57Z"/><path fill="none" stroke="#f0c662" stroke-width="1.7" d="M-2-33H22M-4-37H23M4-47l5-4 5 4-5 4z"/>
+            <path stroke="#f0c662" stroke-width="1.3" d="M0-29v4M5-29v4M10-29v4M15-29v4M20-29v4"/>
+            <g class="yak-head" style="animation-delay:-1s">
+              <path fill="none" stroke="#e8d9b8" stroke-width="3.2" stroke-linecap="round" d="M-34-49Q-46-50-45-62M-29-51Q-22-54-24-65"/>
+              <path fill="#4a2e22" d="M-23-50Q-31-56-38-49Q-46-41-47-31Q-47-25-41-25Q-35-26-31-32L-20-29Z"/>
+              <path fill="#84583c" d="M-38-51Q-32-58-26-51L-29-43L-32-47L-34-41L-36-46L-40-42Z"/>
+              <ellipse cx="-43.5" cy="-28.5" rx="4" ry="3.3" fill="#cbb296"/><circle cx="-38.5" cy="-39" r="1.5" fill="#fff0c9"/>
+              <path fill="#4a2e22" d="M-38-27l2 9 3-5 3 7 3-7 4 3 2-10z"/><circle cx="-29" cy="-20" r="2.8" fill="#ffd05f"/><path fill="none" stroke="#b73a33" stroke-width="2" d="M-33-24Q-28-20-22-26"/>
+            </g>
+          </g>
+          <g transform="translate(300 452) scale(-0.8 0.8)">
+            <ellipse cy="1" rx="44" ry="4" fill="#03090d" opacity=".45"/>
+            <path fill="#1a100d" d="M-25-16h8V0h-9zM-13-16h7V0h-7zM15-16h7V0h-7zM26-16h8V0h-8z"/>
+            <path class="yak-tail" style="animation-delay:-4s" fill="#694737" d="M38-45Q49-43 49-27Q52-13 46-7L43-12L40-7Q36-16 40-27Z"/>
+            <path fill="#33231f" d="M-30-34Q-32-56-17-61Q-5-66 6-55Q22-58 35-50Q44-42 41-26L39-15L35.9 -7L32.8 -15L29.7 -6L26.6 -15L23.5 -5L20.5 -15L17.4 -7L14.3 -15L11.2 -6L8.1 -15L5.0 -5L1.9 -15L-1.2 -7L-4.3 -15L-7.4 -6L-10.5 -15L-13.5 -5L-16.6 -15L-19.7 -7L-22.8 -15L-25.9 -6L-29.0 -15Q-32-24-30-34Z"/>
+            <path fill="none" stroke="#694737" stroke-width="1.4" stroke-linecap="round" opacity=".75" d="M-22-32q-1 9 1 16M-12-28q-2 8 0 15M0-26q-1 7 1 13M12-26q-2 7 0 13M23-28q-1 8 1 15M32-32q0 9 1 17M-22-54q8-7 17-4"/>
+            <path fill="#b73a33" d="M-3-57Q3-60 7-55Q15-57 21-56Q24-42 22-29H-3Q-6-43-3-57Z"/><path fill="none" stroke="#f0c662" stroke-width="1.7" d="M-2-33H22M-4-37H23M4-47l5-4 5 4-5 4z"/>
+            <path stroke="#f0c662" stroke-width="1.3" d="M0-29v4M5-29v4M10-29v4M15-29v4M20-29v4"/>
+            <g class="yak-head" style="animation-delay:-4s">
+              <path fill="none" stroke="#e8d9b8" stroke-width="3.2" stroke-linecap="round" d="M-34-49Q-46-50-45-62M-29-51Q-22-54-24-65"/>
+              <path fill="#33231f" d="M-23-50Q-31-56-38-49Q-46-41-47-31Q-47-25-41-25Q-35-26-31-32L-20-29Z"/>
+              <path fill="#694737" d="M-38-51Q-32-58-26-51L-29-43L-32-47L-34-41L-36-46L-40-42Z"/>
+              <ellipse cx="-43.5" cy="-28.5" rx="4" ry="3.3" fill="#cbb296"/><circle cx="-38.5" cy="-39" r="1.5" fill="#fff0c9"/>
+              <path fill="#33231f" d="M-38-27l2 9 3-5 3 7 3-7 4 3 2-10z"/><circle cx="-29" cy="-20" r="2.8" fill="#ffd05f"/><path fill="none" stroke="#b73a33" stroke-width="2" d="M-33-24Q-28-20-22-26"/>
+            </g>
+          </g>
+          <g transform="translate(905 452) scale(1 1)">
+            <ellipse cy="1" rx="44" ry="4" fill="#03090d" opacity=".45"/>
+            <path fill="#1a100d" d="M-25-16h8V0h-9zM-13-16h7V0h-7zM15-16h7V0h-7zM26-16h8V0h-8z"/>
+            <path class="yak-tail" style="animation-delay:-6s" fill="#936645" d="M38-45Q49-43 49-27Q52-13 46-7L43-12L40-7Q36-16 40-27Z"/>
+            <path fill="#57382a" d="M-30-34Q-32-56-17-61Q-5-66 6-55Q22-58 35-50Q44-42 41-26L39-15L35.9 -7L32.8 -15L29.7 -6L26.6 -15L23.5 -5L20.5 -15L17.4 -7L14.3 -15L11.2 -6L8.1 -15L5.0 -5L1.9 -15L-1.2 -7L-4.3 -15L-7.4 -6L-10.5 -15L-13.5 -5L-16.6 -15L-19.7 -7L-22.8 -15L-25.9 -6L-29.0 -15Q-32-24-30-34Z"/>
+            <path fill="none" stroke="#936645" stroke-width="1.4" stroke-linecap="round" opacity=".75" d="M-22-32q-1 9 1 16M-12-28q-2 8 0 15M0-26q-1 7 1 13M12-26q-2 7 0 13M23-28q-1 8 1 15M32-32q0 9 1 17M-22-54q8-7 17-4"/>
+            <path fill="#b73a33" d="M-3-57Q3-60 7-55Q15-57 21-56Q24-42 22-29H-3Q-6-43-3-57Z"/><path fill="none" stroke="#f0c662" stroke-width="1.7" d="M-2-33H22M-4-37H23M4-47l5-4 5 4-5 4z"/>
+            <path stroke="#f0c662" stroke-width="1.3" d="M0-29v4M5-29v4M10-29v4M15-29v4M20-29v4"/>
+            <g class="yak-head" style="animation-delay:-6s">
+              <path fill="none" stroke="#e8d9b8" stroke-width="3.2" stroke-linecap="round" d="M-34-49Q-46-50-45-62M-29-51Q-22-54-24-65"/>
+              <path fill="#57382a" d="M-23-50Q-31-56-38-49Q-46-41-47-31Q-47-25-41-25Q-35-26-31-32L-20-29Z"/>
+              <path fill="#936645" d="M-38-51Q-32-58-26-51L-29-43L-32-47L-34-41L-36-46L-40-42Z"/>
+              <ellipse cx="-43.5" cy="-28.5" rx="4" ry="3.3" fill="#cbb296"/><circle cx="-38.5" cy="-39" r="1.5" fill="#fff0c9"/>
+              <path fill="#57382a" d="M-38-27l2 9 3-5 3 7 3-7 4 3 2-10z"/><circle cx="-29" cy="-20" r="2.8" fill="#ffd05f"/><path fill="none" stroke="#b73a33" stroke-width="2" d="M-33-24Q-28-20-22-26"/>
+            </g>
+          </g>
+          <g transform="translate(1010 449) scale(-0.58 0.58)">
+            <ellipse cy="1" rx="44" ry="4" fill="#03090d" opacity=".45"/>
+            <path fill="#1a100d" d="M-25-16h8V0h-9zM-13-16h7V0h-7zM15-16h7V0h-7zM26-16h8V0h-8z"/>
+            <path class="yak-tail" style="animation-delay:-2.5s" fill="#f3e8d2" d="M38-45Q49-43 49-27Q52-13 46-7L43-12L40-7Q36-16 40-27Z"/>
+            <path fill="#d8c8ae" d="M-30-34Q-32-56-17-61Q-5-66 6-55Q22-58 35-50Q44-42 41-26L39-15L35.9 -7L32.8 -15L29.7 -6L26.6 -15L23.5 -5L20.5 -15L17.4 -7L14.3 -15L11.2 -6L8.1 -15L5.0 -5L1.9 -15L-1.2 -7L-4.3 -15L-7.4 -6L-10.5 -15L-13.5 -5L-16.6 -15L-19.7 -7L-22.8 -15L-25.9 -6L-29.0 -15Q-32-24-30-34Z"/>
+            <path fill="none" stroke="#f3e8d2" stroke-width="1.4" stroke-linecap="round" opacity=".75" d="M-22-32q-1 9 1 16M-12-28q-2 8 0 15M0-26q-1 7 1 13M12-26q-2 7 0 13M23-28q-1 8 1 15M32-32q0 9 1 17M-22-54q8-7 17-4"/>
+            <path fill="#b73a33" d="M-3-57Q3-60 7-55Q15-57 21-56Q24-42 22-29H-3Q-6-43-3-57Z"/><path fill="none" stroke="#f0c662" stroke-width="1.7" d="M-2-33H22M-4-37H23M4-47l5-4 5 4-5 4z"/>
+            <path stroke="#f0c662" stroke-width="1.3" d="M0-29v4M5-29v4M10-29v4M15-29v4M20-29v4"/>
+            <g class="yak-head" style="animation-delay:-2.5s">
+              <path fill="none" stroke="#e8d9b8" stroke-width="3.2" stroke-linecap="round" d="M-34-49Q-46-50-45-62M-29-51Q-22-54-24-65"/>
+              <path fill="#d8c8ae" d="M-23-50Q-31-56-38-49Q-46-41-47-31Q-47-25-41-25Q-35-26-31-32L-20-29Z"/>
+              <path fill="#f3e8d2" d="M-38-51Q-32-58-26-51L-29-43L-32-47L-34-41L-36-46L-40-42Z"/>
+              <ellipse cx="-43.5" cy="-28.5" rx="4" ry="3.3" fill="#cbb296"/><circle cx="-38.5" cy="-39" r="1.5" fill="#fff0c9"/>
+              <path fill="#d8c8ae" d="M-38-27l2 9 3-5 3 7 3-7 4 3 2-10z"/><circle cx="-29" cy="-20" r="2.8" fill="#ffd05f"/><path fill="none" stroke="#b73a33" stroke-width="2" d="M-33-24Q-28-20-22-26"/>
+            </g>
+          </g>
+        </g>
       </svg>
       <div class="scroller" id="scroller" tabindex="0" aria-label="Sznurek, przewijany w poziomie">
         <div class="scene" id="scene">
