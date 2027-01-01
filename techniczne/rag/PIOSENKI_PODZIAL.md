@@ -1,6 +1,6 @@
 # Jak dzielić piosenki dłuższe niż chunk
 
-Wersja: 01.02 · Data: 2026-12-27
+Wersja: 01.03 · Data: 2027-01-01
 
 Decyzja: długie teksty dzielimy na możliwie równe części, na granicy zwrotek.
 Skrypt: [`chunki_piosenek.py`](chunki_piosenek.py). Model ten sam co przy prozie:
@@ -53,6 +53,10 @@ Policzone 2026-12-27 w 57 sekund na procesorze kontenera skryptem
 - **Tekst części** to `substr(lyrics.lyrics_text, char_start, char_length)`; słów nie powielamy.
 - **Nieaktualny wektor:** `source_md5` inny niż `md5(lyrics.lyrics_text)`. Trzeba go policzyć od nowa.
 - **Tytuł** w `title_prefix`. Sześć tekstów nie ma przypisanego utworu, więc nie ma też tytułu.
+- **Język** w `lang`, od 2027-01-01, migracja `lyrics_chunks_add_lang`. To kod ISO 639 (`pl`, `en`, `fr`…)
+  albo `podlaski` („Lusterka”). Opisuje treść kawałka: piosenka w dwóch językach ma ten, którego jest więcej,
+  a polskie streszczenie obcej piosenki ma `pl`. Polski i angielski rozpoznano po słowach funkcyjnych,
+  resztę ręcznie. Nowa piosenka musi dostać `lang` przy imporcie, bo kolumna nie może być pusta.
 - **Dostęp:** RLS włączone, bez polityk; role `anon` i `authenticated` nie mają uprawnień.
 - **Sprawdzone:** suma kontrolna importu, komplet tekstów i części, zgodność tekstu wszystkich części
   oraz najbliższy sąsiad każdego z 1058 wektorów: baza i kontener dają to samo.
@@ -64,7 +68,7 @@ Pytanie słowami zamienia się na wektor tym samym modelem, z przedrostkiem `que
 
 ```sql
 select lyrics_id, max(1 - (embedding <=> '[...]'::vector)) as podobienstwo
-from lyrics_chunks group by lyrics_id order by podobienstwo desc limit 20;
+from lyrics_chunks where lang = 'pl' group by lyrics_id order by podobienstwo desc limit 20;
 ```
 
 ## Uwaga: model trzyma się języka pytania
