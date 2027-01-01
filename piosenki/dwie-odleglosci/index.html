@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Dwie piosenki mogą być blisko siebie przez słowa albo przez brzmienie. Wybierz piosenkę i porównaj obie odległości.">
 <title>Dwa sposoby zmierzenia odległości między piosenkami</title>
+<link rel="alternate" hreflang="pl" href="index.html">
+<link rel="alternate" hreflang="en" href="index-en.html">
 <style>
 :root{
   color-scheme:dark;
@@ -31,6 +33,8 @@ p,li{max-width:84ch}
 a{color:var(--strong);text-decoration-thickness:1px;text-underline-offset:3px}
 strong{color:var(--strong)}
 .meta,.muted{color:var(--muted)}
+.gora{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.jezyk{padding:8px 16px;border:2px solid currentColor;border-radius:999px;font-weight:700;text-decoration:none}
 .hero,.card,.note{
   border:1px solid var(--line);background:var(--panel);
   border-radius:10px;padding:17px 19px;margin:1rem 0
@@ -78,9 +82,9 @@ footer{margin-top:2.6rem;padding-top:1rem;border-top:1px solid var(--line);color
 </head>
 <body>
 <main>
-<p class="meta"><a href="../slowa.html">← Słowa</a></p>
+<p class="meta gora"><span><a href="../../">← strona główna</a> · <a href="../slowa.html">Słowa</a></span><a class="jezyk" href="index-en.html" lang="en">English</a></p>
 <h1 id="dwie-odleglosci">Dwa sposoby zmierzenia odległości między piosenkami</h1>
-<p class="meta">Wersja: 02.04 · Data: 2027-01-01</p>
+<p class="meta">Wersja: 02.05 · Data: 2027-01-01</p>
 <p class="big-question">Co to znaczy, że dwie piosenki są blisko siebie? Mogą mówić o podobnych rzeczach albo podobnie brzmieć. To dwa różne pojęcia: piosenki bliskie w jednym mogą być dalekie w drugim.</p>
 <p><strong>Pierwszy sposób: słowa.</strong> Model językowy zamienia słowa piosenki na wektor, czyli długi ciąg liczb, który oddaje ich sens. Odległość między piosenkami to odległość między ich wektorami. Dwie piosenki mogą być blisko, nawet jeśli nie powtarza się w nich żaden wyraz.</p>
 <p><strong>Drugi sposób: brzmienie.</strong> Analiza Fouriera rozkłada nagranie na częstotliwości, chwila po chwili. Z tego powstaje kilkadziesiąt parametrów, które opisują barwę i jasność dźwięku, rozkład energii od basu po górę, harmonię, rytm i to, jak brzmienie zmienia się w czasie. Analiza klastrów zbiera razem piosenki o podobnych parametrach. Wyszły z niej trzy wyspy. W największym skrócie: Głębia jest ciemna i basowa, Światło jasne i iskrzące, a Ruch płynny, oparty na środku pasma. Między nimi leżą mosty i strefa przejściowa, a na peryferiach piosenki niepodobne do reszty. Całość opisuje <a href="../mapa-brzmienia/">mapa brzmienia</a>.</p>
@@ -106,7 +110,7 @@ footer{margin-top:2.6rem;padding-top:1rem;border-top:1px solid var(--line);color
 </section>
 
 </main>
-<script src="skala.js?v=0202"></script>
-<script src="dwie-odleglosci.js?v=0202"></script>
+<script src="skala.js?v=0205"></script>
+<script src="dwie-odleglosci.js?v=0205"></script>
 </body>
 </html>
