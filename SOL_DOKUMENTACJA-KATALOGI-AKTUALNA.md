@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.09 · 2027-01-01
+Wersja 02.10 · 2027-01-01
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -686,8 +686,8 @@ Publiczny ruch WWW idzie przez Render/Flask.
 - Tytuły, streszczenia, hasła i linki strona czyta z `/api/content/<kolekcja>/explorer`. Układ i powiązania liczy
   w przeglądarce: sekcje łączą wspólne hasła, a rzadsze hasło waży więcej.
 - Nowy dokument w tych kolekcjach pojawi się sam. Krótką etykietę i kolor dostanie po dopisaniu do tablicy `OPIS`.
-- Strzałki „Linki między tekstami” to lista `LINKI` w pliku, bo SQL nie przechowuje linków z treści.
-  Po zmianie linków w tekście popraw tę listę.
+- Łuki między gwiazdami to powiązania między sekcjami różnych tekstów: dla każdej sekcji najwyżej trzy najbliższe.
+  Im mocniejsze wspólne hasła, tym jaśniejszy łuk. Przycisk „Powiązania” je gasi. Ręcznej listy linków nie ma.
 - `niebo/lib.js` to złożone w jeden plik biblioteki 3d-force-graph 1.82.0 i three.js 0.188.0 (obie MIT). Nie edytuj go ręcznie.
 
 ---
