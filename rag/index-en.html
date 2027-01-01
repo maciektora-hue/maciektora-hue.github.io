@@ -26,12 +26,12 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <header>
     <div class="eyebrow">Vectors versus tags · prose versus songs</div>
     <h1 id="rag-na-dwa-sposoby">RAG, Two Ways</h1>
-    <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia and the song lyrics can be searched in the same two ways: by keyword (tag) or by meaning (vector). This page shows where each method wins, and why RAG does not need vectors.</p>
-    <p class="ver">Version: 01.13 · Date: 2027-01-01</p>
+    <p class="lead">Two collections of texts and two ways of finding something in them. The prose on this site and the song lyrics can be searched in the same two ways: by keyword (tag) or by meaning (vector). This page shows where each method wins, and why RAG does not need vectors.</p>
+    <p class="ver">Version: 01.14 · Date: 2027-01-01</p>
   </header>
 
   <h2 class="section-title" id="przyklady-pytan">Example questions</h2>
-  <p class="lead">Click a question and see which passages the vectors find.</p>
+  <p class="lead">Click a question and see the answer with the passages it was written from.</p>
   <a class="duzy" href="pytania/index-en.html">See the example questions →</a>
 
   <h2 class="section-title" id="co-to-rag">Search first, talk later</h2>
@@ -43,7 +43,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="tool"><div class="no">04</div><div class="name">Reranker</div><div class="desc">A second model reads the question together with each of the best results and puts them in a better order.</div></div>
   </div>
 
-  <div class="flow"><strong>Two ways:</strong><br>Both collections, the Russia texts and the songs, have both: keywords (called tags for the songs) and vectors. In both cases something is retrieved first, and only then is the answer built on it.</div>
+  <div class="flow"><strong>Two ways:</strong><br>Both collections, the prose and the songs, have both: keywords (called tags for the songs) and vectors. In both cases something is retrieved first, and only then is the answer built on it.</div>
 
   <h2 class="section-title" id="dostep">Where you can ask a question</h2>
   <p class="lead">A question of your own works only in a conversation with Claude on the author’s private account, because only there does Claude have access to the database.</p>
@@ -60,18 +60,18 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
 
   <h2 class="section-title" id="proza-i-piosenki">Prose and songs are different animals</h2>
   <div class="wrap"><table>
-    <thead><tr><th scope="col"></th><th scope="col">Prose: the Russia texts</th><th scope="col">Song lyrics</th></tr></thead>
+    <thead><tr><th scope="col"></th><th scope="col">Prose</th><th scope="col">Song lyrics</th></tr></thead>
     <tbody>
-      <tr><th scope="row">How much</th><td>16 long texts</td><td>939 short texts</td></tr>
+      <tr><th scope="row">How much</th><td>58 texts, 16 of them long ones about Russia</td><td>939 short texts</td></tr>
       <tr><th scope="row">Unit</th><td>a passage</td><td>usually the whole song</td></tr>
       <tr><th scope="row">How it speaks</th><td>directly: a claim, a number, an argument</td><td>in images: it rarely names what it is about</td></tr>
       <tr><th scope="row">Typical question</th><td>“where does it say that?”</td><td>“what is it about, and how often?”</td></tr>
     </tbody>
   </table></div>
-  <p class="lead">The example questions also cover texts on this site that are not about Russia.</p>
+  <p class="lead">The prose covers Russia, AuDHD, AI, finance, equations and the sound of songs.</p>
 
   <h2 class="section-title" id="proza">Prose: vectors won here</h2>
-  <p class="lead">Nine questions with an answer and one deliberately without. A hit means that the right quotation is among the first five results.</p>
+  <p class="lead">The test covered only the 16 Russia texts: nine questions with an answer and one deliberately without. A hit means that the right quotation is among the first five results.</p>
   <div class="wrap"><table>
     <thead><tr><th scope="col">Search method</th><th scope="col">Quotation in the top five</th><th scope="col">Quotation in 1st place</th><th scope="col">In 1st place with a reranker</th></tr></thead>
     <tbody>
@@ -104,13 +104,13 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
 
   <h2 class="section-title" id="materialy">Materials</h2>
   <div class="tools">
-    <div class="tool"><div class="no">01</div><div class="name">The prose test</div><div class="desc"><a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PYTANIA_TESTOWE.md">Questions</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/CZASY_KROKOW.md">results and timings</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/WYNIKI_PYTAN.md">results question by question</a> (all in Polish).</div></div>
+    <div class="tool"><div class="no">01</div><div class="name">The test on the Russia texts</div><div class="desc"><a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PYTANIA_TESTOWE.md">Questions</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/CZASY_KROKOW.md">results and timings</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/WYNIKI_PYTAN.md">results question by question</a> (all in Polish).</div></div>
     <div class="tool"><div class="no">02</div><div class="name">Behind the scenes</div><div class="desc"><a href="../techniczne/index-en.html#modele-rag">What did what: embedder, reranker and the rest</a>.</div></div>
-    <div class="tool"><div class="no">03</div><div class="name">The collections</div><div class="desc"><a href="../rosja/index-en.html">The Russia texts</a> and <a href="../piosenki/index-en.html">song analysis</a>.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">The collections</div><div class="desc"><a href="../techniczne/content-explorer.html?ui=en">All the prose in the content browser</a> and <a href="../piosenki/index-en.html">song analysis</a>.</div></div>
     <div class="tool"><div class="no">04</div><div class="name">This page on GitHub</div><div class="desc"><a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/rag/README.md">Short description in the repository (in Polish)</a>.</div></div>
   </div>
 
-  <footer>RAG, Two Ways · figures from the database and the test, as of 2026-12-27</footer>
+  <footer>RAG, Two Ways · figures from the database and the test, as of 2027-01-01</footer>
 </div>
 </body>
 </html>

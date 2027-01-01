@@ -26,12 +26,12 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <header>
     <div class="eyebrow">Wektory kontra tagi · proza kontra piosenki</div>
     <h1 id="rag-na-dwa-sposoby">RAG na dwa sposoby</h1>
-    <p class="lead">Dwa zbiory tekstów i dwa sposoby, żeby coś w nich znaleźć. Długą prozę o Rosji i słowa piosenek można przeszukiwać tak samo: po słowach kluczowych (tagach) albo po znaczeniu (wektorach). Strona pokazuje, gdzie który sposób wygrywa i dlaczego RAG nie musi mieć wektorów.</p>
-    <p class="ver">Wersja: 01.13 · Data: 2027-01-01</p>
+    <p class="lead">Dwa zbiory tekstów i dwa sposoby, żeby coś w nich znaleźć. Prozę z tej witryny i słowa piosenek można przeszukiwać tak samo: po słowach kluczowych (tagach) albo po znaczeniu (wektorach). Strona pokazuje, gdzie który sposób wygrywa i dlaczego RAG nie musi mieć wektorów.</p>
+    <p class="ver">Wersja: 01.14 · Data: 2027-01-01</p>
   </header>
 
   <h2 class="section-title" id="przyklady-pytan">Przykłady pytań</h2>
-  <p class="lead">Kliknij pytanie i zobacz, które fragmenty tekstów znajdą wektory.</p>
+  <p class="lead">Kliknij pytanie i zobacz odpowiedź razem z fragmentami, z których powstała.</p>
   <a class="duzy" href="pytania/">Zobacz przykłady pytań →</a>
 
   <h2 class="section-title" id="co-to-rag">Najpierw szukaj, potem mów</h2>
@@ -43,7 +43,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="tool"><div class="no">04</div><div class="name">Reranker</div><div class="desc">Drugi model czyta pytanie razem z każdym z najlepszych wyników i ustawia je w lepszej kolejności.</div></div>
   </div>
 
-  <div class="flow"><strong>Dwa sposoby:</strong><br>Oba zbiory, teksty o Rosji i piosenki, mają jeden i drugi: słowa kluczowe (przy piosenkach zwane tagami) oraz wektory. W obu przypadkach najpierw coś zostaje wyszukane, a dopiero na tej podstawie powstaje odpowiedź.</div>
+  <div class="flow"><strong>Dwa sposoby:</strong><br>Oba zbiory, proza i piosenki, mają jeden i drugi: słowa kluczowe (przy piosenkach zwane tagami) oraz wektory. W obu przypadkach najpierw coś zostaje wyszukane, a dopiero na tej podstawie powstaje odpowiedź.</div>
 
   <h2 class="section-title" id="dostep">Gdzie można zadać pytanie</h2>
   <p class="lead">Własne pytanie można zadać tylko w rozmowie z Claude na prywatnym koncie autora, bo tylko tam Claude ma dostęp do bazy.</p>
@@ -60,18 +60,18 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
 
   <h2 class="section-title" id="proza-i-piosenki">Proza i piosenka to różne zwierzęta</h2>
   <div class="wrap"><table>
-    <thead><tr><th scope="col"></th><th scope="col">Proza: teksty o Rosji</th><th scope="col">Słowa piosenek</th></tr></thead>
+    <thead><tr><th scope="col"></th><th scope="col">Proza</th><th scope="col">Słowa piosenek</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Ile tego jest</th><td>16 długich tekstów</td><td>939 krótkich tekstów</td></tr>
+      <tr><th scope="row">Ile tego jest</th><td>58 tekstów, w tym 16 długich o Rosji</td><td>939 krótkich tekstów</td></tr>
       <tr><th scope="row">Jednostka</th><td>fragment</td><td>zwykle cały utwór</td></tr>
       <tr><th scope="row">Jak mówi</th><td>wprost: teza, liczba, argument</td><td>obrazem: rzadko nazywa to, o czym jest</td></tr>
       <tr><th scope="row">Typowe pytanie</th><td>„gdzie to jest napisane?”</td><td>„o czym to jest i jak często?”</td></tr>
     </tbody>
   </table></div>
-  <p class="lead">Przykłady pytań dotyczą też tekstów strony, które nie są o Rosji.</p>
+  <p class="lead">Proza to teksty o Rosji, AuDHD, AI, finansach, równaniach i brzmieniu piosenek.</p>
 
   <h2 class="section-title" id="proza">Proza: tu wygrały wektory</h2>
-  <p class="lead">Dziewięć pytań z odpowiedzią i jedno celowo bez niej. Trafienie oznacza, że właściwy cytat jest w pierwszych pięciu wynikach.</p>
+  <p class="lead">Test objął tylko 16 tekstów o Rosji: dziewięć pytań z odpowiedzią i jedno celowo bez niej. Trafienie oznacza, że właściwy cytat jest w pierwszych pięciu wynikach.</p>
   <div class="wrap"><table>
     <thead><tr><th scope="col">Sposób szukania</th><th scope="col">Cytat w pierwszej piątce</th><th scope="col">Cytat na 1. miejscu</th><th scope="col">Na 1. miejscu z rerankerem</th></tr></thead>
     <tbody>
@@ -104,13 +104,13 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
 
   <h2 class="section-title" id="materialy">Materiały</h2>
   <div class="tools">
-    <div class="tool"><div class="no">01</div><div class="name">Test na prozie</div><div class="desc"><a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PYTANIA_TESTOWE.md">Pytania</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/CZASY_KROKOW.md">wyniki i czasy</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/WYNIKI_PYTAN.md">odpowiedzi pytanie po pytaniu</a>.</div></div>
+    <div class="tool"><div class="no">01</div><div class="name">Test na tekstach o Rosji</div><div class="desc"><a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PYTANIA_TESTOWE.md">Pytania</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/CZASY_KROKOW.md">wyniki i czasy</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/WYNIKI_PYTAN.md">odpowiedzi pytanie po pytaniu</a>.</div></div>
     <div class="tool"><div class="no">02</div><div class="name">Zaplecze</div><div class="desc"><a href="../techniczne/#modele-rag">Co czym zrobiono: embedder, reranker i reszta</a>.</div></div>
-    <div class="tool"><div class="no">03</div><div class="name">Zbiory</div><div class="desc"><a href="../rosja/">Teksty o Rosji</a> i <a href="../piosenki/">analiza piosenek</a>.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Zbiory</div><div class="desc"><a href="../techniczne/content-explorer.html?ui=pl">Cała proza w przeglądarce treści</a> i <a href="../piosenki/">analiza piosenek</a>.</div></div>
     <div class="tool"><div class="no">04</div><div class="name">Ta strona na GitHubie</div><div class="desc"><a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/rag/README.md">Krótki opis w repozytorium</a>.</div></div>
   </div>
 
-  <footer>RAG na dwa sposoby · liczby z bazy i z testu, stan na 2026-12-27</footer>
+  <footer>RAG na dwa sposoby · liczby z bazy i z testu, stan na 2027-01-01</footer>
 </div>
 </body>
 </html>
