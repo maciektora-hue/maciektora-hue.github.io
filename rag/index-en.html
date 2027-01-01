@@ -82,18 +82,8 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
 
   <div class="flow"><strong>To be fair:</strong><br>Nine questions are a hint, not proof. The questions and most of the texts are in Polish. The tags were searched by an automatic word matcher, not by a model in a conversation.</div>
 
-  <h2 class="section-title" id="piosenki">Songs: tags do the work here</h2>
-  <p class="lead">A song about loneliness may never use the word “loneliness”. That is why someone had to read it and name it first. The dictionary has 165 tags arranged on 17 semantic axes, in 5 families.</p>
-  <h3 id="przyklad-samotnosc-i-ulga-naraz">Example: loneliness and relief together</h3>
-  <pre><code>select lyrics_id from tag_snapshots
-where tags ~ '(^|; *)samotnosc(:|;|$)'
-  and tags ~ '(^|; *)ulga(:|;|$)';</code></pre>
-  <p class="lead">Loneliness (<code>samotnosc</code>) has 149 lyrics, relief (<code>ulga</code>) has 21, and only three have both: “Easy” (Son Lux), “2015” (Hey) and “Dream a Little Dream of Me” (The Mamas &amp; the Papas). When a language model receives those three lyrics and answers from them, that is RAG without vectors.</p>
-  <div class="tools">
-    <div class="tool"><div class="no">01</div><div class="name">What tags give</div><div class="desc">It is clear why a song was returned. You can also count: how often, since when, paired with what. Vector search alone does not do that.</div></div>
-    <div class="tool"><div class="no">02</div><div class="name">What they do not give</div><div class="desc">They cannot find anything that has no tag. They also depend on how consistently someone tagged.</div></div>
-    <div class="tool"><div class="no">03</div><div class="name">What is not RAG</div><div class="desc">Charts and tag statistics. That is data analysis: no model writes an answer there.</div></div>
-  </div>
+  <h2 class="section-title" id="piosenki">Songs: tags and vectors</h2>
+  <p class="lead">A song about loneliness may never use the word “loneliness”. Tags name it instead, while vectors look for a similar meaning in the whole text. <a href="podobne-piosenki/index-en.html">See what each of them finds</a>.</p>
 
   <h2 class="section-title" id="kiedy-co">When to use what</h2>
   <div class="wrap"><table>
@@ -106,24 +96,6 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
       <tr><th scope="row">“Sad but hopeful, and how many are there”</th><td>both</td><td>tags narrow down and count, vectors look for shades</td></tr>
     </tbody>
   </table></div>
-
-  <h2 class="section-title" id="podzial-piosenek">How to split a song that is too long</h2>
-  <p class="lead">The model reads a limited piece of text at a time. Most songs fit whole, and the longer ones are cut into equal parts between stanzas, where they pause anyway. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Full analysis (in Polish)</a>.</p>
-
-  <h2 class="section-title" id="wektory-piosenek">Song vectors: they stick to the language of the question</h2>
-  <p class="lead">The model sticks to the language of the question. Twelve questions in Polish and the same ones in English, ten results each:</p>
-  <div class="wrap"><table>
-    <thead><tr><th scope="col"></th><th scope="col">Questions in Polish</th><th scope="col">Questions in English</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Polish songs in the results</th><td>110 of 120</td><td>0 of 120</td></tr>
-      <tr><th scope="row">Different songs in the results</th><td>70</td><td>102</td></tr>
-    </tbody>
-  </table></div>
-
-  <div class="flow"><strong>Conclusion:</strong><br>The library is bilingual, so a question has to be asked in both languages, taking the top of each list separately. Tags do not have this problem: <code>samotnosc</code> (loneliness) means the same for a Polish and an English song. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Details of the measurement (in Polish)</a>.</div>
-
-  <h2 class="section-title" id="podobne-piosenki">Similar songs: vectors win here</h2>
-  <p class="lead">Tags see only the concepts that someone put in the dictionary. A vector is made from the whole text, so it connects songs for which nobody invented a common label, even in two languages. <a href="podobne-piosenki/index-en.html">See the pairs of songs</a>.</p>
 
   <h2 class="section-title" id="materialy">Materials</h2>
   <div class="tools">
