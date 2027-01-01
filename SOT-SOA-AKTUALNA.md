@@ -1,6 +1,6 @@
 # SOT / SOA — ŹRÓDŁA PRAWDY CAŁEGO SYSTEMU
 
-Wersja: 01.15 · Data: 2027-01-01
+Wersja: 01.16 · Data: 2027-01-01
 Status: **DOKUMENT NADRZĘDNY — ROZSTRZYGA PRZY SPRZECZNOŚCI; KIEDY CZYTAĆ: `AGENTS.md`, SEKCJA 0**
 Zakres: repozytorium `maciektora-hue/maciektora-hue.github.io` i usługi, z których korzysta
 
@@ -76,6 +76,7 @@ o zawartości. Pliki obok bazy są wejściem albo wyjściem, nigdy odpowiedzią.
 `content_section_metrics` 1393 · `content_keyword_concepts` 1036 · `content_keyword_terms` 2270 ·
 `content_section_keywords` 4853 · `content_collections` 4 (`rosja`, `audhd`, `teksty`, `piosenki`) · `content_meta` 4 ·
 `content_chunks` 3657 (chunki z wektorami i językiem: od 2026-12-27 Rosja w dwóch wariantach cięcia, od 2027-01-01 wszystkie teksty strony, `techniczne/rag/CZASY_KROKOW.md`),
+`rag_demo_questions` 18 (gotowe pytania z wektorami na stronie `rag/`),
 `lyrics_chunks` 1058 (od 2026-12-27: wektory słów piosenek, od 2027-01-01 z językiem, `techniczne/rag/PIOSENKI_PODZIAL.md`; podobne piosenki: `techniczne/rag/PODOBNE_PIOSENKI.md`)
 
 **Sutra Serca, od 2027-01-01** — siedem tabel `sanskrit_*`, `tibetan_lines` 45, `tibetan_syllables` 1140;
@@ -117,8 +118,8 @@ uznał za naszą bazę, widząc dwa projekty na jednym koncie.
 | plan | `0.5c-512mb` (Starter) — nie usypia |
 | baza | zmienna `SUPABASE_DATABASE_URL`, ustawiana ręcznie w panelu (`sync: false`) |
 
-Piętnaście endpointów, wśród nich `/health`, `/api/piosenki`, `/api/techniczne/schema`,
-`/api/teksty-sanskryckie/<slug>`,
+Osiemnaście endpointów, wśród nich `/health`, `/api/piosenki`, `/api/techniczne/schema`,
+`/api/teksty-sanskryckie/<slug>`, `/api/rag/pytania`, `/api/rag/pytania/<id>`, `/api/rag/podobne/<chunk_id>`,
 `/api/content/<collection_id>` i sześć widoków `/statystyki/*`.
 
 ### Po scaleniu zmiany w `piosenki/*.py` sprawdź, czy Render ją wdrożył
