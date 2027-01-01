@@ -26,7 +26,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Vectors versus tags · prose versus songs</div>
     <h1 id="rag-na-dwa-sposoby">RAG, Two Ways</h1>
     <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia and the song lyrics can be searched in the same two ways: by keyword (tag) or by meaning (vector). This page shows where each method wins, and why RAG does not need vectors. You can also <a href="pytania/index-en.html">click a ready-made question</a> and see what the vectors find.</p>
-    <p class="ver">Version: 01.10 · Date: 2027-01-01</p>
+    <p class="ver">Version: 01.11 · Date: 2027-01-01</p>
   </header>
 
   <h2 class="section-title" id="co-to-rag">Search first, talk later</h2>
@@ -123,21 +123,7 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
   <div class="flow"><strong>Conclusion:</strong><br>The library is bilingual, so a question has to be asked in both languages, taking the top of each list separately. Tags do not have this problem: <code>samotnosc</code> (loneliness) means the same for a Polish and an English song. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Details of the measurement (in Polish)</a>.</div>
 
   <h2 class="section-title" id="podobne-piosenki">Similar songs: vectors win here</h2>
-  <p class="lead">Tags see only the concepts that someone put in the dictionary. A vector is made from the whole text, so it connects songs for which nobody invented a common label, even in two languages.</p>
-  <div class="wrap"><table>
-    <thead><tr><th scope="col">Pair</th><th scope="col">What connects them</th><th scope="col">Words in common</th><th scope="col">Place by tags</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">“Major Tom” (Peter Schilling) and “Space Oddity” (David Bowie)</th><td>the same Major Tom, in German and in English</td><td>3%</td><td>2 and 2</td></tr>
-      <tr><th scope="row">“A Horse with No Name” (America) and “Nie ma wody na pustyni” (Bajm; “There is no water in the desert”)</th><td>a journey through the desert</td><td>0%</td><td>152 and 97</td></tr>
-      <tr><th scope="row">“Army Dreamers” (Gotye and others) and “Orszaki, dworaki” (Osiecka, Satanowski)</th><td>the young who die in war</td><td>0%</td><td>53 and 59</td></tr>
-      <tr><th scope="row">“Royals” (Lorde) and “Damą Być” (Maja Kleszcz; “To be a lady”)</th><td>dreaming of luxury without money</td><td>0%</td><td>1 and 1</td></tr>
-      <tr><th scope="row">“Zegarmistrz światła” (Woźniak) and “Noc komety” (Andrzejczak)</th><td>a vision of the end, and light</td><td>14%</td><td>72 and 89</td></tr>
-    </tbody>
-  </table></div>
-  <h3 id="ta-sama-piosenka-inne-wykonanie">The same song, a different recording</h3>
-  <p class="lead">The vectors gathered versions and covers by themselves, for example “Your Woman” and “Jolene”. They also found “La Vie en rose” in English and in French. These are examples, not a test of accuracy.</p>
-
-  <div class="flow"><strong>SQL alone is enough:</strong><br>A question in words has to be turned into a vector outside the database. A song already has its vector, so similar ones can be searched for straight away, also from a phone. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PODOBNE_PIOSENKI.md">Queries and the full list (in Polish)</a>.</div>
+  <p class="lead">Tags see only the concepts that someone put in the dictionary. A vector is made from the whole text, so it connects songs for which nobody invented a common label, even in two languages. <a href="podobne-piosenki/index-en.html">See the pairs of songs</a>.</p>
 
   <h2 class="section-title" id="materialy">Materials</h2>
   <div class="tools">

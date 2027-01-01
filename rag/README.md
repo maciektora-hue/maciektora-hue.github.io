@@ -1,12 +1,13 @@
 # RAG na dwa sposoby
 
-Wersja: 01.09 · Data: 2027-01-01
+Wersja: 01.10 · Data: 2027-01-01
 
 Wektory kontra tagi: różne podejścia do przeszukiwania i analizy prozy oraz słów piosenek.
 
 - Strona: [po polsku](https://maciektora-hue.github.io/rag/) · [po angielsku](https://maciektora-hue.github.io/rag/index-en.html)
 - Gotowe pytania: [po polsku](https://maciektora-hue.github.io/rag/pytania/) · [po angielsku](https://maciektora-hue.github.io/rag/pytania/index-en.html)
-- Pliki: `index.html`, `index-en.html`, `pytania/` (gotowe pytania)
+- Podobne piosenki: [po polsku](https://maciektora-hue.github.io/rag/podobne-piosenki/) · [po angielsku](https://maciektora-hue.github.io/rag/podobne-piosenki/index-en.html)
+- Pliki: `index.html`, `index-en.html`, `pytania/` (gotowe pytania), `podobne-piosenki/`
 
 ## W skrócie
 

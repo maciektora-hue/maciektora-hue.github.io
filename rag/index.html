@@ -26,7 +26,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Wektory kontra tagi · proza kontra piosenki</div>
     <h1 id="rag-na-dwa-sposoby">RAG na dwa sposoby</h1>
     <p class="lead">Dwa zbiory tekstów i dwa sposoby, żeby coś w nich znaleźć. Długą prozę o Rosji i słowa piosenek można przeszukiwać tak samo: po słowach kluczowych (tagach) albo po znaczeniu (wektorach). Strona pokazuje, gdzie który sposób wygrywa i dlaczego RAG nie musi mieć wektorów. Możesz też <a href="pytania/">kliknąć gotowe pytanie</a> i zobaczyć, co znajdą wektory.</p>
-    <p class="ver">Wersja: 01.10 · Data: 2027-01-01</p>
+    <p class="ver">Wersja: 01.11 · Data: 2027-01-01</p>
   </header>
 
   <h2 class="section-title" id="co-to-rag">Najpierw szukaj, potem mów</h2>
@@ -123,21 +123,7 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
   <div class="flow"><strong>Wniosek:</strong><br>Biblioteka jest dwujęzyczna, więc pytać trzeba w obu językach i brać początek każdej listy osobno. Tagi tego kłopotu nie mają: <code>samotnosc</code> znaczy to samo przy polskiej i angielskiej piosence. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Szczegóły pomiaru</a>.</div>
 
   <h2 class="section-title" id="podobne-piosenki">Podobne piosenki: tu wektory wygrywają</h2>
-  <p class="lead">Tagi widzą tylko pojęcia, które ktoś wpisał do słownika. Wektor powstaje z całego tekstu, więc łączy piosenki, dla których nikt nie wymyślił wspólnej etykiety, nawet w dwóch językach.</p>
-  <div class="wrap"><table>
-    <thead><tr><th scope="col">Para</th><th scope="col">Co je łączy</th><th scope="col">Wspólne słowa</th><th scope="col">Miejsce po tagach</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">„Major Tom” (Peter Schilling) i „Space Oddity” (David Bowie)</th><td>ten sam Major Tom, po niemiecku i po angielsku</td><td>3%</td><td>2 i 2</td></tr>
-      <tr><th scope="row">„A Horse with No Name” (America) i „Nie ma wody na pustyni” (Bajm)</th><td>wędrówka przez pustynię</td><td>0%</td><td>152 i 97</td></tr>
-      <tr><th scope="row">„Army Dreamers” (Gotye i inni) i „Orszaki, dworaki” (Osiecka, Satanowski)</th><td>młodzi, którzy giną na wojnie</td><td>0%</td><td>53 i 59</td></tr>
-      <tr><th scope="row">„Royals” (Lorde) i „Damą Być” (Maja Kleszcz)</th><td>marzenie o luksusie bez pieniędzy</td><td>0%</td><td>1 i 1</td></tr>
-      <tr><th scope="row">„Zegarmistrz światła” (Woźniak) i „Noc komety” (Andrzejczak)</th><td>wizja końca i światło</td><td>14%</td><td>72 i 89</td></tr>
-    </tbody>
-  </table></div>
-  <h3 id="ta-sama-piosenka-inne-wykonanie">Ta sama piosenka, inne wykonanie</h3>
-  <p class="lead">Wektory same zebrały wersje i covery, na przykład „Your Woman” i „Jolene”. Znalazły też „La Vie en rose” po angielsku i po francusku. To przykłady, a nie test trafności.</p>
-
-  <div class="flow"><strong>Wystarczy sam SQL:</strong><br>Pytanie słowami trzeba zamienić na wektor poza bazą. Piosenka swój wektor już ma, więc podobnych można szukać od razu, także z telefonu. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PODOBNE_PIOSENKI.md">Zapytania i pełna lista</a>.</div>
+  <p class="lead">Tagi widzą tylko pojęcia, które ktoś wpisał do słownika. Wektor powstaje z całego tekstu, więc łączy piosenki, dla których nikt nie wymyślił wspólnej etykiety, nawet w dwóch językach. <a href="podobne-piosenki/">Zobacz pary piosenek</a>.</p>
 
   <h2 class="section-title" id="materialy">Materiały</h2>
   <div class="tools">
