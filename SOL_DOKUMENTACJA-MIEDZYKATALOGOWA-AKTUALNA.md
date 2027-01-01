@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA MIĘDZYKATALOGOWA — AKTUALNA
 
-Wersja: 01.03 · Data: 2027-01-01
+Wersja: 01.04 · Data: 2027-01-01
 Status: AKTUALNY OPIS WARSTW WSPÓLNYCH
 Data zebrania: 2026-09-11
 Źródło: WYŁĄCZNIE aktualny GitHub `maciektora-hue/maciektora-hue.github.io`, branch `main`
@@ -126,6 +126,7 @@ GET /api/content/<collection_id>/structure
 GET /api/content/<collection_id>/status
 GET /api/content/<collection_id>/export.tsv
 GET /api/content/<collection_id>/explorer
+GET /api/teksty-sanskryckie/<slug>
 ```
 
 Są też strony statystyczne generowane serwerowo:

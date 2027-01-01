@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.09 · 2027-01-01
+Wersja 02.11 · 2027-01-01
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -686,9 +686,22 @@ Publiczny ruch WWW idzie przez Render/Flask.
 - Tytuły, streszczenia, hasła i linki strona czyta z `/api/content/<kolekcja>/explorer`. Układ i powiązania liczy
   w przeglądarce: sekcje łączą wspólne hasła, a rzadsze hasło waży więcej.
 - Nowy dokument w tych kolekcjach pojawi się sam. Krótką etykietę i kolor dostanie po dopisaniu do tablicy `OPIS`.
-- Strzałki „Linki między tekstami” to lista `LINKI` w pliku, bo SQL nie przechowuje linków z treści.
-  Po zmianie linków w tekście popraw tę listę.
+- Łuki między gwiazdami to powiązania między sekcjami różnych tekstów: dla każdej sekcji najwyżej trzy najbliższe.
+  Im mocniejsze wspólne hasła, tym jaśniejszy łuk. Przycisk „Powiązania” je gasi. Ręcznej listy linków nie ma.
 - `niebo/lib.js` to złożone w jeden plik biblioteki 3d-force-graph 1.82.0 i three.js 0.188.0 (obie MIT). Nie edytuj go ręcznie.
+
+---
+
+# 9b. `sutra-serca/`
+
+Sutra Serca: sanskryt, tybetański, polska wymowa i dwa polskie przekłady. Podstrona `sutra-serca/sznurek/`
+pokazuje tybetańskie sylaby pojedynczo. Obie strony są po polsku.
+
+- Treść strona czyta z `GET /api/teksty-sanskryckie/sutra-serca`; kod w `piosenki/teksty_sanskryckie.py`.
+- Dane są w tabelach `sanskrit_*` i `tibetan_*`, poza wspólną warstwą `content_*`. Content Explorer ich nie pokazuje.
+- Obrazki pasków leżą w `sutra-serca/assets/`, a ich ścieżki w tabeli `sanskrit_segment_assets`.
+- Pochodzenie kopii i źródła: `sutra-serca/README.md`.
+- Wejście ze strony głównej: wpis pod „AI wybucha, pęka czy pełga?”, po polsku i po angielsku.
 
 ---
 
@@ -703,6 +716,7 @@ Publiczny ruch WWW idzie przez Render/Flask.
 ├── audhd/                         treść + anchory + content_* SQL
 ├── piosenki/                      publiczny dział + backend Flask + SQL + viewer playlist
 ├── niebo/                         „Niebo z tekstów”: mapa 3D sekcji z kolekcji teksty + piosenki
+├── sutra-serca/                   Sutra Serca: strona, sznurek, obrazki, migracje; dane w SQL
 ├── techniczne/                    publiczne viewery wspólnej infrastruktury
 ├── bledy-AI/                      rejestr błędów AI
 └── .github/workflows/             automatyzacja
