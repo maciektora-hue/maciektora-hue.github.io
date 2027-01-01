@@ -701,9 +701,26 @@ Dwie mapy 3D po polsku: `niebo/` pokazuje kolekcje `teksty` i `piosenki`, `rosja
 Sutra Serca: sanskryt, tybetański, polska wymowa i dwa polskie przekłady. Podstrona `sutra-serca/sznurek/`
 pokazuje tybetańskie sylaby pojedynczo. Obie strony są po polsku.
 
-- Treść strona czyta z `GET /api/teksty-sanskryckie/sutra-serca`; kod w `piosenki/teksty_sanskryckie.py`.
+Sześć prostych stron bez JavaScriptu pokazuje po jednej wersji tekstu. Prowadzą do nich linki „Same teksty”
+na stronie `sutra-serca/`:
+
+- `sutra-serca/sanskryt/`
+- `sutra-serca/transliteracja-z-sanskrytu/`
+- `sutra-serca/tybetanski/`
+- `sutra-serca/transliteracja-z-tybetanskiego/`
+- `sutra-serca/tlumaczenie-blizsze-sanskrytowi/`
+- `sutra-serca/tlumaczenie-benchen/`
+
+Podział na zwrotki i ich numery są jak w tabeli `sanskrit_text_segments`. Strony tybetańskie i Benchen mają
+12 zwrotek, sanskryckie 9, bo krótka recenzja nie ma zwrotek 2, 10 i 12. Każda zwrotka ma kotwicę `#zwrotka-N`.
+Tekst jest wpisany w HTML, więc po zmianie w SQL popraw też stronę. Źródłem prawdy zostaje SQL.
+
+Strona główna Sutry i sznurek działają inaczej:
+
+- Treść czytają z `GET /api/teksty-sanskryckie/sutra-serca`; kod w `piosenki/teksty_sanskryckie.py`.
 - Dane są w tabelach `sanskrit_*` i `tibetan_*`, poza wspólną warstwą `content_*`. Content Explorer ich nie pokazuje.
 - Obrazki pasków leżą w `sutra-serca/assets/`, a ich ścieżki w tabeli `sanskrit_segment_assets`.
+  Obok jest czcionka Noto Serif Tibetan dla strony `tybetanski/`, z licencją OFL.
 - Pochodzenie kopii i źródła: `sutra-serca/README.md`.
 - Wejście ze strony głównej: wpis pod „AI wybucha, pęka czy pełga?”, po polsku i po angielsku.
 
@@ -720,7 +737,7 @@ pokazuje tybetańskie sylaby pojedynczo. Obie strony są po polsku.
 ├── audhd/                         treść + anchory + content_* SQL
 ├── piosenki/                      publiczny dział + backend Flask + SQL + viewer playlist
 ├── niebo/                         „Niebo z tekstów”: mapa 3D sekcji z kolekcji teksty + piosenki
-├── sutra-serca/                   Sutra Serca: strona, sznurek, obrazki, migracje; dane w SQL
+├── sutra-serca/                   Sutra Serca: strona, sznurek, 6 prostych stron, migracje; dane w SQL
 ├── techniczne/                    publiczne viewery wspólnej infrastruktury
 ├── bledy-AI/                      rejestr błędów AI
 └── .github/workflows/             automatyzacja
