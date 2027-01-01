@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Niebo AuDHD</title>
+<meta name="description" content="Mapa tekstów Macieja Tory o AuDHD w 3D: każda sekcja jest gwiazdą, każdy tekst gwiazdozbiorem, a łuki łączą sekcje o wspólnych hasłach.">
+<link rel="canonical" href="https://maciektora-hue.github.io/audhd/niebo/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../niebo/niebo.css?v=0300"></head><body>
+<div id="sky" aria-hidden="true"></div><div id="lab"></div>
+<header><a class="dom" href="../" aria-label="Teksty o AuDHD">←</a><h1>Niebo AuDHD</h1><input id="szukaj" type="search" placeholder="Szukaj, np. maskowanie" aria-label="Szukaj w sekcjach"><span id="ile" role="status"></span></header>
+<nav><button id="spisb">Teksty</button><button id="wycb">Wycieczka</button><button id="pow" aria-pressed="true">Powiązania</button><button id="calosc">Całe niebo</button><div id="kol"></div></nav>
+<!-- Wersja: 01.00 · Data: 2027-01-01 · dane na żywo z SQL przez publiczne API; opis: SOL_DOKUMENTACJA-KATALOGI-AKTUALNA.md, sekcja o niebo/ -->
+<aside id="pan" hidden aria-live="polite"></aside>
+<div id="podp" hidden></div>
+<div id="stan" role="status"><p>Gwiazda to sekcja tekstu, gwiazdozbiór to cały tekst.<br><span id="co">Zapalam niebo…</span></p><button id="znow" hidden>Spróbuj ponownie</button></div>
+<script>
+// Krótka etykieta i grupa dokumentu. Dokument spoza listy też się pokaże: z pełnym tytułem i grupą domyślną.
+window.NIEBO={KOLEKCJE:['audhd'],GR:['Co to jest AuDHD','Diagnoza, terapia, badania','Relacje i mówienie','Pamięć, IT i AI'],domyslna:()=>0,
+// AU01: plik jest już tylko przekierowaniem do AU11. AU03: angielska wersja AU04.
+POMIN:['AU01','AU03'],
+OPIS:{AU10:['AuDHD po ludzku',0],AU11:['Cechy i wzorce',0],AU13:['Co to znaczy',0],
+AU02:['Po późnej diagnozie',1],AU08:['20 prac po ludzku',1],AU14:['Lista publikacji',1],AU15:['Ilu nas jest',1],AU19:['Pacjent ma ADHD',1],AU20:['Psychodynamika i CBT',1],
+AU07:['Pomaganie kosztem siebie',2],AU12:['Regulacja mówienia',2],AU17:['Obiektywność',2],AU18:['Języki miłości',2],
+AU04:['Dziesięć równań',3],AU05:['Architektury pamięci: esej',3],AU06:['Architektury pamięci: opowieść',3],AU09:['Fundatorzy w IT',3],AU16:['Kognitywistyka i AI',3]}};
+</script>
+<script src="../../niebo/lib.js"></script>
+<script src="../../niebo/niebo.js?v=0301"></script>
+</body></html>

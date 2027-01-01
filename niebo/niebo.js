@@ -1,7 +1,7 @@
-// Silnik „Nieba z tekstów”: wspólny dla niebo/ i rosja/niebo/. Ustawienia daje window.NIEBO w pliku HTML.
+// Silnik „Nieba z tekstów”: wspólny dla niebo/, rosja/niebo/ i audhd/niebo/. Ustawienia daje window.NIEBO w pliku HTML.
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const KOL=['#4a7df5','#c99400','#d6336c','#12a5b0'],{GR,OPIS,KOLEKCJE,domyslna}=window.NIEBO;
+const KOL=['#4a7df5','#c99400','#d6336c','#12a5b0'],{GR,OPIS,KOLEKCJE,domyslna,POMIN=[]}=window.NIEBO;
 const spokoj=matchMedia('(prefers-reduced-motion:reduce)').matches;
 GR.forEach((g,i)=>{const s=el('span'),k=el('i');k.style.background=KOL[i];s.append(k,g);$('kol').append(s)});
 const start=D=>{
@@ -161,7 +161,7 @@ const API='https://piosenki-api.onrender.com/api/content';
 const blad=t=>{$('stan').hidden=false;$('co').textContent=t;$('znow').hidden=false};
 const laduj=async()=>{$('znow').hidden=true;$('co').textContent='Zapalam niebo…';
   const wolno=setTimeout(()=>{$('co').textContent='Serwer się budzi, to może potrwać do minuty…'},5000);let rows;
-  try{rows=(await Promise.all(KOLEKCJE.map(c=>fetch(`${API}/${c}/explorer`,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})))).flatMap(d=>d.rows);if(!rows.length)throw Error('pusto')}
+  try{rows=(await Promise.all(KOLEKCJE.map(c=>fetch(`${API}/${c}/explorer`,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})))).flatMap(d=>d.rows).filter(r=>!POMIN.includes(r.document_code));if(!rows.length)throw Error('pusto')}
   catch(e){console.error(e);blad('Nie udało się wczytać tekstów.');return}finally{clearTimeout(wolno)}
   try{start(policz(rows))}catch(e){console.error(e);$('sky').replaceChildren();$('lab').replaceChildren();blad('Ta przeglądarka nie pokazuje grafiki 3D.')}};
 $('znow').onclick=laduj;laduj();
