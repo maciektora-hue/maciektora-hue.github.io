@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Niebo Rosyjskiej Kolumbryny</title>
+<meta name="description" content="Mapa korpusu „Rosyjska Kolumbryna” Macieja Tory w 3D: każda sekcja jest gwiazdą, każdy dokument gwiazdozbiorem, a łuki łączą sekcje o wspólnych hasłach.">
+<link rel="canonical" href="https://maciektora-hue.github.io/rosja/niebo/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../niebo/niebo.css?v=0300"></head><body>
+<div id="sky" aria-hidden="true"></div><div id="lab"></div>
+<header><a class="dom" href="../" aria-label="Rosyjska Kolumbryna">←</a><h1>Niebo Kolumbryny</h1><input id="szukaj" type="search" placeholder="Szukaj, np. paliwo" aria-label="Szukaj w sekcjach"><span id="ile" role="status"></span></header>
+<nav><button id="spisb">Teksty</button><button id="wycb">Wycieczka</button><button id="pow" aria-pressed="true">Powiązania</button><button id="calosc">Całe niebo</button><a class="obok" href="../../niebo/">Niebo reszty</a><div id="kol"></div></nav>
+<!-- Wersja: 01.00 · Data: 2027-01-01 · dane na żywo z SQL przez publiczne API; opis: SOL_DOKUMENTACJA-KATALOGI-AKTUALNA.md, sekcja o niebo/ -->
+<aside id="pan" hidden aria-live="polite"></aside>
+<div id="podp" hidden></div>
+<div id="stan" role="status"><p>Gwiazda to sekcja tekstu, gwiazdozbiór to cały tekst.<br><span id="co">Zapalam niebo…</span></p><button id="znow" hidden>Spróbuj ponownie</button></div>
+<script>
+// Krótka etykieta i grupa dokumentu. Dokument spoza listy też się pokaże: z pełnym tytułem i grupą domyślną.
+window.NIEBO={KOLEKCJE:['rosja'],GR:['System i koniec państwa','Kampania','Legitymizacja i folklor','Jałta i energia'],domyslna:()=>0,
+OPIS:{A1:['Kolumbryna',0],A2:['Gradually, suddenly',1],A3:['Lista celów',1],A4:['Przejście na hurt',1],A5:['Audyt',0],A6:['Zapas kontra strumień',0],A7:['Jak kończą się państwa',0],
+D1:['Dark legitimacy',2],D2:['Disinfolklore',2],D3:['Disinfolklore: SWOT',2],D4:['Rosyjskie samobójstwa',0],D5:['Putin cornered',0],D6:['Jałta 3.0',3],D7:['Jałta 3.0: apendyks',3],E1:['Ropa i gaz',3],E2:['Monopole',3]}};
+</script>
+<script src="../../niebo/lib.js"></script>
+<script src="../../niebo/niebo.js?v=0300"></script>
+</body></html>
