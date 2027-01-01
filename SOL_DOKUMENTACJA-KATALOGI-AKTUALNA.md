@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.24 · 2027-01-01
+Wersja 02.25 · 2027-01-01
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -542,6 +542,7 @@ po wektorach słów, z wyspą albo mostem. Dane z `piosenki/podobne_slowa.py`: `
 i `GET /api/piosenki/podobne-slowa/<utwu_id>`. Miejsce na mapie pochodzi z playlist wysp, mostów
 i peryferii. Nagranie z historycznego zbioru `v08` bez takiej playlisty ma opis „Strefa przejściowa”,
 a dodane później „Poza mapą”. API nie zwraca słów piosenek.
+Przy wyniku stoi odległość (1 − podobieństwo) i jej opis według subiektywnej skali; progi są w `podobne-slowa.js`.
 
 ## Gałąź Audio
 
