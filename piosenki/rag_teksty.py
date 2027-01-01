@@ -50,6 +50,9 @@ WHERE r.question_id = %s
 ORDER BY r.score DESC, r.vector_rank LIMIT {ILE}
 """
 
+# Odpowiedź napisana z góry; [n] w tekście to n-ty fragment z SQL_RERANKER.
+SQL_ODPOWIEDZ = "SELECT answer, chunk_ids FROM rag_demo_answers WHERE question_id = %s"
+
 # Najwyżej jeden fragment z każdego innego tekstu w tym samym języku.
 SQL_PODOBNE = f"""
 WITH najlepsze AS (
@@ -142,7 +145,16 @@ def api_rag_pytanie(question_id):
             {**fragment(w[:8]), "vector_rank": w[8], "score": round(float(w[9]), 3)}
             for w in conn.execute(SQL_RERANKER, (question_id,)).fetchall()
         ]
-        return {"question": q[0], "has_answer": q[1], "results": [fragment(w) for w in wyniki], "reranked": reranker}
+        odp = conn.execute(SQL_ODPOWIEDZ, (question_id,)).fetchone()
+        # Po przeliczeniu rerankera numery źródeł mogłyby wskazywać inne fragmenty, więc stara odpowiedź znika.
+        aktualna = odp and list(odp[1]) == [f["chunk_id"] for f in reranker]
+        return {
+            "question": q[0],
+            "has_answer": q[1],
+            "answer": odp[0] if aktualna else None,
+            "results": [fragment(w) for w in wyniki],
+            "reranked": reranker,
+        }
 
     return z_bazy(czytaj)
 
