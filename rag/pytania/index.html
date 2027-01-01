@@ -27,12 +27,17 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Wyszukiwanie po znaczeniu</div>
     <h1 id="przyklady-pytan">Przykłady pytań</h1>
     <p class="lead">Kliknij pytanie, a baza pokaże pięć najbliższych fragmentów z polskich tekstów tej witryny. Od każdego możesz przejść do podobnych miejsc w innych tekstach. Działa tu samo wyszukiwanie, bez odpowiedzi modelu.</p>
-    <p class="ver">Wersja: 01.02 · Data: 2027-01-01</p>
+    <p class="ver">Wersja: 01.03 · Data: 2027-01-01</p>
   </header>
 
   <div class="pytania" id="lista-pytan"><p class="ver">Wczytuję pytania z bazy…</p></div>
   <div id="wyniki-pytan" tabindex="-1" aria-live="polite"></div>
   <noscript><p class="lead">Pytania wymagają włączonego JavaScriptu.</p></noscript>
+
+  <h2 class="section-title" id="reranker">Co zmienia reranker</h2>
+  <p class="lead">Lista wyżej pokazuje kolejność z samych wektorów. Dla porównania drugi model, reranker, przeczytał każde pytanie razem z 20 najlepszymi fragmentami i ułożył je od nowa. W 12 z 18 pytań, polskich i angielskich, na pierwsze miejsce wszedł inny fragment.</p>
+  <p class="lead">Na pytanie o równania Naviera–Stokesa wektory dały najpierw uwagę o łatwiejszym, dwuwymiarowym przypadku. Reranker postawił na czele „Najkrótszą uczciwą wersję całej historii”.</p>
+  <p class="lead">Reranker ocenia też, czy fragment odpowiada na pytanie, w skali od 0 do 1. Przy pytaniach bez odpowiedzi w tekstach najlepszy fragment dostał najwyżej 0,002, przy pozostałych od 0,019 do 0,999. Czasem się myli: na pytanie, dlaczego chatbot zmyśla, wybrał fragment o programie Lean, który chatbotem nie jest.</p>
 
   <footer>Przykłady pytań · fragmenty pochodzą z bazy</footer>
 </div>
