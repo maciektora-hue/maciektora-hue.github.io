@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Wybierz wyspę brzmienia i piosenkę, a zobaczysz siedem piosenek o najbliższych słowach.">
-<title>Podobne słowa — analiza piosenek</title>
+<meta name="description" content="Dwie piosenki mogą być blisko siebie przez słowa albo przez brzmienie. Wybierz piosenkę i porównaj obie odległości.">
+<title>Dwa sposoby zmierzenia odległości między piosenkami</title>
 <style>
 :root{
   color-scheme:dark;
@@ -24,7 +24,7 @@ body{
   line-height:1.58
 }
 main{max-width:960px;margin:0 auto;padding:30px 20px 72px}
-h1{font-size:clamp(2.7rem,8vw,5.7rem);line-height:.95;margin:.35rem 0 1rem;color:var(--strong);font-weight:650;letter-spacing:-.035em}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.08;margin:.35rem 0 1rem;color:var(--strong);font-weight:650;letter-spacing:-.035em}
 h2{font-size:1.35rem;margin:2.4rem 0 .8rem;color:var(--strong)}
 h3{font-size:1.05rem;margin:.15rem 0 .45rem;color:var(--strong)}
 p,li{max-width:84ch}
@@ -76,12 +76,12 @@ footer{margin-top:2.6rem;padding-top:1rem;border-top:1px solid var(--line);color
 <body>
 <main>
 <p class="meta"><a href="../slowa.html">← Słowa</a></p>
-<h1 id="podobne-slowa">Podobne słowa.</h1>
-<p class="big-question">Czy piosenki, które podobnie brzmią, mówią też o podobnych rzeczach? Tu można to sprawdzić na piosenkach, które polubiłem przez lata.</p>
-<p><strong>Brzmienie.</strong> Analiza Fouriera rozkłada nagranie na częstotliwości, chwila po chwili. Z tego powstaje kilkadziesiąt parametrów, które opisują barwę i jasność dźwięku, rozkład energii od basu po górę, harmonię, rytm i to, jak brzmienie zmienia się w czasie. Dopiero wszystkie razem ułożyły piosenki w trzy wyspy. W największym skrócie: Głębia jest ciemna i basowa, Światło jasne i iskrzące, a Ruch płynny, oparty na środku pasma. Między wyspami leżą mosty i strefa przejściowa, a na peryferiach piosenki niepodobne do reszty. Całość opisuje <a href="../mapa-brzmienia/">mapa brzmienia</a>.</p>
-<p><strong>Słowa.</strong> Model językowy zamienia słowa piosenki na wektor, czyli długi ciąg liczb, który oddaje ich sens. Im bliżej siebie leżą dwa wektory, tym bardziej podobne są słowa, nawet jeśli nie powtarza się w nich żaden wyraz.</p>
-<p><strong>Jak to działa.</strong> Wybierz wyspę, a potem piosenkę. Zobaczysz siedem piosenek o najbliższych słowach, odległość do każdej i jej miejsce na mapie brzmienia. Zwykle leżą poza wybraną wyspą.</p>
-<p class="meta">Wersja: 01.05 · Data: 2027-01-01</p>
+<h1 id="podobne-slowa">Dwa sposoby zmierzenia odległości między piosenkami</h1>
+<p class="big-question">Co to znaczy, że dwie piosenki są blisko siebie? Mogą mówić o podobnych rzeczach albo podobnie brzmieć. To dwa różne pojęcia: piosenki bliskie w jednym mogą być dalekie w drugim.</p>
+<p><strong>Pierwszy sposób: słowa.</strong> Model językowy zamienia słowa piosenki na wektor, czyli długi ciąg liczb, który oddaje ich sens. Odległość między piosenkami to odległość między ich wektorami. Dwie piosenki mogą być blisko, nawet jeśli nie powtarza się w nich żaden wyraz.</p>
+<p><strong>Drugi sposób: brzmienie.</strong> Analiza Fouriera rozkłada nagranie na częstotliwości, chwila po chwili. Z tego powstaje kilkadziesiąt parametrów, które opisują barwę i jasność dźwięku, rozkład energii od basu po górę, harmonię, rytm i to, jak brzmienie zmienia się w czasie. Analiza klastrów zbiera razem piosenki o podobnych parametrach. Wyszły z niej trzy wyspy. W największym skrócie: Głębia jest ciemna i basowa, Światło jasne i iskrzące, a Ruch płynny, oparty na środku pasma. Między nimi leżą mosty i strefa przejściowa, a na peryferiach piosenki niepodobne do reszty. Całość opisuje <a href="../mapa-brzmienia/">mapa brzmienia</a>.</p>
+<p><strong>Porównaj oba.</strong> Wybierz wyspę, a potem piosenkę. Zobaczysz siedem piosenek najbliższych według słów, a przy każdej jej miejsce według brzmienia. Zwykle leżą poza wybraną wyspą.</p>
+<p class="meta">Wersja: 02.00 · Data: 2027-01-01</p>
 
 <h2 id="wyspa">1. Wyspa</h2>
 <div class="wyspy" id="wyspy"><p class="muted" role="status">Wczytuję wyspy z bazy…</p></div>
@@ -97,7 +97,7 @@ footer{margin-top:2.6rem;padding-top:1rem;border-top:1px solid var(--line);color
 </section>
 
 <section id="krok-wyniki" hidden>
-<h2 id="najblizsze">3. Siedem najbliższych</h2>
+<h2 id="najblizsze">3. Siedem najbliższych według słów</h2>
 <div id="wyniki" tabindex="-1" aria-live="polite"></div>
 </section>
 
