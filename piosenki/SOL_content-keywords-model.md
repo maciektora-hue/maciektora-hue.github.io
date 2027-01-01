@@ -1,6 +1,6 @@
-> Wersja: 01.02 · Data: 2027-01-01
+> Wersja: 01.03 · Data: 2027-01-01
 >
-> **Stan 2027-01-01 — cała baza:** 1036 konceptów, 2270 nazw i aliasów, 4853 przypisania w czterech kolekcjach. Nowy koncept dodawaj dopiero po sprawdzeniu, że nie istnieje pod inną nazwą PL albo EN.
+> **Stan 2027-01-01 — cała baza:** 1041 konceptów, 2280 nazw i aliasów, 4903 przypisania w czterech kolekcjach. Nowy koncept dodawaj dopiero po sprawdzeniu, że nie istnieje pod inną nazwą PL albo EN.
 
 > **Stan 2026-09-15 — Rosja:** 300 konceptów PL/EN przygotowanych do indeksowania, 2104 przypisania do 620 sekcji i 9 TOMÓW. Każda sekcja musi mieć **1–5 keywordsów, wyłącznie z konceptów istniejących w SQL**. Szczegóły, metoda i eksporty: [wdrożenie keywordsów Rosji](SOL_rosja-keywords-wdrozenie-2026-09-15.md). Liczby w historycznej sekcji „Stan po imporcie słownika PL/EN” poniżej dotyczą 2026-09-08.
 

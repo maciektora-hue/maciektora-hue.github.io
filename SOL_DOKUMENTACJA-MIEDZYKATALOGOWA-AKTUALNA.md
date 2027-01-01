@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA MIĘDZYKATALOGOWA — AKTUALNA
 
-Wersja: 01.07 · Data: 2027-01-01
+Wersja: 01.08 · Data: 2027-01-01
 Status: AKTUALNY OPIS WARSTW WSPÓLNYCH
 Data zebrania: 2026-09-11
 Źródło: WYŁĄCZNIE aktualny GitHub `maciektora-hue/maciektora-hue.github.io`, branch `main`
@@ -342,14 +342,16 @@ content_keyword_terms
     └── EN
 ```
 
-Stan 2027-01-01: 1036 konceptów, 2270 nazw i aliasów, 4853 przypisania, z tego:
+Stan 2027-01-01: 1041 konceptów, 2280 nazw i aliasów, 4903 przypisania, z tego:
 
 - `rosja`: 2104 przypisania, 298 konceptów;
-- `audhd`: 1477 przypisań, 523 koncepty;
-- `teksty`: 883 przypisania, 226 konceptów;
+- `audhd`: 1526 przypisań, 521 konceptów;
+- `teksty`: 884 przypisania, 225 konceptów;
 - `piosenki`: 389 przypisań, 45 konceptów.
 
-144 koncepty są nowe: doszły z kolekcjami `teksty` i `piosenki` oraz AU19–AU20.
+149 konceptów jest nowych: doszły z kolekcjami `teksty` i `piosenki`, z AU19–AU20
+oraz przy poprawce haseł AuDHD z 2027-01-01 (5: autyzm, ADHD, spis treści, nieaktualny
+wskaźnik, ujawnianie diagnozy).
 Nowe hasło dodawaj dopiero po sprawdzeniu, że nie ma go w słowniku pod inną nazwą.
 
 Stan wdrożony 2026-09-15:
