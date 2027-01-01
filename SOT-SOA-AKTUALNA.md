@@ -1,6 +1,6 @@
 # SOT / SOA — ŹRÓDŁA PRAWDY CAŁEGO SYSTEMU
 
-Wersja: 01.11 · Data: 2027-01-01
+Wersja: 01.12 · Data: 2027-01-01
 Status: **DOKUMENT NADRZĘDNY — ROZSTRZYGA PRZY SPRZECZNOŚCI; KIEDY CZYTAĆ: `AGENTS.md`, SEKCJA 0**
 Zakres: repozytorium `maciektora-hue/maciektora-hue.github.io` i usługi, z których korzysta
 
@@ -72,9 +72,9 @@ o zawartości. Pliki obok bazy są wejściem albo wyjściem, nigdy odpowiedzią.
 **Playlisty i utwory zewnętrzne** — `playlist` 17 · `playlist_item` 2403 ·
 `external_track` 1033 · `external_track_utwu` 1030 · `playlist_tag_def` 1
 
-**Korpus treści, stan 2027-01-01** — `content_documents` 57 · `content_sections` 1389 ·
-`content_section_metrics` 1380 · `content_keyword_concepts` 1034 · `content_keyword_terms` 2260 ·
-`content_section_keywords` 4804 · `content_collections` 4 (`rosja`, `audhd`, `teksty`, `piosenki`) · `content_meta` 4 ·
+**Korpus treści, stan 2027-01-01** — `content_documents` 58 · `content_sections` 1402 ·
+`content_section_metrics` 1393 · `content_keyword_concepts` 1036 · `content_keyword_terms` 2270 ·
+`content_section_keywords` 4853 · `content_collections` 4 (`rosja`, `audhd`, `teksty`, `piosenki`) · `content_meta` 4 ·
 `content_chunks` 2103 (od 2026-12-27: chunki tekstów o Rosji z wektorami, dwa warianty cięcia, `techniczne/rag/CZASY_KROKOW.md`),
 `lyrics_chunks` 1058 (od 2026-12-27: wektory słów piosenek, `techniczne/rag/PIOSENKI_PODZIAL.md`; podobne piosenki: `techniczne/rag/PODOBNE_PIOSENKI.md`)
 

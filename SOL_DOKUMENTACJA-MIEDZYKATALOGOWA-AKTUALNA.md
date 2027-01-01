@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA MIĘDZYKATALOGOWA — AKTUALNA
 
-Wersja: 01.02 · Data: 2027-01-01
+Wersja: 01.03 · Data: 2027-01-01
 Status: AKTUALNY OPIS WARSTW WSPÓLNYCH
 Data zebrania: 2026-09-11
 Źródło: WYŁĄCZNIE aktualny GitHub `maciektora-hue/maciektora-hue.github.io`, branch `main`
@@ -233,11 +233,11 @@ Aktualne logiczne kolekcje to:
 ```text
 rosja      16 dokumentów
 audhd      20 dokumentów (AU01–AU20)
-teksty     11 dokumentów (TK01–TK11): teksty spoza rosja/ i audhd/
+teksty     12 dokumentów (TK01–TK12): teksty spoza rosja/ i audhd/
 piosenki   10 dokumentów (PI01–PI10): strony piosenkowe z opisami
 ```
 
-Stan 2027-01-01: 57 dokumentów, 1380 sekcji heading i 9 TOMÓW. Bieżące liczby podaje `GET /api/content`; nie wpisuj ich na sztywno w kodzie,
+Stan 2027-01-01: 58 dokumentów, 1393 sekcje heading i 9 TOMÓW. Bieżące liczby podaje `GET /api/content`; nie wpisuj ich na sztywno w kodzie,
 bo kolekcje rosną. Para PL/EN to jeden dokument: adres i anchory z wersji PL, tytuł i opis EN
 w kolumnach `*_en`.
 
@@ -334,14 +334,14 @@ content_keyword_terms
     └── EN
 ```
 
-Stan 2027-01-01: 1034 koncepty, 2260 nazw i aliasów, 4804 przypisania, z tego:
+Stan 2027-01-01: 1036 konceptów, 2270 nazw i aliasów, 4853 przypisania, z tego:
 
 - `rosja`: 2104 przypisania, 298 konceptów;
 - `audhd`: 1477 przypisań, 523 koncepty;
-- `teksty`: 834 przypisania, 190 konceptów;
+- `teksty`: 883 przypisania, 226 konceptów;
 - `piosenki`: 389 przypisań, 45 konceptów.
 
-142 koncepty są nowe: doszły z kolekcjami `teksty` i `piosenki` oraz AU19–AU20.
+144 koncepty są nowe: doszły z kolekcjami `teksty` i `piosenki` oraz AU19–AU20.
 Nowe hasło dodawaj dopiero po sprawdzeniu, że nie ma go w słowniku pod inną nazwą.
 
 Stan wdrożony 2026-09-15:
