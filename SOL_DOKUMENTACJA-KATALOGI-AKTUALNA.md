@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.22 · 2027-01-01
+Wersja 02.23 · 2027-01-01
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -441,7 +441,7 @@ Prowadzi m.in. do stabilnych wejść:
 - `/audhd/cechy/`
 - `/audhd/po-diagnozie/`
 - `/audhd/20-prac/`
-- `/audhd/niebo/` (mapa 3D, opis w sekcji 9a)
+- `/audhd/niebo/` i `/audhd/niebo/index-en.html` (mapa 3D, opis w sekcji 9a)
 
 oraz do dalszych tekstów i bezpośrednich fragmentów przez anchory.
 
@@ -692,7 +692,7 @@ Publiczny ruch WWW idzie przez Render/Flask.
 
 Trzy mapy 3D: `niebo/` pokazuje kolekcje `teksty` i `piosenki`, `rosja/niebo/` kolekcję `rosja`,
 `audhd/niebo/` kolekcję `audhd`. Gwiazda to sekcja, gwiazdozbiór to tekst.
-`niebo/` i `rosja/niebo/` mają też wersję angielską w `index-en.html`; `audhd/niebo/` jest tylko po polsku.
+Wszystkie trzy mają też wersję angielską w `index-en.html`.
 
 - Tytuły, streszczenia, hasła i linki strona czyta z `/api/content/<kolekcja>/explorer`. Układ i powiązania liczy
   w przeglądarce: sekcje łączą wspólne hasła, a rzadsze hasło waży więcej.
@@ -710,7 +710,7 @@ Trzy mapy 3D: `niebo/` pokazuje kolekcje `teksty` i `piosenki`, `rosja/niebo/` k
 - Obrazki przy linkach na stronie głównej to `niebo/podglad.webp` i `rosja/niebo/podglad.webp`: zrzuty nieba bez napisów, wspólne dla obu
   języków. Same się nie odświeżają, więc po większej zmianie nieba zrób nowe.
 - `POMIN` wyłącza dokument z mapy. Dziś nie używa go żadne niebo.
-- Do `audhd/niebo/` prowadzi link tylko z `audhd/`, bo strona główna nie linkuje do AuDHD.
+- Do `audhd/niebo/` prowadzą linki tylko z `audhd/`, zaraz pod tytułem strony polskiej i angielskiej, bo strona główna nie linkuje do AuDHD.
 - W Kolumbrynie (A1) rozdziały wiszą na swoim tomie, choć w bazie tom i rozdziały leżą na jednym poziomie.
 - `niebo/lib.js` to złożone w jeden plik biblioteki 3d-force-graph 1.82.0 i three.js 0.188.0 (obie MIT). Nie edytuj go ręcznie.
 
