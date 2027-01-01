@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.20 · 2027-01-01
+Wersja 02.21 · 2027-01-01
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -704,6 +704,8 @@ Trzy mapy 3D: `niebo/` pokazuje kolekcje `teksty` i `piosenki`, `rosja/niebo/` k
   kotwicami, `en0` = ma, ale bez tych kotwic, więc link otwiera początek strony, `oryg` = tekst jest od razu po angielsku. Bez wpisu
   link prowadzi do polskiego tekstu i ma dopisek „(in Polish)”. Po dodaniu angielskiej wersji tekstu dopisz go do tej tablicy.
 - Przy linkach do angielskiego nieba Rosji stoi uwaga, że hasła i streszczenia są po angielsku, a same teksty tylko po polsku.
+- Obrazki przy linkach na stronie głównej to `niebo/podglad.webp` i `rosja/niebo/podglad.webp`: zrzuty nieba bez napisów, wspólne dla obu
+  języków. Same się nie odświeżają, więc po większej zmianie nieba zrób nowe.
 - `POMIN` wyłącza dokument z mapy. W `audhd/niebo/` nie ma AU03 (angielska wersja AU04).
 - Do `audhd/niebo/` prowadzi link tylko z `audhd/`, bo strona główna nie linkuje do AuDHD.
 - W Kolumbrynie (A1) rozdziały wiszą na swoim tomie, choć w bazie tom i rozdziały leżą na jednym poziomie.
