@@ -358,7 +358,7 @@ import content_explorer_app  # noqa: E402,F401
 # Rejestruje read-only endpointy gotowych pytań i podobnych fragmentów (strona rag/).
 import rag_teksty  # noqa: E402,F401
 
-# Rejestruje read-only endpointy piosenek o najbliższych słowach (strona piosenki/podobne-slowa/).
+# Rejestruje read-only endpointy piosenek o najbliższych słowach (strona piosenki/dwie-odleglosci/).
 import podobne_slowa  # noqa: E402,F401
 
 
