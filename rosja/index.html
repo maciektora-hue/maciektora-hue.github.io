@@ -1113,8 +1113,11 @@
       .footer-inner { flex-direction: column; }
     }
 
+    @media (max-width: 560px) {
+      .nav a[href^="#"] { display: none; }
+    }
+
     @media (max-width: 470px) {
-      .nav a:nth-child(2) { display: none; }
       .hero-actions { display: grid; }
       .button { width: 100%; }
       .start-list a { grid-template-columns: 30px 1fr auto; padding-inline: 16px; }

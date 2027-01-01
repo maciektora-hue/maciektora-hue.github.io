@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.14 · 2027-01-01
+Wersja 02.15 · 2027-01-01
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -475,6 +475,10 @@ Pierwotna migracja V1 zakładała:
 - 338 sekcji typu `heading`.
 
 Stan 2027-01-01: 20 dokumentów, 378 sekcji.
+
+- AU11 (opracowanie cech): tytuły 63 cech w SQL są takie jak w nagłówkach strony, bez etykiet rodzaju dowodów i częstości.
+  Etykiety („badania”, „bardzo częste”) są tylko w HTML, w `span.tag` i `span.freq`.
+- AU01 to wycofana wersja robocza: 3 sekcje zostały w SQL, a ich linki przekierowują do AU11. Zob. dokumentację stubów.
 
 Późniejsze operacje uzupełniły opisy i tłumaczenia, które są obsługiwane przez aktualny model `content_sections` i Content Explorer.
 
