@@ -90,10 +90,10 @@ th{font-weight:600}
 <main>
 
 <h1 id="navier-stokes-ai-i-spor-o-autorstwo">Navier–Stokes, AI i spór o autorstwo</h1>
-<p class="small">Wersja 02.04 · 2026-11-21</p>
+<p class="small">Wersja 02.05 · 2027-01-01</p>
 <p class="lead">
 Esej o tym, co właściwie zostało ogłoszone, dlaczego równania płynów mają coś wspólnego z turbulencją,
-czemu problem dotyczy akurat trzech wymiarów, po co w tej historii pojawiają się Euler, Lean, Codex i tysiące agentów,
+czemu problem dotyczy akurat trzech wymiarów, po co w tej historii pojawiają się Euler, Lean, Codex i tysiące agentów
 oraz dlaczego wokół przełomu OpenAI natychmiast wybuchł spór o priorytet, dane i autorstwo.
 Stan źródeł: 9 września 2026; rozdziały 17–18 — 21 listopada 2026.
 </p>
@@ -106,9 +106,9 @@ Ten tekst jest długi z jednego prostego powodu: ta historia jest jednocześnie 
 Jeżeli pominie się którąś z tych warstw, otrzymuje się efektowną, ale fałszywie prostą opowieść.
 </p>
 <p>
-Najkrótsza wersja brzmi tak: OpenAI opublikowało bardzo poważny kandydat na rozwiązanie jednego z Problemów Milenijnych,
+Najkrótsza wersja brzmi tak: OpenAI opublikowało bardzo poważnego kandydata na rozwiązanie jednego z Problemów Milenijnych,
 wytworzony przez ogromny system agentów AI. Jednocześnie okazało się, że inna grupa matematyków od miesięcy rozwijała
-bardzo bliski program badawczy przy pomocy AI, a OpenAI uruchomiło swój masowy „sprint” dopiero po informacji,
+bardzo bliski program badawczy z pomocą AI, a OpenAI uruchomiło swój masowy „sprint” dopiero po informacji,
 że gdzieś właśnie nastąpił przełom. Nie ma publicznego dowodu kradzieży prywatnych szkiców,
 ale marketingowe przedstawienie sprawy jako samodzielnego sukcesu modeli OpenAI wyraźnie spłaszcza historię.
 </p>
@@ -125,7 +125,7 @@ ale marketingowe przedstawienie sprawy jako samodzielnego sukcesu modeli OpenAI 
 <li><a href="#wymiary">6. Dlaczego 3D</a></li>
 <li><a href="#clay">7. Clay i gałęzie A–D</a></li>
 <li><a href="#ai">8. AI wchodzi do matematyki</a></li>
-<li><a href="#kto">9. Kto używał którego AI</a></li>
+<li><a href="#kto">9. Kto używał której AI</a></li>
 <li><a href="#wydarzenia">10. Co wydarzyło się we wrześniu 2026</a></li>
 <li><a href="#dowod">11. Co właściwie twierdzi dowód OpenAI</a></li>
 <li><a href="#genealogia">12. Skąd wziął się pomysł</a></li>
@@ -158,7 +158,7 @@ to, co dzieje się teraz, wpływa na sposób, w jaki przepływ będzie się dale
 Równania mechaniki płynów próbują zamknąć to wszystko w kilku zależnościach.
 I tu zaczyna się jedna z najbardziej przewrotnych historii w matematyce:
 <strong>potrafimy zapisać równania, potrafimy liczyć ich przybliżenia w praktyce,
-ale w trzech wymiarach nadal nie wiemy, czy ich idealnie gładkie rozwiązania zawsze pozostają gładkie.</strong>
+ale w trzech wymiarach nadal nie wiemy, czy rozwiązania gładkie na początku zawsze takie pozostają.</strong>
 </p>
 
 <h2 id="rownania">2. Euler i Navier–Stokes: dwie wersje opisu płynu</h2>
@@ -166,7 +166,7 @@ ale w trzech wymiarach nadal nie wiemy, czy ich idealnie gładkie rozwiązania z
 <h3 id="euler-plyn-bez-lepkosci">Euler: płyn bez lepkości</h3>
 
 <p>
-Równania Eulera opisują idealizowany płyn, w którym pomija się lepkość, czyli wewnętrzne tarcie pomiędzy warstwami płynu.
+Równania Eulera opisują wyidealizowany płyn, w którym pomija się lepkość, czyli wewnętrzne tarcie między warstwami płynu.
 To nie znaczy, że są „nierealne”. Są bardzo użytecznym modelem wtedy, gdy lepkość ma małe znaczenie dla interesującej nas skali
 albo gdy chcemy zrozumieć sam mechanizm ruchu i wirów bez dodatkowego efektu wygładzania.
 </p>
@@ -174,7 +174,7 @@ albo gdy chcemy zrozumieć sam mechanizm ruchu i wirów bez dodatkowego efektu w
 <p>
 Euler jest prostszy od Naviera–Stokesa, ale nie jest prosty w sensie zachowania.
 Potrafi generować skomplikowane wiry i bardzo ostre struktury. Dlatego w tej historii pojawia się jako poligon doświadczalny:
-jeżeli jakaś konstrukcja blow-up działa dla Eulera, można próbować przenieść jej ideę do Naviera–Stokesa.
+jeżeli jakaś konstrukcja blow-upu działa dla Eulera, można próbować przenieść jej ideę do Naviera–Stokesa.
 </p>
 
 <h3 id="navier-stokes-euler-plus-lepkosc">Navier–Stokes: Euler plus lepkość</h3>
@@ -284,8 +284,8 @@ a <code>ν</code> lepkość kinematyczną.
 Małe <code>Re</code> oznacza, że lepkość bardzo skutecznie wygładza przepływ.
 Duże <code>Re</code> oznacza, że bezwładność dominuje i łatwo powstają złożone wiry oraz turbulencja.
 Nie istnieje jeden uniwersalny próg przejścia do turbulencji.
-Dla prostej rury często podaje się orientacyjnie przepływ laminarny poniżej <code>Re≈2300</code>,
-zakres przejściowy mniej więcej <code>2300–4000</code> i zwykle turbulentny powyżej,
+Dla prostej rury przyjmuje się orientacyjnie, że przepływ jest laminarny poniżej <code>Re ≈ 2300</code>,
+przejściowy w zakresie około <code>2300–4000</code>, a powyżej zwykle turbulentny,
 ale te liczby dotyczą konkretnej geometrii.
 </p>
 
@@ -300,7 +300,7 @@ Dlatego bezpośrednia symulacja wszystkich skal staje się bardzo kosztowna.
 W praktyce stosuje się trzy główne poziomy podejścia do turbulencji.
 <strong>RANS</strong> liczy głównie efekt średni turbulencji i modeluje dodatkowe naprężenia.
 <strong>LES</strong> rozwiązuje bezpośrednio większe wiry, a najmniejsze modeluje.
-<strong>DNS</strong> próbuje policzyć wszystkie istotne skale bez modelu turbulencyjnego.
+<strong>DNS</strong> próbuje policzyć wszystkie istotne skale bez modelu turbulencji.
 DNS jest najbliższe „pełnemu” rozwiązaniu numerycznemu, lecz przy przemysłowych liczbach Reynoldsa zazwyczaj jest zbyt drogie.
 </p>
 
@@ -328,7 +328,7 @@ Gładkość nie oznacza prostoty. Oznacza brak matematycznej katastrofy.
 <h3 id="osobliwosc-singularnosc-utrata-regularnosci-blow-up">Osobliwość, singularność, utrata regularności, blow-up</h3>
 
 <p>
-Polskim standardowym terminem dla angielskiego <em>singularity</em> jest <strong>osobliwość</strong>.
+Standardowym polskim terminem dla angielskiego <em>singularity</em> jest <strong>osobliwość</strong>.
 W tekstach technicznych spotyka się również „singularność”.
 Osobliwość to miejsce albo chwila, w której rozwiązanie przestaje spełniać wymagane warunki regularności.
 Może na przykład pojawić się nieskończony gradient albo jakaś wielkość może rosnąć bez ograniczeń.
@@ -360,7 +360,7 @@ Zmienia strukturę możliwych rozwiązań.
 
 <p>
 Dla klasycznego nieściśliwego Naviera–Stokesa w jednym wymiarze warunek
-<code>∂ₓu=0</code> zasadniczo zabija bogatą dynamikę przestrzenną.
+<code>∂ₓu = 0</code> zasadniczo zabija bogatą dynamikę przestrzenną.
 To przypadek zdegenerowany w porównaniu z przepływem, który znamy z fizycznego świata.
 </p>
 
@@ -386,14 +386,14 @@ silny wir łatwiej tworzy warunki do dalszego wzmacniania wiru.
 Lepkość działa w przeciwnym kierunku.
 I właśnie tu leży dramat problemu:
 <strong>nie wiadomo, czy w 3D lepkość zawsze ostatecznie wygra,
-czy też istnieje legalna konfiguracja, w której nieliniowa koncentracja doprowadzi do blow-up.</strong>
+czy też istnieje legalna konfiguracja, w której nieliniowa koncentracja doprowadzi do blow-upu.</strong>
 </p>
 
 <h3 id="4d-i-wiecej-matematycznie-mozna-fizycznie-to-juz-inna">4D i więcej: matematycznie można, fizycznie to już inna opowieść</h3>
 
 <p>
 W wyższych wymiarach równania nadal mają sens jako równania różniczkowe cząstkowe.
-Zmieniają się jednak prawa skalowania i równowaga pomiędzy nieliniowością a dyssypacją.
+Zmieniają się jednak prawa skalowania i równowaga między nieliniowością a dyssypacją.
 W języku analizy mówi się, że problem staje się bardziej superkrytyczny.
 To ciekawe matematycznie, ale nie jest już tym samym pytaniem co fizyczne 3D.
 </p>
@@ -402,7 +402,7 @@ To ciekawe matematycznie, ale nie jest już tym samym pytaniem co fizyczne 3D.
 Trzy wymiary są więc szczególne z dwóch powodów naraz:
 to przestrzeń, w której rzeczywiście żyją nasze wiry,
 i pierwszy naturalny wymiar, w którym pojawia się pełny vortex stretching,
-a globalna regularność przestaje być znana.
+a globalna regularność nie jest już udowodniona.
 </div>
 
 <h2 id="clay">7. Co to są Problemy Milenijne Clay i dlaczego istnieją cztery gałęzie A–D</h2>
@@ -417,7 +417,7 @@ Nie są to zadania konkursowe, tylko problemy fundamentalne, które przez dekady
 <p>
 Navier–Stokes jest jednym z nich.
 I tu jest ważny szczegół: oficjalne sformułowanie nie daje jednej drogi rozwiązania.
-Dopuszcza cztery alternatywy oznaczone A, B, C i D.
+Dopuszcza cztery warianty oznaczone A, B, C i D.
 Wystarczy poprawnie dowieść jednej.
 <a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">[S4]</a>
 </p>
@@ -426,12 +426,12 @@ Wystarczy poprawnie dowieść jednej.
 <h3 id="a-udowodnij-ze-w-calej-przestrzeni-wszystko-zawsze">A: udowodnij, że w całej przestrzeni wszystko zawsze pozostaje gładkie</h3>
 <p>
 Startujemy od gładkiego przepływu w 3D, bez zewnętrznej siły.
-Trzeba wykazać, że rozwiązanie istnieje dla każdego późniejszego czasu i nigdy nie tworzy osobliwości.
+Trzeba wykazać, że rozwiązanie istnieje dla każdej późniejszej chwili i nigdy nie tworzy osobliwości.
 </p>
 </div>
 
 <div class="box">
-<h3 id="b-to-samo-w-okresowym-pudelku">B: to samo w okresowym pudełku</h3>
+<h3 id="b-to-samo-w-okresowym-pudelku">B: to samo w periodycznym pudełku</h3>
 <p>
 Zamiast całej nieskończonej przestrzeni używa się trójwymiarowego torusa:
 matematycznego pudełka, w którym przeciwległe ściany są sklejone.
@@ -449,7 +449,7 @@ dla których w skończonym czasie powstanie utrata regularności.
 </div>
 
 <div class="box">
-<h3 id="d-to-samo-w-okresowym-pudelku">D: to samo w okresowym pudełku</h3>
+<h3 id="d-to-samo-w-okresowym-pudelku">D: to samo w periodycznym pudełku</h3>
 <p>
 To odpowiednik C na torusie.
 Także tutaj wolno użyć gładkiego forcingu.
@@ -549,11 +549,11 @@ a komputer sprawdza mechanicznie, czy każdy krok wynika z wcześniejszych krok�
 </p>
 
 <p>
-Formalizacja w Lean znacznie zwiększa wiarygodność długiego argumentu,
+Formalizacja w Leanie znacznie zwiększa wiarygodność długiego argumentu,
 bo usuwa wiele klas zwykłych ludzkich błędów.
 Nie rozwiązuje jednak automatycznie całego problemu interpretacyjnego:
 nadal trzeba sprawdzić, czy sformalizowane twierdzenie dokładnie odpowiada temu,
-co Clay wymaga w swojej definicji, i czy wszystkie założenia są właściwe.
+czego Clay wymaga w swojej definicji, i czy wszystkie założenia są właściwe.
 </p>
 
 <h3 id="compute">Compute</h3>
@@ -580,7 +580,7 @@ Nie należy mylić słowa <em>cloud</em> z nazwą <strong>Claude</strong>, czyli
 </p>
 
 <p>
-Gdy OpenAI pisze o <strong>cache'owanej wersji internetu</strong>,
+Gdy OpenAI pisze o <strong>cache’owanej wersji internetu</strong>,
 chodzi o wcześniej zapisaną kopię części zasobów sieci,
 a nie o nieograniczone przeglądanie aktualnego internetu przez każdego agenta.
 </p>
@@ -589,9 +589,9 @@ a nie o nieograniczone przeglądanie aktualnego internetu przez każdego agenta.
 
 <p>
 Repozytorium to uporządkowany zbiór plików projektu i ich historii zmian, np. na GitHubie.
-OpenAI udostępniło publiczne repozytorium z formalizacją Lean.
+OpenAI udostępniło publiczne repozytorium z formalizacją w Leanie.
 <strong>API</strong> to techniczny interfejs pozwalający programowi korzystać z usługi innego programu;
-w kontekście polityki danych OpenAI API ma inne domyślne zasady treningu niż konsumencki ChatGPT lub Codex.
+w kontekście polityki danych OpenAI API ma inne domyślne zasady wykorzystywania danych do treningu niż konsumencki ChatGPT lub Codex.
 </p>
 
 <h3 id="trening-modelu-a-korzystanie-z-gotowego-modelu">Trening modelu a korzystanie z gotowego modelu</h3>
@@ -618,7 +618,7 @@ W przypadku OpenAI oznaczał wielodniowy atak na zestaw wyjątkowo trudnych prob
 przy użyciu ogromnej liczby agentów i zasobów obliczeniowych.
 </p>
 
-<h2 id="kto">9. Kto używał którego AI</h2>
+<h2 id="kto">9. Kto używał której AI</h2>
 
 <p>
 To ważne, bo w tej historii „AI” nie jest jednym urządzeniem ani jednym modelem.
@@ -627,8 +627,8 @@ To ważne, bo w tej historii „AI” nie jest jednym urządzeniem ani jednym mo
 <div class="box">
 <h3 id="buckmaster-i-alpoge">Buckmaster i Alpöge</h3>
 <p>
-Według publicznego oświadczenia Tristana Buckmastera prywatna praca badawcza jego i Leventa Alpöge
-korzystała z kilku modeli i narzędzi:
+Według publicznego oświadczenia Tristana Buckmastera w prywatnych badaniach prowadzonych z Leventem Alpöge
+korzystał on z kilku modeli i narzędzi:
 <strong>Claude</strong> firmy Anthropic,
 <strong>Codex</strong> OpenAI,
 <strong>GPT‑5.6 Sol</strong>,
@@ -645,7 +645,7 @@ Buckmaster podaje też, że wszystkie szkice projektu trafiały do ich sesji Cod
 OpenAI używało nowego wewnętrznego modelu badawczego,
 według firmy znacząco mocniejszego matematycznie od GPT‑6 Astra,
 tysięcy równoległych agentów, Codexa do konsolidowania wyników
-oraz GPT‑6 Astra przy późniejszej formalizacji i weryfikacji Lean.
+oraz GPT‑6 Astra przy późniejszej formalizacji i weryfikacji w Leanie.
 <a href="https://openai.com/index/navier-stokes-solution/">[S1]</a>
 </p>
 </div>
@@ -654,8 +654,8 @@ oraz GPT‑6 Astra przy późniejszej formalizacji i weryfikacji Lean.
 <h3 id="cordoba-i-martinez-zoroa">Córdoba i Martínez-Zoroa</h3>
 <p>
 Ich wcześniejsze prace są kluczową częścią genealogii programu matematycznego.
-W źródłach wykorzystanych do tego researchu nie ma podstaw, by przypisywać AI istotną rolę w ich wcześniejszych publikacjach.
-Dlatego nie należy dopisywać jej retroaktywnie.
+W zebranych źródłach nie ma podstaw, by przypisywać AI istotną rolę w ich wcześniejszych publikacjach.
+Dlatego nie należy dopisywać jej wstecznie.
 </p>
 </div>
 
@@ -666,7 +666,7 @@ Najłatwiej zrozumieć konflikt, jeśli odtworzymy kolejność wydarzeń.
 </p>
 
 <p>
-Córdoba, Martínez-Zoroa i współautorzy od lat rozwijali konstrukcje finite-time blow-up w pokrewnych układach
+Córdoba, Martínez-Zoroa i współautorzy od lat rozwijali konstrukcje finite-time blow-upu w pokrewnych układach
 i z forcingiem. W maju 2026 Córdoba, Martínez-Zoroa i Fan Zheng opublikowali pracę
 o hipodyssypatywnym Navierze–Stokesie z forcingiem.
 <a href="https://link.springer.com/article/10.1007/s00205-026-02198-0">[S9]</a>
@@ -674,9 +674,9 @@ o hipodyssypatywnym Navierze–Stokesie z forcingiem.
 
 <p>
 Przez mniej więcej rok Buckmaster i Alpöge rozwijali ten program prywatnie,
-korzystając intensywnie z LLM.
+korzystając intensywnie z modeli LLM.
 Według Buckmastera 15 sierpnia uzyskali blow-up z gładkim forcingiem dla Boussinesqa i Eulera,
-a 22 sierpnia zakończyli formalną weryfikację swojego wyniku w Lean.
+a 22 sierpnia zakończyli formalną weryfikację swojego wyniku w Leanie.
 Nie był to jeszcze klasyczny Problem Milenijny Naviera–Stokesa.
 <a href="https://cims.nyu.edu/~tristanb/statement.pdf">[S6]</a>
 </p>
@@ -690,7 +690,7 @@ na wszystkich nadal otwartych Problemach Milenijnych oraz kilku innych trudnych 
 </p>
 
 <p>
-OpenAI przyznaje, że później rozpoznało jedną z tych plotek jako związaną z pracą Alpöge i Buckmastera.
+OpenAI przyznaje, że później zorientowało się, że jedna z tych plotek dotyczyła pracy Alpöge i Buckmastera.
 To istotny fakt.
 Nie dowodzi dostępu do prywatnych szkiców,
 ale oznacza, że organizacja nie wybrała tego momentu i celu całkowicie w próżni informacyjnej.
@@ -700,8 +700,8 @@ ale oznacza, że organizacja nie wybrała tego momentu i celu całkowicie w pró
 3 września Buckmaster napisał do matematyka w OpenAI,
 że plotka prawdopodobnie dotyczy ich pracy, lecz nie ujawniał szczegółów wyniku.
 5 września, według OpenAI, ich system miał już znaleźć rozwiązanie Naviera–Stokesa po około 88 godzinach działania agentów.
-6 września zakończyła się formalizacja Lean OpenAI
-i tego samego dnia odbyły się rozmowy pomiędzy Buckmasterem a przedstawicielami OpenAI,
+6 września zakończyła się formalizacja OpenAI w Leanie
+i tego samego dnia odbyły się rozmowy między Buckmasterem a przedstawicielami OpenAI,
 które później stały się źródłem publicznego konfliktu.
 <a href="https://openai.com/index/navier-stokes-solution/">[S1]</a>
 <a href="https://cims.nyu.edu/~tristanb/statement.pdf">[S6]</a>
@@ -710,8 +710,8 @@ które później stały się źródłem publicznego konfliktu.
 <p>
 7 września Buckmaster i Alpöge publicznie pokazali swoje wyniki dla prostszych układów,
 a Terence Tao omówił je jako rozwinięcie programu Córdoby i Martíneza-Zoroi.
-8 września OpenAI opublikowało pełny kandydat na rozwiązanie Naviera–Stokesa,
-formalizację Lean i opis swojego procesu.
+8 września OpenAI opublikowało pełnego kandydata na rozwiązanie Naviera–Stokesa,
+formalizację w Leanie i opis swojego procesu.
 <a href="https://terrytao.wordpress.com/2026/09/07/finite-time-blowup-with-smooth-forcing-term-for-the-incompressible-porous-medium-boussinesq-and-incompressible-euler-equations/">[S7]</a>
 <a href="https://openai.com/index/navier-stokes-solution/">[S1]</a>
 </p>
@@ -729,7 +729,7 @@ Relacjonowały ją m.in. Nature, Financial Times i Wired.
 
 <p>
 OpenAI opublikowało pracę <em>Finite Time Blowup for Navier–Stokes</em>, liczącą 166 stron,
-oraz formalizację Lean.
+oraz formalizację w Leanie.
 Nie jest to wpis „model znalazł ciekawą obserwację”.
 To bardzo konkretny kandydat na pełny dowód.
 <a href="https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf">[S2]</a>
@@ -738,7 +738,7 @@ To bardzo konkretny kandydat na pełny dowód.
 <p>
 Główne twierdzenie, po odarciu z technicznego języka, mówi:
 dla każdej dodatniej lepkości można skonstruować gładką siłę zewnętrzną
-i gładkie rozwiązanie startujące od spoczynku,
+i gładkie rozwiązanie startujące ze stanu spoczynku,
 którego energia pozostaje ograniczona,
 ale prędkość staje się nieograniczona w skończonym czasie.
 To ma realizować oficjalne gałęzie C i D Clay.
@@ -750,7 +750,7 @@ Trudność nie polega na samym wymuszeniu katastrofy.
 Gdyby wolno było użyć patologicznej siły zewnętrznej, byłoby to dużo mniej interesujące.
 Cała sztuka polega na tym, by rozwiązanie traciło regularność,
 a sama siła <code>f</code> pozostawała odpowiednio gładka.
-OpenAI twierdzi, że dokładnie to osiąga przez specjalnie skonstruowane oscylacje i kasowania.
+OpenAI twierdzi, że dokładnie to osiąga przez specjalnie skonstruowane oscylacje i wzajemne znoszenie się członów.
 <a href="https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf">[S2]</a>
 </strong></p>
 
@@ -797,7 +797,7 @@ przerzucili compute z innych problemów i przekazali rezultat Eulera dalszym age
 Grupy były następnie „cross-pollinated”, czyli wymieniały rezultaty:
 Codex syntetyzował najlepsze wnioski jednej grupy i podawał je kolejnym.
 To ważne, bo pokazuje, że sukces nie był pojedynczym przebłyskiem modelu,
-tylko wynikiem bardzo dużej, iteracyjnej architektury badawczej.
+tylko wynikiem bardzo rozbudowanej, iteracyjnej architektury badawczej.
 <a href="https://openai.com/index/navier-stokes-solution/">[S1]</a>
 </p>
 
@@ -805,16 +805,16 @@ tylko wynikiem bardzo dużej, iteracyjnej architektury badawczej.
 
 <p>
 W tej części publiczne źródła są zaskakująco zgodne.
-Podstawowy program konstrukcji blow-up z forcingiem nie zaczął się ani w OpenAI,
+Podstawowy program konstrukcji blow-upu z forcingiem nie zaczął się ani w OpenAI,
 ani u Buckmastera i Alpöge.
 </p>
 
 <p>
-Buckmaster wprost przypisuje podstawową ideę Diego Córdobie i Luisowi Martínezie-Zoroi.
-Ich wcześniejsze prace rozwijały mechanizmy singularności przez amplifikację pomiędzy skalami
+Buckmaster wprost przypisuje podstawową ideę Diegowi Córdobie i Luisowi Martínezowi-Zoroi.
+Ich wcześniejsze prace rozwijały mechanizmy osobliwości przez amplifikację pomiędzy skalami
 przy kontroli regularności forcingu.
 Buckmaster i Alpöge mieli wziąć ten program jako punkt wyjścia
-i, z bardzo dużą pomocą LLM, doprowadzić go do wyników dla Boussinesqa i Eulera.
+i, z bardzo dużą pomocą modeli LLM, doprowadzić go do wyników dla Boussinesqa i Eulera.
 <a href="https://cims.nyu.edu/~tristanb/statement.pdf">[S6]</a>
 </p>
 
@@ -919,8 +919,8 @@ To subtelne, ale ważne rozróżnienie:
 <p>
 Buckmaster relacjonuje również wypowiedzi,
 które można odczytać jako nacisk:
-„Why would you ruin your career?”
-oraz „If you don’t want me to be nice, then I don’t have to be nice.”
+„Why would you ruin your career?” („Po co niszczyć sobie karierę?”)
+oraz „If you don’t want me to be nice, then I don’t have to be nice.” („Skoro nie chcesz po dobroci, to nie musi być po dobroci”).
 Nie ma publicznego nagrania rozmowy,
 więc pozostaje to relacją jednego uczestnika, a nie niezależnie zarejestrowanym faktem.
 <a href="https://cims.nyu.edu/~tristanb/statement.pdf">[S6]</a>
@@ -942,7 +942,7 @@ to jest to sygnał dotyczący automatyzacji pracy intelektualnej.
 <p>
 To nie jest jeszcze dowód, że „duża część ludzkiej pracy zostanie zastąpiona”.
 Ale ciekawie współbrzmi z samym Buckmasterem,
-który nazywa rozwój matematyki wspomaganej LLM momentem „Deep Blue–Kasparov”
+który nazywa rozwój matematyki wspomaganej przez modele LLM momentem „Deep Blue–Kasparov”
 i wskazuje na przyszłe skutki dla edukacji, recenzowania, autorstwa i wyboru tematów badań.
 <a href="https://cims.nyu.edu/~tristanb/statement.pdf">[S6]</a>
 </p>
@@ -954,7 +954,7 @@ OpenAI ma bardzo mocny materiał naukowy:
 166 stron dowodu, Lean, repozytorium i szczegółowy opis eksperymentu.
 Pełny tekst firmy zawiera zresztą wiele niewygodnych szczegółów:
 plotkę jako impuls, ogromną skalę compute, ludzką orkiestrację,
-wiele grup agentów, transfer wyników pomiędzy nimi i wcześniejszą literaturę.
+wiele grup agentów, transfer wyników między nimi i wcześniejszą literaturę.
 </p>
 
 <p>
@@ -969,17 +969,17 @@ widzi dużo bardziej złożoną chronologię.
 
 <p>
 Nie ma podstaw, by na dziś orzec kradzież albo jednoznaczne złamanie norm etycznych.
-Ale równie nieadekwatne byłoby przedstawianie OpenAI jako krystalicznie neutralnej strony.
+Ale równie nieadekwatne byłoby przedstawianie OpenAI jako całkowicie neutralnej strony.
 <strong>Komunikacja firmy maksymalizowała wrażenie samodzielnego autorstwa,
-a minimalizowała złożoność pochodzenia kierunku, rolę plotki, wcześniejszą genealogię programu i konflikt o priorytet.</strong>
+a spłaszczała historię tego podejścia i pomniejszała rolę plotki, wcześniejszą genealogię programu oraz konflikt o priorytet.</strong>
 Ocena tego zachowania może jeszcze długo być przedmiotem sporu historyków matematyki, nauki i technologii.
 </p>
 
-<h3 id="christopher-keruac-mocny-rdzen-faktow-zbyt-twardy-wyrok">Christopher Keruac: mocny rdzeń faktów, zbyt twardy wyrok</h3>
+<h3 id="christopher-keruac-mocny-rdzen-faktow-zbyt-twardy-wyrok">Christopher Keruac: mocny rdzeń faktów, zbyt surowy wyrok</h3>
 
 <p>
 Wątek Keruaca wygląda początkowo jak sensacyjna historia o korporacyjnym thrillerze.
-Zaskakujące jest to, że bardzo wiele jego szczegółów rzeczywiście ma źródło
+Zaskakujące jest to, że bardzo wiele szczegółów z jego tekstu rzeczywiście ma źródło
 w publicznym oświadczeniu Buckmastera:
 rok pracy, używanie Codexa, data przełomu dla Eulera,
 plotka, gigantyczny compute OpenAI, rozmowy z Bubeckiem,
@@ -993,7 +993,7 @@ Sam Buckmaster nie idzie tak daleko.
 </p>
 
 <p>
-Jego ostrzeżenie, że nieopublikowane idee wrzucane do komercyjnego AI mogą mieć konsekwencje,
+Jego ostrzeżenie, że nieopublikowane idee wrzucane do komercyjnej AI mogą mieć konsekwencje,
 ma realną podstawę w politykach danych,
 ale również wymaga doprecyzowania:
 zależy to od rodzaju usługi, konta i ustawień treningu.
@@ -1004,11 +1004,11 @@ zależy to od rodzaju usługi, konta i ustawień treningu.
 <div class="box">
 <h3 id="co-wiemy">Wiemy</h3>
 <ul>
-<li>OpenAI opublikowało konkretny, długi dowód i formalizację Lean.</li>
+<li>OpenAI opublikowało konkretny, długi dowód i formalizację w Leanie.</li>
 <li>Dowód celuje w oficjalne gałęzie C i D Clay, w których gładki forcing jest dozwolony.</li>
 <li>OpenAI rozpoczęło masowy sprint po plotce o cudzym przełomie.</li>
 <li>Do Naviera–Stokesa użyto około 10 000 agentów oraz ekstremalnej ilości compute.</li>
-<li>Buckmaster i Alpöge od około roku pracowali nad bliską linią badawczą przy intensywnym użyciu LLM.</li>
+<li>Buckmaster i Alpöge od około roku pracowali nad bliską linią badawczą przy intensywnym użyciu modeli LLM.</li>
 <li>Ich program wywodzi się z wcześniejszych prac Córdoby i Martíneza-Zoroi.</li>
 <li>Buckmaster deklaruje, że wszystkie ich szkice trafiały do Codexa.</li>
 <li>Indywidualne usługi OpenAI mogą, zależnie od ustawień, wykorzystywać treści do treningu modeli.</li>
@@ -1076,7 +1076,7 @@ może wykorzystać informację o <em>wartości kierunku</em>.
 <p>
 Kto jest autorem wyniku, jeśli:
 pierwszy człowiek wymyślił program badawczy,
-drugi zespół przez rok rozwinął go przy pomocy kilku LLM,
+drugi zespół przez rok rozwinął go z pomocą kilku modeli LLM,
 firma usłyszała o przełomie,
 następnie tysiące jej agentów wygenerowało inny pełny dowód,
 a Lean formalnie go sprawdził?
@@ -1107,11 +1107,11 @@ danych i informacji o kierunku badań.
 <div class="box">
 <h3 id="najkrotsza-uczciwa-wersja-calej-historii">Najkrótsza uczciwa wersja całej historii</h3>
 <p>
-OpenAI opublikowało poważny i formalizowany kandydat na rozwiązanie Naviera–Stokesa.
+OpenAI opublikowało poważnego i sformalizowanego kandydata na rozwiązanie Naviera–Stokesa.
 System AI rzeczywiście wykonał ogromną część pracy twórczej i formalnej.
 Nie był to jednak samotny model rozwiązujący problem z czystej kartki:
 wynik powstał w sterowanym, masowym eksperymencie rozpoczętym po informacji o cudzym przełomie,
-na tle wcześniejszego programu matematycznego rozwijanego przez innych badaczy.
+na fundamencie wcześniejszego programu matematycznego rozwijanego przez innych badaczy.
 </p>
 <p>
 Nie ma publicznego dowodu, że OpenAI wykorzystało prywatne szkice Buckmastera i Alpöge,
@@ -1140,9 +1140,9 @@ dla wersji bez siły zewnętrznej, czyli tej, o którą większość ludzi pyta�
 <h3 id="wrzesien-dochodzenie-clay-i-list-medalistow">Wrzesień: dochodzenie, Clay i list medalistów</h3>
 
 <p>
-Pierwsze dni po ogłoszeniu wyglądały jak przesłuchanie. 10 września OpenAI ogłosiło, że po wewnętrznym dochodzeniu
-potwierdziło, iż prompty Buckmastera w Codexie z ostatnich dwóch miesięcy nie mogły wpłynąć na system,
-także przez trening. 13 września zawęziło to twierdzenie do danych z okresu po 3 lipca.
+Pierwsze dni po ogłoszeniu wyglądały jak przesłuchanie. 10 września OpenAI ogłosiło wyniki wewnętrznego dochodzenia:
+prompty Buckmastera w Codexie z ostatnich dwóch miesięcy nie mogły wpłynąć na system,
+w tym także poprzez trening. 13 września zawęziło to twierdzenie do danych z okresu po 3 lipca.
 Komentatorzy zauważyli, że w ten sposób pytanie o wcześniejsze, intensywne korzystanie z Codexa
 pozostało bez odpowiedzi. Tego samego 10 września Córdoba publicznie stwierdził, że bez prac jego grupy
 AI nie rozwiązałaby tego problemu.
@@ -1182,7 +1182,7 @@ kto pierwszy wskazał kierunek.
 </p>
 
 <p>
-Na marginesie: 6 października OpenAI ogłosiło kolejną serię 377 wyników.
+Na marginesie: 6 października OpenAI ogłosiło aż 377 kolejnych wyników.
 Najgłośniejszy z nich to dowód quasi-hipotezy Riemanna, czyli słabszej wersji hipotezy Riemanna.
 <a href="https://quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019">[S17]</a>
 Tempo z września okazało się więc normą, a nie wyjątkiem.
@@ -1200,7 +1200,7 @@ Zastrzegł przy tym, że ta kolejność nie jest oceną ich poprawności.
 <li><strong>Euler bez siły zewnętrznej</strong> (Alpöge, Buckmaster, Coiculescu). Czytelny dla człowieka dowód
 blow-upu dla trójwymiarowych równań Eulera, przygotowany przy intensywnej pomocy AI i sformalizowany w Leanie.</li>
 <li><strong>Navier–Stokes bez siły zewnętrznej</strong> (Alpöge, Buckmaster). 79-stronicowa praca i około 600 000 linii Leana
-w około 2 270 plikach.
+w około 2270 plikach.
 <a href="https://github.com/tristanbuckmaster/navier-stokes/">[S19]</a></li>
 <li><strong>Uogólniona hipoteza Riemanna</strong> (Alpöge). To osobna historia: dowód istnieje wyłącznie w Leanie,
 ma około 17 milionów linii, a jego wersja dla ludzi liczy ponad 250 000 stron i, według samego autora, nie nadaje się do czytania.
@@ -1236,19 +1236,19 @@ a potem rygorystyczną teorią zaburzeń zamienić je w rozwiązanie dokładne.
 <a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/">[S18]</a>
 </p>
 
-<h3 id="kto-uzywal-ktorego-ai-ciag-dalszy-rozdzialu-9">Kto używał którego AI — ciąg dalszy rozdziału 9</h3>
+<h3 id="kto-uzywal-ktorego-ai-ciag-dalszy-rozdzialu-9">Kto używał której AI — ciąg dalszy rozdziału 9</h3>
 
 <p>
-Autorzy piszą, że przez cały czas korzystali z Claude'a i Codexa.
+Autorzy piszą, że przez cały czas korzystali z Claude’a i Codexa.
 Według pracy pierwszy dowód wersji bez siły zewnętrznej napisały modele Anthropic na podstawie wcześniejszych szkiców duetu.
-Autorzy przerobili go potem i przebudowali z pomocą Claude'a i Codexa, a część fragmentów zastąpili własnymi pomysłami.
+Autorzy przerobili go potem i przebudowali z pomocą Claude’a i Codexa, a część fragmentów zastąpili własnymi pomysłami.
 <a href="https://officechai.com/ai/tristan-buckmaster-levent-alpoge-claim-proof-of-navier-stokes-millennium-prize-problem-without-forcing/">[S21]</a>
 Codex, czyli narzędzie OpenAI, którego dotyczył cały wrześniowy spór o dane, pomagał więc tym razem drugiej stronie.
 </p>
 
 <p>
 Buckmaster skomentował pośpiech wprost: „po ostatnim razie nie mogliśmy ryzykować czekania”.
-Dlatego, jak sam przyznał, tekst o Navierze–Stokesie jest nieoszlifowany i mocno wspomagany przez LLM.
+Dlatego, jak sam przyznał, tekst o Navierze–Stokesie jest nieoszlifowany i mocno wspomagany przez modele LLM.
 <a href="https://officechai.com/ai/tristan-buckmaster-levent-alpoge-claim-proof-of-navier-stokes-millennium-prize-problem-without-forcing/">[S21]</a>
 Teza z rozdziału 16, że informacja o tym, <em>gdzie warto szukać</em>, staje się aktywem,
 dostała tu potwierdzenie od strony praktyki. Badacze publikują szybciej,
@@ -1281,9 +1281,9 @@ W tym przypadku najważniejsza część, czyli liczby, na których opiera się i
 <h3 id="najkrotsza-uczciwa-wersja-stan-na-21-listopada-2026">Najkrótsza uczciwa wersja — stan na 21 listopada 2026</h3>
 <p>
 We wrześniu OpenAI pokazało blow-up z gładką siłą zewnętrzną: formalnie mieszczący się w regułach Clay, ale nie o to wszyscy pytali.
-Lean tego wyniku się kompiluje, ale co najmniej jedna praca zarzuca mu błędy w przekładzie z języka naturalnego.
+Lean tego wyniku się kompiluje, ale co najmniej jedna praca zarzuca mu rozbieżności między formalizacją a tekstem w języku naturalnym.
 W listopadzie duet, który we wrześniu przegrał wyścig, ogłosił blow-up bez żadnej siły zewnętrznej,
-przy pomocy Claude'a i Codexa, z formalizacją w Leanie, ale bez opublikowanego jeszcze certyfikatu numerycznego.
+z pomocą Claude’a i Codexa, z formalizacją w Leanie, ale bez opublikowanego jeszcze certyfikatu numerycznego.
 </p>
 <p>
 Jeśli ten wynik się obroni, spór o to, kto pierwszy rozwiązał problem Naviera–Stokesa, nie zniknie, tylko się przesunie.
@@ -1300,9 +1300,10 @@ Rano 20 listopada Alpöge i Buckmaster publikują dowód blow-upu dla Naviera–
 Tego samego dnia Levent Alpöge, czyli ten sam człowiek, którego we wrześniu OpenAI nie chciało widzieć
 wśród autorów opracowania ze względu na zatrudnienie w Anthropic (rozdział 13),
 wrzuca na swoją stronę czterostronicową notkę, która zaczyna się od zdania:
-„I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis”.
+„I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis”
+(„Sądzę, że pracując z Claude’em, odkryłem dowód hipotezy Riemanna”).
 <a href="https://www.quantamagazine.org/updates/transformation/">[S20]</a>
-Wszystko to dzieje się w tym samym tygodniu, w którym Anthropic zadebiutował na Nasdaq.
+Wszystko to dzieje się w tym samym tygodniu, w którym Anthropic zadebiutował na giełdzie Nasdaq.
 <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-mathematician-claims-to-have-solved-167-year-old-math-problem-with-claude-riemann-hypothesis-proof-allegedly-discovered-but-remains-unconfirmed">[S22]</a>
 </p>
 
@@ -1315,14 +1316,14 @@ Hipoteza dotyczy rozkładu liczb pierwszych i jest otwarta od 1859 roku.
 <a href="https://www.quantamagazine.org/updates/transformation/">[S20]</a></li>
 <li><strong>Dowód rzeczowy nr 1.</strong> Około 17 milionów linii kodu w Leanie, który według autora zawiera formalną weryfikację.
 <a href="https://www.quantamagazine.org/updates/transformation/">[S20]</a></li>
-<li><strong>Dowód rzeczowy nr 2, którego nie ma.</strong> Próby uzyskania od Claude'a tekstu czytelnego dla człowieka
+<li><strong>Dowód rzeczowy nr 2, którego nie ma.</strong> Próby uzyskania od Claude’a tekstu czytelnego dla człowieka
 dały ponad 250 000 stron, więc autor go nie udostępnił.
 <a href="https://www.quantamagazine.org/updates/transformation/">[S20]</a></li>
 <li><strong>Podział ról.</strong> Według relacji Alpöge to on wybrał kierunek, a Claude wykonał dużą część ciężkiej pracy technicznej,
-zwłaszcza pod koniec, gdzie, jak pisze, AI go „daleko wyprzedziło”.
+zwłaszcza pod koniec, gdzie, jak pisze, AI go „daleko wyprzedziła”.
 <a href="https://www.nacionale.com/en/articles/how-does-alpoge-say-claude-helped-riemann-hypothesis-proof-claim-timeline">[S23]</a></li>
 <li><strong>Pierwsza opinia biegłego.</strong> Tao nazywa to ogromnym dowodem istniejącym wyłącznie w Leanie.
-Weryfikację najlepiej śledzić w wątku na Lean Zulip. Według jego bardzo wstępnej analizy dowód korzysta
+Weryfikację najlepiej śledzić w wątku na platformie Lean Zulip. Według jego bardzo wstępnej analizy dowód korzysta
 z pełnej mocy współczesnego programu Langlandsa i geometrii arytmetycznej. Tao spodziewa się, że przetrawienie go zajmie trochę czasu.
 <a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/">[S18]</a></li>
 <li><strong>Poszlaka z przeszłości.</strong> W sierpniu Anthropic opisywał, jak Claude zabrał się do hipotezy Riemanna i jej nie udowodnił,
@@ -1334,8 +1335,8 @@ Trzy miesiące później doprowadziły. Albo doprowadziły inne techniki. Śledz
 
 <p>
 Dla tej historii ważne jest jedno: wrześniowy spór o to, czy pracownik firmy AI może być autorem wyniku,
-który powstał przy pomocy cudzego modelu, odwraca się teraz w lustrzanym odbiciu.
-Pracownik firmy AI ogłasza wynik przy pomocy <em>własnego</em> modelu firmy, w tygodniu jej debiutu giełdowego.
+który powstał za pomocą cudzego modelu, odwraca się teraz w lustrzanym odbiciu.
+Pracownik firmy AI ogłasza wynik uzyskany za pomocą jej <em>własnego</em> modelu, w tygodniu debiutu giełdowego spółki.
 Wszystkie pytania z rozdziału 16 — o autorstwo, priorytet i to, kto ma interes w ogłoszeniu — wracają.
 Zmieniły się tylko strony.
 </p>
@@ -1352,8 +1353,8 @@ Liczby z tej historii są tak duże, że strony przestają cokolwiek mówić. Po
 według Księgi Rekordów Guinnessa najdłuższej powieści świata, liczącej około <strong>9 609 000 znaków</strong>,
 przy czym każda litera i każda spacja liczy się jako jeden znak.
 <a href="https://guinnessworldrecords.com/world-records/longest-novel">[S25]</a>
-To około 5 340 stron znormalizowanych (po 1800 znaków) i mniej więcej 89 godzin czytania w tempie powieści.
-Jednostka pomocnicza: 1 miliProust (mP) to około 9 600 znaków, czyli nieco ponad 5 stron znormalizowanych.
+To około 5340 stron znormalizowanych (po 1800 znaków) i mniej więcej 89 godzin czytania w tempie powieści.
+Jednostka pomocnicza: 1 miliProust (mP) to około 9600 znaków, czyli nieco ponad 5 stron znormalizowanych.
 </p>
 </div>
 
@@ -1370,12 +1371,12 @@ Wyniki są rzędami wielkości, nie pomiarem.
 <tr><th>dowód</th><th>rozmiar</th><th>Prousty</th><th>czytanie jak powieść</th><th>czytanie jak matematyka (2 str./dzień)</th></tr>
 </thead>
 <tbody>
-<tr><td>Wiles, Wielkie Twierdzenie Fermata (1995)</td><td>~129 stron</td><td>~40 mP</td><td>~3,5 h</td><td>~2 miesiące</td></tr>
+<tr><td>Wiles, wielkie twierdzenie Fermata (1995)</td><td>~129 stron</td><td>~40 mP</td><td>~3,5 h</td><td>~2 miesiące</td></tr>
 <tr><td>OpenAI, Navier–Stokes z siłą zewnętrzną (wrzesień)</td><td>166 stron</td><td>~52 mP</td><td>~4,5 h</td><td>~3 miesiące</td></tr>
 <tr><td>Alpöge–Buckmaster, Navier–Stokes bez siły zewnętrznej, tekst</td><td>79 stron</td><td>~25 mP</td><td>~2 h</td><td>~1,5 miesiąca</td></tr>
 <tr><td>Alpöge–Buckmaster, Navier–Stokes, Lean</td><td>~600 tys. linii</td><td>~2,5 P</td><td>~220 h</td><td>—</td></tr>
-<tr><td>Alpöge + Claude, GRH, Lean</td><td>~17 mln linii</td><td>~71 P</td><td>~6 300 h</td><td>—</td></tr>
-<tr><td>Alpöge + Claude, GRH, nieopublikowany tekst „dla ludzi”</td><td>&gt;250 tys. stron</td><td>~78 P</td><td>~6 950 h (~3,5 roku na etacie)</td><td>~340 lat</td></tr>
+<tr><td>Alpöge + Claude, GRH, Lean</td><td>~17 mln linii</td><td>~71 P</td><td>~6300 h</td><td>—</td></tr>
+<tr><td>Alpöge + Claude, GRH, nieopublikowany tekst „dla ludzi”</td><td>&gt;250 tys. stron</td><td>~78 P</td><td>~6950 h (~3,5 roku na etacie)</td><td>~340 lat</td></tr>
 </tbody>
 </table>
 
@@ -1383,7 +1384,7 @@ Wyniki są rzędami wielkości, nie pomiarem.
 Wniosek jest prosty. Najdłuższa powieść w historii literatury to w tej skali drobiazg:
 dowód hipotezy Riemanna w wersji „dla ludzi” to mniej więcej 78 kompletów Prousta.
 Gdyby matematyk czytał go w tempie, w jakim czyta się matematykę, musiałby zacząć za Augusta II Mocnego,
-żeby skończyć dziś. Recenzenci powinni więc pisać recenzję równolegle z testamentem — ostatnią wolą — bo szanse, że zdążą z pierwszym przed potrzebą drugiego, są niewielkie. Klasyczne pytanie z rozdziału 15 — „czy dowód przejdzie wieloletnią niezależną weryfikację” —
+żeby skończyć dziś. Recenzować ten dowód trzeba więc równolegle ze spisywaniem testamentu, bo szanse, że zdąży się z pierwszym, zanim przyda się to drugie, są niewielkie. Klasyczne pytanie z rozdziału 15 — „czy dowód przejdzie wieloletnią niezależną weryfikację” —
 zmienia tu znaczenie. Nie da się go sprawdzić tak, jak czyta się książkę, tylko tak, jak sprawdza się program:
 kompilatorem, a potem oceniając, czy zapisano właściwe twierdzenie.
 </p>
@@ -1392,7 +1393,7 @@ kompilatorem, a potem oceniając, czy zapisano właściwe twierdzenie.
 <h3 id="najkrotsza-uczciwa-wersja-rozdzialu">Najkrótsza uczciwa wersja rozdziału</h3>
 <p>
 Tego samego dnia, w którym ogłoszono drugi dowód dla Naviera–Stokesa, ten sam matematyk ogłosił dowód uogólnionej hipotezy Riemanna,
-zrobiony z Claude'em i zapisany wyłącznie w Leanie: około 71 Proustów kodu, bez czytelnego tekstu.
+opracowany z Claude’em i zapisany wyłącznie w Leanie: około 71 Proustów kodu, bez czytelnego tekstu.
 To może być największy wynik w historii matematyki albo najdroższy błąd w zapisie definicji.
 Na razie wiadomo tylko tyle, że nikt nie przeczyta go jak książki, a niezależna weryfikacja dopiero się zaczyna.
 </p>
@@ -1406,7 +1407,7 @@ Oficjalny opis wyniku, workflow agentów, liczby agentów i tokenów, chronologi
 <a href="https://openai.com/index/navier-stokes-solution/">https://openai.com/index/navier-stokes-solution/</a></li>
 
 <li><strong>[S2] OpenAI — „Finite Time Blowup for Navier–Stokes”, 166 stron.</strong><br>
-Pełny kandydat na dowód, główne twierdzenie, konstrukcja blow-up i historia wcześniejszych prac.<br>
+Pełny kandydat na dowód, główne twierdzenie, konstrukcja blow-upu i historia wcześniejszych prac.<br>
 <a href="https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf">https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf</a></li>
 
 <li><strong>[S3] OpenAI — repozytorium Lean „NavierStokesAndEuler”.</strong><br>
@@ -1414,7 +1415,7 @@ Formalizacja twierdzeń odpowiadających gałęziom C i D oraz instrukcje niezal
 <a href="https://github.com/openai/NavierStokesAndEuler">https://github.com/openai/NavierStokesAndEuler</a></li>
 
 <li><strong>[S4] Charles L. Fefferman / Clay Mathematics Institute — oficjalne sformułowanie problemu Naviera–Stokesa.</strong><br>
-Definicje alternatyw A, B, C i D.<br>
+Definicje wariantów A, B, C i D.<br>
 <a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf</a></li>
 
 <li><strong>[S5] Clay Mathematics Institute — Rules for the Millennium Prize Problems.</strong><br>
@@ -1422,7 +1423,7 @@ Warunki formalnego uznania rozwiązania.<br>
 <a href="https://www.claymath.org/millennium-problems/rules/">https://www.claymath.org/millennium-problems/rules/</a></li>
 
 <li><strong>[S6] Tristan Buckmaster — publiczne oświadczenie.</strong><br>
-Najważniejsze źródło pierwotne dotyczące współpracy z Alpöge, używanych LLM, dat, Codexa, rozmów z OpenAI, kwestii autorstwa i danych.<br>
+Najważniejsze źródło pierwotne dotyczące współpracy z Alpöge, używanych modeli LLM, dat, Codexa, rozmów z OpenAI, kwestii autorstwa i danych.<br>
 <a href="https://cims.nyu.edu/~tristanb/statement.pdf">https://cims.nyu.edu/~tristanb/statement.pdf</a></li>
 
 <li><strong>[S7] Terence Tao — omówienie wyników Alpöge–Buckmaster, 7.09.2026.</strong><br>
@@ -1430,11 +1431,11 @@ Niezależne omówienie ich wyników i związku z wcześniejszym programem Córdo
 <a href="https://terrytao.wordpress.com/2026/09/07/finite-time-blowup-with-smooth-forcing-term-for-the-incompressible-porous-medium-boussinesq-and-incompressible-euler-equations/">https://terrytao.wordpress.com/2026/09/07/finite-time-blowup-with-smooth-forcing-term-for-the-incompressible-porous-medium-boussinesq-and-incompressible-euler-equations/</a></li>
 
 <li><strong>[S8] OpenAI Help Center — polityka wykorzystywania danych do ulepszania modeli.</strong><br>
-Różnice pomiędzy usługami indywidualnymi, opt-out, Codexem, Business/Enterprise i API.<br>
+Różnice między usługami indywidualnymi, opt-out, Codexem, Business/Enterprise i API.<br>
 <a href="https://help.openai.com/en/articles/5722486-api-data-usage-policies">https://help.openai.com/en/articles/5722486-api-data-usage-policies</a></li>
 
 <li><strong>[S9] Córdoba, Martínez-Zoroa, Zheng — Archive for Rational Mechanics and Analysis, 2026.</strong><br>
-Wcześniejsza publiczna praca o finite-time blow-up dla hipodyssypatywnego Naviera–Stokesa z forcingiem.<br>
+Wcześniejsza publiczna praca o finite-time blow-upie dla hipodyssypatywnego Naviera–Stokesa z forcingiem.<br>
 <a href="https://link.springer.com/article/10.1007/s00205-026-02198-0">https://link.springer.com/article/10.1007/s00205-026-02198-0</a></li>
 
 <li><strong>[S10] Nature — relacja o przełomie OpenAI.</strong><br>
@@ -1468,7 +1469,7 @@ Rozbieżności między dowodem w Leanie a dowodem w języku naturalnym.<br>
 <li><strong>[S18] Terence Tao — „Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis”, 20.11.2026.</strong><br>
 <a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/">https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/</a></li>
 
-<li><strong>[S19] L. Alpöge, T. Buckmaster — „Finite-time blow-up for the Navier–Stokes equations”, 79 stron, 20.11.2026, z formalizacją Lean.</strong><br>
+<li><strong>[S19] L. Alpöge, T. Buckmaster — „Finite-time blow-up for the Navier–Stokes equations”, 79 stron, 20.11.2026, z formalizacją w Leanie.</strong><br>
 <a href="https://github.com/tristanbuckmaster/navier-stokes/">https://github.com/tristanbuckmaster/navier-stokes/</a></li>
 
 <li><strong>[S20] Quanta Magazine — „A claimed proof of the Riemann hypothesis”, 20.11.2026.</strong><br>
@@ -1478,13 +1479,13 @@ Rozbieżności między dowodem w Leanie a dowodem w języku naturalnym.<br>
 Budowa dowodu, certyfikat, użyte modele (Claude, Codex), stan weryfikacji.<br>
 <a href="https://officechai.com/ai/tristan-buckmaster-levent-alpoge-claim-proof-of-navier-stokes-millennium-prize-problem-without-forcing/">https://officechai.com/ai/tristan-buckmaster-levent-alpoge-claim-proof-of-navier-stokes-millennium-prize-problem-without-forcing/</a></li>
 
-<li><strong>[S22] Tom's Hardware — „Anthropic mathematician claims to have solved 167-year-old math problem with Claude”, 20.11.2026.</strong><br>
+<li><strong>[S22] Tom’s Hardware — „Anthropic mathematician claims to have solved 167-year-old math problem with Claude”, 20.11.2026.</strong><br>
 <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-mathematician-claims-to-have-solved-167-year-old-math-problem-with-claude-riemann-hypothesis-proof-allegedly-discovered-but-remains-unconfirmed">https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-mathematician-claims-to-have-solved-167-year-old-math-problem-with-claude-riemann-hypothesis-proof-allegedly-discovered-but-remains-unconfirmed</a></li>
 
 <li><strong>[S23] Nacionale — „How does Alpöge say Claude helped with his Riemann hypothesis proof claim?”, 20.11.2026.</strong><br>
 <a href="https://www.nacionale.com/en/articles/how-does-alpoge-say-claude-helped-riemann-hypothesis-proof-claim-timeline">https://www.nacionale.com/en/articles/how-does-alpoge-say-claude-helped-riemann-hypothesis-proof-claim-timeline</a></li>
 
-<li><strong>[S24] Anthropic — „Learning more about Claude's mathematical capabilities”, 10.08.2026.</strong><br>
+<li><strong>[S24] Anthropic — „Learning more about Claude’s mathematical capabilities”, 10.08.2026.</strong><br>
 <a href="https://anthropic.com/research/riemann-zeta">https://anthropic.com/research/riemann-zeta</a></li>
 
 <li><strong>[S25] Guinness World Records — „Longest novel”.</strong><br>
@@ -1494,8 +1495,8 @@ Definicja jednostki 1 Proust: 9 609 000 znaków.<br>
 
 <hr>
 <p class="small">
-Esej został zbudowany na podstawie pełnego pliku researchowego „navier-stokes-research-2026-09-09.html”
-i zachowuje jego zasadnicze fakty, rozróżnienia i źródła, ale układa je narracyjnie
+Esej powstał na podstawie zebranych źródeł i pliku z materiałami źródłowymi „navier-stokes-research-2026-09-09.html”
+i zachowuje ich zasadnicze fakty, rozróżnienia i źródła, ale układa je narracyjnie
 z myślą o czytelniku bez przygotowania matematycznego i informatycznego.
 </p>
 
