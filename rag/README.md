@@ -1,11 +1,11 @@
 # RAG na dwa sposoby
 
-Wersja: 01.07 · Data: 2027-01-01
+Wersja: 01.08 · Data: 2027-01-01
 
 Wektory kontra tagi: różne podejścia do przeszukiwania i analizy prozy oraz słów piosenek.
 
 - Strona: [po polsku](https://maciektora-hue.github.io/rag/) · [po angielsku](https://maciektora-hue.github.io/rag/index-en.html)
-- Pliki: `index.html`, `index-en.html`
+- Pliki: `index.html`, `index-en.html`, `pytania.js` (gotowe pytania)
 
 ## W skrócie
 
@@ -24,7 +24,9 @@ językiem: [opis](../techniczne/rag/CZASY_KROKOW.md). Test trafności objął ty
 
 ## Gdzie można zadać pytanie
 
-- **Strona WWW:** nie można. Przeglądarka treści pokazuje dokumenty, sekcje i słowa kluczowe z SQL, ale to nie RAG.
+- **Strona RAG:** gotowe pytania do kliknięcia i przycisk „Podobne fragmenty”. Samo wyszukiwanie, bez odpowiedzi
+  modelu: [jak to działa](../techniczne/rag/CZASY_KROKOW.md#gotowe-pytania-i-podobne-fragmenty--2027-01-01).
+- **Przeglądarka treści:** własnego pytania zadać nie można. Przeglądarka treści pokazuje dokumenty, sekcje i słowa kluczowe z SQL, ale to nie RAG.
 - **Rozmowa z Claude:** można, ale tylko na prywatnym koncie autora (telefon, laptop). Claude dobiera słowa
   kluczowe do pytania, wyszukuje w bazie właściwe sekcje i odpowiada na ich podstawie.
 - **Okienko „Wyszukaj” na WWW:** nie jest podłączone. Wymagałoby klucza do API z wykupionymi tokenami

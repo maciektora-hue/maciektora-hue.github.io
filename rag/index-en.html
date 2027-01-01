@@ -12,6 +12,7 @@
 .ver{color:var(--muted);font-size:.85rem}.lead strong,.desc strong{color:var(--ink)}
 .wrap{overflow-x:auto;border:1px solid var(--soft);border-radius:12px;background:rgba(255,255,255,.025)}table{border-collapse:collapse;width:100%;min-width:560px}th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--soft)}tr:last-child td{border-bottom:0}thead th{color:var(--hot);font-size:.85rem}tbody th{font-weight:800}td{color:var(--muted)}
 pre{overflow-x:auto;padding:16px 18px;border:1px solid var(--soft);border-radius:12px;background:rgba(0,0,0,.25);font-size:.88rem;line-height:1.5}h3{margin:26px 0 8px;font-size:1.1rem}
+.pytania{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.pytanie,.podobne{font:inherit;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:left;cursor:pointer}.pytanie:hover,.podobne:hover,.pytanie[aria-pressed=true]{border-color:var(--hot);color:var(--hot)}.podobne{padding:7px 12px;font-size:.9rem}:is(.pytanie,.podobne):focus-visible{outline:2px solid var(--hot);outline-offset:2px}#wyniki-pytan{outline:0;margin-bottom:26px;scroll-margin-top:16px}#wyniki-pytan p{color:var(--muted)}#wyniki-pytan .wyniki-tytul{color:var(--ink);font-weight:800}#wyniki-pytan .cytat{border-left:2px solid var(--line);padding-left:14px}.wynik{padding:16px 18px;margin-top:10px;border:1px solid var(--soft);border-radius:12px;background:rgba(255,255,255,.025);overflow-wrap:anywhere}.wynik p{margin:10px 0}.wynik-tekst{font-weight:800}.wynik-sekcja{color:var(--hot);font-size:.92rem}.wynik-dol{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.wynik-dol span{color:var(--muted);font-size:.85rem}
 </style>
 <style id="lang-switch-big">
 /* Duży, jednolity przełącznik języka na stronach głównych kafelków — 2026-09-28 */
@@ -25,8 +26,8 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <header>
     <div class="eyebrow">Vectors versus tags · prose versus songs</div>
     <h1 id="rag-na-dwa-sposoby">RAG, Two Ways</h1>
-    <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia and the song lyrics can be searched in the same two ways: by keyword (tag) or by meaning (vector). This page shows where each method wins, and why RAG does not need vectors.</p>
-    <p class="ver">Version: 01.07 · Date: 2026-12-27</p>
+    <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia and the song lyrics can be searched in the same two ways: by keyword (tag) or by meaning (vector). This page shows where each method wins, and why RAG does not need vectors. You can also <a href="#dostep">click a ready-made question</a> and see what the vectors find.</p>
+    <p class="ver">Version: 01.08 · Date: 2027-01-01</p>
   </header>
 
   <h2 class="section-title" id="co-to-rag">Search first, talk later</h2>
@@ -41,11 +42,16 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <div class="flow"><strong>Two ways:</strong><br>Both collections, the Russia texts and the songs, have both: keywords (called tags for the songs) and vectors. In both cases something is retrieved first, and only then is the answer built on it.</div>
 
   <h2 class="section-title" id="dostep">Where you can ask a question</h2>
-  <p class="lead">Not on this website. Questions in plain language work only in a conversation with Claude on the author’s private account, phone or laptop, because only there does Claude have access to the database.</p>
+  <p class="lead">On this page you can click one of the ready-made questions. The database compares its vector with the vectors of the site’s English texts and shows the five closest passages. From each of them you can look for similar places in other texts.</p>
+  <div class="pytania" id="lista-pytan"><p class="ver">Loading questions from the database…</p></div>
+  <div id="wyniki-pytan" tabindex="-1" aria-live="polite"></div>
+  <noscript><p class="lead">The ready-made questions need JavaScript turned on.</p></noscript>
+  <p class="lead">This is search alone, without an answer: no model writes anything here. Claude wrote the questions as a demonstration, not a test, and one of them is a trick. A question of your own, in plain language, works only in a conversation with Claude on the author’s private account, phone or laptop, because only there does Claude have access to the database.</p>
   <div class="wrap"><table>
     <thead><tr><th scope="col"></th><th scope="col">What it does</th><th scope="col">Is it RAG</th></tr></thead>
     <tbody>
       <tr><th scope="row"><a href="../techniczne/content-explorer.html?ui=en">Content browser on the website</a></th><td>you click through documents, sections and keywords, and the SQL database shows them</td><td>no: nothing answers a question</td></tr>
+      <tr><th scope="row">Ready-made questions on this page</th><td>you click a question or “Similar passages”, and the database compares vectors computed earlier</td><td>half: there is a search, but no answer</td></tr>
       <tr><th scope="row">A conversation with Claude on the author’s account</th><td>you ask in plain language; Claude picks the keywords, finds the right sections or songs in the database and answers from them</td><td>yes</td></tr>
       <tr><th scope="row">A “Search” box on the website</th><td>the same as the conversation, but open to everyone</td><td>it would be, but it is not connected</td></tr>
     </tbody>
@@ -53,7 +59,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
 
   <div class="flow"><strong>What a search box on the website would need:</strong><br>An API key with paid tokens and a small program on a server that keeps the key hidden and passes the question to Claude. The API is billed separately from a regular subscription, and the author would pay for every visitor’s question.</div>
 
-  <div class="flow"><strong>The difference between the two ways:</strong><br>With keywords and tags, an SQL query is enough, and Claude writes it. With vectors, the question must first be turned into a vector by the same model, outside the database, and only then can the search run. The exception: <a href="#podobne-piosenki">similar songs</a>, because those already have vectors in the database.</div>
+  <div class="flow"><strong>The difference between the two ways:</strong><br>With keywords and tags, an SQL query is enough, and Claude writes it. With vectors, the question must first be turned into a vector by the same model, outside the database, and only then can the search run. The exceptions: <a href="#podobne-piosenki">similar songs</a>, similar passages and the ready-made questions, because those already have vectors in the database.</div>
 
   <h2 class="section-title" id="proza-i-piosenki">Prose and songs are different animals</h2>
   <div class="wrap"><table>
@@ -174,5 +180,6 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
 
   <footer>RAG, Two Ways · figures from the database and the test, as of 2026-12-27</footer>
 </div>
+<script src="pytania.js"></script>
 </body>
 </html>
