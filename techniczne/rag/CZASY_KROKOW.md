@@ -1,6 +1,6 @@
 # RAG — czasy kroków i stan prac
 
-Wersja: 01.16 · Data: 2027-01-01
+Wersja: 01.17 · Data: 2027-01-01
 
 Kroki w tabeli z 2026-12-27. Godziny w UTC; w Polsce o godzinę później. Źródło: zapis sesji
 i znaczniki czasu plików w kontenerze.
@@ -115,7 +115,7 @@ po 9 pytań z odpowiedzią w każdym języku.
 
 ## Wektory w SQL
 
-Tabela `content_chunks`: 3659 chunków ze 115 plików, 16 MB. Migracje `create_content_chunks_with_vectors`,
+Tabela `content_chunks`: 3657 chunków ze 115 plików, 16 MB. Migracje `create_content_chunks_with_vectors`,
 `content_chunks_add_variant` i `content_chunks_add_lang_and_source_file`, rozszerzenie `vector` 0.8.2.
 
 | `chunk_variant` | Wariant | Chunki |
@@ -132,7 +132,7 @@ nazwa modelu, wektor `vector(384)`, język treści (`lang`) i plik w repozytoriu
 - **Sprawdzone:** suma kontrolna importu, liczba wierszy, zgodność sekcji z dokumentem. Pierwsza
   piątka dla wszystkich 10 pytań policzona w SQL jest w obu wariantach identyczna z `WYNIKI_PYTAN.md`.
 - **Dostęp:** RLS włączone, bez polityk; role `anon` i `authenticated` nie mają uprawnień.
-- **Indeks wektorowy:** brak; przy 3659 wierszach baza porównuje wszystkie.
+- **Indeks wektorowy:** brak; przy 3657 wierszach baza porównuje wszystkie.
 - **Zapytanie:** pytanie trzeba najpierw zamienić na wektor tym samym modelem, z przedrostkiem
   `query: `. Baza tego nie robi. Potem:
 
