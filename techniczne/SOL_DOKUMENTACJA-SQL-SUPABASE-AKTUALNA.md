@@ -1,6 +1,6 @@
 # SOL — DOKUMENTACJA SQL / SUPABASE — AKTUALNA
 
-Wersja: 01.04 · Data: 2027-01-01  
+Wersja: 01.05 · Data: 2027-01-01  
 Status: AKTUALNY STAN TECHNICZNY  
 Data zebrania: 2026-09-12  
 Repozytorium: `maciektora-hue/maciektora-hue.github.io`  
@@ -143,6 +143,7 @@ Zachowano m.in.:
 - legacy `playlist.tags`,
 - aktualne `playlist.playlist_tags`,
 - `playlist_item.external_track_pk`,
+- `content_documents.document_title_en` (od 2027-01-01),
 - `content_sections.section_title_en`,
 - `content_sections.description_en`,
 - `content_sections.structure_order`,
