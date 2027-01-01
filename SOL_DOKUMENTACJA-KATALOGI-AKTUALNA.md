@@ -679,19 +679,7 @@ Publiczny ruch WWW idzie przez Render/Flask.
 
 ---
 
-# 9a. `palac/`
-
-`palac/index.html` to jedna strona w dwóch językach (`?ui=en`). Rysunek domu nad wodą ma 22 miejsca,
-po jednym na dokument z kolekcji `teksty` i `piosenki`. Kotwica prowadzi do miejsca, np. `palac/#kuchnia`.
-
-- Tytuły, streszczenia i linki sekcji strona czyta z `/api/content/<kolekcja>/explorer`.
-- W pliku są tylko miejsca, obrazy i lista `EN` z kotwicami czterech tekstów, których wersje angielskie
-  mają inne `id` niż polskie.
-- Nowy dokument w tych kolekcjach nie pojawi się sam: dopisz miejsce w tablicy `P` i narysuj je w SVG.
-
----
-
-# 9b. `niebo/`
+# 9a. `niebo/`
 
 `niebo/index.html` to mapa 3D tekstów z kolekcji `teksty` i `piosenki`, po polsku. Gwiazda to sekcja, gwiazdozbiór to tekst.
 
@@ -714,7 +702,6 @@ po jednym na dokument z kolekcji `teksty` i `piosenki`. Kotwica prowadzi do miej
 ├── rosja/                         treść + anchory + content_* SQL
 ├── audhd/                         treść + anchory + content_* SQL
 ├── piosenki/                      publiczny dział + backend Flask + SQL + viewer playlist
-├── palac/                         „Dom nad wodą”: pałac pamięci z kolekcji teksty + piosenki
 ├── niebo/                         „Niebo z tekstów”: mapa 3D sekcji z kolekcji teksty + piosenki
 ├── techniczne/                    publiczne viewery wspólnej infrastruktury
 ├── bledy-AI/                      rejestr błędów AI
