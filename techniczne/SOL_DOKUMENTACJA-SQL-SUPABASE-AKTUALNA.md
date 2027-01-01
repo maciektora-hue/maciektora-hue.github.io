@@ -1,6 +1,6 @@
 # SOL — DOKUMENTACJA SQL / SUPABASE — AKTUALNA
 
-Wersja: 01.03 · Data: 2027-01-01  
+Wersja: 01.04 · Data: 2027-01-01  
 Status: AKTUALNY STAN TECHNICZNY  
 Data zebrania: 2026-09-12  
 Repozytorium: `maciektora-hue/maciektora-hue.github.io`  
@@ -105,7 +105,7 @@ GitHub przechowuje kod i dokumentację. PostgreSQL przechowuje dane.
 
 ### Keywordy / pojęcia
 
-Stan 2027-01-01, cała baza: 1036 konceptów, 2270 nazw i aliasów, 4853 przypisania do 1402 węzłów w 58 dokumentach.
+Stan 2027-01-01, cała baza: 1036 konceptów, 2270 nazw i aliasów, 4843 przypisania do 1399 węzłów w 57 dokumentach.
 
 Stan 2026-09-15: Rosja ma 300 konceptów PL/EN w SQL i 2104 przypisania do 620 sekcji oraz 9 TOMÓW. Każda pozycja ma 1–5 keywordsów, wyłącznie z istniejących concept_id. Wykorzystano 298 z 300 konceptów. Odczyt PL/EN w Content Explorer został sprawdzony.
 

@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA MIĘDZYKATALOGOWA — AKTUALNA
 
-Wersja: 01.05 · Data: 2027-01-01
+Wersja: 01.06 · Data: 2027-01-01
 Status: AKTUALNY OPIS WARSTW WSPÓLNYCH
 Data zebrania: 2026-09-11
 Źródło: WYŁĄCZNIE aktualny GitHub `maciektora-hue/maciektora-hue.github.io`, branch `main`
@@ -233,12 +233,12 @@ Aktualne logiczne kolekcje to:
 
 ```text
 rosja      16 dokumentów
-audhd      20 dokumentów (AU01–AU20)
+audhd      19 dokumentów (AU02–AU20)
 teksty     12 dokumentów (TK01–TK12): teksty spoza rosja/ i audhd/
 piosenki   10 dokumentów (PI01–PI10): strony piosenkowe z opisami
 ```
 
-Stan 2027-01-01: 58 dokumentów, 1393 sekcje heading i 9 TOMÓW. Bieżące liczby podaje `GET /api/content`; nie wpisuj ich na sztywno w kodzie,
+Stan 2027-01-01: 57 dokumentów, 1390 sekcji heading i 9 TOMÓW. Bieżące liczby podaje `GET /api/content`; nie wpisuj ich na sztywno w kodzie,
 bo kolekcje rosną. Para PL/EN to jeden dokument: adres i anchory z wersji PL, tytuł i opis EN
 w kolumnach `*_en`.
 

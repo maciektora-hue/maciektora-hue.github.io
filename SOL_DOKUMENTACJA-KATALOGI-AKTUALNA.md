@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.15 · 2027-01-01
+Wersja 02.16 · 2027-01-01
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -474,11 +474,11 @@ Pierwotna migracja V1 zakładała:
 - 18 dokumentów,
 - 338 sekcji typu `heading`.
 
-Stan 2027-01-01: 20 dokumentów, 378 sekcji.
+Stan 2027-01-01: 19 dokumentów, 375 sekcji.
 
 - AU11 (opracowanie cech): tytuły 63 cech w SQL są takie jak w nagłówkach strony, bez etykiet rodzaju dowodów i częstości.
   Etykiety („badania”, „bardzo częste”) są tylko w HTML, w `span.tag` i `span.freq`.
-- AU01 to wycofana wersja robocza: 3 sekcje zostały w SQL, a ich linki przekierowują do AU11. Zob. dokumentację stubów.
+- AU01, wycofana wersja robocza „63 cechy — rdzeń czy maskowanie”, usunięta z SQL 2027-01-01. Numeru nie używaj ponownie.
 
 Późniejsze operacje uzupełniły opisy i tłumaczenia, które są obsługiwane przez aktualny model `content_sections` i Content Explorer.
 
@@ -697,7 +697,7 @@ Trzy mapy 3D po polsku: `niebo/` pokazuje kolekcje `teksty` i `piosenki`, `rosja
   Im mocniejsze wspólne hasła, tym jaśniejszy łuk. Przycisk „Powiązania” je gasi. Ręcznej listy linków nie ma.
 - Wszystkie strony mają wspólny silnik `niebo/niebo.js` i styl `niebo/niebo.css`. W `index.html` są tylko ustawienia: kolekcje, grupy
   kolorów i etykiety. Po zmianie silnika albo stylu podnieś `?v=` we wszystkich plikach HTML, inaczej przeglądarki pokażą starą wersję.
-- `POMIN` wyłącza dokument z mapy. W `audhd/niebo/` nie ma AU01 (plik tylko przekierowuje do AU11) i AU03 (angielska wersja AU04).
+- `POMIN` wyłącza dokument z mapy. W `audhd/niebo/` nie ma AU03 (angielska wersja AU04).
 - Do `audhd/niebo/` prowadzi link tylko z `audhd/`, bo strona główna nie linkuje do AuDHD.
 - W Kolumbrynie (A1) rozdziały wiszą na swoim tomie, choć w bazie tom i rozdziały leżą na jednym poziomie.
 - `niebo/lib.js` to złożone w jeden plik biblioteki 3d-force-graph 1.82.0 i three.js 0.188.0 (obie MIT). Nie edytuj go ręcznie.

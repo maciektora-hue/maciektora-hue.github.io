@@ -1,6 +1,6 @@
 # STUBY I STAŁE ADRESY — REJESTR
 
-Wersja: 01.09 · Data: 2026-12-31
+Wersja: 01.10 · Data: 2027-01-01
 Status: AKTUALNY SPIS WSZYSTKICH WEJŚĆ
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` · reguła: `SOL_DOKUMENTACJA-KATALOGI-AKTUALNA.md` 0.1
 
@@ -134,7 +134,8 @@ ludziom, zanim powstały wejścia katalogowe — i nie mogą umrzeć.
 adresów nikt nigdy nie dostał.
 
 Wyjątek z 2026-12-27: `audhd/63-cechy-…`. Dokument wycofany jako wersja robocza, a mapa sekcji
-(`audhd/mapa/`) bierze z SQL trzy linki wprost do tego pliku — bez łatki dawałyby 404.
+(`audhd/mapa/`) brała z SQL trzy linki wprost do tego pliku. 2027-01-01 dokument usunięto z SQL,
+więc mapa już tu nie linkuje. Łatka zostaje dla starych linków.
 
 | stary adres | prowadzi do |
 |---|---|
