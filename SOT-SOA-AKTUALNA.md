@@ -1,6 +1,6 @@
 # SOT / SOA — ŹRÓDŁA PRAWDY CAŁEGO SYSTEMU
 
-Wersja: 01.22 · Data: 2027-01-01
+Wersja: 01.23 · Data: 2027-01-01
 Status: **DOKUMENT NADRZĘDNY — ROZSTRZYGA PRZY SPRZECZNOŚCI; KIEDY CZYTAĆ: `AGENTS.md`, SEKCJA 0**
 Zakres: repozytorium `maciektora-hue/maciektora-hue.github.io` i usługi, z których korzysta
 
@@ -72,9 +72,9 @@ o zawartości. Pliki obok bazy są wejściem albo wyjściem, nigdy odpowiedzią.
 **Playlisty i utwory zewnętrzne** — `playlist` 17 · `playlist_item` 2403 ·
 `external_track` 1033 · `external_track_utwu` 1030 · `playlist_tag_def` 1
 
-**Korpus treści, stan 2027-01-01** — `content_documents` 58 · `content_sections` 1400 ·
-`content_section_metrics` 1391 · `content_keyword_concepts` 1041 · `content_keyword_terms` 2280 ·
-`content_section_keywords` 4903 · `content_collections` 4 (`rosja`, `audhd`, `teksty`, `piosenki`) · `content_meta` 4 ·
+**Korpus treści, stan 2027-01-01** — `content_documents` 56 · `content_sections` 1374 ·
+`content_section_metrics` 1365 · `content_keyword_concepts` 1041 · `content_keyword_terms` 2280 ·
+`content_section_keywords` 4815 · `content_collections` 4 (`rosja`, `audhd`, `teksty`, `piosenki`) · `content_meta` 4 ·
 `content_chunks` 3659 (chunki z wektorami i językiem: od 2026-12-27 Rosja w dwóch wariantach cięcia, od 2027-01-01 wszystkie teksty strony, `techniczne/rag/CZASY_KROKOW.md`),
 `rag_demo_questions` 18 (przykłady pytań z wektorami na stronie `rag/pytania/`), `rag_demo_reranked` 360 (oceny rerankera do tych pytań), `rag_demo_answers` 18 (odpowiedzi Claude na te pytania),
 `lyrics_chunks` 1058 (od 2026-12-27: wektory słów piosenek, od 2027-01-01 z językiem, `techniczne/rag/PIOSENKI_PODZIAL.md`; podobne piosenki: `techniczne/rag/PODOBNE_PIOSENKI.md`)
