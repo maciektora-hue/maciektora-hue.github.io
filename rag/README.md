@@ -30,7 +30,7 @@ i po angielsku, z zapisanym językiem: [opis](../techniczne/rag/CZASY_KROKOW.md)
   i przycisk „Podobne fragmenty”: [jak to działa](../techniczne/rag/CZASY_KROKOW.md#przykłady-pytań-i-podobne-fragmenty--2027-01-01).
 - **Przeglądarka treści:** własnego pytania zadać nie można. Przeglądarka treści pokazuje dokumenty, sekcje i słowa kluczowe z SQL, ale to nie RAG.
 - **Rozmowa z Claude:** można, ale tylko na prywatnym koncie autora (telefon, laptop). Claude układa
-  z pytania zapytania SQL: szuka po wektorach albo po etykietach (słowa kluczowe w prozie, tagi w piosenkach).
+  z pytania zapytania SQL: szuka po wektorach albo po słowach kluczowych (w piosenkach po tagach), do wyboru.
   Podobne do wybranego tekstu znajdzie sam SQL. Własne pytanie trzeba najpierw zamienić na wektor poza bazą, więc wymaga
   to sesji, w której da się uruchomić model, np. Claude Code. Odpowiada na podstawie tego, co znalazł.
 - **Okienko „Wyszukaj” na WWW:** nie jest podłączone. Wymagałoby klucza do API z wykupionymi tokenami

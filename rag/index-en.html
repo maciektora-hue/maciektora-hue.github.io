@@ -50,7 +50,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <tbody>
       <tr><th scope="row"><a href="../techniczne/content-explorer.html?ui=en">Content browser on the website</a></th><td>you click through documents, sections and keywords, and the SQL database shows them</td><td>no: nothing answers a question</td></tr>
       <tr><th scope="row"><a href="pytania/index-en.html">Example questions</a></th><td>you click a question and get a ready answer with the passages it was written from. Vectors found the passages, a reranker picked the best five, and Claude wrote the answer from them</td><td>yes, but only for the prepared questions</td></tr>
-      <tr><th scope="row">A conversation with Claude on the author’s account</th><td>you ask in plain language and Claude turns the question into SQL queries. It searches by vectors or by labels: keywords for prose and tags for songs. Then it reads what it found and answers from that</td><td>yes</td></tr>
+      <tr><th scope="row">A conversation with Claude on the author’s account</th><td>you ask in plain language and choose how Claude searches the database:<br><strong>by vectors</strong>, that is, by meaning. A model turns the question into a vector and the database finds the closest passages. Your own question needs Claude Code, because that is where the model can run;<br><strong>by keywords</strong>, or by tags for songs.<br>Then Claude reads what it found and answers from that</td><td>yes</td></tr>
     </tbody>
   </table></div>
 
