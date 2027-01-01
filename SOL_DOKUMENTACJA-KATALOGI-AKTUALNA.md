@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.11 · 2027-01-01
+Wersja 02.12 · 2027-01-01
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -353,6 +353,7 @@ Aktualna warstwa techniczna używa krótkich, stałych publicznych adresów niez
 Wśród nich są m.in.:
 
 - `/rosja/mapa/`
+- `/rosja/niebo/` (mapa 3D, opis w sekcji 9a)
 - `/rosja/kolumbryna/`
 - `/rosja/gradually-suddenly/`
 - `/rosja/lista-celow/`
@@ -679,15 +680,18 @@ Publiczny ruch WWW idzie przez Render/Flask.
 
 ---
 
-# 9a. `niebo/`
+# 9a. `niebo/` i `rosja/niebo/`
 
-`niebo/index.html` to mapa 3D tekstów z kolekcji `teksty` i `piosenki`, po polsku. Gwiazda to sekcja, gwiazdozbiór to tekst.
+Dwie mapy 3D po polsku: `niebo/` pokazuje kolekcje `teksty` i `piosenki`, `rosja/niebo/` kolekcję `rosja`. Gwiazda to sekcja, gwiazdozbiór to tekst.
 
 - Tytuły, streszczenia, hasła i linki strona czyta z `/api/content/<kolekcja>/explorer`. Układ i powiązania liczy
   w przeglądarce: sekcje łączą wspólne hasła, a rzadsze hasło waży więcej.
 - Nowy dokument w tych kolekcjach pojawi się sam. Krótką etykietę i kolor dostanie po dopisaniu do tablicy `OPIS`.
 - Łuki między gwiazdami to powiązania między sekcjami różnych tekstów: dla każdej sekcji najwyżej trzy najbliższe.
   Im mocniejsze wspólne hasła, tym jaśniejszy łuk. Przycisk „Powiązania” je gasi. Ręcznej listy linków nie ma.
+- Obie strony mają wspólny silnik `niebo/niebo.js` i styl `niebo/niebo.css`. W `index.html` są tylko ustawienia: kolekcje, grupy
+  kolorów i etykiety. Po zmianie silnika albo stylu podnieś `?v=` w obu plikach HTML, inaczej przeglądarki pokażą starą wersję.
+- W Kolumbrynie (A1) rozdziały wiszą na swoim tomie, choć w bazie tom i rozdziały leżą na jednym poziomie.
 - `niebo/lib.js` to złożone w jeden plik biblioteki 3d-force-graph 1.82.0 i three.js 0.188.0 (obie MIT). Nie edytuj go ręcznie.
 
 ---
