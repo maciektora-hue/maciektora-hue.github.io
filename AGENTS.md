@@ -1,6 +1,6 @@
 # Instrukcja dla wszystkich agentów
 
-Wersja: 02.02 · Data: 2026-12-27
+Wersja: 02.03 · Data: 2027-01-01
 
 Jeden plik dla Claude, SOL (ChatGPT, Codex) i każdego kolejnego modelu. `CLAUDE.md` tylko go
 importuje, bo Claude Code czyta `CLAUDE.md`, a Codex `AGENTS.md`. Zastępuje
@@ -20,6 +20,7 @@ Ten plik wystarcza na start. Resztę czytaj, gdy zadanie jej dotyczy:
 |---|---|
 | sprzeczności źródeł, usług, Rendera, Supabase, Actions | `SOT-SOA-AKTUALNA.md` — rozstrzyga przy sprzeczności |
 | nowego adresu, pliku HTML, katalogu | `SOL_DOKUMENTACJA-KATALOGI-AKTUALNA.md`, sekcja 0.1 |
+| nowej strony, nowej sekcji albo edycji strony | `techniczne/STRONY-I-SEKCJE-AKTUALNA.md` |
 | nowego wydania, stubu, wejścia WWW | `SOL_DOKUMENTACJA-STUBY-AKTUALNA.md` |
 | piosenek, playlist, audio, tekstów | odpowiednią `SOL_DOKUMENTACJA-*-AKTUALNA.md` |
 | zadań do zrobienia | `zadania/` |
