@@ -26,55 +26,38 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Tags and vectors</div>
     <h1 id="piosenki-tagi-i-wektory">Similar songs</h1>
     <p class="lead">There are two ways to look for similar songs: by tags, that is, named concepts, or by vectors, that is, the meaning of the whole text.</p>
-    <p class="ver">Version: 01.00 · Date: 2027-01-01</p>
+    <p class="ver">Version: 01.01 · Date: 2027-01-01</p>
   </header>
 
   <h2 class="section-title" id="piosenki">Songs: tags do the work here</h2>
-  <p class="lead">A song about loneliness may never use the word “loneliness”. That is why someone had to read it and name it first. The dictionary has 165 tags arranged on 17 semantic axes, in 5 families.</p>
+  <p class="lead">A song about loneliness may never use the word “loneliness”. That is why someone had to read it and name it first.</p>
+
   <h3 id="przyklad-samotnosc-i-ulga-naraz">Example: loneliness and relief together</h3>
-  <pre><code>select lyrics_id from tag_snapshots
-where tags ~ '(^|; *)samotnosc(:|;|$)'
-  and tags ~ '(^|; *)ulga(:|;|$)';</code></pre>
-  <p class="lead">Loneliness (<code>samotnosc</code>) has 149 lyrics, relief (<code>ulga</code>) has 21, and only three have both: “Easy” (Son Lux), “2015” (Hey) and “Dream a Little Dream of Me” (The Mamas &amp; the Papas). When a language model receives those three lyrics and answers from them, that is RAG without vectors.</p>
+  <p class="lead">Only three lyrics have both tags: “Easy” (Son Lux), “2015” (Hey) and “Dream a Little Dream of Me” (The Mamas &amp; the Papas). When a language model answers from them, that is RAG without vectors.</p>
   <div class="tools">
-    <div class="tool"><div class="no">01</div><div class="name">What tags give</div><div class="desc">It is clear why a song was returned. You can also count: how often, since when, paired with what. Vector search alone does not do that.</div></div>
-    <div class="tool"><div class="no">02</div><div class="name">What they do not give</div><div class="desc">They cannot find anything that has no tag. They also depend on how consistently someone tagged.</div></div>
-    <div class="tool"><div class="no">03</div><div class="name">What is not RAG</div><div class="desc">Charts and tag statistics. That is data analysis: no model writes an answer there.</div></div>
+    <div class="tool"><div class="no">01</div><div class="name">What tags give</div><div class="desc">It is clear why a song was returned. You can also count: how often, since when, paired with what.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">What they do not give</div><div class="desc">They cannot find anything that has no tag.</div></div>
   </div>
 
   <h2 class="section-title" id="podobne-piosenki">Similar songs: vectors win here</h2>
   <p class="lead">Tags see only the concepts that someone put in the dictionary. A vector is made from the whole text, so it connects songs for which nobody invented a common label, even in two languages.</p>
   <div class="wrap"><table>
-    <thead><tr><th scope="col">Pair</th><th scope="col">What connects them</th><th scope="col">Words in common</th><th scope="col">Place by tags</th></tr></thead>
+    <thead><tr><th scope="col">Pair</th><th scope="col">What connects them</th><th scope="col">Words in common</th></tr></thead>
     <tbody>
-      <tr><th scope="row">“Major Tom” (Peter Schilling) and “Space Oddity” (David Bowie)</th><td>the same Major Tom, in German and in English</td><td>3%</td><td>2 and 2</td></tr>
-      <tr><th scope="row">“A Horse with No Name” (America) and “Nie ma wody na pustyni” (Bajm; “There is no water in the desert”)</th><td>a journey through the desert</td><td>0%</td><td>152 and 97</td></tr>
-      <tr><th scope="row">“Army Dreamers” (Gotye and others) and “Orszaki, dworaki” (Osiecka, Satanowski)</th><td>the young who die in war</td><td>0%</td><td>53 and 59</td></tr>
-      <tr><th scope="row">“Royals” (Lorde) and “Damą Być” (Maja Kleszcz; “To be a lady”)</th><td>dreaming of luxury without money</td><td>0%</td><td>1 and 1</td></tr>
-      <tr><th scope="row">“Zegarmistrz światła” (Woźniak) and “Noc komety” (Andrzejczak)</th><td>a vision of the end, and light</td><td>14%</td><td>72 and 89</td></tr>
+      <tr><th scope="row">“Major Tom” (Peter Schilling) and “Space Oddity” (David Bowie)</th><td>the same Major Tom, in German and in English</td><td>3%</td></tr>
+      <tr><th scope="row">“A Horse with No Name” (America) and “Nie ma wody na pustyni” (Bajm; “There is no water in the desert”)</th><td>a journey through the desert</td><td>0%</td></tr>
+      <tr><th scope="row">“Army Dreamers” (Gotye and others) and “Orszaki, dworaki” (Osiecka, Satanowski)</th><td>the young who die in war</td><td>0%</td></tr>
+      <tr><th scope="row">“Royals” (Lorde) and “Damą Być” (Maja Kleszcz; “To be a lady”)</th><td>dreaming of luxury without money</td><td>0%</td></tr>
+      <tr><th scope="row">“Zegarmistrz światła” (Woźniak) and “Noc komety” (Andrzejczak)</th><td>a vision of the end, and light</td><td>14%</td></tr>
     </tbody>
   </table></div>
-  <p class="lead">The last column shows where each song stands on the list of songs similar to the other one, when only shared tags are counted.</p>
+  <p class="lead">Tags alone also ranked two of these pairs high: “Major Tom” and “Royals”. The other three were lost far down the list.</p>
 
   <h3 id="ta-sama-piosenka-inne-wykonanie">The same song, a different recording</h3>
-  <p class="lead">The vectors gathered versions and covers by themselves, for example “Your Woman” and “Jolene”. They also found “La Vie en rose” in English and in French. These are examples, not a test of accuracy.</p>
-
-  <div class="flow"><strong>SQL alone is enough:</strong><br>A question in words has to be turned into a vector outside the database. A song already has its vector, so similar ones can be searched for straight away, also from a phone. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PODOBNE_PIOSENKI.md">Queries and the full list (in Polish)</a>.</div>
+  <p class="lead">The vectors gathered versions and covers by themselves, even “La Vie en rose” in English and in French. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PODOBNE_PIOSENKI.md">The full list (in Polish)</a>.</p>
 
   <h2 class="section-title" id="wektory-piosenek">Song vectors: they stick to the language of the question</h2>
-  <p class="lead">The model sticks to the language of the question. Twelve questions in Polish and the same ones in English, ten results each:</p>
-  <div class="wrap"><table>
-    <thead><tr><th scope="col"></th><th scope="col">Questions in Polish</th><th scope="col">Questions in English</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Polish songs in the results</th><td>110 of 120</td><td>0 of 120</td></tr>
-      <tr><th scope="row">Different songs in the results</th><td>70</td><td>102</td></tr>
-    </tbody>
-  </table></div>
-
-  <div class="flow"><strong>Conclusion:</strong><br>The library is bilingual, so a question has to be asked in both languages, taking the top of each list separately. Tags do not have this problem: <code>samotnosc</code> (loneliness) means the same for a Polish and an English song. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Details of the measurement (in Polish)</a>.</div>
-
-  <h2 class="section-title" id="podzial-piosenek">How to split a song that is too long</h2>
-  <p class="lead">The model reads a limited piece of text at a time. Most songs fit whole, and the longer ones are cut into equal parts between stanzas, where they pause anyway. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Full analysis (in Polish)</a>.</p>
+  <p class="lead">Asked in Polish, vectors return almost only Polish songs; asked in English, not a single Polish one. So a question has to be asked in both languages. Tags do not have this problem, because they mean the same in every language. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Details of the measurement (in Polish)</a>.</p>
 
   <footer>Similar songs · figures from the database, as of 2026-12-27</footer>
 </div>

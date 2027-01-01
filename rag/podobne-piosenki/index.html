@@ -26,55 +26,38 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Tagi i wektory</div>
     <h1 id="piosenki-tagi-i-wektory">Podobne piosenki</h1>
     <p class="lead">Podobnych piosenek można szukać na dwa sposoby: po tagach, czyli nazwanych pojęciach, albo po wektorach, czyli po znaczeniu całego tekstu.</p>
-    <p class="ver">Wersja: 01.00 · Data: 2027-01-01</p>
+    <p class="ver">Wersja: 01.01 · Data: 2027-01-01</p>
   </header>
 
   <h2 class="section-title" id="piosenki">Piosenki: tu pracują tagi</h2>
-  <p class="lead">Piosenka o samotności potrafi ani razu nie użyć słowa „samotność”. Dlatego ktoś musiał ją najpierw przeczytać i nazwać. Słownik ma 165 tagów ułożonych na 17 osiach znaczeń, w 5 rodzinach.</p>
+  <p class="lead">Piosenka o samotności potrafi ani razu nie użyć słowa „samotność”. Dlatego ktoś musiał ją najpierw przeczytać i nazwać.</p>
+
   <h3 id="przyklad-samotnosc-i-ulga-naraz">Przykład: samotność i ulga naraz</h3>
-  <pre><code>select lyrics_id from tag_snapshots
-where tags ~ '(^|; *)samotnosc(:|;|$)'
-  and tags ~ '(^|; *)ulga(:|;|$)';</code></pre>
-  <p class="lead">Samotność ma 149 tekstów, ulgę 21, a oba tagi razem tylko trzy: „Easy” (Son Lux), „2015” (Hey) i „Dream a Little Dream of Me” (The Mamas &amp; the Papas). Gdy model językowy dostanie te trzy teksty i na ich podstawie odpowie, mamy RAG bez wektorów.</p>
+  <p class="lead">Oba tagi naraz mają tylko trzy teksty: „Easy” (Son Lux), „2015” (Hey) i „Dream a Little Dream of Me” (The Mamas &amp; the Papas). Gdy model językowy na ich podstawie odpowie, mamy RAG bez wektorów.</p>
   <div class="tools">
-    <div class="tool"><div class="no">01</div><div class="name">Co dają tagi</div><div class="desc">Wiadomo, dlaczego utwór trafił do wyniku. Da się też liczyć: ile razy, od kiedy, z czym w parze. Samo szukanie po wektorach tego nie robi.</div></div>
-    <div class="tool"><div class="no">02</div><div class="name">Czego nie dają</div><div class="desc">Nie znajdą niczego, na co nie ma tagu. Zależą też od tego, jak równo ktoś tagował.</div></div>
-    <div class="tool"><div class="no">03</div><div class="name">Co nie jest RAG-iem</div><div class="desc">Wykresy i statystyki tagów. To analiza danych: żaden model nie pisze tam odpowiedzi.</div></div>
+    <div class="tool"><div class="no">01</div><div class="name">Co dają tagi</div><div class="desc">Wiadomo, dlaczego utwór trafił do wyniku. Da się też liczyć: ile razy, od kiedy, z czym w parze.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Czego nie dają</div><div class="desc">Nie znajdą niczego, na co nie ma tagu.</div></div>
   </div>
 
   <h2 class="section-title" id="podobne-piosenki">Podobne piosenki: tu wektory wygrywają</h2>
   <p class="lead">Tagi widzą tylko pojęcia, które ktoś wpisał do słownika. Wektor powstaje z całego tekstu, więc łączy piosenki, dla których nikt nie wymyślił wspólnej etykiety, nawet w dwóch językach.</p>
   <div class="wrap"><table>
-    <thead><tr><th scope="col">Para</th><th scope="col">Co je łączy</th><th scope="col">Wspólne słowa</th><th scope="col">Miejsce po tagach</th></tr></thead>
+    <thead><tr><th scope="col">Para</th><th scope="col">Co je łączy</th><th scope="col">Wspólne słowa</th></tr></thead>
     <tbody>
-      <tr><th scope="row">„Major Tom” (Peter Schilling) i „Space Oddity” (David Bowie)</th><td>ten sam Major Tom, po niemiecku i po angielsku</td><td>3%</td><td>2 i 2</td></tr>
-      <tr><th scope="row">„A Horse with No Name” (America) i „Nie ma wody na pustyni” (Bajm)</th><td>wędrówka przez pustynię</td><td>0%</td><td>152 i 97</td></tr>
-      <tr><th scope="row">„Army Dreamers” (Gotye i inni) i „Orszaki, dworaki” (Osiecka, Satanowski)</th><td>młodzi, którzy giną na wojnie</td><td>0%</td><td>53 i 59</td></tr>
-      <tr><th scope="row">„Royals” (Lorde) i „Damą Być” (Maja Kleszcz)</th><td>marzenie o luksusie bez pieniędzy</td><td>0%</td><td>1 i 1</td></tr>
-      <tr><th scope="row">„Zegarmistrz światła” (Woźniak) i „Noc komety” (Andrzejczak)</th><td>wizja końca i światło</td><td>14%</td><td>72 i 89</td></tr>
+      <tr><th scope="row">„Major Tom” (Peter Schilling) i „Space Oddity” (David Bowie)</th><td>ten sam Major Tom, po niemiecku i po angielsku</td><td>3%</td></tr>
+      <tr><th scope="row">„A Horse with No Name” (America) i „Nie ma wody na pustyni” (Bajm)</th><td>wędrówka przez pustynię</td><td>0%</td></tr>
+      <tr><th scope="row">„Army Dreamers” (Gotye i inni) i „Orszaki, dworaki” (Osiecka, Satanowski)</th><td>młodzi, którzy giną na wojnie</td><td>0%</td></tr>
+      <tr><th scope="row">„Royals” (Lorde) i „Damą Być” (Maja Kleszcz)</th><td>marzenie o luksusie bez pieniędzy</td><td>0%</td></tr>
+      <tr><th scope="row">„Zegarmistrz światła” (Woźniak) i „Noc komety” (Andrzejczak)</th><td>wizja końca i światło</td><td>14%</td></tr>
     </tbody>
   </table></div>
-  <p class="lead">Ostatnia kolumna pokazuje, które miejsce każda z piosenek zajmuje na liście podobnych do drugiej, gdy liczyć tylko wspólne tagi.</p>
+  <p class="lead">Same tagi też wysoko postawiły dwie z tych par: „Major Tom” i „Royals”. Pozostałe trzy zgubiły daleko na liście.</p>
 
   <h3 id="ta-sama-piosenka-inne-wykonanie">Ta sama piosenka, inne wykonanie</h3>
-  <p class="lead">Wektory same zebrały wersje i covery, na przykład „Your Woman” i „Jolene”. Znalazły też „La Vie en rose” po angielsku i po francusku. To przykłady, a nie test trafności.</p>
-
-  <div class="flow"><strong>Wystarczy sam SQL:</strong><br>Pytanie słowami trzeba zamienić na wektor poza bazą. Piosenka swój wektor już ma, więc podobnych można szukać od razu, także z telefonu. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PODOBNE_PIOSENKI.md">Zapytania i pełna lista</a>.</div>
+  <p class="lead">Wektory same zebrały wersje i covery, a nawet „La Vie en rose” po angielsku i po francusku. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PODOBNE_PIOSENKI.md">Pełna lista</a>.</p>
 
   <h2 class="section-title" id="wektory-piosenek">Wektory piosenek: trzymają się języka pytania</h2>
-  <p class="lead">Model trzyma się języka pytania. Dwanaście pytań po polsku i te same po angielsku, po dziesięć wyników na każde:</p>
-  <div class="wrap"><table>
-    <thead><tr><th scope="col"></th><th scope="col">Pytania po polsku</th><th scope="col">Pytania po angielsku</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Polskie piosenki w wynikach</th><td>110 ze 120</td><td>0 ze 120</td></tr>
-      <tr><th scope="row">Różne piosenki w wynikach</th><td>70</td><td>102</td></tr>
-    </tbody>
-  </table></div>
-
-  <div class="flow"><strong>Wniosek:</strong><br>Biblioteka jest dwujęzyczna, więc pytać trzeba w obu językach i brać początek każdej listy osobno. Tagi tego kłopotu nie mają: <code>samotnosc</code> znaczy to samo przy polskiej i angielskiej piosence. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Szczegóły pomiaru</a>.</div>
-
-  <h2 class="section-title" id="podzial-piosenek">Jak podzielić za długą piosenkę</h2>
-  <p class="lead">Model czyta naraz ograniczony kawałek tekstu. Większość piosenek mieści się w całości, a dłuższe są cięte na równe części między zwrotkami, tam, gdzie same robią przerwę. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Cała analiza</a>.</p>
+  <p class="lead">Na pytanie po polsku wektory dają prawie same polskie piosenki, a na pytanie po angielsku ani jednej polskiej. Dlatego pytać trzeba w obu językach. Tagi tego kłopotu nie mają, bo znaczą to samo w każdym. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Szczegóły pomiaru</a>.</p>
 
   <footer>Podobne piosenki · liczby z bazy, stan na 2026-12-27</footer>
 </div>

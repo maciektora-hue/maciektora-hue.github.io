@@ -30,15 +30,15 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <h2 class="section-title">Tools</h2>
   <a class="viewer" href="content-explorer.html?ui=en">
     <strong>Content Explorer · whole site</strong>
-    <span>A public map of the live data: projects, documents, section hierarchy, Polish/English titles and descriptions, anchors, deep links and keywords. It exposes the structure without imposing an interpretation.</span>
+    <span>All the texts on this site: documents, sections, descriptions and keywords.</span>
   </a>
   <a class="viewer" href="sql-viewer.html">
     <strong>SQL database viewer</strong>
-    <span>Live PostgreSQL / Supabase schema: tables, columns, keys, row counts and sizes, read through the API.</span>
+    <span>How the database is built. Live data.</span>
   </a>
   <a class="viewer" href="../piosenki/playlisty-en.html">
     <strong>Playlist viewer</strong>
-    <span>Read-only view of playlists stored in SQL: playlist → tracks, track → playlists, and external tracks without an explicit <code>utwu_id</code> mapping. At present, all playlists loaded here are Maciek Tora’s own playlists.</span>
+    <span>Which songs are on which playlist, and the other way round.</span>
   </a>
 
   <h2 class="section-title">What we actually keep in SQL</h2>
@@ -51,45 +51,32 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="tool"><div class="no">05</div><div class="name">Audio</div><div class="desc">Information about audio files and how they are linked to songs, together with detailed measurements of sound: loudness, stereo, frequency content, timbre, rhythm, tempo, key and many other features used to compare recordings.</div></div>
     <div class="tool"><div class="no">06</div><div class="name">Russia and AuDHD</div><div class="desc">A content map of both sections: which documents exist, how they are split into sections, their order and hierarchy, where anchors point and what descriptions are attached to individual fragments.</div></div>
     <div class="tool"><div class="no">07</div><div class="name">Section keywords</div><div class="desc">A shared dictionary of concepts and the assignments of those concepts to text sections, including AuDHD. This makes it possible to connect different passages by meaning even when they use different wording.</div></div>
-    <div class="tool"><div class="no">08</div><div class="name">Vectors of the texts</div><div class="desc">All the texts on this site, in Polish and in English, are split by section into more than 2,700 pieces (chunks), each marked with its language. For comparison, the Russia texts (1,186 pieces) are also split at a fixed length (917). Each piece has a vector, 384 numbers describing its meaning, so a search can go by sense and not only by words. In a small test on the Russia texts, splitting by section did better: the right passage was in the top five for 7 of 9 questions, and after a second model (a reranker) reordered the results it came first, also for 7 of 9. The <a href="../rag/pytania/index-en.html">example questions</a> use it. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/CZASY_KROKOW.md">Description and test results (in Polish)</a>.</div></div>
-    <div class="tool"><div class="no">09</div><div class="name">Vectors of the song lyrics</div><div class="desc">1,058 vectors for all 939 lyrics, the same model. SQL alone finds similar songs, versions and covers, because every song already has its vector in the database. <a href="../rag/podobne-piosenki/index-en.html">Results</a>.</div></div>
+    <div class="tool"><div class="no">08</div><div class="name">Vectors of the texts</div><div class="desc">Each piece of text has a vector, numbers describing its meaning, so a search can go by sense and not only by words. The <a href="../rag/pytania/index-en.html">example questions</a> use it.</div></div>
+    <div class="tool"><div class="no">09</div><div class="name">Vectors of the song lyrics</div><div class="desc">The same for song lyrics. This is how <a href="../rag/podobne-piosenki/index-en.html">similar songs</a>, versions and covers are found.</div></div>
   </div>
 
   <div class="flow"><strong>In plain English:</strong><br>HTML shows the content to a person. SQL remembers what each thing is, what it belongs to, what it connects to, and what can later be counted or compared.</div>
 
   <h2 class="section-title" id="wektory">How the vectors were made</h2>
-  <p class="lead">The vectors of the Russia texts were computed on 27 December 2026 and those of the other texts on 1 January 2027, outside the website and outside the database: in a temporary cloud container where an AI agent (Claude Code) was working. On an ordinary processor, with no graphics card and no paid API.</p>
+  <p class="lead">An AI agent (Claude Code) computed them in the cloud, on an ordinary processor, with no paid API.</p>
   <div class="tools">
-    <div class="tool"><div class="no">01</div><div class="name">Splitting the texts</div><div class="desc">The script <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/chunki.py"><code>chunki.py</code></a> took 16 Russia texts from their HTML files and split them in two ways, up to 450 tokens per piece (a token is a word or part of one). The rest of the site is split by section by <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/chunki_tekstow.py"><code>chunki_tekstow.py</code></a>.</div></div>
-    <div class="tool"><div class="no">02</div><div class="name">Computing the vectors</div><div class="desc">A small open model, <code>multilingual-e5-small</code>, turned each piece into 384 numbers. For the Russia texts this took 59 seconds for the split by section and 55 seconds for the fixed length, on 4 processor cores.</div></div>
-    <div class="tool"><div class="no">03</div><div class="name">Test</div><div class="desc">Ten questions, one of them deliberately without an answer. We checked whether the right passage was in the top five, without a reranker and with one (<code>bge-reranker-v2-m3</code>). <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/WYNIKI_PYTAN.md">Results question by question (in Polish)</a>.</div></div>
-    <div class="tool"><div class="no">04</div><div class="name">Saving to SQL</div><div class="desc">The database itself downloaded the finished file from this repository, verified its checksum and saved everything in the <code>content_chunks</code> table (PostgreSQL with the pgvector extension). The file was temporary and has been removed.</div></div>
-    <div class="tool"><div class="no">05</div><div class="name">Check</div><div class="desc">The same 10 questions asked in SQL returned exactly the same top fives as the test in the container, for both ways of splitting.</div></div>
+    <div class="tool"><div class="no">01</div><div class="name">Splitting</div><div class="desc">A script divides the texts into pieces, section by section.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Computing</div><div class="desc">A small open model turns each piece into a vector.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Saving</div><div class="desc">The vectors go into the SQL database, next to the text they were made from.</div></div>
+    <div class="tool"><div class="no">04</div><div class="name">Testing</div><div class="desc">Questions with a known answer checked whether the search finds it. <a href="../rag/index-en.html#proza">Result</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/CZASY_KROKOW.md">details (in Polish)</a>.</div></div>
   </div>
-
-  <div class="flow"><strong>What the database does not do:</strong><br>It does not compute vectors. Every new question must first be turned into a vector by the same model, outside the database. After a text changes, its vectors have to be computed and loaded again.</div>
 
   <h2 class="section-title" id="modele-rag">What did what: embedder, reranker and the rest</h2>
   <div class="tools">
-    <div class="tool"><div class="no">01</div><div class="name">Chunker</div><div class="desc">Splits the text into pieces. It is not a model but our own script, <code>chunki.py</code>. It measures length with the embedder’s tokenizer, so that no piece is too long for it.</div></div>
-    <div class="tool"><div class="no">02</div><div class="name">Embedder</div><div class="desc">The <a href="https://huggingface.co/intfloat/multilingual-e5-small"><code>multilingual-e5-small</code></a> model. It turns text into a vector, 384 numbers describing its meaning. Each piece is computed once, the question at every search. Texts with a similar sense get similar numbers.</div></div>
-    <div class="tool"><div class="no">03</div><div class="name">Vector database</div><div class="desc">PostgreSQL with the <code>pgvector</code> extension. It stores the vectors and finds the pieces closest to the question. It is fast but approximate in judging what fits.</div></div>
-    <div class="tool"><div class="no">04</div><div class="name">Reranker</div><div class="desc">The <a href="https://huggingface.co/BAAI/bge-reranker-v2-m3"><code>bge-reranker-v2-m3</code></a> model. It reads the question together with each of the 20 best pieces and puts them in a better order. It is more accurate but slower: about 3 seconds per question. With the split by section, it put the right passage first for 7 of 9 questions instead of 2. Used only in the test, in the container.</div></div>
-    <div class="tool"><div class="no">05</div><div class="name">BM25</div><div class="desc">Classic word matching, with no AI. In the test it searched tags, titles and summaries as a baseline for the vectors: 3 of 9 questions in the top five.</div></div>
-    <div class="tool"><div class="no">06</div><div class="name">The model that writes the answer</div><div class="desc">Not part of the test: we checked the search only. In full RAG (Retrieval-Augmented Generation), a language model receives the retrieved pieces and answers from them.</div></div>
+    <div class="tool"><div class="no">01</div><div class="name">Embedder</div><div class="desc"><a href="https://huggingface.co/intfloat/multilingual-e5-small"><code>multilingual-e5-small</code></a> turns the text and the question into vectors.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Vector database</div><div class="desc">PostgreSQL with the <code>pgvector</code> extension finds the pieces closest to the question.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">Reranker</div><div class="desc"><a href="https://huggingface.co/BAAI/bge-reranker-v2-m3"><code>bge-reranker-v2-m3</code></a> reads the question together with the best pieces and puts them in a better order. More accurate, but slower.</div></div>
+    <div class="tool"><div class="no">04</div><div class="name">The model that writes the answer</div><div class="desc">Claude answers from the pieces that were found.</div></div>
   </div>
 
   <h2 class="section-title" id="rag-bez-wektorow">RAG without vectors: song tags</h2>
-  <p class="lead">RAG does not require vectors. It is enough that the system first retrieves something and a language model then answers from what was found. Searching by tags in SQL counts too, but not all work with tags is RAG.</p>
-  <div class="tools">
-    <div class="tool"><div class="no">01</div><div class="name">Tag statistics</div><div class="desc"><strong>Not RAG.</strong> Charts, correlations and time windows are data analysis: no model writes an answer.</div></div>
-    <div class="tool"><div class="no">02</div><div class="name">Tagging the lyrics</div><div class="desc"><strong>Not RAG.</strong> Assigning tags to lyrics is classification, which prepares the data for later retrieval.</div></div>
-    <div class="tool"><div class="no">03</div><div class="name">A question to the library</div><div class="desc"><strong>RAG without vectors.</strong> For example: “what did I listen to about loneliness and relief?”. SQL selects songs by tag, and a language model reads the result and answers. When the model writes the queries itself, it is also agentic RAG.</div></div>
-    <div class="tool"><div class="no">04</div><div class="name">What tags give</div><div class="desc">It is clear why a song was returned, because tags have families and semantic axes, and some also have written definitions. SQL can also count how often something occurs, which vector search alone does not do.</div></div>
-    <div class="tool"><div class="no">05</div><div class="name">What tags do not give</div><div class="desc">They cover only the concepts that a human and an AI considered necessary. <a href="../rag/podobne-piosenki/index-en.html">Vectors</a> are better at finding similar songs.</div></div>
-  </div>
-
-  <div class="flow"><strong>Where this works:</strong><br>In a conversation with Claude on the author’s private account, because only there does it have access to the database. The Russia texts work the same way: Claude finds sections by keyword. The website has no such feature, because <a href="../rag/index-en.html#dostep">no API is connected</a>: the song statistics pages are data analysis, not RAG.</div>
+  <p class="lead">RAG does not require vectors. Asked “what did I listen to about loneliness and relief?”, SQL selects songs by tag, and a language model reads the result and answers. Charts and tag statistics alone are data analysis, not RAG.</p>
+  <div class="flow"><strong>Where this works:</strong><br>A question of your own works only in a conversation with Claude on the author’s private account. The website has <a href="../rag/pytania/index-en.html">prepared examples</a>.</div>
 
   <h2 class="section-title">How the pieces are connected</h2>
   <div class="tools">
