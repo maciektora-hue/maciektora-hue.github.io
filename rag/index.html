@@ -27,7 +27,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Wektory kontra tagi · proza kontra piosenki</div>
     <h1 id="rag-na-dwa-sposoby">RAG na dwa sposoby</h1>
     <p class="lead">Dwa zbiory tekstów i dwa sposoby, żeby coś w nich znaleźć. Prozę z tej witryny i słowa piosenek można przeszukiwać tak samo: po słowach kluczowych (tagach) albo po znaczeniu (wektorach). Strona pokazuje, gdzie który sposób wygrywa i dlaczego RAG nie musi mieć wektorów.</p>
-    <p class="ver">Wersja: 01.15 · Data: 2027-01-01</p>
+    <p class="ver">Wersja: 01.16 · Data: 2027-01-01</p>
   </header>
 
   <h2 class="section-title" id="przyklady-pytan">Przykłady pytań</h2>
@@ -49,8 +49,8 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <thead><tr><th scope="col"></th><th scope="col">Co robi</th><th scope="col">Czy to RAG</th></tr></thead>
     <tbody>
       <tr><th scope="row"><a href="../techniczne/content-explorer.html?ui=pl">Przeglądarka treści na WWW</a></th><td>klikasz dokumenty, sekcje i słowa kluczowe, a baza SQL je pokazuje</td><td>nie: nikt nie odpowiada na pytanie</td></tr>
-      <tr><th scope="row"><a href="pytania/">Przykłady pytań</a></th><td>klikasz pytanie i dostajesz przygotowaną wcześniej odpowiedź z fragmentami, z których powstała</td><td>tak, ale tylko dla gotowych pytań</td></tr>
-      <tr><th scope="row">Rozmowa z Claude na koncie autora</th><td>piszesz pytanie zwykłym językiem, Claude dobiera słowa kluczowe, wyszukuje w bazie właściwe sekcje albo piosenki i odpowiada na ich podstawie</td><td>tak</td></tr>
+      <tr><th scope="row"><a href="pytania/">Przykłady pytań</a></th><td>klikasz pytanie i dostajesz gotową odpowiedź z fragmentami, z których powstała. Fragmenty znalazły wektory, pięć najlepszych wybrał reranker, a odpowiedź napisał z nich Claude</td><td>tak, ale tylko dla gotowych pytań</td></tr>
+      <tr><th scope="row">Rozmowa z Claude na koncie autora</th><td>piszesz pytanie zwykłym językiem i wybierasz, jak Claude ma szukać w bazie:<br><strong>po wektorach</strong>, czyli po znaczeniu. Model zamienia pytanie na wektor, a baza znajduje najbliższe fragmenty. Własne pytanie wymaga Claude Code, bo tam da się uruchomić ten model;<br><strong>po słowach kluczowych</strong>, a w piosenkach po tagach.<br>Potem Claude czyta, co znalazł, i na tej podstawie odpowiada</td><td>tak</td></tr>
     </tbody>
   </table></div>
 
