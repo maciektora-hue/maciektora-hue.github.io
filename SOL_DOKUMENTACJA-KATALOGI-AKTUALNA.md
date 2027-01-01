@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.27 · 2027-01-01
+Wersja 02.28 · 2027-01-01
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -544,7 +544,7 @@ i peryferii. Nagranie z historycznego zbioru `v08` bez takiej playlisty ma opis 
 a dodane później „Poza mapą”. API nie zwraca słów piosenek.
 Przy wyniku stoi odległość (1 − podobieństwo) i jej opis według subiektywnej skali; progi są w `skala.js`.
 
-Podstrona `piosenki/kropki-i-kreski/` (tylko po polsku): wszystkie piosenki z mapy brzmienia jako kropki, a bliskie
+Podstrona `piosenki/kropki-i-kreski/` (po polsku i angielsku, wspólny skrypt): wszystkie piosenki z mapy brzmienia jako kropki, a bliskie
 słowa jako kreski. Dane: `GET /api/piosenki/mapa-slow` z tabeli `lyrics_distances`, w której jest każda para tekstów.
 Po dodaniu piosenki albo zmianie jej wektora uruchom jeszcze raz `INSERT`
 z `piosenki/migrations/2027-01-01-lyrics-distances.sql`. Układ kropek jest schematem liczonym w przeglądarce.

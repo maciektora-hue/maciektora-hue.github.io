@@ -22,6 +22,19 @@
   const kolor = m => KOLORY[m] || '#b9c4bd';
   const MOSTY = { 'Most Głębia-Ruch': ['Wyspa Głębi', 'Wyspa Ruchu'], 'Most Światło-Ruch': ['Wyspa Ruchu', 'Wyspa Światła'], 'Most Głębia-Światło': ['Wyspa Światła', 'Wyspa Głębi'] };
   const NAZWY = { 'Wyspa Ruchu': 'Ruch', 'Wyspa Głębi': 'Głębia', 'Wyspa Światła': 'Światło' };
+  const MIEJSCA_EN = {
+    'Wyspa Ruchu': 'Motion island', 'Wyspa Głębi': 'Depth island', 'Wyspa Światła': 'Light island',
+    'Most Głębia-Ruch': 'Depth ↔ Motion bridge', 'Most Światło-Ruch': 'Light ↔ Motion bridge', 'Most Głębia-Światło': 'Depth ↔ Light bridge',
+    'Strefa przejściowa': 'Transition zone', 'Peryferia': 'Periphery', 'Ruch': 'Motion', 'Głębia': 'Depth', 'Światło': 'Light'
+  };
+  const miejsce = m => PO_ANGIELSKU && MIEJSCA_EN[m] || m;
+  const T = PO_ANGIELSKU ? {
+    prog: (d, n) => `Lyrics distance below ${d}: ${n.toLocaleString('en')} lines`,
+    wroc: 'Show all lines', brak: 'Not on this map.', blad: 'The database did not answer. Try again in a moment.'
+  } : {
+    prog: (d, n) => `Odległość słów poniżej ${d}: ${n.toLocaleString('pl')} kresek`,
+    wroc: 'Pokaż wszystkie kreski', brak: 'Nie ma takiej na mapie.', blad: 'Baza nie odpowiedziała. Spróbuj za chwilę.'
+  };
   const rad = k => k * Math.PI / 180;
 
   const uloz = piosenki => {
@@ -33,11 +46,11 @@
       p.x = x + r * Math.cos(k); p.y = y + r * Math.sin(k);
     });
     kolo('Strefa przejściowa', 0, 0);
-    const podpisy = [['Strefa przejściowa', 0, promien('Strefa przejściowa') + 34, 'cichy']];
+    const podpisy = [[miejsce('Strefa przejściowa'), 0, promien('Strefa przejściowa') + 34, 'cichy']];
     for (const [m, kat] of Object.entries(KATY)) {
       const x = R * Math.cos(rad(kat)), y = R * Math.sin(rad(kat));
       kolo(m, x, y);
-      podpisy.push([NAZWY[m], x, kat < 0 ? y - promien(m) - 14 : y + promien(m) + 32, '']);
+      podpisy.push([miejsce(NAZWY[m]), x, kat < 0 ? y - promien(m) - 14 : y + promien(m) + 32, '']);
     }
     for (const [m, [a, b]] of Object.entries(MOSTY)) {
       const g = grupy[m] || [], wycinek = w => (promien(w) + 20) / R * 180 / Math.PI;
@@ -91,7 +104,7 @@
       const prog = +$('prog').value, widac = pary.filter(p => p[2] < prog);
       kreski.setAttribute('d', widac.map(linia).join(''));
       kreski.setAttribute('stroke-opacity', Math.min(.55, 9 / Math.sqrt(widac.length + 1)).toFixed(2));
-      $('opis-progu').textContent = `Odległość słów poniżej ${ulamek(prog)}: ${widac.length.toLocaleString('pl')} kresek`;
+      $('opis-progu').textContent = T.prog(ulamek(prog), widac.length);
     };
 
     const pozycja = (p, d) => {
@@ -99,7 +112,7 @@
       b.type = 'button';
       znak.style.background = kolor(p.miejsce);
       nazwa.append(znak, el('strong', '', p.tytul), ' ', el('span', '', p.wykonawca));
-      b.append(nazwa, el('span', '', p.miejsce + (d == null ? '' : ` · ${opisOdleglosci(d)} ${ulamek(d)}`)));
+      b.append(nazwa, el('span', '', miejsce(p.miejsce) + (d == null ? '' : ` · ${opisOdleglosci(d)} ${ulamek(d)}`)));
       b.addEventListener('click', () => wybierz(p));
       li.append(b);
       return li;
@@ -116,9 +129,9 @@
       p.kropka.classList.add('wazna', 'srodek');
       bliscy.forEach(([b]) => b.kropka.classList.add('wazna'));
       wybrane.setAttribute('d', bliscy.map(([b]) => linia([p, b])).join(''));
-      const glowa = el('div', 'note naglowek'), nazwa = el('div'), znak = el('i', 'kolor'), wroc = el('button', '', 'Pokaż wszystkie kreski');
+      const glowa = el('div', 'note naglowek'), nazwa = el('div'), znak = el('i', 'kolor'), wroc = el('button', '', T.wroc);
       znak.style.background = kolor(p.miejsce);
-      nazwa.append(znak, el('strong', '', p.tytul), ` ${p.wykonawca} `, el('span', 'opis', `· ${p.miejsce}`));
+      nazwa.append(znak, el('strong', '', p.tytul), ` ${p.wykonawca} `, el('span', 'opis', `· ${miejsce(p.miejsce)}`));
       wroc.type = 'button';
       wroc.addEventListener('click', () => wybierz(null));
       glowa.append(nazwa, wroc);
@@ -149,12 +162,12 @@
       const s = prosto($('szukaj').value.trim());
       const ok = s.length < 2 ? [] : piosenki.filter(p => prosto(`${p.wykonawca} ${p.tytul}`).includes(s)).slice(0, 6);
       $('trafienia').replaceChildren(...ok.map(p => pozycja(p)));
-      if (s.length > 1 && !ok.length) $('trafienia').append(el('li', 'muted', 'Nie ma takiej na mapie.'));
+      if (s.length > 1 && !ok.length) $('trafienia').append(el('li', 'muted', T.brak));
     });
     $('prog').disabled = $('szukaj').disabled = false;
     rysuj();
   };
 
   fetch(API).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(start)
-    .catch(e => { console.error(e); $('opis-progu').textContent = 'Baza nie odpowiedziała. Spróbuj za chwilę.'; });
+    .catch(e => { console.error(e); $('opis-progu').textContent = T.blad; });
 })();
