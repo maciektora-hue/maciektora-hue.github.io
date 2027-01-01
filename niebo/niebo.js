@@ -1,7 +1,8 @@
-// Silnik „Nieba z tekstów”: wspólny dla niebo/, rosja/niebo/ i audhd/niebo/. Ustawienia daje window.NIEBO w pliku HTML.
+// Silnik „Nieba z tekstów”: wspólny dla wszystkich nieb, po polsku i po angielsku. Ustawienia daje window.NIEBO w pliku HTML, język — atrybut lang.
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const KOL=['#4a7df5','#c99400','#d6336c','#12a5b0'],{GR,OPIS,KOLEKCJE,domyslna,POMIN=[]}=window.NIEBO;
+const KOL=['#4a7df5','#c99400','#d6336c','#12a5b0'],{GR,OPIS,KOLEKCJE,domyslna,POMIN=[],STRONY={}}=window.NIEBO;
+const EN=document.documentElement.lang==='en',_=(pl,en)=>EN?en:pl;
 const spokoj=matchMedia('(prefers-reduced-motion:reduce)').matches;
 GR.forEach((g,i)=>{const s=el('span'),k=el('i');k.style.background=KOL[i];s.append(k,g);$('kol').append(s)});
 const start=D=>{
@@ -78,23 +79,23 @@ const start=D=>{
   };
   const naglowek=(d,tyt)=>{const p=$('pan');p.replaceChildren();p.hidden=false;kadr();document.body.classList.add('pan');p.scrollTop=0;
     const s=el('div','src');if(d>=0){const k=el('i');k.style.background=KOL[docs[d].g];s.append(k,docs[d].t)}
-    const x=el('button','x','×');x.setAttribute('aria-label','Zamknij');x.onclick=zamknij;p.append(s,x,el('h2','',tyt));return p};
+    const x=el('button','x','×');x.setAttribute('aria-label',_('Zamknij','Close'));x.onclick=zamknij;p.append(s,x,el('h2','',tyt));return p};
   const poz=(t,m,f)=>{const l=el('li'),b=el('button','',t);if(m)b.append(el('small','',m));b.onclick=f;l.append(b);return l};
   const link=(u,t)=>{const a=el('a','go',t);a.href=u;a.target='_blank';a.rel='noopener';return a};
   function zamknij(){sel=-1;dok=-1;wyc=0;$('pan').hidden=true;kadr();document.body.classList.remove('pan');odsw()}
   function gwiazda(i){ctl.autoRotate=false;sel=i;dok=-1;traf=null;$('szukaj').value='';$('ile').textContent='';const s=secs[i],p=naglowek(s.d,s.t);
-    p.append(el('p','',s.x),link(s.u,'Czytaj tę sekcję'),el('h3','',s.n.length?'Najbliżej w innych tekstach':'Samotna gwiazda: żadne hasło nie łączy jej z innym tekstem.'));
-    const u=el('ul');s.n.forEach(([j,k])=>u.append(poz(secs[j].t,docs[secs[j].d].s+' · łączy: '+k.join(', '),()=>gwiazda(j))));p.append(u);
-    if(wyc){const b=el('button','',wyc<W.length?'Dalej':'Koniec wycieczki');b.style.marginTop='14px';b.onclick=()=>wyc<W.length?krok():(zamknij(),cale());p.append(b)}
+    p.append(el('p','',s.x),link(s.u,_('Czytaj tę sekcję','Read this section')+docs[s.d].j),el('h3','',s.n.length?_('Najbliżej w innych tekstach','Closest in other texts'):_('Samotna gwiazda: żadne hasło nie łączy jej z innym tekstem.','A lone star: no keyword links it to another text.')));
+    const u=el('ul');s.n.forEach(([j,k])=>u.append(poz(secs[j].t,docs[secs[j].d].s+_(' · łączy: ',' · shared: ')+k.join(', '),()=>gwiazda(j))));p.append(u);
+    if(wyc){const b=el('button','',wyc<W.length?_('Dalej','Next'):_('Koniec wycieczki','End of tour'));b.style.marginTop='14px';b.onclick=()=>wyc<W.length?krok():(zamknij(),cale());p.append(b)}
     odsw();
     const Z=[s.q,...s.n.map(z=>secs[z[0]].q)],m=[0,1,2].map(a=>Z.reduce((x,q)=>x+q[a],0)/Z.length),R=Math.max(...Z.map(q=>Math.hypot(q[0]-m[0],q[1]-m[1],q[2]-m[2])));
     lec(m,Math.max(110,R*(innerWidth<=700?4:2.9)+30))}
-  function tekst(d){ctl.autoRotate=false;sel=-1;dok=d;traf=null;wyc=0;$('szukaj').value='';$('ile').textContent='';const p=naglowek(d,docs[d].s);p.append(link(docs[d].u,'Otwórz tekst'));
+  function tekst(d){ctl.autoRotate=false;sel=-1;dok=d;traf=null;wyc=0;$('szukaj').value='';$('ile').textContent='';const p=naglowek(d,docs[d].s);p.append(link(docs[d].u,_('Otwórz tekst','Open the text')+docs[d].j));
     const L=PARY.filter(l=>secs[l.i].d===d||secs[l.j].d===d);if(L.length){const u=el('ul');
-      L.slice(0,6).forEach(l=>{const [a,b]=secs[l.i].d===d?[l.i,l.j]:[l.j,l.i];u.append(poz(secs[a].t+' ↔ '+secs[b].t,docs[secs[b].d].s+' · łączy: '+l.k.join(', '),()=>gwiazda(a)))});
-      p.append(el('h3','','Najmocniejsze powiązania'),u)}
-    const u=el('ul');secs.forEach((s,i)=>{if(s.d===d)u.append(poz(s.t,'',()=>gwiazda(i)))});p.append(el('h3','','Sekcje: '+u.children.length),u);odsw();lec(docs[d].c,docs[d].r*3+50)}
-  $('spisb').onclick=()=>{zamknij();const p=naglowek(-1,'Teksty: '+docs.length);GR.forEach((g,i)=>{const u=el('ul');docs.forEach((d,k)=>{if(d.g===i)u.append(poz(d.s,secs.filter(s=>s.d===k).length+' sekcji',()=>tekst(k)))});p.append(el('h3','',g),u)})};
+      L.slice(0,6).forEach(l=>{const [a,b]=secs[l.i].d===d?[l.i,l.j]:[l.j,l.i];u.append(poz(secs[a].t+' ↔ '+secs[b].t,docs[secs[b].d].s+_(' · łączy: ',' · shared: ')+l.k.join(', '),()=>gwiazda(a)))});
+      p.append(el('h3','',_('Najmocniejsze powiązania','Strongest links')),u)}
+    const u=el('ul');secs.forEach((s,i)=>{if(s.d===d)u.append(poz(s.t,'',()=>gwiazda(i)))});p.append(el('h3','',_('Sekcje: ','Sections: ')+u.children.length),u);odsw();lec(docs[d].c,docs[d].r*3+50)}
+  $('spisb').onclick=()=>{zamknij();const p=naglowek(-1,_('Teksty: ','Texts: ')+docs.length);GR.forEach((g,i)=>{const u=el('ul');docs.forEach((d,k)=>{if(d.g===i)u.append(poz(d.s,secs.filter(s=>s.d===k).length+_(' sekcji',' sections'),()=>tekst(k)))});p.append(el('h3','',g),u)})};
   $('pow').onclick=()=>{pow=!pow;$('pow').setAttribute('aria-pressed',pow);odsw()};
   $('calosc').onclick=()=>{$('szukaj').value='';$('ile').textContent='';traf=null;zamknij();cale()};
   // wycieczka: od gwiazdy do najblizszej w jeszcze nieodwiedzonym tekscie
@@ -105,8 +106,8 @@ const start=D=>{
   $('wycb').onclick=()=>{wyc=0;krok()};
   const bez=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l'),IDX=secs.map(s=>bez([s.t,s.x,s.k.join(' ')].join(' ')));
   $('szukaj').oninput=()=>{const q=bez($('szukaj').value.trim());zamknij();if(q.length<2){traf=null;$('ile').textContent='';odsw();return}
-    if(!traf){cale();ctl.autoRotate=false}/* „paliwo” ma znaleźć też „paliwa” i „paliw” */const slowa=q.split(/\s+/).map(w=>w.length>4?w.replace(/[aeiouy]$/,''):w);traf=new Set();IDX.forEach((t,i)=>{if(slowa.every(w=>t.includes(w)))traf.add(i)});$('ile').textContent=traf.size?'Świeci: '+traf.size:'Nic nie świeci';odsw()};
-  $('szukaj').onkeydown=e=>{if(e.key==='Enter'&&traf&&traf.size){const T2=[...traf],q=$('szukaj').value;wyc=0;const p=naglowek(-1,`„${q}”: ${T2.length}`),u=el('ul');T2.forEach(i=>u.append(poz(secs[i].t,docs[secs[i].d].s,()=>gwiazda(i))));p.append(u)}};
+    if(!traf){cale();ctl.autoRotate=false}/* „paliwo” ma znaleźć też „paliwa” i „paliw” */const slowa=q.split(/\s+/).map(w=>w.length>4?w.replace(EN?/(ies|es|s|y)$/:/[aeiouy]$/,''):w);traf=new Set();IDX.forEach((t,i)=>{if(slowa.every(w=>t.includes(w)))traf.add(i)});$('ile').textContent=traf.size?_('Świeci: ','Glowing: ')+traf.size:_('Nic nie świeci','Nothing glows');odsw()};
+  $('szukaj').onkeydown=e=>{if(e.key==='Enter'&&traf&&traf.size){const T2=[...traf],q=$('szukaj').value;wyc=0;const p=naglowek(-1,_(`„${q}”: `,`“${q}”: `)+T2.length),u=el('ul');T2.forEach(i=>u.append(poz(secs[i].t,docs[secs[i].d].s,()=>gwiazda(i))));p.append(u)}};
   addEventListener('keydown',e=>{if(e.key==='Escape')zamknij()});
   const ET=docs.map((d,i)=>{const b=el('button'),k=el('i');k.style.background=KOL[d.g];b.append(k,d.s);b.onclick=()=>tekst(i);$('lab').append(b);return b});
   let SZ=[];const mierz=()=>{SZ=ET.map(b=>[b.offsetWidth,b.offsetHeight]);G.width(innerWidth).height(innerHeight);kadr()};mierz();addEventListener('resize',mierz);document.fonts&&document.fonts.ready.then(mierz);
@@ -134,10 +135,12 @@ const policz=rows=>{
   for(let i=0;i<n;i++)for(let j=0;j<i;j++){let c=0;K[i].forEach(k=>{if(K[j].has(k))c+=w(k)**2});if(c)sim[i][j]=sim[j][i]=c/(dl[i]*dl[j])}
   const wg=s=>[...s].sort((a,b)=>w(b)-w(a));
   const near=K.map((s,i)=>[...sim[i].keys()].filter(j=>Dk[j]!==Dk[i]&&sim[i][j]>0).sort((a,b)=>sim[i][b]-sim[i][a]||a-b).slice(0,3).map(j=>[j,wg([...s].filter(k=>K[j].has(k))),[...s].reduce((a,k)=>a+(K[j].has(k)?w(k):0),0)*sim[i][j]]));
-  const sid=new Map(rows.map((r,i)=>[r.section_id,i])),root=kody.map((_,d)=>Dk.indexOf(d)),par=rows.map((r,i)=>i===root[Dk[i]]?-1:sid.get(r.parent_section_id)??root[Dk[i]]);
+  // układ zawsze liczą hasła polskie, więc oba języki mają to samo niebo; angielskie tylko się wyświetlają
+  const SL=new Map();if(EN)rows.forEach(r=>{const a=(r.keywords_en||'').split(' · ');(r.keywords_pl||'').split(' · ').forEach((k,i)=>SL.set(k,a[i]||k))});const na=L=>L.map(k=>SL.get(k)||k);
+  const sid=new Map(rows.map((r,i)=>[r.section_id,i])),root=kody.map((x0,d)=>Dk.indexOf(d)),par=rows.map((r,i)=>i===root[Dk[i]]?-1:sid.get(r.parent_section_id)??root[Dk[i]]);
   // tomy Kolumbryny: w bazie tom i jego rozdziały leżą obok siebie, tu rozdziały wiszą na tomie
   let tom=-1;rows.forEach((r,i)=>{if(tom>=0&&Dk[tom]!==Dk[i])tom=-1;if(r.section_kind==='volume')tom=i;else if(tom>=0&&par[i]===par[tom])par[i]=tom});
-  const wd=kody.map((_,d)=>[...Dk.keys()].filter(i=>Dk[i]===d)),R=wd.map(I=>8+8.5*I.length**.45);
+  const wd=kody.map((x0,d)=>[...Dk.keys()].filter(i=>Dk[i]===d)),R=wd.map(I=>8+8.5*I.length**.45);
   // podobienstwo dokumentow: srednia z najlepszych par sekcji w obie strony
   const mx=(A,B)=>A.reduce((s,i)=>s+Math.max(...B.map(j=>sim[i][j])),0)/A.length,DS=wd.map(A=>wd.map(B=>A===B?0:mx(A,B)+mx(B,A))),top=Math.max(1e-9,...DS.flat());
   const LUZ=16+Math.max(0,n-400)*.08; // wiecej sekcji, wiecej oddechu miedzy gwiazdozbiorami
@@ -145,7 +148,7 @@ const policz=rows=>{
   for(let t=0;t<4000;t++){const F=C.map(()=>[0,0,0]);
     for(let a=0;a<m;a++)for(let b=0;b<a;b++){const d=[0,1,2].map(k=>C[a][k]-C[b][k]),L=Math.hypot(...d)+1e-6,mn=R[a]+R[b]+LUZ,f=(L>mn?-DS[a][b]/top*(L-mn)*.03:(mn-L)*.25)/L;for(let k=0;k<3;k++){F[a][k]+=d[k]*f;F[b][k]-=d[k]*f}}
     C.forEach((c,a)=>{for(let k=0;k<3;k++)c[k]+=F[a][k]-c[k]*sc[k]})}
-  const sr=Q=>[0,1,2].map(k=>Q.reduce((s,q)=>s+q[k],0)/Q.length),c0=sr(C);C.forEach(c=>c.forEach((_,k)=>c[k]-=c0[k]));
+  const sr=Q=>[0,1,2].map(k=>Q.reduce((s,q)=>s+q[k],0)/Q.length),c0=sr(C);C.forEach(c=>c.forEach((x0,k)=>c[k]-=c0[k]));
   const P=Array(n);
   wd.forEach((I,a)=>{const q=I.map(()=>[norm()*R[a]*.4,norm()*R[a]*.4,norm()*R[a]*.4]),loc=new Map(I.map((i,k)=>[i,k]));
     for(let t=0;t<700;t++){const F=q.map(()=>[0,0,0]);
@@ -154,15 +157,19 @@ const policz=rows=>{
       q.forEach((p,x)=>{for(let k=0;k<3;k++)p[k]+=F[x][k]*.35*(1-t/800)})}
     const s=sr(q),g=R[a]/Math.max(1,...q.map(p=>Math.hypot(p[0]-s[0],p[1]-s[1],p[2]-s[2])));I.forEach((i,x)=>P[i]=q[x].map((v,k)=>C[a][k]+(v-s[k])*g))});
   // srodek kadru to srodek calej chmury, nie srednia
-  const sro=[0,1,2].map(k=>(Math.max(...P.map(q=>q[k]))+Math.min(...P.map(q=>q[k])))/2);[...C,...P].forEach(q=>q.forEach((_,k)=>q[k]-=sro[k]));
-  return{docs:kody.map((c,a)=>{const r=rows[root[a]],o=OPIS[c]||[r.document_title,domyslna(r)];return{s:o[0],g:o[1],t:r.document_title,u:r.canonical_url,c:C[a],r:R[a],root:root[a]}}),
-    secs:rows.map((r,i)=>({t:r.section_title,x:r.description||'',u:i===root[Dk[i]]?r.canonical_url:r.deep_link,d:Dk[i],w:r.word_count||0,k:wg(K[i]),p:par[i],q:P[i],n:near[i]}))}};
+  const sro=[0,1,2].map(k=>(Math.max(...P.map(q=>q[k]))+Math.min(...P.map(q=>q[k])))/2);[...C,...P].forEach(q=>q.forEach((x0,k)=>q[k]-=sro[k]));
+  const pole=(r,k)=>EN&&r[k+'_en']||r[k]||'';
+  // STRONY mówi, dokąd prowadzi angielskie niebo: 'en' = jest index-en.html z tymi samymi kotwicami, 'en0' = jest, ale bez nich, 'oryg' = tekst od razu po angielsku
+  const jz=c=>EN?STRONY[c]||'pl':'',ang=r=>r.canonical_url+(jz(r.document_code).startsWith('en')?'index-en.html':''),
+    adres=(r,i)=>{const a=ang(r);return i===root[Dk[i]]||jz(r.document_code)==='en0'?a:a===r.canonical_url?r.deep_link:a+'#'+r.anchor};
+  return{docs:kody.map((c,a)=>{const r=rows[root[a]],o=OPIS[c]||[pole(r,'document_title'),domyslna(r)];return{s:o[0],g:o[1],t:pole(r,'document_title'),u:ang(r),j:jz(c)==='pl'?' (in Polish)':'',c:C[a],r:R[a],root:root[a]}}),
+    secs:rows.map((r,i)=>({t:pole(r,'section_title'),x:pole(r,'description'),u:adres(r,i),d:Dk[i],w:r.word_count||0,k:na(wg(K[i])),p:par[i],q:P[i],n:near[i].map(([j,k,m])=>[j,na(k),m])}))}};
 const API='https://piosenki-api.onrender.com/api/content';
 const blad=t=>{$('stan').hidden=false;$('co').textContent=t;$('znow').hidden=false};
-const laduj=async()=>{$('znow').hidden=true;$('co').textContent='Zapalam niebo…';
-  const wolno=setTimeout(()=>{$('co').textContent='Serwer się budzi, to może potrwać do minuty…'},5000);let rows;
+const laduj=async()=>{$('znow').hidden=true;$('co').textContent=_('Zapalam niebo…','Lighting up the sky…');
+  const wolno=setTimeout(()=>{$('co').textContent=_('Serwer się budzi, to może potrwać do minuty…','The server is waking up, this can take up to a minute…')},5000);let rows;
   try{rows=(await Promise.all(KOLEKCJE.map(c=>fetch(`${API}/${c}/explorer`,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})))).flatMap(d=>d.rows).filter(r=>!POMIN.includes(r.document_code));if(!rows.length)throw Error('pusto')}
-  catch(e){console.error(e);blad('Nie udało się wczytać tekstów.');return}finally{clearTimeout(wolno)}
-  try{start(policz(rows))}catch(e){console.error(e);$('sky').replaceChildren();$('lab').replaceChildren();blad('Ta przeglądarka nie pokazuje grafiki 3D.')}};
+  catch(e){console.error(e);blad(_('Nie udało się wczytać tekstów.','The texts could not be loaded.'));return}finally{clearTimeout(wolno)}
+  try{start(policz(rows))}catch(e){console.error(e);$('sky').replaceChildren();$('lab').replaceChildren();blad(_('Ta przeglądarka nie pokazuje grafiki 3D.','This browser does not show 3D graphics.'))}};
 $('znow').onclick=laduj;laduj();
 }
