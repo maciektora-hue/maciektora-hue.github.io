@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Liczy wektory gotowych pytan do klikniecia na stronie rag/.
 
-Wersja: 01.00 · Data: 2027-01-01
+Wersja: 01.01 · Data: 2027-01-01
 
 Pytania ulozyl Claude. To pokaz dzialania, a nie test trafnosci: ten jest w PYTANIA_TESTOWE.md.
 Ostatnie pytanie w kazdym jezyku celowo nie ma odpowiedzi w tekstach.
@@ -18,8 +18,8 @@ PYTANIA = {
     "pl": [
         "Dlaczego drożejąca ropa wcale nie ratuje Putina?",
         "Czemu Rosjanie przestali zasłaniać się cywilami na drogach?",
-        "Dlaczego ktoś z AuDHD może nie znosić JavaScriptu?",
-        "Dlaczego terapia nie działa na alkoholika, który ma ADHD?",
+        "Dlaczego AI w CRM nie pomoże, gdy dane są złe?",
+        "Jak zbudować system księgowy od zera?",
         "Czy lekarz powinien dać AI do napisania notatkę z wizyty?",
         "Czy sztuczna inteligencja naprawdę rozwiązała równania Naviera–Stokesa?",
         "Dlaczego piosenki tworzą krajobraz, a nie osobne szuflady?",

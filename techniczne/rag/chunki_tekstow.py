@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tnie po sekcjach wszystkie teksty strony poza korpusem o Rosji z chunki.py i liczy wektory.
 
-Wersja: 02.00 · Data: 2027-01-01
+Wersja: 02.01 · Data: 2027-01-01
 
 Ciecie to wariant B z chunki.py: cale akapity do 450 tokenow, nigdy przez granice sekcji.
 Spis dokumentow i kotwic pochodzi z SQL przez publiczne API do odczytu. Stare wersje sa pomijane
@@ -35,7 +35,7 @@ WWW = "https://maciektora-hue.github.io/"
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 SPISY = {"spis-tresci", "spis", "spis-sekcji", "table-of-contents"}
 # bez tekstu do czytania albo stare wersje i archiwum; przekierowania odpadaja same
-POZA = re.compile(r"(osierocone-html|dokumentacja-archiwalna|piosenki/templates|audhd/rownania|niebo|sutra-serca)/|"
+POZA = re.compile(r"(osierocone-html|dokumentacja-archiwalna|piosenki/templates|audhd/rownania|niebo|sutra-serca|rag/pytania)/|"
                   r"piosenki/(osie|rodziny|tagi)-sumy\.html|techniczne/(content-explorer|sql-viewer)\.html|"
                   r"audhd/SOL_mapa-sekcji-i-anchorow-audhd\.html|rosja/SOL_mapa-sekcji-z-opisami\.html")
 SUTRA = "https://piosenki-api.onrender.com/api/teksty-sanskryckie/sutra-serca"

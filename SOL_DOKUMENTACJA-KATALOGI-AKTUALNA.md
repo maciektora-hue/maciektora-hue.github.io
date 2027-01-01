@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.17 · 2027-01-01
+Wersja 02.20 · 2027-01-01
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -736,6 +736,7 @@ Strona główna Sutry i sznurek działają inaczej:
 - Dane są w tabelach `sanskrit_*` i `tibetan_*`, poza wspólną warstwą `content_*`. Content Explorer ich nie pokazuje.
 - Obrazki pasków leżą w `sutra-serca/assets/`, a ich ścieżki w tabeli `sanskrit_segment_assets`.
   Obok jest czcionka Noto Serif Tibetan dla strony `tybetanski/`, z licencją OFL.
+- Grafika sznurka jest w całości w `sutra-serca/sznurek/index.html`, bez osobnych plików; opis budowy: `sutra-serca/README.md`.
 - Pochodzenie kopii i źródła: `sutra-serca/README.md`.
 - Wejście ze strony głównej: wpis pod „AI wybucha, pęka czy pełga?”, po polsku i po angielsku.
 
@@ -753,6 +754,7 @@ Strona główna Sutry i sznurek działają inaczej:
 ├── piosenki/                      publiczny dział + backend Flask + SQL + viewer playlist
 ├── niebo/                         „Niebo z tekstów”: mapa 3D sekcji z kolekcji teksty + piosenki
 ├── sutra-serca/                   Sutra Serca: strona, sznurek, 6 prostych stron, migracje; dane w SQL
+├── rag/                           RAG na dwa sposoby; podstrony `rag/pytania/` i `rag/podobne-piosenki/`
 ├── techniczne/                    publiczne viewery wspólnej infrastruktury
 ├── bledy-AI/                      rejestr błędów AI
 └── .github/workflows/             automatyzacja

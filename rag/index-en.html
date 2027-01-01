@@ -12,7 +12,6 @@
 .ver{color:var(--muted);font-size:.85rem}.lead strong,.desc strong{color:var(--ink)}
 .wrap{overflow-x:auto;border:1px solid var(--soft);border-radius:12px;background:rgba(255,255,255,.025)}table{border-collapse:collapse;width:100%;min-width:560px}th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--soft)}tr:last-child td{border-bottom:0}thead th{color:var(--hot);font-size:.85rem}tbody th{font-weight:800}td{color:var(--muted)}
 pre{overflow-x:auto;padding:16px 18px;border:1px solid var(--soft);border-radius:12px;background:rgba(0,0,0,.25);font-size:.88rem;line-height:1.5}h3{margin:26px 0 8px;font-size:1.1rem}
-.pytania{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.pytanie,.podobne{font:inherit;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:left;cursor:pointer}.pytanie:hover,.podobne:hover,.pytanie[aria-pressed=true]{border-color:var(--hot);color:var(--hot)}.podobne{padding:7px 12px;font-size:.9rem}:is(.pytanie,.podobne):focus-visible{outline:2px solid var(--hot);outline-offset:2px}#wyniki-pytan{outline:0;margin-bottom:26px;scroll-margin-top:16px}#wyniki-pytan p{color:var(--muted)}#wyniki-pytan .wyniki-tytul{color:var(--ink);font-weight:800}#wyniki-pytan .cytat{border-left:2px solid var(--line);padding-left:14px}.wynik{padding:16px 18px;margin-top:10px;border:1px solid var(--soft);border-radius:12px;background:rgba(255,255,255,.025);overflow-wrap:anywhere}.wynik p{margin:10px 0}.wynik-tekst{font-weight:800}.wynik-sekcja{color:var(--hot);font-size:.92rem}.wynik-dol{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.wynik-dol span{color:var(--muted);font-size:.85rem}
 </style>
 <style id="lang-switch-big">
 /* Duży, jednolity przełącznik języka na stronach głównych kafelków — 2026-09-28 */
@@ -26,8 +25,8 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <header>
     <div class="eyebrow">Vectors versus tags · prose versus songs</div>
     <h1 id="rag-na-dwa-sposoby">RAG, Two Ways</h1>
-    <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia and the song lyrics can be searched in the same two ways: by keyword (tag) or by meaning (vector). This page shows where each method wins, and why RAG does not need vectors. You can also <a href="#dostep">click a ready-made question</a> and see what the vectors find.</p>
-    <p class="ver">Version: 01.08 · Date: 2027-01-01</p>
+    <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia and the song lyrics can be searched in the same two ways: by keyword (tag) or by meaning (vector). This page shows where each method wins, and why RAG does not need vectors. You can also <a href="pytania/index-en.html">click a ready-made question</a> and see what the vectors find.</p>
+    <p class="ver">Version: 01.11 · Date: 2027-01-01</p>
   </header>
 
   <h2 class="section-title" id="co-to-rag">Search first, talk later</h2>
@@ -42,37 +41,29 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <div class="flow"><strong>Two ways:</strong><br>Both collections, the Russia texts and the songs, have both: keywords (called tags for the songs) and vectors. In both cases something is retrieved first, and only then is the answer built on it.</div>
 
   <h2 class="section-title" id="dostep">Where you can ask a question</h2>
-  <p class="lead">On this page you can click one of the ready-made questions. The database compares its vector with the vectors of the site’s English texts and shows the five closest passages. From each of them you can look for similar places in other texts.</p>
-  <div class="pytania" id="lista-pytan"><p class="ver">Loading questions from the database…</p></div>
-  <div id="wyniki-pytan" tabindex="-1" aria-live="polite"></div>
-  <noscript><p class="lead">The ready-made questions need JavaScript turned on.</p></noscript>
-  <p class="lead">This is search alone, without an answer: no model writes anything here. Claude wrote the questions as a demonstration, not a test, and one of them is a trick. A question of your own, in plain language, works only in a conversation with Claude on the author’s private account, phone or laptop, because only there does Claude have access to the database.</p>
+  <p class="lead">You can click the <a href="pytania/index-en.html">ready-made questions</a> on a separate page. A question of your own works only in a conversation with Claude on the author’s private account, because only there does Claude have access to the database.</p>
   <div class="wrap"><table>
     <thead><tr><th scope="col"></th><th scope="col">What it does</th><th scope="col">Is it RAG</th></tr></thead>
     <tbody>
       <tr><th scope="row"><a href="../techniczne/content-explorer.html?ui=en">Content browser on the website</a></th><td>you click through documents, sections and keywords, and the SQL database shows them</td><td>no: nothing answers a question</td></tr>
-      <tr><th scope="row">Ready-made questions on this page</th><td>you click a question or “Similar passages”, and the database compares vectors computed earlier</td><td>half: there is a search, but no answer</td></tr>
+      <tr><th scope="row"><a href="pytania/index-en.html">Ready-made questions</a></th><td>you click a question or “Similar passages”, and the database compares vectors computed earlier</td><td>half: there is a search, but no answer</td></tr>
       <tr><th scope="row">A conversation with Claude on the author’s account</th><td>you ask in plain language; Claude picks the keywords, finds the right sections or songs in the database and answers from them</td><td>yes</td></tr>
-      <tr><th scope="row">A “Search” box on the website</th><td>the same as the conversation, but open to everyone</td><td>it would be, but it is not connected</td></tr>
     </tbody>
   </table></div>
 
-  <div class="flow"><strong>What a search box on the website would need:</strong><br>An API key with paid tokens and a small program on a server that keeps the key hidden and passes the question to Claude. The API is billed separately from a regular subscription, and the author would pay for every visitor’s question.</div>
-
-  <div class="flow"><strong>The difference between the two ways:</strong><br>With keywords and tags, an SQL query is enough, and Claude writes it. With vectors, the question must first be turned into a vector by the same model, outside the database, and only then can the search run. The exceptions: <a href="#podobne-piosenki">similar songs</a>, similar passages and the ready-made questions, because those already have vectors in the database.</div>
+  <div class="flow"><strong>The difference between the two ways:</strong><br>With keywords and tags, an SQL query is enough, and Claude writes it. With vectors, the question must first be turned into a vector by the same model, outside the database, and only then can the search run.</div>
 
   <h2 class="section-title" id="proza-i-piosenki">Prose and songs are different animals</h2>
   <div class="wrap"><table>
     <thead><tr><th scope="col"></th><th scope="col">Prose: the Russia texts</th><th scope="col">Song lyrics</th></tr></thead>
     <tbody>
       <tr><th scope="row">How much</th><td>16 long texts</td><td>939 short texts</td></tr>
-      <tr><th scope="row">Unit</th><td>a passage: 1,186 pieces split by section</td><td>the whole song: only 39 lyrics exceed 2,000 characters</td></tr>
+      <tr><th scope="row">Unit</th><td>a passage</td><td>usually the whole song</td></tr>
       <tr><th scope="row">How it speaks</th><td>directly: a claim, a number, an argument</td><td>in images: it rarely names what it is about</td></tr>
       <tr><th scope="row">Typical question</th><td>“where does it say that?”</td><td>“what is it about, and how often?”</td></tr>
-      <tr><th scope="row">What we have today</th><td>keywords: 298 concepts across 629 sections, titles and summaries; vectors</td><td>tags: 936 tagged lyrics, 11 each on average; vectors</td></tr>
-      <tr><th scope="row">What is missing</th><td>nothing on this list</td><td>a test of accuracy</td></tr>
     </tbody>
   </table></div>
+  <p class="lead">The ready-made questions also search the texts on this site that are not about Russia.</p>
 
   <h2 class="section-title" id="proza">Prose: vectors won here</h2>
   <p class="lead">Nine questions with an answer and one deliberately without. A hit means that the right quotation is among the first five results.</p>
@@ -89,20 +80,10 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <h3 id="gdzie-tagi-wygraly">Where tags won</h3>
   <p class="lead">“Why can the Saudis no longer finish off competitors with cheap oil?” The topic had a good name, so tags, titles and summaries put the right text in 1st place straight away. Vectors: 2nd place.</p>
 
-  <div class="flow"><strong>To be fair:</strong><br>Nine questions are a hint, not proof. The questions and most of the texts are in Polish. The tags were searched by an automatic word matcher, not by a model choosing tags in a conversation. That second variant was not tested.</div>
+  <div class="flow"><strong>To be fair:</strong><br>Nine questions are a hint, not proof. The questions and most of the texts are in Polish. The tags were searched by an automatic word matcher, not by a model in a conversation.</div>
 
-  <h2 class="section-title" id="piosenki">Songs: tags do the work here</h2>
-  <p class="lead">A song about loneliness may never use the word “loneliness”. That is why someone had to read it and name it first. The dictionary has 165 tags arranged on 17 semantic axes, in 5 families.</p>
-  <h3 id="przyklad-samotnosc-i-ulga-naraz">Example: loneliness and relief together</h3>
-  <pre><code>select lyrics_id from tag_snapshots
-where tags ~ '(^|; *)samotnosc(:|;|$)'
-  and tags ~ '(^|; *)ulga(:|;|$)';</code></pre>
-  <p class="lead">Loneliness (<code>samotnosc</code>) has 149 lyrics, relief (<code>ulga</code>) has 21, and only three have both: “Easy” (Son Lux), “2015” (Hey) and “Dream a Little Dream of Me” (The Mamas &amp; the Papas). When a language model receives those three lyrics and answers from them, that is RAG without vectors.</p>
-  <div class="tools">
-    <div class="tool"><div class="no">01</div><div class="name">What tags give</div><div class="desc">It is clear why a song was returned. You can also count: how often, since when, paired with what. Vector search alone does not do that.</div></div>
-    <div class="tool"><div class="no">02</div><div class="name">What they do not give</div><div class="desc">They cover only the concepts that a human and an AI considered necessary. They cannot find anything that has no tag. They also depend on how consistently someone tagged. 71 of the 165 tags have a written definition. Some of the others were obvious when the system was built: at that time, to the author and to the AI model that helped build it.</div></div>
-    <div class="tool"><div class="no">03</div><div class="name">What is not RAG</div><div class="desc">Charts and tag statistics. That is data analysis: no model writes an answer there.</div></div>
-  </div>
+  <h2 class="section-title" id="piosenki">Songs: tags and vectors</h2>
+  <p class="lead">A song about loneliness may never use the word “loneliness”. Tags name it instead, while vectors look for a similar meaning in the whole text. <a href="podobne-piosenki/index-en.html">See what each of them finds</a>.</p>
 
   <h2 class="section-title" id="kiedy-co">When to use what</h2>
   <div class="wrap"><table>
@@ -116,60 +97,6 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
     </tbody>
   </table></div>
 
-  <h2 class="section-title" id="podzial-piosenek">How to split a song that is too long</h2>
-  <p class="lead">The model reads a limited piece of text at a time. With a limit of 450 tokens (a token is a word or part of one), 822 of the 939 lyrics fit whole. The other 117 have to be split.</p>
-  <div class="wrap"><table>
-    <thead><tr><th scope="col">Method</th><th scope="col">What comes out</th><th scope="col">Verdict</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Fill up, the rest goes on</th><td>in 47 of the 101 lyrics with stanzas, a tail of under 100 tokens is left</td><td>rejected: a vector made of leftovers</td></tr>
-      <tr><th scope="row">Equal parts, between stanzas</th><td>115 lyrics in 2 parts, 2 in 3; the smallest part has 155 tokens</td><td><strong>chosen</strong></td></tr>
-      <tr><th scope="row">Without repeated stanzas and choruses</th><td>45 of the 117 then fit whole</td><td>rejected: repetition means something too</td></tr>
-      <tr><th scope="row">Cut off at the limit</th><td>the end of the song disappears</td><td>rejected: the point is sometimes at the end</td></tr>
-    </tbody>
-  </table></div>
-
-  <div class="flow"><strong>The rule:</strong><br>A song is cut at a pause it already has: between stanzas, or between lines in the 16 lyrics without stanzas. This gives 1,058 pieces in all. In the results the best part counts, so a long song does not take two places. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Full analysis (in Polish)</a> and <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/chunki_piosenek.py">script</a>.</div>
-
-  <h2 class="section-title" id="wektory-piosenek">Song vectors: they stick to the language of the question</h2>
-  <p class="lead">1,058 vectors for 939 lyrics, the same model as for the prose, 57 seconds of computing. The measurement showed that the model sticks to the language of the question. Twelve questions in Polish and the same ones in English, ten results each:</p>
-  <div class="wrap"><table>
-    <thead><tr><th scope="col"></th><th scope="col">Questions in Polish</th><th scope="col">Questions in English</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Polish songs in the results</th><td>110 of 120</td><td>0 of 120</td></tr>
-      <tr><th scope="row">Different songs in the results</th><td>70</td><td>102</td></tr>
-    </tbody>
-  </table></div>
-
-  <div class="flow"><strong>Conclusion:</strong><br>The library is bilingual, so a question has to be asked in both languages, taking the top of each list separately. Tags do not have this problem: <code>samotnosc</code> (loneliness) means the same for a Polish and an English song. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Details of the measurement (in Polish)</a>.</div>
-
-  <h2 class="section-title" id="podobne-piosenki">Similar songs: vectors win here</h2>
-  <p class="lead">Tags see only the concepts that someone put in the dictionary. A vector is made from the whole text, so it connects songs for which nobody invented a common label, even in two languages.</p>
-  <div class="wrap"><table>
-    <thead><tr><th scope="col">Pair</th><th scope="col">What connects them</th><th scope="col">Words in common</th><th scope="col">Place by tags</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">“Major Tom” (Peter Schilling) and “Space Oddity” (David Bowie)</th><td>the same Major Tom, in German and in English</td><td>3%</td><td>2 and 2</td></tr>
-      <tr><th scope="row">“A Horse with No Name” (America) and “Nie ma wody na pustyni” (Bajm; “There is no water in the desert”)</th><td>a journey through the desert</td><td>0%</td><td>152 and 97</td></tr>
-      <tr><th scope="row">“Army Dreamers” (Gotye and others) and “Orszaki, dworaki” (Osiecka, Satanowski)</th><td>the young who die in war</td><td>0%</td><td>53 and 59</td></tr>
-      <tr><th scope="row">“Royals” (Lorde) and “Damą Być” (Maja Kleszcz; “To be a lady”)</th><td>dreaming of luxury without money</td><td>0%</td><td>1 and 1</td></tr>
-      <tr><th scope="row">“Zegarmistrz światła” (Woźniak) and “Noc komety” (Andrzejczak)</th><td>a vision of the end, and light</td><td>14%</td><td>72 and 89</td></tr>
-    </tbody>
-  </table></div>
-  <h3 id="ta-sama-piosenka-inne-wykonanie">The same song, a different recording</h3>
-  <p class="lead">The vectors gathered versions and covers by themselves: “Your Woman” in four versions, “Jolene” in three, “Summer Wine” in three, “The Sound of Silence” by Carmen McRae and by Disturbed. They also found “La Vie en rose” in English and in French.</p>
-
-  <div class="flow"><strong>SQL alone is enough:</strong><br>A question in words has to be turned into a vector outside the database. A song already has its vector, so similar ones can be searched for straight away, also from a phone. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PODOBNE_PIOSENKI.md">Queries and the full list (in Polish)</a>.</div>
-
-  <h3 id="streszczenia">Summaries are not lyrics</h3>
-  <p class="lead">For 49 songs the database has a short description instead of the lyrics. These descriptions come out similar to one another because they are written in the same style: 84% of their nearest neighbours are other summaries. That is why the analyses use the 890 texts with actual lyrics, which is more than enough.</p>
-
-  <h2 class="section-title" id="co-dalej">Next: a test of accuracy</h2>
-  <p class="lead">The vectors are there, but it is not yet known whether they find the right things. Only a test will show that.</p>
-  <div class="tools">
-    <div class="tool"><div class="no">01</div><div class="name">Questions first</div><div class="desc">As with the prose: the list of questions and answers comes before the computing, so that the test is not fitted to the result.</div></div>
-    <div class="tool"><div class="no">02</div><div class="name">Three variants</div><div class="desc">Tags alone, vectors alone, and both together, on the same questions.</div></div>
-    <div class="tool"><div class="no">03</div><div class="name">What to expect</div><div class="desc">The result may be the reverse of the prose one: metaphor is hard for a model too. That is what the test is for.</div></div>
-  </div>
-
   <h2 class="section-title" id="materialy">Materials</h2>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">The prose test</div><div class="desc"><a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PYTANIA_TESTOWE.md">Questions</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/CZASY_KROKOW.md">results and timings</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/WYNIKI_PYTAN.md">results question by question</a> (all in Polish).</div></div>
@@ -180,6 +107,5 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
 
   <footer>RAG, Two Ways · figures from the database and the test, as of 2026-12-27</footer>
 </div>
-<script src="pytania.js"></script>
 </body>
 </html>
