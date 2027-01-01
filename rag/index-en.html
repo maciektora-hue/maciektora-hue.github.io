@@ -12,6 +12,7 @@
 .ver{color:var(--muted);font-size:.85rem}.lead strong,.desc strong{color:var(--ink)}
 .wrap{overflow-x:auto;border:1px solid var(--soft);border-radius:12px;background:rgba(255,255,255,.025)}table{border-collapse:collapse;width:100%;min-width:560px}th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--soft)}tr:last-child td{border-bottom:0}thead th{color:var(--hot);font-size:.85rem}tbody th{font-weight:800}td{color:var(--muted)}
 pre{overflow-x:auto;padding:16px 18px;border:1px solid var(--soft);border-radius:12px;background:rgba(0,0,0,.25);font-size:.88rem;line-height:1.5}h3{margin:26px 0 8px;font-size:1.1rem}
+a.duzy{display:block;margin:18px 0 10px;padding:22px 26px;border:2px solid var(--hot);border-radius:16px;background:rgba(224,170,67,.10);color:var(--hot);font-size:clamp(1.3rem,5vw,1.8rem);font-weight:800;line-height:1.3;text-decoration:none}a.duzy:hover,a.duzy:focus-visible{background:rgba(224,170,67,.2)}
 </style>
 <style id="lang-switch-big">
 /* Duży, jednolity przełącznik języka na stronach głównych kafelków — 2026-09-28 */
@@ -25,9 +26,13 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <header>
     <div class="eyebrow">Vectors versus tags · prose versus songs</div>
     <h1 id="rag-na-dwa-sposoby">RAG, Two Ways</h1>
-    <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia and the song lyrics can be searched in the same two ways: by keyword (tag) or by meaning (vector). This page shows where each method wins, and why RAG does not need vectors. You can also <a href="pytania/index-en.html">click a ready-made question</a> and see what the vectors find.</p>
-    <p class="ver">Version: 01.11 · Date: 2027-01-01</p>
+    <p class="lead">Two collections of texts and two ways of finding something in them. The long prose about Russia and the song lyrics can be searched in the same two ways: by keyword (tag) or by meaning (vector). This page shows where each method wins, and why RAG does not need vectors.</p>
+    <p class="ver">Version: 01.12 · Date: 2027-01-01</p>
   </header>
+
+  <h2 class="section-title" id="przyklady-pytan">Example questions</h2>
+  <p class="lead">Click a question and see which passages the vectors find.</p>
+  <a class="duzy" href="pytania/index-en.html">See the example questions →</a>
 
   <h2 class="section-title" id="co-to-rag">Search first, talk later</h2>
   <p class="lead">RAG (Retrieval-Augmented Generation) has two steps: the system retrieves passages, and a language model answers from them. Nothing in that says “vectors”. They are one way of searching, not a requirement.</p>
@@ -41,12 +46,12 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <div class="flow"><strong>Two ways:</strong><br>Both collections, the Russia texts and the songs, have both: keywords (called tags for the songs) and vectors. In both cases something is retrieved first, and only then is the answer built on it.</div>
 
   <h2 class="section-title" id="dostep">Where you can ask a question</h2>
-  <p class="lead">You can click the <a href="pytania/index-en.html">ready-made questions</a> on a separate page. A question of your own works only in a conversation with Claude on the author’s private account, because only there does Claude have access to the database.</p>
+  <p class="lead">A question of your own works only in a conversation with Claude on the author’s private account, because only there does Claude have access to the database.</p>
   <div class="wrap"><table>
     <thead><tr><th scope="col"></th><th scope="col">What it does</th><th scope="col">Is it RAG</th></tr></thead>
     <tbody>
       <tr><th scope="row"><a href="../techniczne/content-explorer.html?ui=en">Content browser on the website</a></th><td>you click through documents, sections and keywords, and the SQL database shows them</td><td>no: nothing answers a question</td></tr>
-      <tr><th scope="row"><a href="pytania/index-en.html">Ready-made questions</a></th><td>you click a question or “Similar passages”, and the database compares vectors computed earlier</td><td>half: there is a search, but no answer</td></tr>
+      <tr><th scope="row"><a href="pytania/index-en.html">Example questions</a></th><td>you click a question or “Similar passages”, and the database compares vectors computed earlier</td><td>half: there is a search, but no answer</td></tr>
       <tr><th scope="row">A conversation with Claude on the author’s account</th><td>you ask in plain language; Claude picks the keywords, finds the right sections or songs in the database and answers from them</td><td>yes</td></tr>
     </tbody>
   </table></div>
@@ -63,7 +68,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <tr><th scope="row">Typical question</th><td>“where does it say that?”</td><td>“what is it about, and how often?”</td></tr>
     </tbody>
   </table></div>
-  <p class="lead">The ready-made questions also search the texts on this site that are not about Russia.</p>
+  <p class="lead">The example questions also cover texts on this site that are not about Russia.</p>
 
   <h2 class="section-title" id="proza">Prose: vectors won here</h2>
   <p class="lead">Nine questions with an answer and one deliberately without. A hit means that the right quotation is among the first five results.</p>

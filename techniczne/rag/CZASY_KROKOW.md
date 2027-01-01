@@ -1,6 +1,6 @@
 # RAG — czasy kroków i stan prac
 
-Wersja: 01.10 · Data: 2027-01-01
+Wersja: 01.11 · Data: 2027-01-01
 
 Kroki w tabeli z 2026-12-27. Godziny w UTC; w Polsce o godzinę później. Źródło: zapis sesji
 i znaczniki czasu plików w kontenerze.
@@ -95,12 +95,12 @@ Pierwsza piątka na każde pytanie: `WYNIKI_PYTAN.md`. Wektory pytań: `wektory_
 
 ## Wektory w SQL
 
-Tabela `content_chunks`: 3653 chunki ze 113 plików, 16 MB. Migracje `create_content_chunks_with_vectors`,
+Tabela `content_chunks`: 3659 chunków ze 115 plików, 16 MB. Migracje `create_content_chunks_with_vectors`,
 `content_chunks_add_variant` i `content_chunks_add_lang_and_source_file`, rozszerzenie `vector` 0.8.2.
 
 | `chunk_variant` | Wariant | Chunki |
 |---|---|---|
-| `sections` | B, po sekcjach (lepszy w teście) | 2736: Rosja 1186, pozostałe teksty 1550 |
+| `sections` | B, po sekcjach (lepszy w teście) | 2742: Rosja 1186, pozostałe teksty 1556 |
 | `fixed` | A, stała długość, tylko Rosja | 917 |
 
 W wierszu: numer w wariancie (`chunk_no`, jak „nr” w `WYNIKI_PYTAN.md`), dokument, sekcja, w której
@@ -112,7 +112,7 @@ nazwa modelu, wektor `vector(384)`, język treści (`lang`) i plik w repozytoriu
 - **Sprawdzone:** suma kontrolna importu, liczba wierszy, zgodność sekcji z dokumentem. Pierwsza
   piątka dla wszystkich 10 pytań policzona w SQL jest w obu wariantach identyczna z `WYNIKI_PYTAN.md`.
 - **Dostęp:** RLS włączone, bez polityk; role `anon` i `authenticated` nie mają uprawnień.
-- **Indeks wektorowy:** brak; przy 3653 wierszach baza porównuje wszystkie.
+- **Indeks wektorowy:** brak; przy 3659 wierszach baza porównuje wszystkie.
 - **Zapytanie:** pytanie trzeba najpierw zamienić na wektor tym samym modelem, z przedrostkiem
   `query: `. Baza tego nie robi. Potem:
 
@@ -167,9 +167,9 @@ order by embedding <=> '[...]'::vector limit 20;
 - **Po zmianie tekstu:** uruchom skrypt, porównaj chunki według `source_file` i podmień wiersze zmienionych
   plików. `chunk_no` nie musi być ciągły.
 
-## Gotowe pytania i podobne fragmenty — 2027-01-01
+## Przykłady pytań i podobne fragmenty — 2027-01-01
 
-Podstrona [`rag/pytania/`](https://maciektora-hue.github.io/rag/pytania/) ma po 9 gotowych pytań w każdym języku.
+Podstrona [`rag/pytania/`](https://maciektora-hue.github.io/rag/pytania/) ma po 9 przykładów pytań w każdym języku.
 Kliknięcie pokazuje 5 najbliższych fragmentów, a „Podobne fragmenty” szuka od wybranego kawałka dalej.
 
 - **Bez modelu i kosztów:** wektory pytań leżą w tabeli `rag_demo_questions`, a porównuje je baza.

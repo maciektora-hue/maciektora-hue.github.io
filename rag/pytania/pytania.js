@@ -1,4 +1,4 @@
-// Gotowe pytania i podobne fragmenty. Dane podaje API z bazy; tu jest tylko wyświetlanie.
+// Przykłady pytań i podobne fragmenty. Dane podaje API z bazy; tu jest tylko wyświetlanie.
 (() => {
   const API = 'https://piosenki-api.onrender.com/api/rag/';
   const en = document.documentElement.lang === 'en';

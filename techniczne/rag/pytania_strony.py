@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Liczy wektory gotowych pytan do klikniecia na stronie rag/.
+"""Liczy wektory przykladowych pytan do klikniecia na stronie rag/pytania/.
 
-Wersja: 01.01 · Data: 2027-01-01
+Wersja: 01.02 · Data: 2027-01-01
 
 Pytania ulozyl Claude. To pokaz dzialania, a nie test trafnosci: ten jest w PYTANIA_TESTOWE.md.
 Ostatnie pytanie w kazdym jezyku celowo nie ma odpowiedzi w tekstach.

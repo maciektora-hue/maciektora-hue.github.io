@@ -12,6 +12,7 @@
 .ver{color:var(--muted);font-size:.85rem}.lead strong,.desc strong{color:var(--ink)}
 .wrap{overflow-x:auto;border:1px solid var(--soft);border-radius:12px;background:rgba(255,255,255,.025)}table{border-collapse:collapse;width:100%;min-width:560px}th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--soft)}tr:last-child td{border-bottom:0}thead th{color:var(--hot);font-size:.85rem}tbody th{font-weight:800}td{color:var(--muted)}
 pre{overflow-x:auto;padding:16px 18px;border:1px solid var(--soft);border-radius:12px;background:rgba(0,0,0,.25);font-size:.88rem;line-height:1.5}h3{margin:26px 0 8px;font-size:1.1rem}
+a.duzy{display:block;margin:18px 0 10px;padding:22px 26px;border:2px solid var(--hot);border-radius:16px;background:rgba(224,170,67,.10);color:var(--hot);font-size:clamp(1.3rem,5vw,1.8rem);font-weight:800;line-height:1.3;text-decoration:none}a.duzy:hover,a.duzy:focus-visible{background:rgba(224,170,67,.2)}
 </style>
 <style id="lang-switch-big">
 /* Duży, jednolity przełącznik języka na stronach głównych kafelków — 2026-09-28 */
@@ -25,9 +26,13 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <header>
     <div class="eyebrow">Wektory kontra tagi · proza kontra piosenki</div>
     <h1 id="rag-na-dwa-sposoby">RAG na dwa sposoby</h1>
-    <p class="lead">Dwa zbiory tekstów i dwa sposoby, żeby coś w nich znaleźć. Długą prozę o Rosji i słowa piosenek można przeszukiwać tak samo: po słowach kluczowych (tagach) albo po znaczeniu (wektorach). Strona pokazuje, gdzie który sposób wygrywa i dlaczego RAG nie musi mieć wektorów. Możesz też <a href="pytania/">kliknąć gotowe pytanie</a> i zobaczyć, co znajdą wektory.</p>
-    <p class="ver">Wersja: 01.11 · Data: 2027-01-01</p>
+    <p class="lead">Dwa zbiory tekstów i dwa sposoby, żeby coś w nich znaleźć. Długą prozę o Rosji i słowa piosenek można przeszukiwać tak samo: po słowach kluczowych (tagach) albo po znaczeniu (wektorach). Strona pokazuje, gdzie który sposób wygrywa i dlaczego RAG nie musi mieć wektorów.</p>
+    <p class="ver">Wersja: 01.12 · Data: 2027-01-01</p>
   </header>
+
+  <h2 class="section-title" id="przyklady-pytan">Przykłady pytań</h2>
+  <p class="lead">Kliknij pytanie i zobacz, które fragmenty tekstów znajdą wektory.</p>
+  <a class="duzy" href="pytania/">Zobacz przykłady pytań →</a>
 
   <h2 class="section-title" id="co-to-rag">Najpierw szukaj, potem mów</h2>
   <p class="lead">RAG (Retrieval-Augmented Generation) to dwa kroki: system wyszukuje fragmenty, a model językowy odpowiada na ich podstawie. O wektorach nie ma tu ani słowa. Są jednym ze sposobów szukania, a nie warunkiem.</p>
@@ -41,12 +46,12 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <div class="flow"><strong>Dwa sposoby:</strong><br>Oba zbiory, teksty o Rosji i piosenki, mają jeden i drugi: słowa kluczowe (przy piosenkach zwane tagami) oraz wektory. W obu przypadkach najpierw coś zostaje wyszukane, a dopiero na tej podstawie powstaje odpowiedź.</div>
 
   <h2 class="section-title" id="dostep">Gdzie można zadać pytanie</h2>
-  <p class="lead"><a href="pytania/">Gotowe pytania</a> możesz kliknąć na osobnej stronie. Własne można zadać tylko w rozmowie z Claude na prywatnym koncie autora, bo tylko tam Claude ma dostęp do bazy.</p>
+  <p class="lead">Własne pytanie można zadać tylko w rozmowie z Claude na prywatnym koncie autora, bo tylko tam Claude ma dostęp do bazy.</p>
   <div class="wrap"><table>
     <thead><tr><th scope="col"></th><th scope="col">Co robi</th><th scope="col">Czy to RAG</th></tr></thead>
     <tbody>
       <tr><th scope="row"><a href="../techniczne/content-explorer.html?ui=pl">Przeglądarka treści na WWW</a></th><td>klikasz dokumenty, sekcje i słowa kluczowe, a baza SQL je pokazuje</td><td>nie: nikt nie odpowiada na pytanie</td></tr>
-      <tr><th scope="row"><a href="pytania/">Gotowe pytania</a></th><td>klikasz pytanie albo „Podobne fragmenty”, a baza porównuje wektory policzone wcześniej</td><td>połowa: jest wyszukanie, nie ma odpowiedzi</td></tr>
+      <tr><th scope="row"><a href="pytania/">Przykłady pytań</a></th><td>klikasz pytanie albo „Podobne fragmenty”, a baza porównuje wektory policzone wcześniej</td><td>połowa: jest wyszukanie, nie ma odpowiedzi</td></tr>
       <tr><th scope="row">Rozmowa z Claude na koncie autora</th><td>piszesz pytanie zwykłym językiem, Claude dobiera słowa kluczowe, wyszukuje w bazie właściwe sekcje albo piosenki i odpowiada na ich podstawie</td><td>tak</td></tr>
     </tbody>
   </table></div>
@@ -63,7 +68,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <tr><th scope="row">Typowe pytanie</th><td>„gdzie to jest napisane?”</td><td>„o czym to jest i jak często?”</td></tr>
     </tbody>
   </table></div>
-  <p class="lead">Gotowe pytania szukają też w tekstach strony, które nie są o Rosji.</p>
+  <p class="lead">Przykłady pytań dotyczą też tekstów strony, które nie są o Rosji.</p>
 
   <h2 class="section-title" id="proza">Proza: tu wygrały wektory</h2>
   <p class="lead">Dziewięć pytań z odpowiedzią i jedno celowo bez niej. Trafienie oznacza, że właściwy cytat jest w pierwszych pięciu wynikach.</p>
