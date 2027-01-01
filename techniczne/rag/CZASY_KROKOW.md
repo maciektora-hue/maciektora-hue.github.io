@@ -1,8 +1,8 @@
 # RAG — czasy kroków i stan prac
 
-Wersja: 01.05 · Data: 2026-12-27
+Wersja: 01.06 · Data: 2027-01-01
 
-Wszystkie kroki z 2026-12-27. Godziny w UTC; w Polsce o godzinę później. Źródło: zapis sesji
+Kroki w tabeli z 2026-12-27. Godziny w UTC; w Polsce o godzinę później. Źródło: zapis sesji
 i znaczniki czasu plików w kontenerze.
 
 ## Czasy
@@ -95,13 +95,13 @@ Pierwsza piątka na każde pytanie: `WYNIKI_PYTAN.md`. Wektory pytań: `wektory_
 
 ## Wektory w SQL
 
-Tabela `content_chunks`: 2103 chunki z 16 dokumentów, ok. 9 MB. Migracje
+Tabela `content_chunks`: 2921 chunków z 55 dokumentów. Migracje
 `create_content_chunks_with_vectors` i `content_chunks_add_variant`, rozszerzenie `vector` 0.8.2.
 
 | `chunk_variant` | Wariant | Chunki |
 |---|---|---|
-| `sections` | B, po sekcjach (lepszy w teście) | 1186 |
-| `fixed` | A, stała długość | 917 |
+| `sections` | B, po sekcjach (lepszy w teście) | 2004: Rosja 1186, AuDHD 432, teksty 247, piosenki (opisy) 139 |
+| `fixed` | A, stała długość, tylko Rosja | 917 |
 
 W wierszu: numer w wariancie (`chunk_no`, jak „nr” w `WYNIKI_PYTAN.md`), dokument, sekcja, w której
 chunk się zaczyna, wszystkie objęte sekcje (`section_ids`), ścieżka nagłówków, tekst, liczba tokenów,
@@ -112,7 +112,7 @@ nazwa modelu i wektor `vector(384)`. W wariancie A 465 chunków obejmuje więcej
 - **Sprawdzone:** suma kontrolna importu, liczba wierszy, zgodność sekcji z dokumentem. Pierwsza
   piątka dla wszystkich 10 pytań policzona w SQL jest w obu wariantach identyczna z `WYNIKI_PYTAN.md`.
 - **Dostęp:** RLS włączone, bez polityk; role `anon` i `authenticated` nie mają uprawnień.
-- **Indeks wektorowy:** brak; przy 2103 wierszach baza porównuje wszystkie.
+- **Indeks wektorowy:** brak; przy 2921 wierszach baza porównuje wszystkie.
 - **Zapytanie:** pytanie trzeba najpierw zamienić na wektor tym samym modelem, z przedrostkiem
   `query: `. Baza tego nie robi. Potem:
 
@@ -123,3 +123,18 @@ order by embedding <=> '[...]'::vector limit 20;
 ```
 
 - **Tekst i wektory są pochodną plików HTML.** Po zmianie tekstu trzeba je policzyć i wgrać od nowa.
+
+## Teksty spoza Rosji — 2027-01-01
+
+39 dokumentów z kolekcji `audhd`, `teksty` i `piosenki`, 818 chunków, `chunk_no` od 1187 do 2004.
+Ten sam model i to samo cięcie po sekcjach, skrypt `chunki_tekstow.py`. Liczenie z cięciem trwało
+65 sekund.
+
+- **Bez wektorów:** dokumenty 17, 19 i 20, czyli stare wersje. Ich pliki są już tylko
+  przekierowaniami, a skrypt pomija takie dokumenty sam. Spisy treści też są pominięte.
+- **Sprawdzone:** suma kontrolna importu, zgodność wszystkich tekstów z kontenerem i najbliższy sąsiad
+  każdego chunka w innym dokumencie, liczony w SQL i w kontenerze.
+- **Test trafności:** na nowych tekstach nie było. Stare pytania o Rosję na całym zbiorze dają nadal
+  7 z 9, choć w pytaniach 2, 6 i 7 do pierwszej piątki weszły nowe teksty. W pytaniu 2 to strona
+  `rag/`, która samo to pytanie cytuje. Dawną piątkę daje ograniczenie do `chunk_no <= 1186`.
+- **Język:** teksty angielskie (dokumenty 36, 37 i 45) trudno znaleźć po polsku. Pytaj w obu językach.

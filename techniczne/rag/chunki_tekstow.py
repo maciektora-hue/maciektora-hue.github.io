@@ -25,7 +25,7 @@ from chunki import BLOK, LIMIT, MODEL, POMIN, n, podziel, skroc
 API = "https://piosenki-api.onrender.com/api/content/"
 WWW = "https://maciektora-hue.github.io/"
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-SPISY = {"spis-tresci", "spis", "spis-sekcji"}
+SPISY = {"spis-tresci", "spis", "spis-sekcji", "table-of-contents"}
 KOLEKCJE = ("audhd", "teksty", "piosenki")
 
 
