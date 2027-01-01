@@ -1,6 +1,6 @@
 # RAG — czasy kroków i stan prac
 
-Wersja: 01.12 · Data: 2027-01-01
+Wersja: 01.13 · Data: 2027-01-01
 
 Kroki w tabeli z 2026-12-27. Godziny w UTC; w Polsce o godzinę później. Źródło: zapis sesji
 i znaczniki czasu plików w kontenerze.
@@ -184,7 +184,8 @@ Kliknięcie pokazuje 5 najbliższych fragmentów, a „Podobne fragmenty” szuk
   fragmenty też mają zwykle ponad 0,8.
 - **Reranker, 2027-01-01:** `BAAI/bge-reranker-v2-m3` ułożył od nowa po 20 pierwszych wyników 18 pytań: 360 par
   w 39 s na procesorze kontenera. Nowy fragment na 1. miejscu w 12 pytaniach. Najwyższa ocena: 0,002 przy obu
-  pytaniach bez odpowiedzi, od 0,019 do 0,999 przy pozostałych. To porównanie jednorazowe: strona pokazuje
-  kolejność z wektorów. Trafności nikt nie oceniał.
+  pytaniach bez odpowiedzi, od 0,019 do 0,999 przy pozostałych. Oceny leżą w tabeli `rag_demo_reranked`,
+  a strona pozwala przełączyć kolejność. Po zmianie pytań albo tekstów policz je od nowa:
+  [`reranker_pytan.py`](reranker_pytan.py). Trafności nikt nie oceniał.
 - **Kotwice:** trzy angielskie strony (dwie o systemie księgowym i „Two voices”) mają inne kotwice niż
   polskie, więc odnośnik otwiera je od góry.

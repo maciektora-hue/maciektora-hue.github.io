@@ -6,11 +6,13 @@
     wait: 'Searching…', fail: 'The database did not answer. Try again in a moment.',
     found: 'Closest passages', like: 'Passages from other texts similar to:', more: 'Similar passages',
     back: '← back to the results', open: 'Read in the text', sim: 'similarity', none: 'Nothing similar in other texts.',
+    vec: 'Vectors', rer: 'Reranker', order: 'Order', score: 'reranker score', was: 'by vectors: place',
     trap: 'A trick question: the texts do not contain the answer. Vectors always return something, so look at what, and not at the fact that they did.'
   } : {
     wait: 'Szukam…', fail: 'Baza nie odpowiedziała. Spróbuj za chwilę.',
     found: 'Najbliższe fragmenty', like: 'Fragmenty innych tekstów podobne do:', more: 'Podobne fragmenty',
     back: '← wróć do wyników', open: 'Czytaj w tekście', sim: 'podobieństwo', none: 'Nic podobnego w innych tekstach.',
+    vec: 'Wektory', rer: 'Reranker', order: 'Kolejność', score: 'ocena rerankera', was: 'z wektorów: miejsce',
     trap: 'Podchwytliwe: odpowiedzi w tekstach nie ma. Wektory zawsze coś zwrócą, więc patrz, co zwróciły, a nie że zwróciły.'
   };
   const list = document.getElementById('lista-pytan'), out = document.getElementById('wyniki-pytan');
@@ -31,6 +33,9 @@
   const focus = () => { out.focus({ preventScroll: true }); asked.scrollIntoView({ block: 'start' }); };
   let turn = 0;   // odpowiedź na starsze kliknięcie nie nadpisuje nowszej
 
+  let mode = 'results';   // kolejność z wektorów albo 'reranked'
+  const num = x => x.toFixed(3).replace('.', en ? '.' : ',');
+
   const card = (f, i, back) => {
     const c = el('article', 'wynik'), path = f.heading_path;
     c.append(el('div', 'wynik-tekst', `${i}. ${path[0]}`));
@@ -39,7 +44,7 @@
     const row = el('div', 'wynik-dol'), a = el('a', '', T.open);
     a.href = f.url;
     row.append(a, button('podobne', T.more, () => show('podobne/' + f.chunk_id, back)),
-      el('span', '', `${T.sim} ${f.similarity.toFixed(3).replace('.', en ? '.' : ',')}`));
+      el('span', '', f.score == null ? `${T.sim} ${num(f.similarity)}` : `${T.score} ${num(f.score)} · ${T.was} ${f.vector_rank}`));
     c.append(row);
     return c;
   };
@@ -51,8 +56,24 @@
     out.append(el('p', 'wyniki-tytul', d.source ? `${T.like} ${d.source.heading_path.at(-1)}` : `${T.found}: ${d.question}`));
     if (d.source) out.append(el('p', 'cytat', d.source.excerpt));
     if (d.has_answer === false) out.append(el('p', 'flow', T.trap));
-    if (!d.results.length) out.append(el('p', '', T.none));
-    d.results.forEach((f, i) => out.append(card(f, i + 1, self)));
+    const both = d.reranked && d.reranked.length;
+    if (both) {
+      const row = el('div', 'kolejnosc');
+      row.append(el('span', '', T.order + ':'));
+      [['results', T.vec], ['reranked', T.rer]].forEach(([m, name]) => {
+        const b = button('podobne', name, () => {
+          mode = m;
+          self();
+          out.querySelector('.kolejnosc [aria-pressed=true]').focus({ preventScroll: true });
+        });
+        b.setAttribute('aria-pressed', String(mode === m));
+        row.append(b);
+      });
+      out.append(row);
+    }
+    const found = both ? d[mode] : d.results;
+    if (!found.length) out.append(el('p', '', T.none));
+    found.forEach((f, i) => out.append(card(f, i + 1, self)));
   };
 
   const show = (path, back) => {

@@ -42,6 +42,14 @@ FROM najlepsze n JOIN content_chunks c USING (chunk_id) {ZLACZENIA}
 ORDER BY n.odleglosc, c.chunk_id LIMIT {ILE}
 """
 
+# Te same fragmenty ułożone wcześniej przez reranker: techniczne/rag/reranker_pytan.py.
+SQL_RERANKER = f"""
+SELECT {KOLUMNY}, NULL, r.vector_rank, r.score
+FROM rag_demo_reranked r JOIN content_chunks c USING (chunk_id) {ZLACZENIA}
+WHERE r.question_id = %s
+ORDER BY r.score DESC, r.vector_rank LIMIT {ILE}
+"""
+
 # Najwyżej jeden fragment z każdego innego tekstu w tym samym języku.
 SQL_PODOBNE = f"""
 WITH najlepsze AS (
@@ -130,7 +138,11 @@ def api_rag_pytanie(question_id):
         if q is None:
             return None
         wyniki = conn.execute(SQL_PYTANIE, (question_id,)).fetchall()
-        return {"question": q[0], "has_answer": q[1], "results": [fragment(w) for w in wyniki]}
+        reranker = [
+            {**fragment(w[:8]), "vector_rank": w[8], "score": round(float(w[9]), 3)}
+            for w in conn.execute(SQL_RERANKER, (question_id,)).fetchall()
+        ]
+        return {"question": q[0], "has_answer": q[1], "results": [fragment(w) for w in wyniki], "reranked": reranker}
 
     return z_bazy(czytaj)
 
