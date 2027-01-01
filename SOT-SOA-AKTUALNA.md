@@ -118,7 +118,7 @@ uznał za naszą bazę, widząc dwa projekty na jednym koncie.
 | plan | `0.5c-512mb` (Starter) — nie usypia |
 | baza | zmienna `SUPABASE_DATABASE_URL`, ustawiana ręcznie w panelu (`sync: false`) |
 
-Osiemnaście endpointów, wśród nich `/health`, `/api/piosenki`, `/api/techniczne/schema`,
+Dwadzieścia dwa endpointy, wśród nich `/health`, `/api/piosenki`, `/api/techniczne/schema`,
 `/api/teksty-sanskryckie/<slug>`, `/api/rag/pytania`, `/api/rag/pytania/<id>`, `/api/rag/podobne/<chunk_id>`,
 `/api/piosenki/wyspy`, `/api/piosenki/podobne-slowa/<utwu_id>`,
 `/api/content/<collection_id>` i sześć widoków `/statystyki/*`.
