@@ -167,9 +167,9 @@ order by embedding <=> '[...]'::vector limit 20;
 - **Po zmianie tekstu:** uruchom skrypt, porównaj chunki według `source_file` i podmień wiersze zmienionych
   plików. `chunk_no` nie musi być ciągły.
 
-## Gotowe pytania i podobne fragmenty — 2027-01-01
+## Przykłady pytań i podobne fragmenty — 2027-01-01
 
-Podstrona [`rag/pytania/`](https://maciektora-hue.github.io/rag/pytania/) ma po 9 gotowych pytań w każdym języku.
+Podstrona [`rag/pytania/`](https://maciektora-hue.github.io/rag/pytania/) ma po 9 przykładów pytań w każdym języku.
 Kliknięcie pokazuje 5 najbliższych fragmentów, a „Podobne fragmenty” szuka od wybranego kawałka dalej.
 
 - **Bez modelu i kosztów:** wektory pytań leżą w tabeli `rag_demo_questions`, a porównuje je baza.

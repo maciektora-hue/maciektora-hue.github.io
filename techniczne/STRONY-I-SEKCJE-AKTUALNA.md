@@ -1,9 +1,9 @@
 # Nowa strona, nowa sekcja, edycja strony
 
-Wersja: 01.00 · Data: 2027-01-01
+Wersja: 01.01 · Data: 2027-01-01
 
 Tekst żyje w trzech miejscach: w HTML, w opisach w SQL i w wektorach. Żadne nie odświeża się samo
-po zmianie pozostałych. Z bazy czytają Content Explorer, mapy 3D „Niebo” i gotowe pytania, więc
+po zmianie pozostałych. Z bazy czytają Content Explorer, mapy 3D „Niebo” i przykłady pytań, więc
 pominięty krok widać na stronie.
 
 ## Kolejność

@@ -76,7 +76,7 @@ o zawartości. Pliki obok bazy są wejściem albo wyjściem, nigdy odpowiedzią.
 `content_section_metrics` 1390 · `content_keyword_concepts` 1036 · `content_keyword_terms` 2270 ·
 `content_section_keywords` 4842 · `content_collections` 4 (`rosja`, `audhd`, `teksty`, `piosenki`) · `content_meta` 4 ·
 `content_chunks` 3657 (chunki z wektorami i językiem: od 2026-12-27 Rosja w dwóch wariantach cięcia, od 2027-01-01 wszystkie teksty strony, `techniczne/rag/CZASY_KROKOW.md`),
-`rag_demo_questions` 18 (gotowe pytania z wektorami na stronie `rag/pytania/`),
+`rag_demo_questions` 18 (przykłady pytań z wektorami na stronie `rag/pytania/`),
 `lyrics_chunks` 1058 (od 2026-12-27: wektory słów piosenek, od 2027-01-01 z językiem, `techniczne/rag/PIOSENKI_PODZIAL.md`; podobne piosenki: `techniczne/rag/PODOBNE_PIOSENKI.md`)
 
 **Sutra Serca, od 2027-01-01** — siedem tabel `sanskrit_*`, `tibetan_lines` 45, `tibetan_syllables` 1140;
