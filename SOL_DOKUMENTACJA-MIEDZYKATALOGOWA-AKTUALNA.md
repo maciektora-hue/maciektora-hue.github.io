@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA MIĘDZYKATALOGOWA — AKTUALNA
 
-Wersja: 01.06 · Data: 2027-01-01
+Wersja: 01.07 · Data: 2027-01-01
 Status: AKTUALNY OPIS WARSTW WSPÓLNYCH
 Data zebrania: 2026-09-11
 Źródło: WYŁĄCZNIE aktualny GitHub `maciektora-hue/maciektora-hue.github.io`, branch `main`
@@ -241,6 +241,10 @@ piosenki   10 dokumentów (PI01–PI10): strony piosenkowe z opisami
 Stan 2027-01-01: 57 dokumentów, 1390 sekcji heading i 9 TOMÓW. Bieżące liczby podaje `GET /api/content`; nie wpisuj ich na sztywno w kodzie,
 bo kolekcje rosną. Para PL/EN to jeden dokument: adres i anchory z wersji PL, tytuł i opis EN
 w kolumnach `*_en`.
+
+Tytuł całego dokumentu ma dwie kolumny w `content_documents`: `document_title` (polski) i `document_title_en` (angielski,
+od 2027-01-01). Przy nowym dokumencie wypełnij obie. `GET /api/content/<kolekcja>/explorer` podaje oba pola, a Content Explorer
+w angielskiej wersji pokazuje angielski tytuł.
 
 `section_title` i `section_title_en` to sam tytuł nagłówka. Etykiet stojących w nagłówku obok tytułu (`span`) nie wpisuj,
 bo tytuły pokazują mapy sekcji, Content Explorer i mapy 3D (`niebo/`, `rosja/niebo/`, `audhd/niebo/`).
