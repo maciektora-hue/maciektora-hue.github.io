@@ -1,6 +1,6 @@
 # Sutra Serca
 
-Wersja: 01.02 · Data: 2027-01-01
+Wersja: 01.03 · Data: 2027-01-01
 
 Kopia strony i danych z `hue-nexus/happy-hue-ledger`, wykonana na polecenie Maćka z 2027-01-01.
 Od tej chwili obie wersje żyją osobno: zmiana w jednej nie przechodzi do drugiej.
@@ -8,7 +8,7 @@ Od tej chwili obie wersje żyją osobno: zmiana w jednej nie przechodzi do drugi
 - **Strony:** `sutra-serca/` i `sutra-serca/sznurek/`. Link na stronie głównej, po polsku i po angielsku.
 - **Proste strony statyczne**, po jednej na wersję tekstu, z podziałem na te same zwrotki:
   `sanskryt/`, `transliteracja-z-sanskrytu/`, `tybetanski/`, `transliteracja-z-tybetanskiego/`,
-  `tlumaczenie-blizsze-sanskrytowi/`, `tlumaczenie-benchen/`. Tekst jest wpisany w HTML według SQL
+  `tlumaczenie-blizsze-sanskrytowi/`, `tlumaczenie-benchen/`. Prowadzą do nich linki na stronie `sutra-serca/`. Tekst jest wpisany w HTML według SQL
   ze stanu 2027-01-01; po zmianie w SQL popraw też stronę.
 - **Dane:** Supabase `maciekGithubHue`, siedem tabel `sanskrit_*` oraz `tibetan_lines` i `tibetan_syllables`
   (1275 rekordów). Sumy kontrolne wszystkich tabel zgodne ze źródłem; zmieniono tylko przedrostek ścieżek obrazów.
