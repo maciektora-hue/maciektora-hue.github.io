@@ -22,12 +22,6 @@
   const kolor = m => KOLORY[m] || '#b9c4bd';
   const MOSTY = { 'Most Głębia-Ruch': ['Wyspa Głębi', 'Wyspa Ruchu'], 'Most Światło-Ruch': ['Wyspa Ruchu', 'Wyspa Światła'], 'Most Głębia-Światło': ['Wyspa Światła', 'Wyspa Głębi'] };
   const NAZWY = { 'Wyspa Ruchu': 'Ruch', 'Wyspa Głębi': 'Głębia', 'Wyspa Światła': 'Światło' };
-  const MIEJSCA_EN = {
-    'Wyspa Ruchu': 'Motion island', 'Wyspa Głębi': 'Depth island', 'Wyspa Światła': 'Light island',
-    'Most Głębia-Ruch': 'Depth ↔ Motion bridge', 'Most Światło-Ruch': 'Light ↔ Motion bridge', 'Most Głębia-Światło': 'Depth ↔ Light bridge',
-    'Strefa przejściowa': 'Transition zone', 'Peryferia': 'Periphery', 'Ruch': 'Motion', 'Głębia': 'Depth', 'Światło': 'Light'
-  };
-  const miejsce = m => PO_ANGIELSKU && MIEJSCA_EN[m] || m;
   const T = PO_ANGIELSKU ? {
     prog: (d, n) => `Lyrics distance below ${d}: ${n.toLocaleString('en')} lines`,
     wroc: 'Show all lines', brak: 'Not on this map.', blad: 'The database did not answer. Try again in a moment.'
