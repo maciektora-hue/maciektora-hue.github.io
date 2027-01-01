@@ -1,6 +1,6 @@
 # SOT / SOA — ŹRÓDŁA PRAWDY CAŁEGO SYSTEMU
 
-Wersja: 01.09 · Data: 2026-12-27
+Wersja: 01.10 · Data: 2027-01-01
 Status: **DOKUMENT NADRZĘDNY — ROZSTRZYGA PRZY SPRZECZNOŚCI; KIEDY CZYTAĆ: `AGENTS.md`, SEKCJA 0**
 Zakres: repozytorium `maciektora-hue/maciektora-hue.github.io` i usługi, z których korzysta
 
@@ -72,9 +72,9 @@ o zawartości. Pliki obok bazy są wejściem albo wyjściem, nigdy odpowiedzią.
 **Playlisty i utwory zewnętrzne** — `playlist` 17 · `playlist_item` 2403 ·
 `external_track` 1033 · `external_track_utwu` 1030 · `playlist_tag_def` 1
 
-**Korpus treści (Rosja i pozostałe)** — `content_documents` 34 · `content_sections` 967 ·
-`content_section_metrics` 958 · `content_keyword_concepts` 892 · `content_keyword_terms` 1798 ·
-`content_section_keywords` 3402 · `content_collections` 2 · `content_meta` 4 ·
+**Korpus treści, stan 2027-01-01** — `content_documents` 57 · `content_sections` 1389 ·
+`content_section_metrics` 1380 · `content_keyword_concepts` 1034 · `content_keyword_terms` 2260 ·
+`content_section_keywords` 4804 · `content_collections` 4 (`rosja`, `audhd`, `teksty`, `piosenki`) · `content_meta` 4 ·
 `content_chunks` 2103 (od 2026-12-27: chunki tekstów o Rosji z wektorami, dwa warianty cięcia, `techniczne/rag/CZASY_KROKOW.md`),
 `lyrics_chunks` 1058 (od 2026-12-27: wektory słów piosenek, `techniczne/rag/PIOSENKI_PODZIAL.md`; podobne piosenki: `techniczne/rag/PODOBNE_PIOSENKI.md`)
 
@@ -108,13 +108,22 @@ uznał za naszą bazę, widząc dwa projekty na jednym koncie.
 |---|---|
 | nazwa | `piosenki-api`, id `srv-daf3ji8n74is73866hd0` |
 | URL | `https://piosenki-api.onrender.com` |
-| repo / branch | to repozytorium, `main`, autodeploy przy commicie |
+| repo / branch | to repozytorium, `main`; autodeploy włączony, ale **nie działa** — patrz niżej |
 | region | frankfurt |
-| plan | **`free`** — usypia po ~15 min bezczynności |
+| plan | `0.5c-512mb` (Starter) — nie usypia |
 | baza | zmienna `SUPABASE_DATABASE_URL`, ustawiana ręcznie w panelu (`sync: false`) |
 
 Czternaście endpointów, wśród nich `/health`, `/api/piosenki`, `/api/techniczne/schema`,
 `/api/content/<collection_id>` i sześć widoków `/statystyki/*`.
+
+### Po scaleniu zmiany w `piosenki/*.py` sprawdź, czy Render ją wdrożył
+
+Stan 2027-01-01: panel pokazuje `autoDeploy: yes`, a mimo to scalenia #187–#191 nie uruchomiły
+żadnego wdrożenia; do 2026-12-31 na żywo stał commit z 2026-11-24. Przyczyna nieustalona.
+
+Porównaj commit wdrożenia `live` z `main`. Jeśli jest starszy, uruchom wdrożenie ręcznie
+(panel: *Manual Deploy*, agent: `trigger_deploy`), a potem sprawdź endpoint. Powód: GitHub Pages
+aktualizuje się samo, więc nowe strony potrafią rozmawiać ze starym API i nikt tego nie widzi.
 
 ### SOA dla wdrożenia: panel Render, NIE `render.yaml`
 
@@ -241,7 +250,10 @@ jeden globalny znak jest niemożliwy, bo tag ma inną biegunowość na różnych
 duplikatem `tag_valence`, nie jest nieudaną migracją, nie jest martwa. Zadanie wypełnienia:
 `techniczne/SOL_ZADANIA-SQL-SUPABASE.md`.
 
-### 7.3. Obie usługi Render na planie `free` — OTWARTE, poza zasięgiem agenta
+### 7.3. Obie usługi Render na planie `free` — ZAMKNIĘTE
+
+Od 2026-09-28 obie usługi stoją na płatnym planie i nie usypiają (`zadania/SOL_LISTA-ZADAN.md`).
+Poniżej opis z 2026-09-20, historyczny.
 
 `piosenki-api` i `temat-hue` usypiają po kwadransie. Dla `piosenki-api` dotyczy to 14 stron
 doczytujących dane. Jedynym lekarstwem jest płatny plan `Starter` — cron
