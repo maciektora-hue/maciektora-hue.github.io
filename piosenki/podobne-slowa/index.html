@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Wybierz wyspę brzmienia i piosenkę, a zobaczysz siedem piosenek o najbliższych słowach.">
+<title>Podobne słowa — analiza piosenek</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#18231f;
+  --panel:#223129;
+  --panel2:#111a17;
+  --text:#e7c27a;
+  --strong:#f3d796;
+  --muted:#c7b58d;
+  --line:#556b5e;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  line-height:1.58
+}
+main{max-width:960px;margin:0 auto;padding:30px 20px 72px}
+h1{font-size:clamp(2.7rem,8vw,5.7rem);line-height:.95;margin:.35rem 0 1rem;color:var(--strong);font-weight:650;letter-spacing:-.035em}
+h2{font-size:1.35rem;margin:2.4rem 0 .8rem;color:var(--strong)}
+h3{font-size:1.05rem;margin:.15rem 0 .45rem;color:var(--strong)}
+p,li{max-width:84ch}
+a{color:var(--strong);text-decoration-thickness:1px;text-underline-offset:3px}
+strong{color:var(--strong)}
+.meta,.muted{color:var(--muted)}
+.hero,.card,.note{
+  border:1px solid var(--line);background:var(--panel);
+  border-radius:10px;padding:17px 19px;margin:1rem 0
+}
+.hero{border-width:2px;padding:22px}
+.hero p:first-child{font-size:1.15rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.card{margin:0}
+.card p{margin:.35rem 0 .25rem}
+.note{background:var(--panel2)}
+.big-question{font-size:1.22rem;line-height:1.5;max-width:72ch}
+.routes a{display:block;margin:.45rem 0}
+button{font:inherit;color:var(--text);cursor:pointer}
+button:focus-visible,input:focus-visible,#wyniki:focus-visible{outline:3px solid var(--strong);outline-offset:2px}
+#wyniki{outline:0}
+[hidden]{display:none!important}
+.wyspy{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.wyspy button{padding:16px 18px;border:2px solid var(--line);border-radius:10px;background:var(--panel);text-align:left;font-size:1.15rem;font-weight:650}
+.wyspy button span{display:block;color:var(--muted);font-size:.9rem;font-weight:400}
+.wyspy button:hover,.lista button:hover{border-color:var(--strong)}
+.wyspy button[aria-pressed=true]{border-color:var(--strong);background:var(--panel2);color:var(--strong)}
+input{width:100%;padding:12px 14px;font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px}
+input::placeholder{color:var(--muted)}
+.lista{list-style:none;margin:10px 0 0;padding:0;max-height:min(60vh,520px);overflow-y:auto;border:1px solid var(--line);border-radius:10px}
+.lista li{max-width:none}
+.lista button{display:block;width:100%;padding:11px 14px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+.lista button:hover{background:var(--panel)}
+.lista span,.wynik span{color:var(--muted)}
+.wybrana{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.wybrana button{padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:none}
+ol.wyniki{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.wynik{max-width:none;padding:13px 17px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.nagranie{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
+.nagranie+.nagranie{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.nagranie div{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.nagranie strong{display:block;font-size:1.1rem}
+.miejsce{padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--text)!important;font-size:.9rem}
+footer{margin-top:2.6rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="../slowa.html">← Słowa</a></p>
+<h1 id="podobne-slowa">Podobne słowa.</h1>
+<p class="big-question">Wybierz wyspę, a potem piosenkę. Wektory znajdą siedem piosenek o najbliższych słowach i pokażą, gdzie leżą na mapie brzmienia.</p>
+<p class="meta">Wersja: 01.00 · Data: 2027-01-01</p>
+
+<h2 id="wyspa">1. Wyspa</h2>
+<div class="wyspy" id="wyspy"><p class="muted" role="status">Wczytuję wyspy z bazy…</p></div>
+<noscript><p>Ta strona wymaga włączonego JavaScriptu.</p></noscript>
+
+<section id="krok-piosenka" hidden>
+<h2 id="piosenka">2. Piosenka</h2>
+<div id="wybor">
+<input id="szukaj" type="search" placeholder="Szukaj wykonawcy albo tytułu" aria-label="Szukaj wykonawcy albo tytułu" autocomplete="off">
+<ul class="lista" id="lista"></ul>
+</div>
+<div class="note wybrana" id="wybrana" hidden><div id="wybrana-nazwa"></div><button type="button" id="zmien">Zmień piosenkę</button></div>
+</section>
+
+<section id="krok-wyniki" hidden>
+<h2 id="najblizsze">3. Siedem najbliższych</h2>
+<div id="wyniki" tabindex="-1" aria-live="polite"></div>
+</section>
+
+<footer>Wyspy powstały z <a href="../mapa-brzmienia/">brzmienia</a>, a nie ze słów. Dlatego piosenki o podobnych słowach mogą leżeć na różnych.</footer>
+</main>
+<script src="podobne-slowa.js"></script>
+</body>
+</html>
