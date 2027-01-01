@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.08 · 2027-01-01
+Wersja 02.09 · 2027-01-01
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -691,6 +691,19 @@ po jednym na dokument z kolekcji `teksty` i `piosenki`. Kotwica prowadzi do miej
 
 ---
 
+# 9b. `niebo/`
+
+`niebo/index.html` to mapa 3D tekstów z kolekcji `teksty` i `piosenki`, po polsku. Gwiazda to sekcja, gwiazdozbiór to tekst.
+
+- Tytuły, streszczenia, hasła i linki strona czyta z `/api/content/<kolekcja>/explorer`. Układ i powiązania liczy
+  w przeglądarce: sekcje łączą wspólne hasła, a rzadsze hasło waży więcej.
+- Nowy dokument w tych kolekcjach pojawi się sam. Krótką etykietę i kolor dostanie po dopisaniu do tablicy `OPIS`.
+- Strzałki „Linki między tekstami” to lista `LINKI` w pliku, bo SQL nie przechowuje linków z treści.
+  Po zmianie linków w tekście popraw tę listę.
+- `niebo/lib.js` to złożone w jeden plik biblioteki 3d-force-graph 1.82.0 i three.js 0.188.0 (obie MIT). Nie edytuj go ręcznie.
+
+---
+
 # 10. Najkrótsza mapa katalogów
 
 ```text
@@ -702,6 +715,7 @@ po jednym na dokument z kolekcji `teksty` i `piosenki`. Kotwica prowadzi do miej
 ├── audhd/                         treść + anchory + content_* SQL
 ├── piosenki/                      publiczny dział + backend Flask + SQL + viewer playlist
 ├── palac/                         „Dom nad wodą”: pałac pamięci z kolekcji teksty + piosenki
+├── niebo/                         „Niebo z tekstów”: mapa 3D sekcji z kolekcji teksty + piosenki
 ├── techniczne/                    publiczne viewery wspólnej infrastruktury
 ├── bledy-AI/                      rejestr błędów AI
 └── .github/workflows/             automatyzacja
