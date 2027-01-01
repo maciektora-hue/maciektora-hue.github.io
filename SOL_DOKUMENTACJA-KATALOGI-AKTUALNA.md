@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.19 · 2027-01-01
+Wersja 02.20 · 2027-01-01
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -353,7 +353,7 @@ Aktualna warstwa techniczna używa krótkich, stałych publicznych adresów niez
 Wśród nich są m.in.:
 
 - `/rosja/mapa/`
-- `/rosja/niebo/` (mapa 3D, opis w sekcji 9a)
+- `/rosja/niebo/` i `/rosja/niebo/index-en.html` (mapa 3D, opis w sekcji 9a)
 - `/rosja/kolumbryna/`
 - `/rosja/gradually-suddenly/`
 - `/rosja/lista-celow/`
@@ -687,8 +687,9 @@ Publiczny ruch WWW idzie przez Render/Flask.
 
 # 9a. `niebo/`, `rosja/niebo/` i `audhd/niebo/`
 
-Trzy mapy 3D po polsku: `niebo/` pokazuje kolekcje `teksty` i `piosenki`, `rosja/niebo/` kolekcję `rosja`,
+Trzy mapy 3D: `niebo/` pokazuje kolekcje `teksty` i `piosenki`, `rosja/niebo/` kolekcję `rosja`,
 `audhd/niebo/` kolekcję `audhd`. Gwiazda to sekcja, gwiazdozbiór to tekst.
+`niebo/` i `rosja/niebo/` mają też wersję angielską w `index-en.html`; `audhd/niebo/` jest tylko po polsku.
 
 - Tytuły, streszczenia, hasła i linki strona czyta z `/api/content/<kolekcja>/explorer`. Układ i powiązania liczy
   w przeglądarce: sekcje łączą wspólne hasła, a rzadsze hasło waży więcej.
@@ -697,6 +698,12 @@ Trzy mapy 3D po polsku: `niebo/` pokazuje kolekcje `teksty` i `piosenki`, `rosja
   Im mocniejsze wspólne hasła, tym jaśniejszy łuk. Przycisk „Powiązania” je gasi. Ręcznej listy linków nie ma.
 - Wszystkie strony mają wspólny silnik `niebo/niebo.js` i styl `niebo/niebo.css`. W `index.html` są tylko ustawienia: kolekcje, grupy
   kolorów i etykiety. Po zmianie silnika albo stylu podnieś `?v=` we wszystkich plikach HTML, inaczej przeglądarki pokażą starą wersję.
+- Angielska wersja bierze z API tytuły, streszczenia i hasła po angielsku (`*_en`). Układ gwiazd liczą w obu językach hasła polskie,
+  więc niebo wygląda tak samo. Napisy silnika są w `niebo.js` parami, polski i angielski; język wybiera atrybut `lang` strony.
+- Tablica `STRONY` w `niebo/index-en.html` i `rosja/niebo/index-en.html` mówi, dokąd prowadzą linki: `en` = tekst ma `index-en.html` z tymi samymi
+  kotwicami, `en0` = ma, ale bez tych kotwic, więc link otwiera początek strony, `oryg` = tekst jest od razu po angielsku. Bez wpisu
+  link prowadzi do polskiego tekstu i ma dopisek „(in Polish)”. Po dodaniu angielskiej wersji tekstu dopisz go do tej tablicy.
+- Przy linkach do angielskiego nieba Rosji stoi uwaga, że hasła i streszczenia są po angielsku, a same teksty tylko po polsku.
 - `POMIN` wyłącza dokument z mapy. W `audhd/niebo/` nie ma AU03 (angielska wersja AU04).
 - Do `audhd/niebo/` prowadzi link tylko z `audhd/`, bo strona główna nie linkuje do AuDHD.
 - W Kolumbrynie (A1) rozdziały wiszą na swoim tomie, choć w bazie tom i rozdziały leżą na jednym poziomie.
