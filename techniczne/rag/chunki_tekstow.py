@@ -35,7 +35,7 @@ WWW = "https://maciektora-hue.github.io/"
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 SPISY = {"spis-tresci", "spis", "spis-sekcji", "table-of-contents"}
 # bez tekstu do czytania albo stare wersje i archiwum; przekierowania odpadaja same
-POZA = re.compile(r"(osierocone-html|dokumentacja-archiwalna|piosenki/templates|audhd/rownania|niebo|sutra-serca|rag/pytania)/|"
+POZA = re.compile(r"(osierocone-html|dokumentacja-archiwalna|piosenki/templates|audhd/rownania|niebo|sutra-serca|rag/pytania|piosenki/podobne-slowa)/|"
                   r"piosenki/(osie|rodziny|tagi)-sumy\.html|techniczne/(content-explorer|sql-viewer)\.html|"
                   r"audhd/SOL_mapa-sekcji-i-anchorow-audhd\.html|rosja/SOL_mapa-sekcji-z-opisami\.html")
 SUTRA = "https://piosenki-api.onrender.com/api/teksty-sanskryckie/sutra-serca"
