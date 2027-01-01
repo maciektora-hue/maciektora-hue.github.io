@@ -95,12 +95,12 @@ Pierwsza piątka na każde pytanie: `WYNIKI_PYTAN.md`. Wektory pytań: `wektory_
 
 ## Wektory w SQL
 
-Tabela `content_chunks`: 3645 chunków ze 113 plików, 16 MB. Migracje `create_content_chunks_with_vectors`,
+Tabela `content_chunks`: 3657 chunków ze 113 plików, 16 MB. Migracje `create_content_chunks_with_vectors`,
 `content_chunks_add_variant` i `content_chunks_add_lang_and_source_file`, rozszerzenie `vector` 0.8.2.
 
 | `chunk_variant` | Wariant | Chunki |
 |---|---|---|
-| `sections` | B, po sekcjach (lepszy w teście) | 2728: Rosja 1186, pozostałe teksty 1542 |
+| `sections` | B, po sekcjach (lepszy w teście) | 2740: Rosja 1186, pozostałe teksty 1554 |
 | `fixed` | A, stała długość, tylko Rosja | 917 |
 
 W wierszu: numer w wariancie (`chunk_no`, jak „nr” w `WYNIKI_PYTAN.md`), dokument, sekcja, w której
@@ -112,7 +112,7 @@ nazwa modelu, wektor `vector(384)`, język treści (`lang`) i plik w repozytoriu
 - **Sprawdzone:** suma kontrolna importu, liczba wierszy, zgodność sekcji z dokumentem. Pierwsza
   piątka dla wszystkich 10 pytań policzona w SQL jest w obu wariantach identyczna z `WYNIKI_PYTAN.md`.
 - **Dostęp:** RLS włączone, bez polityk; role `anon` i `authenticated` nie mają uprawnień.
-- **Indeks wektorowy:** brak; przy 3645 wierszach baza porównuje wszystkie.
+- **Indeks wektorowy:** brak; przy 3657 wierszach baza porównuje wszystkie.
 - **Zapytanie:** pytanie trzeba najpierw zamienić na wektor tym samym modelem, z przedrostkiem
   `query: `. Baza tego nie robi. Potem:
 
@@ -127,7 +127,7 @@ order by embedding <=> '[...]'::vector limit 20;
 ## Pozostałe teksty — 2027-01-01
 
 Wektor ma każdy kawałek każdego aktualnego tekstu strony, także gdy jeden tekst jest tłumaczeniem
-drugiego. Ten sam model i to samo cięcie po sekcjach, skrypt `chunki_tekstow.py`, 1542 chunki:
+drugiego. Ten sam model i to samo cięcie po sekcjach, skrypt `chunki_tekstow.py`, 1554 chunki:
 
 - **AuDHD, teksty ogólne i opisy analiz piosenek:** 39 dokumentów ze spisu w SQL, 818 chunków.
 - **Angielskie wersje:** 12 tekstów, 236 chunków. Mają ten sam `document_id` i `section_id` co polskie,
@@ -135,8 +135,8 @@ drugiego. Ten sam model i to samo cięcie po sekcjach, skrypt `chunki_tekstow.py
 - **Strony spoza spisu:** Półka wstydu z notatkami `.md`, strona główna, strony działów, CV, inżynieria,
   techniczne i mapy tematów o Rosji, 434 chunki. `document_id` i `section_id` są puste, wskazuje je
   `source_file`.
-- **Sutra Serca:** 54 chunki, każda wersja osobno: sanskryt, zapis wymowy, dwa polskie przekłady
-  i tybetański.
+- **Sutra Serca:** 66 chunków z bazy, każda wersja osobno: sanskryt i tybetański, polski zapis wymowy
+  obu i dwa polskie przekłady. Strony w podkatalogach `sutra-serca/` mają tę samą treść.
 
 Język (`lang`: `pl`, `en`, `sa`, `bo`) opisuje treść kawałka, a nie plik. Polskie teksty mają angielskie
 bibliografie, więc 46 kawałków z polskich stron ma `en`. Jakość wektorów tybetańskich i sanskryckich

@@ -195,6 +195,9 @@ def sutra():
         t = [(s["readings"][k]["content"], e, j) for k, e, j in wer if (s["readings"].get(k) or {}).get("content")]
         ty = [w["tibetan_text"] for w in x["tibetan_lines"] if w["segment_ordinal"] == s["ordinal"] and w["tibetan_text"]]
         t += [("\n".join(ty), "Tybetański", "bo")] if ty else []
+        tr = [w["transliteration_pl"] for w in x["tibetan_lines"]
+              if w["segment_ordinal"] == s["ordinal"] and w["transliteration_pl"]]
+        t += [("\n".join(tr), "Tybetański — polski zapis wymowy", "bo")] if tr else []
         t += [(s["note_pl"], "Nota", "pl")] if s["note_pl"] else []
         for tresc, etykieta, j in t:
             for c in podziel(tresc, LIMIT):
