@@ -46,20 +46,17 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <div class="pytania" id="lista-pytan"><p class="ver">Wczytuję pytania z bazy…</p></div>
   <div id="wyniki-pytan" tabindex="-1" aria-live="polite"></div>
   <noscript><p class="lead">Gotowe pytania wymagają włączonego JavaScriptu.</p></noscript>
-  <p class="lead">Jest tu samo wyszukiwanie, bez odpowiedzi: żaden model niczego tu nie pisze. Pytania ułożył Claude jako pokaz, a nie test, a jedno jest podchwytliwe. Własne pytanie, zwykłym językiem, można zadać tylko w rozmowie z Claude na prywatnym koncie autora, na jego telefonie albo laptopie, bo tylko tam Claude ma dostęp do bazy.</p>
+  <p class="lead">Działa tu samo wyszukiwanie, bez odpowiedzi modelu. Własne pytanie można zadać tylko w rozmowie z Claude na prywatnym koncie autora, bo tylko tam Claude ma dostęp do bazy.</p>
   <div class="wrap"><table>
     <thead><tr><th scope="col"></th><th scope="col">Co robi</th><th scope="col">Czy to RAG</th></tr></thead>
     <tbody>
       <tr><th scope="row"><a href="../techniczne/content-explorer.html?ui=pl">Przeglądarka treści na WWW</a></th><td>klikasz dokumenty, sekcje i słowa kluczowe, a baza SQL je pokazuje</td><td>nie: nikt nie odpowiada na pytanie</td></tr>
       <tr><th scope="row">Gotowe pytania na tej stronie</th><td>klikasz pytanie albo „Podobne fragmenty”, a baza porównuje wektory policzone wcześniej</td><td>połowa: jest wyszukanie, nie ma odpowiedzi</td></tr>
       <tr><th scope="row">Rozmowa z Claude na koncie autora</th><td>piszesz pytanie zwykłym językiem, Claude dobiera słowa kluczowe, wyszukuje w bazie właściwe sekcje albo piosenki i odpowiada na ich podstawie</td><td>tak</td></tr>
-      <tr><th scope="row">Okienko „Wyszukaj” na WWW</th><td>to samo co rozmowa, ale dostępne dla każdego</td><td>byłby, ale nie jest podłączony</td></tr>
     </tbody>
   </table></div>
 
-  <div class="flow"><strong>Czego brakuje do okienka na WWW:</strong><br>Klucza do API z wykupionymi tokenami i małego programu na serwerze, który ten klucz ukryje i przekaże pytanie do Claude. API jest rozliczane osobno od zwykłego abonamentu, a za każde pytanie odwiedzającego płaciłby autor.</div>
-
-  <div class="flow"><strong>Różnica między sposobami:</strong><br>Przy słowach kluczowych i tagach wystarczy zapytanie SQL, które Claude układa sam. Przy wektorach pytanie trzeba najpierw zamienić na wektor tym samym modelem, poza bazą, i dopiero wtedy szukać. Wyjątki: <a href="#podobne-piosenki">podobne piosenki</a>, podobne fragmenty i gotowe pytania, bo te mają już wektory w bazie.</div>
+  <div class="flow"><strong>Różnica między sposobami:</strong><br>Przy słowach kluczowych i tagach wystarczy zapytanie SQL, które Claude układa sam. Przy wektorach pytanie trzeba najpierw zamienić na wektor tym samym modelem, poza bazą, i dopiero wtedy szukać.</div>
 
   <h2 class="section-title" id="proza-i-piosenki">Proza i piosenka to różne zwierzęta</h2>
   <div class="wrap"><table>
@@ -88,7 +85,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <h3 id="gdzie-tagi-wygraly">Gdzie tagi wygrały</h3>
   <p class="lead">„Dlaczego Saudyjczycy nie mogą już wykończyć konkurencji tanią ropą?” Temat miał dobrą nazwę, więc tagi, tytuły i streszczenia dały właściwy tekst od razu na 1. miejscu. Wektory: miejsce 2.</p>
 
-  <div class="flow"><strong>Uczciwie:</strong><br>Dziewięć pytań to wskazówka, a nie dowód. Tagi sprawdzał tu automat dopasowujący słowa, a nie model, który sam dobiera tagi w rozmowie. Ten drugi wariant nie był testowany.</div>
+  <div class="flow"><strong>Uczciwie:</strong><br>Dziewięć pytań to wskazówka, a nie dowód. Tagi sprawdzał automat dopasowujący słowa, a nie model w rozmowie.</div>
 
   <h2 class="section-title" id="piosenki">Piosenki: tu pracują tagi</h2>
   <p class="lead">Piosenka o samotności potrafi ani razu nie użyć słowa „samotność”. Dlatego ktoś musiał ją najpierw przeczytać i nazwać. Słownik ma 165 tagów ułożonych na 17 osiach znaczeń, w 5 rodzinach.</p>
@@ -99,7 +96,7 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
   <p class="lead">Samotność ma 149 tekstów, ulgę 21, a oba tagi razem tylko trzy: „Easy” (Son Lux), „2015” (Hey) i „Dream a Little Dream of Me” (The Mamas &amp; the Papas). Gdy model językowy dostanie te trzy teksty i na ich podstawie odpowie, mamy RAG bez wektorów.</p>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">Co dają tagi</div><div class="desc">Wiadomo, dlaczego utwór trafił do wyniku. Da się też liczyć: ile razy, od kiedy, z czym w parze. Samo szukanie po wektorach tego nie robi.</div></div>
-    <div class="tool"><div class="no">02</div><div class="name">Czego nie dają</div><div class="desc">Obejmują tylko te pojęcia, które człowiek i AI uznali za potrzebne. Nie znajdą niczego, na co nie ma tagu. Zależą też od tego, jak równo ktoś tagował. Zapisaną definicję ma 71 ze 165 tagów. Część pozostałych była oczywista, gdy powstawał system: wtedy, dla autora i dla modelu AI, który przy tym pracował.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">Czego nie dają</div><div class="desc">Nie znajdą niczego, na co nie ma tagu. Zależą też od tego, jak równo ktoś tagował.</div></div>
     <div class="tool"><div class="no">03</div><div class="name">Co nie jest RAG-iem</div><div class="desc">Wykresy i statystyki tagów. To analiza danych: żaden model nie pisze tam odpowiedzi.</div></div>
   </div>
 
@@ -116,21 +113,10 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
   </table></div>
 
   <h2 class="section-title" id="podzial-piosenek">Jak podzielić za długą piosenkę</h2>
-  <p class="lead">Model czyta naraz ograniczony kawałek tekstu. Przy limicie 450 tokenów (token to słowo albo jego część) w całości mieszczą się 822 z 939 tekstów. Pozostałe 117 trzeba podzielić.</p>
-  <div class="wrap"><table>
-    <thead><tr><th scope="col">Sposób</th><th scope="col">Co wychodzi</th><th scope="col">Ocena</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Do pełna, reszta dalej</th><td>w 47 ze 101 tekstów ze zwrotkami zostaje ogon poniżej 100 tokenów</td><td>odrzucone: wektor z resztek</td></tr>
-      <tr><th scope="row">Równe części, między zwrotkami</th><td>115 tekstów na 2 części, 2 na 3; najmniejsza część ma 155 tokenów</td><td><strong>wybrane</strong></td></tr>
-      <tr><th scope="row">Bez powtórzonych zwrotek i refrenów</th><td>45 ze 117 mieści się wtedy w całości</td><td>odrzucone: powtórzenie też coś znaczy</td></tr>
-      <tr><th scope="row">Ucięcie po limicie</th><td>znika koniec piosenki</td><td>odrzucone: puenta bywa na końcu</td></tr>
-    </tbody>
-  </table></div>
-
-  <div class="flow"><strong>Reguła:</strong><br>Piosenka jest cięta w przerwie, którą ma sama: między zwrotkami, a w 16 tekstach bez zwrotek między wersami. Razem wychodzi 1058 kawałków. W wynikach liczy się najlepsza część, więc długa piosenka nie zajmuje dwóch miejsc. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Cała analiza</a> i <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/chunki_piosenek.py">skrypt</a>.</div>
+  <p class="lead">Model czyta naraz ograniczony kawałek tekstu. Większość piosenek mieści się w całości, a dłuższe są cięte na równe części między zwrotkami, tam, gdzie same robią przerwę. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Cała analiza</a>.</p>
 
   <h2 class="section-title" id="wektory-piosenek">Wektory piosenek: trzymają się języka pytania</h2>
-  <p class="lead">1058 wektorów dla 939 tekstów, ten sam model co przy prozie, 57 sekund liczenia. Pomiar pokazał, że model trzyma się języka pytania. Dwanaście pytań po polsku i te same po angielsku, po dziesięć wyników na każde:</p>
+  <p class="lead">Model trzyma się języka pytania. Dwanaście pytań po polsku i te same po angielsku, po dziesięć wyników na każde:</p>
   <div class="wrap"><table>
     <thead><tr><th scope="col"></th><th scope="col">Pytania po polsku</th><th scope="col">Pytania po angielsku</th></tr></thead>
     <tbody>
@@ -154,20 +140,9 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
     </tbody>
   </table></div>
   <h3 id="ta-sama-piosenka-inne-wykonanie">Ta sama piosenka, inne wykonanie</h3>
-  <p class="lead">Wektory same zebrały wersje i covery: „Your Woman” w czterech wersjach, „Jolene” w trzech, „Summer Wine” w trzech, „The Sound of Silence” od Carmen McRae i od Disturbed. Znalazły też „La Vie en rose” po angielsku i po francusku.</p>
+  <p class="lead">Wektory same zebrały wersje i covery, na przykład „Your Woman” i „Jolene”. Znalazły też „La Vie en rose” po angielsku i po francusku. To przykłady, a nie test trafności.</p>
 
   <div class="flow"><strong>Wystarczy sam SQL:</strong><br>Pytanie słowami trzeba zamienić na wektor poza bazą. Piosenka swój wektor już ma, więc podobnych można szukać od razu, także z telefonu. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PODOBNE_PIOSENKI.md">Zapytania i pełna lista</a>.</div>
-
-  <h3 id="streszczenia">Streszczenia to nie słowa</h3>
-  <p class="lead">Przy 49 piosenkach w bazie jest krótki opis zamiast słów. Takie opisy wychodzą podobne do siebie nawzajem, bo są pisane tym samym stylem: 84% ich najbliższych sąsiadów to inne streszczenia. Dlatego analizy robimy na 890 tekstach ze słowami. To w zupełności wystarcza.</p>
-
-  <h2 class="section-title" id="co-dalej">Co dalej: test trafności</h2>
-  <p class="lead">Wektory są, ale nie wiadomo jeszcze, czy znajdują to, co trzeba. To sprawdzi dopiero test.</p>
-  <div class="tools">
-    <div class="tool"><div class="no">01</div><div class="name">Najpierw pytania</div><div class="desc">Tak jak przy prozie: lista pytań z odpowiedziami powstaje przed liczeniem, żeby nie dopasować testu do wyniku.</div></div>
-    <div class="tool"><div class="no">02</div><div class="name">Trzy warianty</div><div class="desc">Same tagi, same wektory i oba sposoby razem, na tych samych pytaniach.</div></div>
-    <div class="tool"><div class="no">03</div><div class="name">Czego się spodziewać</div><div class="desc">Wynik może być odwrotny niż przy prozie: metafora jest trudna także dla modelu. Po to jest test.</div></div>
-  </div>
 
   <h2 class="section-title" id="materialy">Materiały</h2>
   <div class="tools">
