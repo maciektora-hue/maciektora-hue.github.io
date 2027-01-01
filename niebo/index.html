@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Niebo z tekstów</title>
+<meta name="description" content="Mapa tekstów Macieja Tory w 3D: każda sekcja jest gwiazdą, każdy tekst gwiazdozbiorem, a nitki łączą sekcje o wspólnych hasłach.">
+<link rel="canonical" href="https://maciektora-hue.github.io/niebo/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#070b1a;--ink:#eef2fb;--mut:#a9b4cc;--pan:rgba(16,23,44,.97);--lin:#2b3655}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+#sky,#lab{position:absolute;inset:0;overflow:hidden}#lab{pointer-events:none}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 15px;border:1px solid var(--lin);border-radius:22px;background:var(--pan);cursor:pointer}
+button:hover{border-color:#7f92c4}button[aria-pressed=true]{background:#dfe8ff;color:#0a1126;border-color:#dfe8ff}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#lab button{position:absolute;left:0;top:0;min-height:30px;padding:0 11px;font-size:14px;font-weight:600;white-space:nowrap;pointer-events:auto;will-change:transform}
+i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;flex:none}
+header{position:absolute;left:16px;top:12px;right:16px;display:flex;gap:10px;align-items:center;pointer-events:none}
+header>*{pointer-events:auto}h1{font-size:24px;line-height:1.05;margin:0 8px 0 0}
+#szukaj{flex:0 1 330px;height:44px;border:1px solid var(--lin);border-radius:22px;background:var(--pan);padding:0 17px}
+#ile{color:var(--mut);font-size:14px;pointer-events:none}
+nav{position:absolute;left:16px;right:16px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;pointer-events:none}nav button{pointer-events:auto}
+#kol{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-left:auto}#kol span{display:flex;align-items:center}
+aside{position:absolute;right:16px;top:70px;width:370px;max-height:calc(100% - 150px);overflow:auto;background:var(--pan);border:1px solid var(--lin);border-radius:16px;padding:18px}
+aside h2{font-size:21px;line-height:1.2;margin:6px 44px 10px 0}aside p{margin:0 0 12px}aside h3{font-size:15px;margin:16px 0 6px}
+.src{display:flex;align-items:center;font-size:14px;color:var(--mut);padding-right:44px}
+.x{position:absolute;right:10px;top:10px;width:44px;padding:0}
+aside li button,#spis li button{display:block;width:100%;text-align:left;border-radius:11px;padding:8px 12px;line-height:1.3}
+aside ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+a.dom{display:grid;place-content:center;width:44px;height:44px;flex:none;border:1px solid var(--lin);border-radius:50%;background:var(--pan);color:inherit;text-decoration:none;font-size:20px}
+a.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:#dfe8ff;color:#0a1126;font-weight:600;text-decoration:none}
+#stan{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;color:var(--mut);pointer-events:none;padding:20px}#stan button{pointer-events:auto}#stan p{margin:0}
+#podp{position:absolute;pointer-events:none;background:var(--pan);border:1px solid var(--lin);border-radius:9px;padding:5px 10px;font-size:14px;max-width:270px;left:0;top:0}
+@media(max-width:700px){header{flex-wrap:wrap}h1{width:calc(100% - 54px);margin:0}#szukaj{flex:1}aside{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:52%}#kol{margin:0;width:100%;order:-1}nav button{padding:0 12px}#lab button{font-size:13px;min-height:28px;padding:0 9px}.pan nav{display:none}}
+</style></head><body>
+<div id="sky" aria-hidden="true"></div><div id="lab"></div>
+<header><a class="dom" href="../" aria-label="Strona główna">←</a><h1>Niebo z tekstów</h1><input id="szukaj" type="search" placeholder="Szukaj, np. lepkość" aria-label="Szukaj w sekcjach"><span id="ile" role="status"></span></header>
+<nav><button id="spisb">Teksty</button><button id="wycb">Wycieczka</button><button id="strz" aria-pressed="false">Linki między tekstami</button><button id="calosc">Całe niebo</button><div id="kol"></div></nav>
+<!-- Wersja: 01.00 · Data: 2027-01-01 · dane na żywo z SQL przez publiczne API; opis: SOL_DOKUMENTACJA-KATALOGI-AKTUALNA.md, sekcja o niebo/ -->
+<aside id="pan" hidden aria-live="polite"></aside>
+<div id="podp" hidden></div>
+<div id="stan" role="status"><p>Gwiazda to sekcja tekstu, gwiazdozbiór to cały tekst.<br><span id="co">Zapalam niebo…</span></p><button id="znow" hidden>Spróbuj ponownie</button></div>
+<script src="lib.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const KOL=['#4a7df5','#c99400','#d6336c','#12a5b0'],GR=['Równania','AI i praca','Firma i księgowość','Piosenki'];
+const spokoj=matchMedia('(prefers-reduced-motion:reduce)').matches;
+GR.forEach((g,i)=>{const s=el('span'),k=el('i');k.style.background=KOL[i];s.append(k,g);$('kol').append(s)});
+const start=D=>{
+  const {docs,secs,arr}=D,kg=i=>KOL[docs[secs[i].d].g];
+  // gwiazdy
+  const tex=k=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
+    g.addColorStop(0,'#fff');g.addColorStop(.1,'#fff');g.addColorStop(.2,k);g.addColorStop(.42,k+'44');g.addColorStop(1,k+'00');x.fillStyle=g;x.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
+  const T=KOL.map(tex),SP=[];
+  const nodes=secs.map((s,i)=>({id:i,fx:s.q[0],fy:s.q[1],fz:s.q[2],x:s.q[0],y:s.q[1],z:s.q[2]}));
+  const links=[];
+  secs.forEach((s,i)=>s.n.forEach(([j])=>links.push({source:i,target:j,nit:i})));
+  arr.forEach(([a,b])=>links.push({source:docs[a].root,target:docs[b].root,a,b}));
+  let sel=-1,dok=-1,traf=null,strz=false,wyc=0;
+  const wid=l=>l.nit!=null?l.nit===sel:strz&&!traf&&(dok<0||l.a===dok||l.b===dok);
+  const kl=l=>l.nit!=null?'#ffffff':KOL[docs[l.a].g];
+  const G=new ForceGraph3D($('sky'),{controlType:'orbit'}).backgroundColor('#070b1a').showNavInfo(false).enableNodeDrag(false)
+    .cooldownTicks(6).warmupTicks(0).nodeLabel(()=>'').linkLabel(()=>'')
+    .nodeThreeObject(n=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:T[docs[secs[n.id].d].g],transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+      const r=7+Math.min(9,Math.sqrt(secs[n.id].w)*.42)+(secs[n.id].p<0?6:0);m.userData.r=r;m.scale.set(r,r,1);SP[n.id]=m;return m})
+    .linkVisibility(wid).linkColor(kl).linkOpacity(.85).linkWidth(l=>l.nit!=null?.35:.8).linkCurvature(l=>l.nit!=null?.12:.25)
+    .linkDirectionalParticles(l=>spokoj?0:l.nit!=null?4:2).linkDirectionalParticleWidth(l=>l.nit!=null?1.5:2.4).linkDirectionalParticleSpeed(.006).linkDirectionalParticleColor(()=>'#ffffff')
+    .linkDirectionalArrowLength(l=>l.nit!=null?0:7).linkDirectionalArrowRelPos(.97).linkDirectionalArrowColor(kl)
+    .graphData({nodes,links})
+    .onNodeClick(n=>gwiazda(n.id)).onBackgroundClick(()=>zamknij())
+    .onNodeHover(n=>{$('sky').style.cursor=n?'pointer':'';hov=n?n.id:-1;$('podp').hidden=!n||!mysz;if(n)$('podp').textContent=secs[n.id].t});
+  let hov=-1,mysz=false;
+  const scena=G.scene();
+  // linie gwiazdozbiorow: rodzic–dziecko
+  const P=[],C=[],col=new THREE.Color(),ln=[];
+  secs.forEach((s,i)=>{if(s.p<0)return;P.push(...s.q,...secs[s.p].q);ln.push(i);col.set(kg(i));C.push(col.r,col.g,col.b,col.r,col.g,col.b)});
+  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));lg.setAttribute('color',new THREE.Float32BufferAttribute(C,3));
+  const C0=C.slice();scena.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.6,depthWrite:false,blending:THREE.AdditiveBlending})));
+  // pyl
+  const Q=[];for(let i=0;i<1400;i++){const u=Math.random()*2-1,f=Math.random()*6.283,r=700+Math.random()*900,w=Math.sqrt(1-u*u);Q.push(r*w*Math.cos(f),r*u,r*w*Math.sin(f))}
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(Q,3));
+  scena.add(new THREE.Points(pg,new THREE.PointsMaterial({color:'#9fb2dd',size:1.6,sizeAttenuation:false,transparent:true,opacity:.55,depthWrite:false})));
+  const ctl=G.controls();ctl.autoRotate=!spokoj;ctl.autoRotateSpeed=.45;ctl.enableDamping=true;ctl.minDistance=40;ctl.maxDistance=1100;
+  $('sky').addEventListener('pointerdown',()=>{ctl.autoRotate=false});$('sky').addEventListener('wheel',()=>{ctl.autoRotate=false},{passive:true});
+  $('sky').addEventListener('pointermove',e=>{mysz=e.pointerType==='mouse';$('podp').style.transform=`translate(${Math.min(e.clientX+14,innerWidth-280)}px,${e.clientY+14}px)`});
+  const dal=()=>{const a=innerWidth/innerHeight;return a>1?375:Math.min(1050,430/a*.98)};
+  const MS=spokoj?0:1200;
+  const lec=(q,d)=>{const k=G.camera().position,v=new THREE.Vector3(k.x-q[0],k.y-q[1],k.z-q[2]).setLength(d);
+    G.cameraPosition({x:q[0]+v.x,y:q[1]+v.y,z:q[2]+v.z},{x:q[0],y:q[1],z:q[2]},MS)};
+  // panel zaslania czesc ekranu, wiec srodek obrazu przesuwa sie na to, co widac
+  const kadr=()=>{const W=innerWidth,H=innerHeight,o=!$('pan').hidden,t=W<=700;G.camera().setViewOffset(W,H,o&&!t?195:0,o&&t?H*.24:0,W,H)};
+  const cale=()=>{G.cameraPosition({x:0,y:40,z:dal()},{x:0,y:0,z:0},MS);ctl.autoRotate=!spokoj};
+  G.cameraPosition({x:0,y:40,z:dal()},{x:0,y:0,z:0},0);
+  // ktore gwiazdy swieca
+  let jasne=null;
+  const odsw=()=>{
+    if(traf)jasne=traf;else if(sel>=0){jasne=new Set([sel,...secs[sel].n.map(z=>z[0])]);secs.forEach((s,i)=>{if(s.p===sel||secs[sel].p===i)jasne.add(i)})}
+    else if(dok>=0){jasne=new Set();secs.forEach((s,i)=>{if(s.d===dok)jasne.add(i)})}else jasne=null;
+    const A=lg.attributes.color.array;ln.forEach((i,k)=>{const f=!jasne||dok>=0&&secs[i].d===dok?1:sel>=0&&secs[i].d===secs[sel].d?.75:.16;for(let z=0;z<6;z++)A[k*6+z]=C0[k*6+z]*f});lg.attributes.color.needsUpdate=true;
+    G.linkVisibility(wid);G.d3ReheatSimulation();
+  };
+  const naglowek=(d,tyt)=>{const p=$('pan');p.replaceChildren();p.hidden=false;kadr();document.body.classList.add('pan');p.scrollTop=0;
+    const s=el('div','src');if(d>=0){const k=el('i');k.style.background=KOL[docs[d].g];s.append(k,docs[d].t)}
+    const x=el('button','x','×');x.setAttribute('aria-label','Zamknij');x.onclick=zamknij;p.append(s,x,el('h2','',tyt));return p};
+  const poz=(t,m,f)=>{const l=el('li'),b=el('button','',t);if(m)b.append(el('small','',m));b.onclick=f;l.append(b);return l};
+  const link=(u,t)=>{const a=el('a','go',t);a.href=u;a.target='_blank';a.rel='noopener';return a};
+  function zamknij(){sel=-1;dok=-1;wyc=0;$('pan').hidden=true;kadr();document.body.classList.remove('pan');odsw()}
+  function gwiazda(i){ctl.autoRotate=false;sel=i;dok=-1;traf=null;$('szukaj').value='';$('ile').textContent='';const s=secs[i],p=naglowek(s.d,s.t);
+    p.append(el('p','',s.x),link(s.u,'Czytaj tę sekcję'),el('h3','',s.n.length?'Najbliżej w innych tekstach':'Samotna gwiazda: żadne hasło nie łączy jej z innym tekstem.'));
+    const u=el('ul');s.n.forEach(([j,k])=>u.append(poz(secs[j].t,docs[secs[j].d].s+' · łączy: '+k.join(', '),()=>gwiazda(j))));p.append(u);
+    if(wyc){const b=el('button','',wyc<W.length?'Dalej':'Koniec wycieczki');b.style.marginTop='14px';b.onclick=()=>wyc<W.length?krok():(zamknij(),cale());p.append(b)}
+    odsw();
+    const Z=[s.q,...s.n.map(z=>secs[z[0]].q)],m=[0,1,2].map(a=>Z.reduce((x,q)=>x+q[a],0)/Z.length),R=Math.max(...Z.map(q=>Math.hypot(q[0]-m[0],q[1]-m[1],q[2]-m[2])));
+    lec(m,Math.max(110,R*(innerWidth<=700?4:2.9)+30))}
+  function tekst(d){ctl.autoRotate=false;sel=-1;dok=d;traf=null;wyc=0;$('szukaj').value='';$('ile').textContent='';const p=naglowek(d,docs[d].s);p.append(link(docs[d].u,'Otwórz tekst'));
+    const R=arr.filter(z=>z[0]===d),N=arr.filter(z=>z[1]===d);
+    [['Linkuje do',R,1],['Linkują do niego',N,0]].forEach(([t,L,k])=>{if(!L.length)return;const u=el('ul');L.forEach(z=>u.append(poz(docs[z[k]].s,'',()=>tekst(z[k]))));p.append(el('h3','',t),u)});
+    const u=el('ul');secs.forEach((s,i)=>{if(s.d===d)u.append(poz(s.t,'',()=>gwiazda(i)))});p.append(el('h3','','Sekcje: '+u.children.length),u);odsw();lec(docs[d].c,docs[d].r*3+50)}
+  $('spisb').onclick=()=>{zamknij();const p=naglowek(-1,'Teksty: '+docs.length);GR.forEach((g,i)=>{const u=el('ul');docs.forEach((d,k)=>{if(d.g===i)u.append(poz(d.s,secs.filter(s=>s.d===k).length+' sekcji',()=>tekst(k)))});p.append(el('h3','',g),u)})};
+  $('strz').onclick=()=>{strz=!strz;$('strz').setAttribute('aria-pressed',strz);odsw()};
+  $('calosc').onclick=()=>{$('szukaj').value='';$('ile').textContent='';traf=null;zamknij();cale()};
+  // wycieczka: od gwiazdy do najblizszej w jeszcze nieodwiedzonym tekscie
+  let W=[];secs.forEach((s,k)=>{if(s.n.length<3)return;const T2=[],byl=new Set();let i=k;
+    while(i!=null&&T2.length<8){T2.push(i);byl.add(secs[i].d);const n=secs[i].n.find(z=>!byl.has(secs[z[0]].d));i=n?n[0]:null}
+    const g=t=>t.length*10+new Set(t.map(i=>docs[secs[i].d].g)).size;if(!W.length||g(T2)>g(W))W=T2});
+  function krok(){const i=W[wyc++];gwiazda(i)}
+  $('wycb').onclick=()=>{wyc=0;krok()};
+  const bez=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l'),IDX=secs.map(s=>bez([s.t,s.x,s.k.join(' ')].join(' ')));
+  $('szukaj').oninput=()=>{const q=bez($('szukaj').value.trim());zamknij();if(q.length<2){traf=null;$('ile').textContent='';odsw();return}
+    if(!traf){cale();ctl.autoRotate=false}traf=new Set();IDX.forEach((t,i)=>{if(q.split(/\s+/).every(w=>t.includes(w)))traf.add(i)});$('ile').textContent=traf.size?'Świeci: '+traf.size:'Nic nie świeci';odsw()};
+  $('szukaj').onkeydown=e=>{if(e.key==='Enter'&&traf&&traf.size){const T2=[...traf],q=$('szukaj').value;wyc=0;const p=naglowek(-1,`„${q}”: ${T2.length}`),u=el('ul');T2.forEach(i=>u.append(poz(secs[i].t,docs[secs[i].d].s,()=>gwiazda(i))));p.append(u)}};
+  addEventListener('keydown',e=>{if(e.key==='Escape')zamknij()});
+  const ET=docs.map((d,i)=>{const b=el('button'),k=el('i');k.style.background=KOL[d.g];b.append(k,d.s);b.onclick=()=>tekst(i);$('lab').append(b);return b});
+  let SZ=[];const mierz=()=>{SZ=ET.map(b=>[b.offsetWidth,b.offsetHeight]);G.width(innerWidth).height(innerHeight);kadr()};mierz();addEventListener('resize',mierz);document.fonts&&document.fonts.ready.then(mierz);
+  const v=new THREE.Vector3();
+  const klatka=t=>{
+    SP.forEach((m,i)=>{const on=!jasne||jasne.has(i),f=i===sel?2.1:i===hov||traf&&on?1.7:1,tw=spokoj?1:1+.16*Math.sin(t*.0016+i*2.4),r=m.userData.r*f*(on?tw:.75);
+      m.material.opacity+=((on?1:.13)-m.material.opacity)*.12;m.scale.set(r,r,1)});
+    const cam=G.camera(),zaj=[],wys=docs.map((d,i)=>{v.set(d.c[0],d.c[1]+d.r*.75,d.c[2]);const o=v.distanceTo(cam.position);v.project(cam);return{i,o,z:v.z,x:(v.x+1)/2*innerWidth,y:(1-v.y)/2*innerHeight}}).sort((a,b)=>(b.i===dok)-(a.i===dok)||a.o-b.o);
+    const gora=innerWidth<=700?118:62,dol=innerHeight-(innerWidth<=700?130:70);
+    wys.forEach(({i,z,x,y})=>{const [w,h]=SZ[i],X=x-w/2,Y=y-h/2,poza=z>1||X<4||X+w>innerWidth-4||Y<gora||Y+h>dol,kol=zaj.some(r=>X<r[2]+4&&X+w+4>r[0]&&Y<r[3]+4&&Y+h+4>r[1]),s=ET[i].style;
+      const cichy=traf&&![...traf].some(k=>secs[k].d===i)||sel>=0&&i!==secs[sel].d&&!secs[sel].n.some(n=>secs[n[0]].d===i)||dok>=0&&i!==dok&&!(strz&&arr.some(a=>a.includes(dok)&&a.includes(i)));
+      if(poza||kol||cichy){s.visibility='hidden';return}s.visibility='visible';s.transform=`translate(${X}px,${Y}px)`;zaj.push([X,Y,X+w,Y+h])});
+    requestAnimationFrame(klatka)};
+  requestAnimationFrame(klatka);$('stan').hidden=true;
+};
+// Krótka etykieta i grupa dokumentu. Dokument spoza listy też się pokaże: z pełnym tytułem i grupą swojej kolekcji.
+const OPIS={TK01:['Navier–Stokes',0],TK02:['Seventeen & Seventeen',1],TK03:['AI i przestępstwa finansowe',1],TK04:['RAG na dwa sposoby',1],TK05:['Masz 3 minuty?',1],TK06:['System księgowy',2],TK07:['System księgowy od środka',2],TK08:['Notatka lekarza',1],TK09:['AI w CRM',1],TK10:['Pełganie',1],TK11:["E'co Terrazzo",2],TK12:['Dziesięć równań',0],
+PI01:['Słowa',3],PI02:['Mapa brzmienia',3],PI03:['Dlaczego trzy wyspy?',3],PI04:['Dwa modele mapy',3],PI05:['Krajobraz zamiast klastrów',3],PI06:['3 wyspy',3],PI07:['Jak opisano wyspy',3],PI08:['Sygnatury trzech wysp',3],PI09:['Wyniki na dwa głosy',3],PI10:['Kamień milowy',3]};
+// Linki, które są w treści tekstów (stan 2027-01-01). SQL ich nie ma, więc po zmianie linków w tekście popraw tę listę.
+const LINKI={TK02:'TK11',TK05:'TK04 TK06 TK07 PI09',TK06:'TK07',TK07:'TK06',TK12:'TK01',PI01:'PI02',PI02:'PI01 PI06 PI07 PI08 PI09',PI03:'PI02 PI05 PI06',PI04:'PI02 PI03 PI05',PI05:'PI02 PI09',PI06:'PI01 PI02',PI07:'PI02 PI06 PI08',PI08:'PI02 PI06 PI09',PI09:'PI01 PI02'};
+const policz=rows=>{
+  let z=7;const los=()=>{z=z+0x6D2B79F5|0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},norm=()=>Math.sqrt(-2*Math.log(1-los()))*Math.cos(6.2832*los());
+  const kody=[...new Set([...Object.keys(OPIS),...rows.map(r=>r.document_code)])].filter(c=>rows.some(r=>r.document_code===c)),ix=new Map(kody.map((c,i)=>[c,i]));
+  rows.sort((a,b)=>ix.get(a.document_code)-ix.get(b.document_code)||a.structure_order-b.structure_order);
+  const n=rows.length,m=kody.length,Dk=rows.map(r=>ix.get(r.document_code)),K=rows.map(r=>new Set((r.keywords_pl||'').split(' · ').filter(Boolean))),ile=new Map();
+  K.forEach(s=>s.forEach(k=>ile.set(k,(ile.get(k)||0)+1)));
+  // im rzadsze wspolne haslo, tym blizej sekcje
+  const w=k=>Math.log(n/ile.get(k)),dl=K.map(s=>Math.sqrt([...s].reduce((a,k)=>a+w(k)**2,0))),sim=K.map(()=>new Float64Array(n));
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++){let c=0;K[i].forEach(k=>{if(K[j].has(k))c+=w(k)**2});if(c)sim[i][j]=sim[j][i]=c/(dl[i]*dl[j])}
+  const wg=s=>[...s].sort((a,b)=>w(b)-w(a));
+  const near=K.map((s,i)=>[...sim[i].keys()].filter(j=>Dk[j]!==Dk[i]&&sim[i][j]>0).sort((a,b)=>sim[i][b]-sim[i][a]||a-b).slice(0,3).map(j=>[j,wg([...s].filter(k=>K[j].has(k)))]));
+  const sid=new Map(rows.map((r,i)=>[r.section_id,i])),root=kody.map((_,d)=>Dk.indexOf(d)),par=rows.map((r,i)=>i===root[Dk[i]]?-1:sid.get(r.parent_section_id)??root[Dk[i]]);
+  const wd=kody.map((_,d)=>[...Dk.keys()].filter(i=>Dk[i]===d)),R=wd.map(I=>8+8.5*I.length**.45);
+  // podobienstwo dokumentow: srednia z najlepszych par sekcji w obie strony
+  const mx=(A,B)=>A.reduce((s,i)=>s+Math.max(...B.map(j=>sim[i][j])),0)/A.length,DS=wd.map(A=>wd.map(B=>A===B?0:mx(A,B)+mx(B,A))),top=Math.max(1e-9,...DS.flat());
+  const C=kody.map(()=>[norm()*140,norm()*140,norm()*140]),sc=[.004,.006,.009];
+  for(let t=0;t<4000;t++){const F=C.map(()=>[0,0,0]);
+    for(let a=0;a<m;a++)for(let b=0;b<a;b++){const d=[0,1,2].map(k=>C[a][k]-C[b][k]),L=Math.hypot(...d)+1e-6,mn=R[a]+R[b]+16,f=(L>mn?-DS[a][b]/top*(L-mn)*.03:(mn-L)*.25)/L;for(let k=0;k<3;k++){F[a][k]+=d[k]*f;F[b][k]-=d[k]*f}}
+    C.forEach((c,a)=>{for(let k=0;k<3;k++)c[k]+=F[a][k]-c[k]*sc[k]})}
+  const sr=Q=>[0,1,2].map(k=>Q.reduce((s,q)=>s+q[k],0)/Q.length),c0=sr(C);C.forEach(c=>c.forEach((_,k)=>c[k]-=c0[k]));
+  const P=Array(n);
+  wd.forEach((I,a)=>{const q=I.map(()=>[norm()*R[a]*.4,norm()*R[a]*.4,norm()*R[a]*.4]),loc=new Map(I.map((i,k)=>[i,k]));
+    for(let t=0;t<700;t++){const F=q.map(()=>[0,0,0]);
+      for(let x=0;x<q.length;x++)for(let y=0;y<x;y++){const dx=q[x][0]-q[y][0],dy=q[x][1]-q[y][1],dz=q[x][2]-q[y][2],f=9/(dx*dx+dy*dy+dz*dz+4);F[x][0]+=dx*f;F[x][1]+=dy*f;F[x][2]+=dz*f;F[y][0]-=dx*f;F[y][1]-=dy*f;F[y][2]-=dz*f}
+      I.forEach((i,x)=>{const y=loc.get(par[i]);if(y==null)return;const d=[0,1,2].map(k=>q[x][k]-q[y][k]),L=Math.hypot(...d)+1e-6,f=(L-10)*.12/L;for(let k=0;k<3;k++){F[x][k]-=d[k]*f;F[y][k]+=d[k]*f}});
+      q.forEach((p,x)=>{for(let k=0;k<3;k++)p[k]+=F[x][k]*.35*(1-t/800)})}
+    const s=sr(q),g=R[a]/Math.max(1,...q.map(p=>Math.hypot(p[0]-s[0],p[1]-s[1],p[2]-s[2])));I.forEach((i,x)=>P[i]=q[x].map((v,k)=>C[a][k]+(v-s[k])*g))});
+  return{docs:kody.map((c,a)=>{const r=rows[root[a]],o=OPIS[c]||[r.document_title,r.collection_id==='piosenki'?3:1];return{s:o[0],g:o[1],t:r.document_title,u:r.canonical_url,c:C[a],r:R[a],root:root[a]}}),
+    secs:rows.map((r,i)=>({t:r.section_title,x:r.description||'',u:i===root[Dk[i]]?r.canonical_url:r.deep_link,d:Dk[i],w:r.word_count||0,k:wg(K[i]),p:par[i],q:P[i],n:near[i]})),
+    arr:Object.entries(LINKI).flatMap(([a,b])=>b.split(' ').map(b=>[ix.get(a),ix.get(b)])).filter(p=>p.every(x=>x!=null))}};
+const API='https://piosenki-api.onrender.com/api/content';
+const blad=t=>{$('stan').hidden=false;$('co').textContent=t;$('znow').hidden=false};
+const laduj=async()=>{$('znow').hidden=true;$('co').textContent='Zapalam niebo…';
+  const wolno=setTimeout(()=>{$('co').textContent='Serwer się budzi, to może potrwać do minuty…'},5000);let rows;
+  try{rows=(await Promise.all(['teksty','piosenki'].map(c=>fetch(`${API}/${c}/explorer`,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})))).flatMap(d=>d.rows);if(!rows.length)throw Error('pusto')}
+  catch(e){console.error(e);blad('Nie udało się wczytać tekstów.');return}finally{clearTimeout(wolno)}
+  try{start(policz(rows))}catch(e){console.error(e);$('sky').replaceChildren();$('lab').replaceChildren();blad('Ta przeglądarka nie pokazuje grafiki 3D.')}};
+$('znow').onclick=laduj;laduj();
+}
+</script></body></html>
