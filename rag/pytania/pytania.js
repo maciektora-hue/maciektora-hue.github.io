@@ -27,6 +27,8 @@
     return b;
   };
   const get = path => fetch(API + path).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  let asked = null;   // otwarte pytanie; wyniki stoją tuż pod nim
+  const focus = () => { out.focus({ preventScroll: true }); asked.scrollIntoView({ block: 'start' }); };
   let turn = 0;   // odpowiedź na starsze kliknięcie nie nadpisuje nowszej
 
   const card = (f, i, back) => {
@@ -43,7 +45,7 @@
   };
 
   const draw = (d, back) => {
-    const self = () => { turn++; draw(d, back); out.focus(); };
+    const self = () => { turn++; draw(d, back); focus(); };
     out.replaceChildren();
     if (back) out.append(button('podobne', T.back, back));
     out.append(el('p', 'wyniki-tytul', d.source ? `${T.like} ${d.source.heading_path.at(-1)}` : `${T.found}: ${d.question}`));
@@ -56,8 +58,8 @@
   const show = (path, back) => {
     const mine = ++turn;
     out.replaceChildren(el('p', '', T.wait));
-    out.focus();
-    get(path).then(d => { if (mine === turn) draw(d, back); })
+    focus();
+    get(path).then(d => { if (mine === turn) { draw(d, back); focus(); } })
       .catch(() => {
         if (mine !== turn) return;
         out.replaceChildren(el('p', '', T.fail));
@@ -68,10 +70,15 @@
   get('pytania?lang=' + (en ? 'en' : 'pl')).then(d => {
     list.replaceChildren(...d.questions.map(q => {
       const b = button('pytanie', q.question, () => {
-        list.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+        const close = asked === b;
+        if (asked) asked.setAttribute('aria-expanded', 'false');
+        asked = close ? null : b;
+        if (close) { turn++; out.remove(); return; }
+        b.setAttribute('aria-expanded', 'true');
+        b.after(out);
         show('pytania/' + q.question_id, null);
       });
-      b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-expanded', 'false');
       return b;
     }));
   }).catch(() => list.replaceChildren(el('p', '', T.fail)));
