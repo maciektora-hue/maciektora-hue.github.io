@@ -1,6 +1,6 @@
 # RAG — czasy kroków i stan prac
 
-Wersja: 01.07 · Data: 2027-01-01
+Wersja: 01.08 · Data: 2027-01-01
 
 Kroki w tabeli z 2026-12-27. Godziny w UTC; w Polsce o godzinę później. Źródło: zapis sesji
 i znaczniki czasu plików w kontenerze.
@@ -166,3 +166,21 @@ order by embedding <=> '[...]'::vector limit 20;
   pierwszą piątkę daje ograniczenie do `chunk_no <= 1186`.
 - **Po zmianie tekstu:** uruchom skrypt, porównaj chunki według `source_file` i podmień wiersze zmienionych
   plików. `chunk_no` nie musi być ciągły.
+
+## Gotowe pytania i podobne fragmenty — 2027-01-01
+
+Strona [`rag/`](https://maciektora-hue.github.io/rag/#dostep) ma po 9 gotowych pytań w każdym języku.
+Kliknięcie pokazuje 5 najbliższych fragmentów, a „Podobne fragmenty” szuka od wybranego kawałka dalej.
+
+- **Bez modelu i kosztów:** wektory pytań leżą w tabeli `rag_demo_questions`, a porównuje je baza.
+  Zapytanie trwa średnio 10 ms. Skrypt pytań: [`pytania_strony.py`](pytania_strony.py).
+- **API:** [`piosenki/rag_teksty.py`](../../piosenki/rag_teksty.py), trzy adresy tylko do odczytu.
+- **Język:** wyniki są w języku pytania albo fragmentu, na podstawie kolumny `lang`.
+- **Podobne:** najwyżej jeden fragment z każdego innego tekstu.
+- **Pominięte:** strona `rag/`, bo cytuje te pytania, oraz strona główna i spisy `audhd/` i `rosja/`,
+  bo ich zapowiedzi wygrywały z samymi tekstami.
+- **To pokaz, nie test.** Pytania ułożył Claude. Ostatnie w każdym języku nie ma odpowiedzi w tekstach,
+  a wektory i tak coś zwracają. Podobieństwo ma sens tylko do układania kolejności: niepowiązane
+  fragmenty też mają zwykle ponad 0,8.
+- **Kotwice:** trzy angielskie strony (dwie o systemie księgowym i „Two voices”) mają inne kotwice niż
+  polskie, więc odnośnik otwiera je od góry.
