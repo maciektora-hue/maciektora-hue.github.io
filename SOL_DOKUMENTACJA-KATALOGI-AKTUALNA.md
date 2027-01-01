@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.07 · 2027-01-01
+Wersja 02.08 · 2027-01-01
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -679,6 +679,18 @@ Publiczny ruch WWW idzie przez Render/Flask.
 
 ---
 
+# 9a. `palac/`
+
+`palac/index.html` to jedna strona w dwóch językach (`?ui=en`). Rysunek domu nad wodą ma 22 miejsca,
+po jednym na dokument z kolekcji `teksty` i `piosenki`. Kotwica prowadzi do miejsca, np. `palac/#kuchnia`.
+
+- Tytuły, streszczenia i linki sekcji strona czyta z `/api/content/<kolekcja>/explorer`.
+- W pliku są tylko miejsca, obrazy i lista `EN` z kotwicami czterech tekstów, których wersje angielskie
+  mają inne `id` niż polskie.
+- Nowy dokument w tych kolekcjach nie pojawi się sam: dopisz miejsce w tablicy `P` i narysuj je w SVG.
+
+---
+
 # 10. Najkrótsza mapa katalogów
 
 ```text
@@ -689,6 +701,7 @@ Publiczny ruch WWW idzie przez Render/Flask.
 ├── rosja/                         treść + anchory + content_* SQL
 ├── audhd/                         treść + anchory + content_* SQL
 ├── piosenki/                      publiczny dział + backend Flask + SQL + viewer playlist
+├── palac/                         „Dom nad wodą”: pałac pamięci z kolekcji teksty + piosenki
 ├── techniczne/                    publiczne viewery wspólnej infrastruktury
 ├── bledy-AI/                      rejestr błędów AI
 └── .github/workflows/             automatyzacja
