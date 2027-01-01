@@ -43,6 +43,18 @@ GROUP BY c.lyrics_id
 ORDER BY odleglosc, c.lyrics_id LIMIT {ILE}
 """
 
+# Do rysunku: pary bliższe niż 0,105 oraz siedem najbliższych każdej piosenki z mapy.
+SQL_PARY = f"""
+WITH p AS (
+    SELECT lyrics_a AS a, lyrics_b AS b, distance AS d FROM lyrics_distances
+    WHERE lyrics_a = ANY(%s) AND lyrics_b = ANY(%s)
+), r AS (
+    SELECT a, b, d, ROW_NUMBER() OVER (PARTITION BY x ORDER BY d, y) AS n
+    FROM (SELECT a, b, d, a AS x, b AS y FROM p UNION ALL SELECT a, b, d, b, a FROM p) u
+)
+SELECT DISTINCT a, b, d FROM r WHERE d < 0.105 OR n <= {ILE} ORDER BY d, a, b
+"""
+
 
 def piosenka(wiersz):
     return {"title": wiersz[2], "artist": wiersz[3], "places": list(wiersz[5])}
@@ -85,6 +97,22 @@ def api_piosenki_podobne_slowa(utwu_id):
                 {"similarity": round(1 - float(odleglosc), 3), "recordings": nagrania[lyrics_id]}
                 for lyrics_id, odleglosc in bliskie
             ],
+        }
+
+    return z_bazy(czytaj)
+
+
+@app.get("/api/piosenki/mapa-slow")
+def api_piosenki_mapa_slow():
+    """Kropki i kreski: songs to [tytuł, wykonawca, miejsce, numer słów], pairs to [słowa, słowa, odległość * 1000]."""
+    def czytaj(conn):
+        wiersze = [w for w in conn.execute(SQL_PIOSENKI + " ORDER BY m.utwu_id").fetchall() if w[5][0] != "Poza mapą"]
+        teksty = sorted({w[1] for w in wiersze})
+        numer = {lyrics_id: i for i, lyrics_id in enumerate(teksty)}
+        return {
+            "songs": [[w[2], w[3], w[5][0], numer[w[1]]] for w in wiersze],
+            "pairs": [[numer[a], numer[b], round(d * 1000)]
+                      for a, b, d in conn.execute(SQL_PARY, (teksty, teksty)).fetchall()],
         }
 
     return z_bazy(czytaj)
