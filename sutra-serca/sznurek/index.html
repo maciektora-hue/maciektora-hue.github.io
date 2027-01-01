@@ -113,7 +113,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       --gold: #e9ae45;
       --line: rgba(233,174,69,.28);
       --wind: 4;
-      --gap: 12px;
     }
     * { box-sizing: border-box; }
     body {
@@ -147,64 +146,46 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     #status { color: var(--muted); font-style: italic; }
     .yard {
       position: relative;
-      min-height: 32rem;
+      height: 31rem;
       margin: 1rem 0;
-      overflow-x: auto;
-      overflow-y: hidden;
-      border: 1px solid var(--line);
+      overflow: hidden;
+      border: 1px solid rgba(233,174,69,.55);
       border-radius: 1.4rem;
-      background:
-        linear-gradient(rgba(10,38,30,.05), rgba(7,23,19,.78)),
-        repeating-linear-gradient(90deg, transparent 0 110px, rgba(255,255,255,.018) 111px 112px);
-      scrollbar-color: var(--gold) rgba(255,255,255,.05);
+      background: #0b1738;
+      box-shadow: 0 1.4rem 4rem rgba(0,0,0,.35), inset 0 0 0 .3rem rgba(7,23,19,.5), inset 0 0 0 .36rem rgba(233,174,69,.35);
     }
-    .scene { position: relative; width: max(100%, var(--scene-width, 1500px)); min-height: 32rem; padding: 0 7rem; }
-    .pole { position: absolute; top: 4rem; bottom: 0; width: .7rem; border-radius: .5rem .5rem 0 0; background: linear-gradient(90deg, #4b2f1d, #9a6a38 44%, #3a2518); box-shadow: .4rem .3rem 1rem rgba(0,0,0,.35); }
-    .pole.left { left: 3rem; transform: rotate(-1deg); }
-    .pole.right { right: 3rem; transform: rotate(1deg); }
-    .rope {
-      position: absolute;
-      top: 7.25rem;
-      left: 3rem;
-      right: 3rem;
-      height: 5rem;
-      border-top: .24rem solid #b7935f;
-      border-radius: 50%;
-      filter: drop-shadow(0 .2rem .14rem rgba(0,0,0,.4));
-    }
-    .laundry { display: flex; align-items: flex-start; gap: var(--gap); padding-top: 8.3rem; }
+    .landscape { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .star { animation: twinkle 4s ease-in-out infinite alternate; }
+    @keyframes twinkle { from { opacity: .25; } to { opacity: 1; } }
+    .scroller { position: absolute; inset: 0; overflow-x: auto; overflow-y: hidden; scrollbar-color: var(--gold) rgba(255,255,255,.08); }
+    .scene { position: relative; height: 100%; }
+    .rigging { position: absolute; inset: 0; pointer-events: none; }
+    .laundry { position: absolute; inset: 0; }
     .syllable {
-      --tilt: 0deg;
-      position: relative;
-      flex: 0 0 4.8rem;
-      min-height: 12.5rem;
-      padding: 2.35rem .42rem .7rem;
-      border: 0;
-      border-radius: .16rem .16rem .65rem .65rem;
-      color: #251b12;
-      background: var(--cloth, #edc85f);
-      box-shadow: .4rem .75rem 1.2rem rgba(0,0,0,.28), inset 0 0 0 1px rgba(74,42,18,.2);
-      transform-origin: 50% -.8rem;
-      transform: translateY(var(--sag, 0px)) rotate(calc(var(--tilt) * var(--wind)));
-      transition: transform .25s ease, filter .2s ease;
+      position: absolute;
+      width: 5.75rem;
+      height: 11.5rem;
+      margin-left: -2.875rem;
+      padding: 0;
+      border-radius: .3rem;
+      color: var(--text);
+      background: none;
+      transform-origin: 50% 0;
+      animation: sway 5s ease-in-out infinite alternate;
+      animation-delay: var(--delay);
       cursor: pointer;
     }
-    .syllable::before {
-      content: "";
-      position: absolute;
-      top: -1.45rem;
-      left: 50%;
-      width: .62rem;
-      height: 2.35rem;
-      border-radius: .18rem;
-      background: linear-gradient(90deg, #8f5b2d, #d49b50 48%, #71431f);
-      box-shadow: 0 .12rem .2rem rgba(0,0,0,.3);
-      transform: translateX(-50%) rotate(-2deg);
+    @keyframes sway {
+      from { transform: rotate(calc(var(--wind) * -.32deg)) skewX(calc(var(--wind) * .3deg)); }
+      to { transform: rotate(calc(var(--wind) * .32deg)) skewX(calc(var(--wind) * -.3deg)); }
     }
-    .syllable:hover, .syllable[aria-pressed="true"] { z-index: 2; filter: brightness(1.12); transform: translateY(calc(var(--sag, 0px) - .7rem)) rotate(calc(var(--tilt) * var(--wind))); }
-    .glyph { display: block; font-family: "Noto Serif Tibetan Embedded", "Microsoft Himalaya", serif; font-size: 2.6rem; line-height: 1.35; }
-    .separator { display: block; margin-top: .4rem; font-family: "Noto Serif Tibetan Embedded", "Microsoft Himalaya", serif; font-size: 1.2rem; opacity: .66; }
-    .ordinal { position: absolute; right: .35rem; bottom: .28rem; font: 700 .61rem/1 system-ui, sans-serif; opacity: .45; }
+    .cloth { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 .5rem .5rem rgba(0,0,0,.4)); }
+    .syllable:hover { filter: brightness(1.1); }
+    .syllable:focus-visible { outline: 2px solid #fff3cf; outline-offset: 4px; }
+    .syllable[aria-pressed="true"] { z-index: 2; filter: brightness(1.08) drop-shadow(0 0 .7rem rgba(255,211,112,.85)); }
+    .glyph { position: absolute; top: 3.1rem; left: 50%; width: max-content; transform: translateX(-50%); white-space: nowrap; font-family: "Noto Serif Tibetan Embedded", "Microsoft Himalaya", serif; font-size: 2.35rem; font-weight: 400; line-height: 1.5; }
+    .separator { position: absolute; inset: 7.35rem 0 auto; text-align: center; white-space: pre; font-family: "Noto Serif Tibetan Embedded", "Microsoft Himalaya", serif; font-size: 1.1rem; font-weight: 400; line-height: 1; opacity: .75; }
+    .ordinal { position: absolute; inset: 9.05rem 0 auto; text-align: center; font: 700 .62rem/1 system-ui, sans-serif; opacity: .7; }
     .inspector { display: grid; grid-template-columns: minmax(8rem, .35fr) 1fr; gap: 1.2rem; margin-top: 1.2rem; padding: 1.2rem; }
     .big-glyph { display: grid; place-items: center; min-height: 9rem; border-radius: .8rem; color: #281c11; background: #f1d98f; font-family: "Noto Serif Tibetan Embedded", "Microsoft Himalaya", serif; font-size: 5rem; }
     .inspector h2 { margin: 0 0 .4rem; font: 400 1.6rem Georgia, serif; }
@@ -219,7 +200,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .inspector { grid-template-columns: 1fr; }
       .big-glyph { min-height: 7rem; }
     }
-    @media (prefers-reduced-motion: reduce) { .syllable { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .syllable, .star { animation: none; } }
   </style>
 </head>
 <body>
@@ -227,7 +208,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <a href="../">← Sutra Serca</a>
     <p class="eyebrow">Unicode + relacyjna baza + przeglądarka</p>
     <h1>Tybetański sznurek</h1>
-    <p class="ver">Wersja: 01.00 · Data: 2027-01-01</p>
+    <p class="ver">Wersja: 01.01 · Data: 2027-01-01</p>
     <p class="lede">Każde „pranie” jest osobnym rekordem sylaby. W bazie mieszka cała tybetańska Sutra Serca wraz z dodatkiem liturgicznym i literalną polską transliteracją z pasków Bencien. Font wykonuje całą tę podejrzanie kompetentną robotę typograficzną.</p>
 
     <section class="controls" aria-label="Sterowanie sznurkiem">
@@ -239,11 +220,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     <p id="status" role="status">Pobieram sylaby z bazy…</p>
     <section class="yard" aria-label="Tybetańskie sylaby na sznurku">
-      <div class="scene" id="scene">
-        <span class="pole left" aria-hidden="true"></span>
-        <span class="pole right" aria-hidden="true"></span>
-        <span class="rope" aria-hidden="true"></span>
-        <div class="laundry" id="laundry"></div>
+      <svg class="landscape" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0a1233"/><stop offset=".42" stop-color="#2a2f68"/><stop offset=".66" stop-color="#8a5575"/><stop offset=".82" stop-color="#d98f63"/></linearGradient>
+          <linearGradient id="farHill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5d6799"/><stop offset="1" stop-color="#6d5273"/></linearGradient>
+          <linearGradient id="nearHill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2b3a63"/><stop offset="1" stop-color="#1b2744"/></linearGradient>
+          <clipPath id="farClip"><path d="M0 500V300L0 300L70 250L120 275L205 195L260 245L330 215L405 262L480 190L560 120L640 200L690 178L770 248L850 205L930 150L1010 225L1080 200L1200 285V500Z"/></clipPath><filter id="mist" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="16 9"/></filter>
+          <radialGradient id="halo"><stop stop-color="#ffe9b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1200" height="500" fill="url(#sky)"/>
+        <g fill="#fff4d2"><circle class="star" style="animation-delay:-1.0s" cx="178" cy="233" r="1.5"/><circle cx="571" cy="104" r="0.9"/><circle cx="170" cy="84" r="0.9"/><circle class="star" style="animation-delay:-1.4s" cx="655" cy="56" r="0.7"/><circle cx="394" cy="29" r="1.5"/><circle cx="214" cy="144" r="1.1"/><circle class="star" style="animation-delay:-5.3s" cx="804" cy="62" r="0.7"/><circle cx="1160" cy="216" r="1.5"/><circle cx="74" cy="96" r="1.1"/><circle class="star" style="animation-delay:-7.9s" cx="490" cy="59" r="1.5"/><circle cx="442" cy="13" r="0.7"/><circle cx="996" cy="204" r="0.7"/><circle class="star" style="animation-delay:-7.9s" cx="386" cy="94" r="0.9"/><circle cx="903" cy="195" r="0.7"/><circle cx="727" cy="210" r="0.9"/><circle class="star" style="animation-delay:-1.8s" cx="748" cy="149" r="0.9"/><circle cx="60" cy="66" r="1.5"/><circle cx="1008" cy="56" r="0.7"/><circle class="star" style="animation-delay:-4.2s" cx="313" cy="23" r="0.9"/><circle cx="1164" cy="42" r="1.1"/><circle cx="522" cy="15" r="0.7"/><circle class="star" style="animation-delay:-6.3s" cx="659" cy="44" r="1.5"/><circle cx="97" cy="122" r="1.5"/><circle cx="648" cy="208" r="1.1"/><circle class="star" style="animation-delay:-5.9s" cx="997" cy="25" r="1.1"/><circle cx="1030" cy="107" r="0.7"/><circle cx="800" cy="127" r="0.9"/><circle class="star" style="animation-delay:-1.5s" cx="401" cy="151" r="0.9"/><circle cx="832" cy="68" r="0.7"/><circle cx="654" cy="27" r="1.1"/><circle class="star" style="animation-delay:-7.0s" cx="775" cy="36" r="1.5"/><circle cx="149" cy="149" r="0.9"/><circle cx="318" cy="169" r="0.7"/><circle class="star" style="animation-delay:-0.8s" cx="1031" cy="227" r="0.7"/><circle cx="141" cy="218" r="1.1"/><circle cx="952" cy="117" r="1.5"/><circle class="star" style="animation-delay:-7.9s" cx="774" cy="172" r="1.1"/><circle cx="212" cy="213" r="0.9"/><circle cx="1131" cy="167" r="1.5"/><circle class="star" style="animation-delay:-0.2s" cx="974" cy="46" r="1.5"/><circle cx="235" cy="148" r="1.5"/><circle cx="193" cy="29" r="1.5"/><circle class="star" style="animation-delay:-5.7s" cx="397" cy="166" r="0.7"/><circle cx="845" cy="111" r="0.7"/><circle cx="833" cy="160" r="1.5"/><circle class="star" style="animation-delay:-4.4s" cx="358" cy="216" r="1.5"/><circle cx="234" cy="48" r="0.7"/><circle cx="783" cy="188" r="0.7"/><circle class="star" style="animation-delay:-7.9s" cx="1151" cy="53" r="1.5"/><circle cx="333" cy="23" r="0.7"/><circle cx="573" cy="10" r="0.7"/><circle class="star" style="animation-delay:-4.7s" cx="787" cy="22" r="0.9"/><circle cx="929" cy="17" r="1.1"/><circle cx="937" cy="58" r="1.1"/><circle class="star" style="animation-delay:-6.5s" cx="459" cy="110" r="1.1"/><circle cx="844" cy="93" r="1.1"/><circle cx="1052" cy="18" r="0.9"/><circle class="star" style="animation-delay:-4.8s" cx="295" cy="97" r="0.9"/><circle cx="19" cy="152" r="0.9"/><circle cx="851" cy="233" r="1.5"/><circle class="star" style="animation-delay:-3.6s" cx="1152" cy="132" r="1.5"/><circle cx="355" cy="90" r="1.1"/><circle cx="686" cy="206" r="0.7"/><circle class="star" style="animation-delay:-1.0s" cx="592" cy="61" r="0.7"/><circle cx="716" cy="145" r="1.1"/><circle cx="1008" cy="216" r="1.1"/><circle class="star" style="animation-delay:-4.6s" cx="595" cy="232" r="0.7"/><circle cx="852" cy="194" r="0.9"/><circle cx="38" cy="90" r="1.5"/><circle class="star" style="animation-delay:-4.9s" cx="729" cy="20" r="0.9"/><circle cx="928" cy="198" r="0.9"/><circle cx="851" cy="133" r="1.5"/><circle class="star" style="animation-delay:-7.5s" cx="255" cy="205" r="1.5"/><circle cx="581" cy="122" r="1.1"/><circle cx="40" cy="213" r="1.5"/><circle class="star" style="animation-delay:-5.1s" cx="659" cy="167" r="1.5"/><circle cx="230" cy="205" r="0.7"/><circle cx="1177" cy="9" r="0.9"/><circle class="star" style="animation-delay:-4.9s" cx="1151" cy="197" r="0.7"/><circle cx="729" cy="114" r="0.9"/><circle cx="236" cy="42" r="1.5"/><circle class="star" style="animation-delay:-3.6s" cx="169" cy="213" r="0.7"/><circle cx="572" cy="142" r="0.9"/><circle cx="545" cy="189" r="1.1"/><circle class="star" style="animation-delay:-5.2s" cx="612" cy="125" r="0.9"/><circle cx="469" cy="15" r="1.1"/><circle cx="1021" cy="79" r="1.5"/><circle class="star" style="animation-delay:-6.6s" cx="398" cy="33" r="0.7"/><circle cx="859" cy="85" r="0.7"/><circle cx="49" cy="62" r="1.1"/><circle class="star" style="animation-delay:-2.2s" cx="183" cy="172" r="0.9"/><circle cx="969" cy="182" r="0.9"/><circle cx="341" cy="158" r="1.5"/><circle class="star" style="animation-delay:-5.8s" cx="872" cy="138" r="1.1"/><circle cx="481" cy="97" r="0.7"/></g>
+        <circle cx="712" cy="78" r="105" fill="url(#halo)"/><circle cx="712" cy="78" r="30" fill="#ffeec2"/>
+        <path fill="url(#farHill)" d="M0 500V300L0 300L70 250L120 275L205 195L260 245L330 215L405 262L480 190L560 120L640 200L690 178L770 248L850 205L930 150L1010 225L1080 200L1200 285V500Z"/>
+        <g fill="#eef0fa" opacity=".88" clip-path="url(#farClip)"><path d="M205 187L262 187L262 212L243 230L224 212L205 230L186 212L167 230L148 212L148 187Z"/><path d="M330 207L374 207L374 226L359 244L345 226L330 244L315 226L301 244L286 226L286 207Z"/><path d="M560 112L657 112L657 155L625 173L592 155L560 173L528 155L495 173L463 155L463 112Z"/><path d="M690 170L734 170L734 189L719 207L705 189L690 207L675 189L661 207L646 189L646 170Z"/><path d="M930 142L1009 142L1009 177L983 195L956 177L930 195L904 177L877 195L851 177L851 142Z"/><path d="M1080 192L1124 192L1124 211L1109 229L1095 211L1080 229L1065 211L1051 229L1036 211L1036 192Z"/></g>
+        <path fill="url(#nearHill)" d="M0 500V350L0 350L90 318L170 345L270 296L360 340L450 312L560 355L660 318L760 350L860 300L960 342L1060 306L1200 352V500Z"/>
+        <g fill="#f4d3b0" opacity=".3" filter="url(#mist)"><ellipse cx="300" cy="352" rx="330" ry="17"/><ellipse cx="830" cy="362" rx="390" ry="20"/></g>
+        <path fill="#14253a" d="M0 418Q190 372 400 414T800 400T1200 410V500H0Z"/>
+        <g fill="#6d2c2c"><path fill="#d9ccb2" d="M652 404h140v44H652zM664 382h116v22H664zM692 358h60v24h-60z"/><path d="M646 398h152v8H646zM658 377h128v7H658zM686 352h72v7h-72z"/><path fill="#d8a23c" d="M700 352l22-16 22 16zM719 336h6v-9h-6z"/></g>
+        <g fill="#ffc759"><rect x="672" y="392" width="7" height="10"/><rect x="688" y="392" width="7" height="10"/><rect x="704" y="392" width="7" height="10"/><rect x="720" y="392" width="7" height="10"/><rect x="736" y="392" width="7" height="10"/><rect x="752" y="392" width="7" height="10"/><rect x="768" y="392" width="7" height="10"/><rect x="660" y="414" width="7" height="10"/><rect x="676" y="414" width="7" height="10"/><rect x="692" y="414" width="7" height="10"/><rect x="708" y="414" width="7" height="10"/><rect x="724" y="414" width="7" height="10"/><rect x="740" y="414" width="7" height="10"/><rect x="756" y="414" width="7" height="10"/><rect x="772" y="414" width="7" height="10"/><rect x="700" y="366" width="7" height="10"/><rect x="716" y="366" width="7" height="10"/><rect x="732" y="366" width="7" height="10"/></g>
+        <g id="stupa" transform="translate(500 396)">
+            <path fill="#e9dfc6" d="M-46 44h92v-10h-92zM-38 34h76v-9h-76zM-31 25h62v-8h-62zM-27 17c-9-34 8-44 27-44s36 10 27 44z"/>
+            <path fill="#c8932f" d="M-11-27h22v-11h-22zM-8-38h16L2-72h-4zM-6-73a6 6 0 0 0 12 0z"/><circle cy="-79" r="3.6" fill="#ffd777"/>
+            <path fill="#8d3b35" d="M-7 17V4a7 8 0 0 1 14 0v13z"/><path fill="none" stroke="#c8932f" stroke-width="2" d="M-28 6q28 8 56 0"/>
+          </g>
+        <path fill="#0a1a1f" d="M0 462Q160 424 350 448T720 444T1200 440V500H0Z"/>
+      </svg>
+      <div class="scroller" id="scroller" tabindex="0" aria-label="Sznurek, przewijany w poziomie">
+        <div class="scene" id="scene">
+          <svg class="rigging" id="rigging" aria-hidden="true"></svg>
+          <div class="laundry" id="laundry"></div>
+        </div>
       </div>
     </section>
 
@@ -264,9 +270,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   <script>
     const API = "https://piosenki-api.onrender.com/api/teksty-sanskryckie/sutra-serca";
-    const palette = ["#e9b949", "#b95f50", "#eee0af", "#477e78", "#6d7f45"];
+    // Pięć barw flag modlitewnych w tradycyjnej kolejności: niebo, wiatr, ogień, woda, ziemia.
+    const palette = [
+      {cloth: "#2c5fa8", shade: "#1d4480", trim: "#f0c662", text: "#fff3d0"},
+      {cloth: "#f6efdf", shade: "#d9cdb2", trim: "#b9862c", text: "#2b1c12"},
+      {cloth: "#b73a33", shade: "#8a2725", trim: "#f3c964", text: "#fff3d0"},
+      {cloth: "#2f7d55", shade: "#1f5b3d", trim: "#f0c662", text: "#fff3d0"},
+      {cloth: "#edb73c", shade: "#c98f22", trim: "#8d2f2a", text: "#2b1c12"}
+    ];
+    const FLAG_WIDTH = 92;
+    const FLAGS_PER_SPAN = 7;
+    const ROPE_TOP = 92;
+    const POLE_SPACE = 34;
     const laundry = document.getElementById("laundry");
     const scene = document.getElementById("scene");
+    const scroller = document.getElementById("scroller");
+    const rigging = document.getElementById("rigging");
     const status = document.getElementById("status");
     const lineSelect = document.getElementById("lineSelect");
     let currentLine;
@@ -285,10 +304,82 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       document.getElementById("separator").textContent = item.separator_after || "∅";
     }
 
+    function clothSvg(color) {
+      const beads = [14, 30, 46, 62, 78].map(x => `<path d="M${x} 169v9" stroke="${color.trim}" stroke-width="2"/><circle cx="${x}" cy="180" r="2.6" fill="${color.trim}"/>`).join("");
+      return `<svg class="cloth" viewBox="0 0 92 184" aria-hidden="true">
+        <path fill="${color.cloth}" d="M2 4H90V162Q82 172 78 169T62 169T46 169T30 169T14 169Q10 172 2 162Z"/>
+        <path fill="${color.shade}" opacity=".35" d="M2 4H16Q10 88 15 169Q10 172 2 162ZM64 4H74Q82 88 72 170L62 169Q70 88 64 4Z"/>
+        <path fill="${color.shade}" d="M2 4H90V13H2Z"/>
+        ${beads}
+        <g fill="none" stroke="${color.trim}" stroke-width="1.5">
+          <rect x="7.5" y="18" width="77" height="144" rx="3"/>
+          <path stroke-width="1" d="M12 32V23H21M71 23H80V32M80 148V157H71M21 157H12V148M30 141H62"/>
+          <path d="M46 36C39 33 37 27 46 21C55 27 53 33 46 36ZM46 36C37 38 31 34 31 27C39 27 43 30 46 36ZM46 36C55 38 61 34 61 27C53 27 49 30 46 36Z"/>
+        </g>
+        <path fill="#d9a441" stroke="#70461c" d="M42 -8H50V11Q46 14 42 11Z"/><path stroke="#fbe3a0" d="M44.5 -5V9"/>
+      </svg>`;
+    }
+
+    function poleSvg(x, height) {
+      return `<g transform="translate(${x} 0)">
+        <rect x="-5" y="62" width="10" height="${height - 62}" fill="url(#poleWood)"/>
+        <path fill="#b73a33" d="M-7 112H7V126H-7Z"/><path stroke="#f0c662" stroke-width="2" d="M-8 112H8M-8 126H8"/>
+        <path fill="url(#gilt)" d="M-9 62H9L6 54H-6ZM-13 54Q-12 44 0 45Q12 44 13 54ZM-6 45Q-10 36 0 24Q10 36 6 45Z"/>
+        <path fill="none" stroke="url(#gilt)" stroke-width="2.5" d="M-8 15Q0 29 8 15"/><circle cy="13" r="4.5" fill="#ffd777"/>
+        <circle cy="${ROPE_TOP}" r="8" fill="url(#gilt)" stroke="#70461c"/><circle cy="${ROPE_TOP}" r="3" fill="#b73a33"/>
+      </g>`;
+    }
+
+    // Lina to parabola w każdym przęśle; flagi dostają punkt policzony z tego samego wzoru.
+    function layout() {
+      const flags = [...laundry.children];
+      if (!flags.length) return;
+      // Szerokie sylaby zmniejszają się tak, żeby zmieścić się w złotej ramce.
+      for (const flag of flags) {
+        const glyph = flag.querySelector(".glyph");
+        glyph.style.fontSize = "";
+        if (glyph.offsetWidth > 68) glyph.style.fontSize = `${2.35 * 68 / glyph.offsetWidth}rem`;
+      }
+      const gap = Number(document.getElementById("spacing").value);
+      const pitch = FLAG_WIDTH + gap;
+      const spans = Math.ceil(flags.length / FLAGS_PER_SPAN);
+      const sizes = Array.from({length: spans}, (_, i) => Math.floor(flags.length / spans) + (i < flags.length % spans ? 1 : 0));
+      const margin = 26;
+      const natural = sizes.map(size => size * pitch - gap + 2 * POLE_SPACE);
+      const extra = Math.max(0, scroller.clientWidth - 2 * margin - natural.reduce((a, b) => a + b, 0)) / spans;
+      const height = scroller.clientHeight;
+      const poles = [margin];
+      let ropes = "";
+      let index = 0;
+      sizes.forEach((size, spanIndex) => {
+        const start = poles[spanIndex];
+        const width = natural[spanIndex] + extra;
+        const sag = Math.min(64, 18 + width * .055);
+        const ropeY = x => ROPE_TOP + 4 * sag * ((x - start) / width) * (1 - (x - start) / width);
+        const curve = `M${start} ${ROPE_TOP}Q${start + width / 2} ${ROPE_TOP + 2 * sag} ${start + width} ${ROPE_TOP}`;
+        ropes += `<path d="${curve}" stroke="#5f3c1c" stroke-width="6"/><path d="${curve}" stroke="#d8ab62" stroke-width="4"/><path d="${curve}" stroke="#8b5c2a" stroke-width="4" stroke-dasharray="2 5"/>`;
+        const first = start + width / 2 - (size - 1) * pitch / 2;
+        for (let i = 0; i < size; i += 1, index += 1) {
+          const x = first + i * pitch;
+          flags[index].style.left = `${x}px`;
+          flags[index].style.top = `${ropeY(x)}px`;
+          flags[index].style.setProperty("--delay", `${index * .28 - 20}s`);
+        }
+        poles.push(start + width);
+      });
+      const total = poles[poles.length - 1] + margin;
+      scene.style.width = `${total}px`;
+      rigging.setAttribute("width", total);
+      rigging.setAttribute("height", height);
+      rigging.innerHTML = `<defs>
+          <linearGradient id="poleWood"><stop stop-color="#4b1f1a"/><stop offset=".45" stop-color="#a8483a"/><stop offset="1" stop-color="#3a1613"/></linearGradient>
+          <linearGradient id="gilt"><stop stop-color="#a86f1e"/><stop offset=".45" stop-color="#ffe08a"/><stop offset="1" stop-color="#a86f1e"/></linearGradient>
+        </defs>${poles.map(x => poleSvg(x, height)).join("")}<g fill="none" stroke-linecap="round">${ropes}</g>`;
+    }
+
     function render(line) {
       currentLine = line;
       laundry.replaceChildren();
-      scene.style.setProperty("--scene-width", `${Math.max(1100, line.syllables.length * 92 + 240)}px`);
       for (const item of line.syllables) {
         const button = document.createElement("button");
         button.type = "button";
@@ -296,16 +387,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         button.lang = "bo";
         button.setAttribute("aria-label", `Sylaba ${item.ordinal}: ${item.glyph}`);
         button.setAttribute("aria-pressed", "false");
-        button.style.setProperty("--cloth", palette[(item.ordinal - 1) % palette.length]);
-        button.style.setProperty("--tilt", `${Math.sin(item.ordinal * 2.31) * 0.65}deg`);
-        button.style.setProperty("--sag", `${Math.sin(((item.ordinal - 1) / Math.max(1, line.syllables.length - 1)) * Math.PI) * 40}px`);
-        button.innerHTML = `<span class="glyph"></span><span class="separator"></span><span class="ordinal"></span>`;
+        const color = palette[(item.ordinal - 1) % palette.length];
+        button.style.setProperty("--text", color.text);
+        button.innerHTML = `${clothSvg(color)}<span class="glyph"></span><span class="separator"></span><span class="ordinal"></span>`;
         button.querySelector(".glyph").textContent = item.glyph;
         button.querySelector(".separator").textContent = item.separator_after;
         button.querySelector(".ordinal").textContent = String(item.ordinal).padStart(2, "0");
         button.addEventListener("click", () => inspect(item, button));
         laundry.appendChild(button);
       }
+      scroller.scrollLeft = 0;
+      layout();
       const assembled = (line.prefix || "") + line.syllables.map(item => item.glyph + item.separator_after).join("");
       document.getElementById("assembled").textContent = assembled;
       document.getElementById("transliteration").textContent = line.transliteration_pl || "brak osobnego wiersza w źródle";
@@ -313,7 +405,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (line.syllables[0]) inspect(line.syllables[0], laundry.firstElementChild);
     }
 
-    document.getElementById("spacing").addEventListener("input", event => document.documentElement.style.setProperty("--gap", `${event.target.value}px`));
+    document.getElementById("spacing").addEventListener("input", layout);
+    window.addEventListener("resize", layout);
+    document.fonts?.ready.then(layout);
     document.getElementById("wind").addEventListener("input", event => document.documentElement.style.setProperty("--wind", event.target.value));
     lineSelect.addEventListener("change", event => render(lines[Number(event.target.value)]));
     document.getElementById("copy").addEventListener("click", async event => {
