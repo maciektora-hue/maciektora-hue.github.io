@@ -1,6 +1,6 @@
 # SOT / SOA — ŹRÓDŁA PRAWDY CAŁEGO SYSTEMU
 
-Wersja: 01.13 · Data: 2027-01-01
+Wersja: 01.14 · Data: 2027-01-01
 Status: **DOKUMENT NADRZĘDNY — ROZSTRZYGA PRZY SPRZECZNOŚCI; KIEDY CZYTAĆ: `AGENTS.md`, SEKCJA 0**
 Zakres: repozytorium `maciektora-hue/maciektora-hue.github.io` i usługi, z których korzysta
 
@@ -79,7 +79,8 @@ o zawartości. Pliki obok bazy są wejściem albo wyjściem, nigdy odpowiedzią.
 `lyrics_chunks` 1058 (od 2026-12-27: wektory słów piosenek, `techniczne/rag/PIOSENKI_PODZIAL.md`; podobne piosenki: `techniczne/rag/PODOBNE_PIOSENKI.md`)
 
 **Sutra Serca, od 2027-01-01** — siedem tabel `sanskrit_*`, `tibetan_lines` 45, `tibetan_syllables` 1140;
-jednorazowa kopia z `hue-nexus-sql`, opis w `sutra-serca/README.md`
+jednorazowa kopia z `hue-nexus-sql`, opis w `sutra-serca/README.md`. Sześć prostych stron ma ten tekst wpisany w HTML;
+przy różnicy rozstrzyga SQL.
 
 Dwie uwagi do przeczytania przed pracą na tagach: **`playlist_tag_def` ma jeden wiersz,
 a `tag_axis_polarity` zero.** Puste nie znaczy zepsute, ale znaczy, że nic się na nich nie
