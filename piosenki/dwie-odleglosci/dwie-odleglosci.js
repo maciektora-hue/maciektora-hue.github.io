@@ -19,10 +19,6 @@
   const prosto = s => s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/\p{M}/gu, '');
   const liczba = n => `${n} ${n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? 'piosenki' : 'piosenek'}`;
 
-  // Skala subiektywna, w tysięcznych odległości. Progi z rozkładu: wykonania tej samej piosenki mają do 64,
-  // typowa z siedmiu najbliższych ok. 104, a para przypadkowych piosenek ok. 156.
-  const SKALA = [[65, 'prawie to samo'], [90, 'blisko'], [105, 'trochę'], [125, 'bardzo mało'], [Infinity, 'prawie wcale']];
-  const ulamek = t => (t / 1000).toLocaleString('pl', { minimumFractionDigits: 3 });
   const legenda = () => {
     const p = el('p', 'muted', 'Odległość 0 to te same słowa. Skala jest subiektywna: ');
     p.append(SKALA.map(([do_, opis], i) => do_ === Infinity ? `dalej ${opis}.` : `${i ? '' : 'poniżej '}${ulamek(do_)} ${opis}, `).join(''));

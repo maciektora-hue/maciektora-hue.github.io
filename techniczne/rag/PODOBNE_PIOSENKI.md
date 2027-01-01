@@ -1,6 +1,6 @@
 # Podobne piosenki: szukanie wektorami
 
-Wersja: 01.01 · Data: 2026-12-27
+Wersja: 01.02 · Data: 2027-01-01
 
 Podobnych piosenek szukaj wektorami, nie tagami. Tagi obejmują tylko te pojęcia, które człowiek i AI
 uznali za potrzebne; wektor powstaje z całego tekstu.
@@ -29,6 +29,9 @@ select round(podobienstwo::numeric, 3) as podobienstwo,
         where m.lyrics_id = wynik.lyrics_id) as piosenka
 from wynik order by wynik.podobienstwo desc limit 10;
 ```
+
+Te same odległości dla wszystkich par są policzone w tabeli `lyrics_distances` (`lyrics_a < lyrics_b`,
+`distance` = 1 − podobieństwo). Przydaje się do pytań o wiele piosenek naraz.
 
 ## Zapytanie: najbliższe w drugim języku
 
