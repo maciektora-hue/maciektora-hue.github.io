@@ -1,6 +1,6 @@
 # STUBY I STAŁE ADRESY — REJESTR
 
-Wersja: 01.10 · Data: 2027-01-01
+Wersja: 01.11 · Data: 2027-01-01
 Status: AKTUALNY SPIS WSZYSTKICH WEJŚĆ
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` · reguła: `SOL_DOKUMENTACJA-KATALOGI-AKTUALNA.md` 0.1
 
@@ -47,7 +47,7 @@ po cichu serwuje stary tekst. To jedyny błąd w tym zestawie niewidoczny z zewn
 
 ---
 
-## 4. Wejścia stałe — 63
+## 4. Wejścia stałe — 72
 
 | adres | plik docelowy | tytuł |
 |---|---|---|
@@ -69,6 +69,8 @@ po cichu serwuje stary tekst. To jedyny błąd w tym zestawie niewidoczny z zewn
 | `audhd/psychodynamika-cbt/` | `psychodynamika-kopie-cbt-tresuje-01_03.html` | Psychodynamika kopie, CBT tresuje, pacjent płaci — 01.03 |
 | `audhd/publikacje/` | `dluga-lista-publikacji-4.01-2026-08-26.html` | Długa lista publikacji — 4.01 |
 | `audhd/rdzen-czy-maskowanie/` | `audhd_opracowanie_v6_0_2026-07-01-2.html` | Wersja robocza wycofana, odesłanie do pełnego opracowania (2026-12-27) |
+| `audhd/rownania/index-en.html` | `../rownania/equations-metaphysics-and-rigged-jury-EN.html` | Ten equations: przeniesione z AuDHD 2027-01-01 |
+| `audhd/rownania/` | `../rownania/rownania-metafizyka-i-komisja.html` | Dziesięć równań: przeniesione z AuDHD 2027-01-01 |
 | `cv/cv/` | `Maciej-Tora-AI-CV.html` | Maciej Tora — CV |
 | `cv/business-analyst/` | `Maciej-Tora-BA-CV.html` | Maciej Tora — Business Analyst CV |
 | `cv/hands-on/` | `Maciej-Tora-BA-CV.html` | Hands-on scalone z Business Analyst CV (2026-12-20) |

@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.21 · 2027-01-01
+Wersja 02.22 · 2027-01-01
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -474,11 +474,14 @@ Pierwotna migracja V1 zakładała:
 - 18 dokumentów,
 - 338 sekcji typu `heading`.
 
-Stan 2027-01-01: 19 dokumentów, 375 sekcji.
+Stan 2027-01-01: 17 dokumentów, 349 sekcji.
 
 - AU11 (opracowanie cech): tytuły 63 cech w SQL są takie jak w nagłówkach strony, bez etykiet rodzaju dowodów i częstości.
   Etykiety („badania”, „bardzo częste”) są tylko w HTML, w `span.tag` i `span.freq`.
 - AU01, wycofana wersja robocza „63 cechy — rdzeń czy maskowanie”, usunięta z SQL 2027-01-01. Numeru nie używaj ponownie.
+- AU03 i AU04, starsza wersja dziesięciu równań po angielsku i po polsku, usunięte z SQL i z map `audhd/` 2027-01-01.
+  Aktualny tekst to TK12 w kolekcji `teksty`, adres `rownania/dziesiec-rownan/`; `audhd/rownania/` tylko tam przekierowuje.
+  Migawka starszej wersji leży w `osierocone-html/audhd/`. Numerów nie używaj ponownie.
 
 Późniejsze operacje uzupełniły opisy i tłumaczenia, które są obsługiwane przez aktualny model `content_sections` i Content Explorer.
 
@@ -706,7 +709,7 @@ Trzy mapy 3D: `niebo/` pokazuje kolekcje `teksty` i `piosenki`, `rosja/niebo/` k
 - Przy linkach do angielskiego nieba Rosji stoi uwaga, że hasła i streszczenia są po angielsku, a same teksty tylko po polsku.
 - Obrazki przy linkach na stronie głównej to `niebo/podglad.webp` i `rosja/niebo/podglad.webp`: zrzuty nieba bez napisów, wspólne dla obu
   języków. Same się nie odświeżają, więc po większej zmianie nieba zrób nowe.
-- `POMIN` wyłącza dokument z mapy. W `audhd/niebo/` nie ma AU03 (angielska wersja AU04).
+- `POMIN` wyłącza dokument z mapy. Dziś nie używa go żadne niebo.
 - Do `audhd/niebo/` prowadzi link tylko z `audhd/`, bo strona główna nie linkuje do AuDHD.
 - W Kolumbrynie (A1) rozdziały wiszą na swoim tomie, choć w bazie tom i rozdziały leżą na jednym poziomie.
 - `niebo/lib.js` to złożone w jeden plik biblioteki 3d-force-graph 1.82.0 i three.js 0.188.0 (obie MIT). Nie edytuj go ręcznie.
