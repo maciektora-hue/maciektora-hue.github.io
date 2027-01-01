@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Tnie po sekcjach teksty spoza Rosji (audhd, teksty, piosenki) i liczy ich wektory.
+"""Tnie po sekcjach wszystkie teksty strony poza korpusem o Rosji z chunki.py i liczy wektory.
 
-Wersja: 01.01 · Data: 2027-01-01
+Wersja: 02.00 · Data: 2027-01-01
 
 Ciecie to wariant B z chunki.py: cale akapity do 450 tokenow, nigdy przez granice sekcji.
 Spis dokumentow i kotwic pochodzi z SQL przez publiczne API do odczytu. Stare wersje sa pomijane
@@ -11,6 +11,9 @@ Angielska wersja polskiego tekstu (index-en.html pod tym samym adresem) dostaje 
 i te same sekcje co polska; sekcje sa laczone po kolejnosci naglowkow. Jezyk ("j") jest liczony
 dla kazdego chunka z jego tresci, bo polskie teksty maja angielskie bibliografie.
 
+Strony, ktorych nie ma w spisie w SQL (d = None), skrypt znajduje sam w repozytorium, razem
+z notatkami .md z bledy-AI/. Sutra Serca pochodzi z API, kazda wersja jezykowa osobno.
+
     pip install 'tokenizers<1' lxml huggingface_hub sentence-transformers numpy
     python chunki_tekstow.py KATALOG_ROBOCZY            # zapisuje chunki_tekstow.json
     python chunki_tekstow.py KATALOG_ROBOCZY --wektory  # to samo i wektory_tekstow.json
@@ -19,6 +22,7 @@ import json
 import os
 import re
 import statistics as st
+import subprocess
 import sys
 import urllib.request
 
@@ -30,6 +34,11 @@ API = "https://piosenki-api.onrender.com/api/content/"
 WWW = "https://maciektora-hue.github.io/"
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 SPISY = {"spis-tresci", "spis", "spis-sekcji", "table-of-contents"}
+# bez tekstu do czytania albo stare wersje i archiwum; przekierowania odpadaja same
+POZA = re.compile(r"(osierocone-html|dokumentacja-archiwalna|piosenki/templates|audhd/rownania|niebo|sutra-serca)/|"
+                  r"piosenki/(osie|rodziny|tagi)-sumy\.html|techniczne/(content-explorer|sql-viewer)\.html|"
+                  r"audhd/SOL_mapa-sekcji-i-anchorow-audhd\.html|rosja/SOL_mapa-sekcji-z-opisami\.html")
+SUTRA = "https://piosenki-api.onrender.com/api/teksty-sanskryckie/sutra-serca"
 # sekcje, ktorych nie ma w wersji angielskiej
 TYLKO_PL = {54: {"playlisty-sql"}}
 RE_EN = re.compile(r"\b(the|and|of|is|that|with|for|are|from|by|this|as|in|not|it)\b")
@@ -100,7 +109,7 @@ def sekcje(path, kotwice):
             buf.append("".join(e.itertext()))
             t = re.sub(r"\s*#$", "", czysc())
             a = a if kotwice is None or a in kotwice else czeka.pop() if czeka else None
-            if a:
+            if t and (a or kotwice is None):
                 sek.append(dict(a=a, t=t, b=[], l=int(e.tag[1])))
             elif t:
                 (sek[-1]["b"] if sek else pre).append(t)
@@ -119,12 +128,14 @@ def sekcje(path, kotwice):
 
     walk(doc.find("body"))
     flush()
+    if not sek and kotwice is None:
+        sek = [dict(a=None, t=" ".join(doc.findtext(".//title").split()), b=[], l=1)]
     if sek:
         sek[0]["b"][:0] = pre
     return sek
 
 
-def potnij(sek, kol, d, sid, plikowy):
+def potnij(sek, kol, d, sid, plikowy, zr):
     """Chunki jednego tekstu; sid to section_id kolejnych sekcji."""
     stos, wyn = [], []
     for s, numer in zip(sek, sid):
@@ -138,10 +149,58 @@ def potnij(sek, kol, d, sid, plikowy):
             if c is None or (cur and n(cur + "\n" + c) > LIMIT):
                 if cur:
                     wyn.append(dict(k=kol, d=d, s=numer, a=s["a"], sciezka=sc, tresc=cur, tok=n(cur),
-                                    j=jezyk(cur, plikowy), plik=plikowy))
+                                    j=jezyk(cur, plikowy), plik=plikowy, zr=zr))
                 cur = c
             else:
                 cur = (cur + "\n" + c).strip()
+    return wyn
+
+
+def sekcje_md(path):
+    sek = []
+    for blok in re.split(r"\n\s*\n|\n(?=#)", open(path, encoding="utf-8").read()):
+        m = re.match(r"(#+) +(.*)\n?", blok)
+        if m:
+            sek.append(dict(a=None, t=m[2].strip(), b=[], l=len(m[1])))
+            blok = blok[m.end():]
+        if blok.strip():
+            if not sek:
+                sek.append(dict(a=None, t=os.path.basename(path), b=[], l=1))
+            sek[-1]["b"].append(re.sub(r"\s+", " ", blok).strip())
+    return sek
+
+
+def strony(mam):
+    """Chunki stron i notatek, ktorych nie ma w spisie dokumentow w SQL."""
+    wyn = []
+    for f in subprocess.check_output(["git", "-C", REPO, "ls-files"], text=True).split("\n"):
+        p, md = os.path.join(REPO, f), re.match(r"bledy-AI/.+/(?!README).*\.md$", f)
+        if not (f.endswith(".html") or md) or f in mam or POZA.match(f):
+            continue
+        if not md and (przekierowanie(p) or os.path.exists(p[:-5] + "-anchory.html")):
+            continue
+        sek = sekcje_md(p) if md else sekcje(p, None)
+        nowe = potnij(sek, "strony", None, [None] * len(sek), "pl" if md else jezyk_pliku(p), f)
+        print(f"strony: {len(nowe)} chunkow, {f}")
+        wyn += nowe
+    return wyn
+
+
+def sutra():
+    with urllib.request.urlopen(SUTRA, timeout=120) as f:
+        x = json.load(f)
+    wer = [(v["code"], v["label_pl"], "sa" if v["layer"] in ("source", "phonetic") else "pl") for v in x["versions"]]
+    wyn = []
+    for s in x["segments"]:
+        t = [(s["readings"][k]["content"], e, j) for k, e, j in wer if (s["readings"].get(k) or {}).get("content")]
+        ty = [w["tibetan_text"] for w in x["tibetan_lines"] if w["segment_ordinal"] == s["ordinal"] and w["tibetan_text"]]
+        t += [("\n".join(ty), "Tybetański", "bo")] if ty else []
+        t += [(s["note_pl"], "Nota", "pl")] if s["note_pl"] else []
+        for tresc, etykieta, j in t:
+            for c in podziel(tresc, LIMIT):
+                wyn.append(dict(k="strony", d=None, s=None, a=s["slug"], tresc=c, tok=n(c), j=j, plik=j,
+                                sciezka=skroc(f"Sutra Serca > {s['heading_pl']} > {etykieta}"), zr="sutra-serca/index.html"))
+    print(f"Sutra Serca: {len(wyn)} chunkow")
     return wyn
 
 
@@ -164,7 +223,7 @@ def main(kat, wektory):
             mam = [s["a"] for s in sek]
             if len(mam) != len(set(mam)) or (set(mam) ^ set(sid)) - SPISY:
                 sys.exit(f"Dokument {d}: kotwice HTML i SQL sie roznia: {set(sid) ^ set(mam)}")
-            nowe = potnij(sek, kol, d, [sid[a] for a in mam], jezyk_pliku(p))
+            nowe = potnij(sek, kol, d, [sid[a] for a in mam], jezyk_pliku(p), os.path.relpath(p, REPO))
             wyn += nowe
             print(f"{kol} {d}: {len(nowe)} chunkow, {os.path.relpath(p, REPO)}")
             p = angielska(rs[0])
@@ -172,10 +231,13 @@ def main(kat, wektory):
                 pl, en = [s for s in sek if s["a"] not in TYLKO_PL.get(d, ())], sekcje(p, None)
                 if [s["l"] for s in pl] != [s["l"] for s in en]:
                     sys.exit(f"Dokument {d}: naglowki wersji polskiej i angielskiej sie roznia")
-                nowe = potnij(en, kol, d, [sid[s["a"]] for s in pl], "en")
+                nowe = potnij(en, kol, d, [sid[s["a"]] for s in pl], "en", os.path.relpath(p, REPO))
                 ang += nowe
                 print(f"{kol} {d}: {len(nowe)} chunkow po angielsku, {os.path.relpath(p, REPO)}")
     wyn += ang
+    with urllib.request.urlopen(API + "rosja/explorer", timeout=120) as f:
+        rosja = {"rosja/" + r["source_filename"] for r in json.load(f)["rows"]}
+    wyn += strony({c["zr"] for c in wyn} | rosja) + sutra()
     json.dump(wyn, open(os.path.join(kat, "chunki_tekstow.json"), "w"), ensure_ascii=False)
     t = [c["tok"] for c in wyn]
     print(f"Razem {len(t)}, mediana {int(st.median(t))}, min {min(t)}, max {max(t)}, suma {sum(t)} tokenow")
