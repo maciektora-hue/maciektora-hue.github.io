@@ -2,6 +2,7 @@
 
 # SOL — DOKUMENTACJA MIĘDZYKATALOGOWA — AKTUALNA
 
+Wersja: 01.01 · Data: 2026-12-31
 Status: AKTUALNY OPIS WARSTW WSPÓLNYCH
 Data zebrania: 2026-09-11
 Źródło: WYŁĄCZNIE aktualny GitHub `maciektora-hue/maciektora-hue.github.io`, branch `main`
@@ -230,9 +231,15 @@ content_sections
 Aktualne logiczne kolekcje to:
 
 ```text
-rosja
-audhd
+rosja      16 dokumentów
+audhd      20 dokumentów (AU01–AU20)
+teksty     11 dokumentów (TK01–TK11): teksty spoza rosja/ i audhd/
+piosenki   10 dokumentów (PI01–PI10): strony piosenkowe z opisami
 ```
+
+Stan 2026-12-31. Bieżące liczby podaje `GET /api/content`; nie wpisuj ich na sztywno w kodzie,
+bo kolekcje rosną. Para PL/EN to jeden dokument: adres i anchory z wersji PL, tytuł i opis EN
+w kolumnach `*_en`.
 
 Pierwotna migracja V1 importowała:
 
@@ -267,8 +274,7 @@ Istotne pola obejmują m.in.:
 - `description`,
 - `description_en`,
 - `keywords_pl`,
-- `keywords_en`,
-- `content_html`.
+- `keywords_en`.
 
 `section_kind` pozwala przechowywać nie tylko H1–H6, ale też inne elementy strukturalne, np. `volume`.
 
@@ -328,6 +334,9 @@ content_keyword_terms
     └── EN
 ```
 
+Stan 2026-12-31: 1034 koncepty; 142 nowe doszły z kolekcjami `teksty` i `piosenki` oraz AU19–AU20.
+Nowe hasło dodawaj dopiero po sprawdzeniu, że nie ma go w słowniku pod inną nazwą.
+
 Stan wdrożony 2026-09-15:
 
 - cała baza: 892 koncepty i 1798 nazw językowych/aliasów;
@@ -348,10 +357,8 @@ Plik:
 
 `techniczne/content-explorer.html`
 
-To publiczna przeglądarka **dwóch katalogów merytorycznych naraz**:
-
-- Rosja,
-- AuDHD.
+To publiczna przeglądarka **wszystkich kolekcji `content_*` naraz**. Listę kolekcji bierze
+z `GET /api/content`, więc nowa pojawia się sama.
 
 Frontend jest statyczny na GitHub Pages.
 
@@ -594,8 +601,8 @@ Render = wspólny backend Python/Flask
 Turso = wspólna baza SQL
 
 piosenki/* = piosenki + fizyczna lokalizacja backendu
-content_* = wspólne dane Rosja + AuDHD
-techniczne/content-explorer.html = wspólny viewer Rosja + AuDHD
+content_* = wspólne dane: Rosja, AuDHD, teksty, piosenki
+techniczne/content-explorer.html = wspólny viewer wszystkich kolekcji
 techniczne/sql-viewer.html = viewer całej bazy
 piosenki/playlisty*.html = read-only viewer playlist przez /api/playlisty
 GitHub Actions = automatyzacja i operacje administracyjne

@@ -40,7 +40,7 @@ summary { cursor:pointer; font-weight:700; }
 </head>
 <body>
 <main>
-<h1>Kamień milowy: dwa zbiory piosenek</h1>
+<h1 id="kamien-milowy-dwa-zbiory-piosenek">Kamień milowy: dwa zbiory piosenek</h1>
 <p class="meta docver">Wersja 01.01 · 2026-12-28</p>
 <p class="meta">2026-09-08 · zakończenie sanityzacji audio 1.0</p>
 
@@ -49,14 +49,14 @@ summary { cursor:pointer; font-weight:700; }
 Nie należy ich automatycznie utożsamiać ani wymuszać identycznej liczby rekordów.
 </div>
 
-<h2>1. Główny zbiór piosenkowy</h2>
+<h2 id="glowny-zbior-piosenkowy">1. Główny zbiór piosenkowy</h2>
 <p>
 To katalog wynikający z <strong>Spotify Liked Songs</strong> i dalszej pracy nad tekstami,
 tagami, identyfikatorami oraz analizą semantyczną. Ten zbiór pozostaje źródłem prawdy
 dla tego, co należało do biblioteki piosenek.
 </p>
 
-<h2>2. Zbiór do analizy audio</h2>
+<h2 id="zbior-do-analizy-audio">2. Zbiór do analizy audio</h2>
 <p>
 Do FFT/STFT używamy osobnego, <strong>sanityzowanego podzbioru nagrań</strong>.
 Punktem wyjścia było 891 poprawnie policzonych plików audio. W sanityzacji 1.0
@@ -67,7 +67,7 @@ złą wersję / wykonawcę albo treść, która zabłądziła do zbioru podczas 
 Zbiór audio po sanityzacji na 8 września 2026: <code>audio_features_v08.csv</code> — <strong>856 rekordów</strong>.
 </p>
 
-<h2>3. Co oznacza usunięcie</h2>
+<h2 id="co-oznacza-usuniecie">3. Co oznacza usunięcie</h2>
 <p>
 OUT z audio <strong>nie oznacza</strong>, że utwór został usunięty z głównego zbioru
 Liked Songs ani że został oceniony jako „nielubiany”. Oznacza wyłącznie:
@@ -75,7 +75,7 @@ Liked Songs ani że został oceniony jako „nielubiany”. Oznacza wyłącznie:
 utworu do analizy akustycznej.</strong>
 </p>
 
-<h2>4. Reguła na dalszą pracę</h2>
+<h2 id="regula-na-dalsza-prace">4. Reguła na dalszą pracę</h2>
 <ul>
   <li>analizy tekstów/tagów korzystają z głównego zbioru piosenkowego;</li>
   <li>analizy FFT/STFT i profilu brzmienia korzystają z <code>audio_features_v08.csv</code> lub jego następców;</li>
@@ -83,7 +83,7 @@ utworu do analizy akustycznej.</strong>
   <li>sanityzacja 1.0 jest zamknięta; późniejsze oczywiste błędy można usuwać, ale nie otwierają automatycznie nowej pełnej sanityzacji.</li>
 </ul>
 
-<h2>5. Snapshot dla AI / automatyzacji</h2>
+<h2 id="snapshot-dla-ai-automatyzacji">5. Snapshot dla AI / automatyzacji</h2>
 <pre>{
   "milestone": "audio_sanitization_1.0_complete",
   "date": "2026-09-08",

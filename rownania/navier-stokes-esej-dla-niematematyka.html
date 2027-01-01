@@ -89,7 +89,7 @@ th{font-weight:600}
 <body>
 <main>
 
-<h1>Navier–Stokes, AI i spór o autorstwo</h1>
+<h1 id="navier-stokes-ai-i-spor-o-autorstwo">Navier–Stokes, AI i spór o autorstwo</h1>
 <p class="small">Wersja 02.04 · 2026-11-21</p>
 <p class="lead">
 Esej o tym, co właściwie zostało ogłoszone, dlaczego równania płynów mają coś wspólnego z turbulencją,
@@ -115,7 +115,7 @@ ale marketingowe przedstawienie sprawy jako samodzielnego sukcesu modeli OpenAI 
 </div>
 
 <nav class="box toc">
-<h2>Spis</h2>
+<h2 id="spis">Spis</h2>
 <ul>
 <li><a href="#woda">1. Najpierw płyn</a></li>
 <li><a href="#rownania">2. Euler i Navier–Stokes</a></li>
@@ -163,7 +163,7 @@ ale w trzech wymiarach nadal nie wiemy, czy ich idealnie gładkie rozwiązania z
 
 <h2 id="rownania">2. Euler i Navier–Stokes: dwie wersje opisu płynu</h2>
 
-<h3>Euler: płyn bez lepkości</h3>
+<h3 id="euler-plyn-bez-lepkosci">Euler: płyn bez lepkości</h3>
 
 <p>
 Równania Eulera opisują idealizowany płyn, w którym pomija się lepkość, czyli wewnętrzne tarcie pomiędzy warstwami płynu.
@@ -177,7 +177,7 @@ Potrafi generować skomplikowane wiry i bardzo ostre struktury. Dlatego w tej hi
 jeżeli jakaś konstrukcja blow-up działa dla Eulera, można próbować przenieść jej ideę do Naviera–Stokesa.
 </p>
 
-<h3>Navier–Stokes: Euler plus lepkość</h3>
+<h3 id="navier-stokes-euler-plus-lepkosc">Navier–Stokes: Euler plus lepkość</h3>
 
 <p>
 Równania Naviera–Stokesa dodają do tej dynamiki lepkość.
@@ -264,7 +264,7 @@ Gdyby komputer miał rozdzielić każdą z tych skal bez żadnych modeli przybli
 musiałby użyć potężnej siatki i bardzo małego kroku czasowego.
 </p>
 
-<h3>Liczba Reynoldsa</h3>
+<h3 id="liczba-reynoldsa">Liczba Reynoldsa</h3>
 
 <p>
 Podstawową liczbą opisującą ten konflikt jest liczba Reynoldsa <code>Re</code>.
@@ -294,7 +294,7 @@ Przy dużym <code>Re</code> zwiększa się zakres skal, które trzeba rozdzieli�
 Dlatego bezpośrednia symulacja wszystkich skal staje się bardzo kosztowna.
 </p>
 
-<h3>RANS, LES i DNS</h3>
+<h3 id="rans-les-i-dns">RANS, LES i DNS</h3>
 
 <p>
 W praktyce stosuje się trzy główne poziomy podejścia do turbulencji.
@@ -325,7 +325,7 @@ Może być bardzo skomplikowane i turbulentne.
 Gładkość nie oznacza prostoty. Oznacza brak matematycznej katastrofy.
 </p>
 
-<h3>Osobliwość, singularność, utrata regularności, blow-up</h3>
+<h3 id="osobliwosc-singularnosc-utrata-regularnosci-blow-up">Osobliwość, singularność, utrata regularności, blow-up</h3>
 
 <p>
 Polskim standardowym terminem dla angielskiego <em>singularity</em> jest <strong>osobliwość</strong>.
@@ -356,7 +356,7 @@ Ale wymiar nie jest kosmetycznym parametrem.
 Zmienia strukturę możliwych rozwiązań.
 </p>
 
-<h3>1D: prawie nie ma gdzie wirować</h3>
+<h3 id="1d-prawie-nie-ma-gdzie-wirowac">1D: prawie nie ma gdzie wirować</h3>
 
 <p>
 Dla klasycznego nieściśliwego Naviera–Stokesa w jednym wymiarze warunek
@@ -364,7 +364,7 @@ Dla klasycznego nieściśliwego Naviera–Stokesa w jednym wymiarze warunek
 To przypadek zdegenerowany w porównaniu z przepływem, który znamy z fizycznego świata.
 </p>
 
-<h3>2D: problem jest łagodniejszy</h3>
+<h3 id="2d-problem-jest-lagodniejszy">2D: problem jest łagodniejszy</h3>
 
 <p>
 W dwóch wymiarach globalna regularność klasycznego nieściśliwego Naviera–Stokesa jest znana.
@@ -373,7 +373,7 @@ Jednym z głównych powodów jest brak pełnego mechanizmu <strong>vortex stretc
 czyli rozciągania wiru.
 </p>
 
-<h3>3D: wir może się rozciągać i wzmacniać</h3>
+<h3 id="3d-wir-moze-sie-rozciagac-i-wzmacniac">3D: wir może się rozciągać i wzmacniać</h3>
 
 <p>
 W trzech wymiarach pojawia się człon związany z rozciąganiem i przechylaniem wirowości.
@@ -389,7 +389,7 @@ I właśnie tu leży dramat problemu:
 czy też istnieje legalna konfiguracja, w której nieliniowa koncentracja doprowadzi do blow-up.</strong>
 </p>
 
-<h3>4D i więcej: matematycznie można, fizycznie to już inna opowieść</h3>
+<h3 id="4d-i-wiecej-matematycznie-mozna-fizycznie-to-juz-inna">4D i więcej: matematycznie można, fizycznie to już inna opowieść</h3>
 
 <p>
 W wyższych wymiarach równania nadal mają sens jako równania różniczkowe cząstkowe.
@@ -423,7 +423,7 @@ Wystarczy poprawnie dowieść jednej.
 </p>
 
 <div class="box">
-<h3>A: udowodnij, że w całej przestrzeni wszystko zawsze pozostaje gładkie</h3>
+<h3 id="a-udowodnij-ze-w-calej-przestrzeni-wszystko-zawsze">A: udowodnij, że w całej przestrzeni wszystko zawsze pozostaje gładkie</h3>
 <p>
 Startujemy od gładkiego przepływu w 3D, bez zewnętrznej siły.
 Trzeba wykazać, że rozwiązanie istnieje dla każdego późniejszego czasu i nigdy nie tworzy osobliwości.
@@ -431,7 +431,7 @@ Trzeba wykazać, że rozwiązanie istnieje dla każdego późniejszego czasu i n
 </div>
 
 <div class="box">
-<h3>B: to samo w okresowym pudełku</h3>
+<h3 id="b-to-samo-w-okresowym-pudelku">B: to samo w okresowym pudełku</h3>
 <p>
 Zamiast całej nieskończonej przestrzeni używa się trójwymiarowego torusa:
 matematycznego pudełka, w którym przeciwległe ściany są sklejone.
@@ -440,7 +440,7 @@ To usuwa problem zachowania w nieskończoności i skupia uwagę na samej dynamic
 </div>
 
 <div class="box">
-<h3>C: znajdź jeden gładki przykład w całej przestrzeni, który się psuje</h3>
+<h3 id="c-znajdz-jeden-gladki-przyklad-w-calej-przestrzeni-ktory">C: znajdź jeden gładki przykład w całej przestrzeni, który się psuje</h3>
 <p>
 Tutaj można użyć gładkiej siły zewnętrznej.
 Zadanie brzmi: skonstruuj legalny, gładki przepływ i forcing,
@@ -449,7 +449,7 @@ dla których w skończonym czasie powstanie utrata regularności.
 </div>
 
 <div class="box">
-<h3>D: to samo w okresowym pudełku</h3>
+<h3 id="d-to-samo-w-okresowym-pudelku">D: to samo w okresowym pudełku</h3>
 <p>
 To odpowiednik C na torusie.
 Także tutaj wolno użyć gładkiego forcingu.
@@ -469,7 +469,7 @@ W tej formie zarzut jest błędny.
 <a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">[S4]</a>
 </p>
 
-<h3>Status Clay</h3>
+<h3 id="status-clay">Status Clay</h3>
 
 <p>
 Nawet jeśli dowód jest poprawny, nie oznacza to jeszcze oficjalnego „problem rozwiązany”.
@@ -489,7 +489,7 @@ OpenAI samo deklaruje, że nie zamierza ubiegać się o nagrodę Clay za ten wyn
 W tej historii przewija się tyle technologicznego żargonu, że bez uporządkowania łatwo zgubić główny wątek.
 </p>
 
-<h3>LLM</h3>
+<h3 id="llm">LLM</h3>
 
 <p>
 LLM, czyli <em>large language model</em>, to duży model językowy:
@@ -498,7 +498,7 @@ który przewiduje kolejne elementy odpowiedzi i dzięki temu potrafi generować 
 „Duży” odnosi się do skali modelu, danych i obliczeń, a nie do rozmiaru okna na ekranie.
 </p>
 
-<h3>Token</h3>
+<h3 id="token">Token</h3>
 
 <p>
 Model nie operuje bezpośrednio na słowach tak jak człowiek.
@@ -509,7 +509,7 @@ Gdy OpenAI mówi o 130 miliardach tokenów wyjściowych, chodzi o absurdalnie du
 nie o 130 miliardów „myśli”.
 </p>
 
-<h3>Agent AI</h3>
+<h3 id="agent-ai">Agent AI</h3>
 
 <p>
 Agent to osobno uruchomiona instancja modelu wykonująca jakieś zadanie:
@@ -519,7 +519,7 @@ Tysiąc agentów nie oznacza tysiąca różnych modeli.
 To może być tysiąc osobnych uruchomień tego samego modelu z innymi zadaniami i historiami pracy.
 </p>
 
-<h3>Workflow</h3>
+<h3 id="workflow">Workflow</h3>
 
 <p>
 Workflow to po prostu sposób wykonywania pracy, czyli kolejność kroków i przekazywania wyników.
@@ -528,7 +528,7 @@ jedne grupy agentów generowały pomysły, inne je sprawdzały,
 Codex konsolidował rezultaty, a następna fala agentów dostawała już lepszy materiał wejściowy.
 </p>
 
-<h3>Codex</h3>
+<h3 id="codex">Codex</h3>
 
 <p>
 Codex to agentowe środowisko OpenAI do pracy z kodem, plikami i zadaniami technicznymi.
@@ -539,7 +539,7 @@ korzystali z niego Buckmaster i Alpöge,
 a OpenAI używało go także w swoim masowym eksperymencie do konsolidowania pracy agentów.
 </p>
 
-<h3>Lean</h3>
+<h3 id="lean">Lean</h3>
 
 <p>
 Lean nie jest chatbotem.
@@ -556,7 +556,7 @@ nadal trzeba sprawdzić, czy sformalizowane twierdzenie dokładnie odpowiada tem
 co Clay wymaga w swojej definicji, i czy wszystkie założenia są właściwe.
 </p>
 
-<h3>Compute</h3>
+<h3 id="compute">Compute</h3>
 
 <p>
 Compute to zbiorcze określenie zasobów obliczeniowych:
@@ -571,7 +571,7 @@ a TPU to wyspecjalizowany akcelerator do obciążeń związanych z uczeniem masz
 uruchomić ogromną liczbę bardzo kosztownych obliczeń równolegle.
 </p>
 
-<h3>Chmura, centrum danych, cache</h3>
+<h3 id="chmura-centrum-danych-cache">Chmura, centrum danych, cache</h3>
 
 <p>
 <strong>Cloud</strong>, czyli chmura, to zdalna infrastruktura obliczeniowa dostępna jako usługa.
@@ -585,7 +585,7 @@ chodzi o wcześniej zapisaną kopię części zasobów sieci,
 a nie o nieograniczone przeglądanie aktualnego internetu przez każdego agenta.
 </p>
 
-<h3>Repozytorium i API</h3>
+<h3 id="repozytorium-i-api">Repozytorium i API</h3>
 
 <p>
 Repozytorium to uporządkowany zbiór plików projektu i ich historii zmian, np. na GitHubie.
@@ -594,7 +594,7 @@ OpenAI udostępniło publiczne repozytorium z formalizacją Lean.
 w kontekście polityki danych OpenAI API ma inne domyślne zasady treningu niż konsumencki ChatGPT lub Codex.
 </p>
 
-<h3>Trening modelu a korzystanie z gotowego modelu</h3>
+<h3 id="trening-modelu-a-korzystanie-z-gotowego-modelu">Trening modelu a korzystanie z gotowego modelu</h3>
 
 <p>
 To rozróżnienie będzie później kluczowe.
@@ -609,7 +609,7 @@ i „dane z tej sesji nigdy nie mogły wpłynąć na trening” to dwa różne t
 Cały spór z Buckmasterem kręci się właśnie wokół tej różnicy.
 </p>
 
-<h3>Sprint</h3>
+<h3 id="sprint">Sprint</h3>
 
 <p>
 Sprint nie jest terminem matematycznym.
@@ -625,7 +625,7 @@ To ważne, bo w tej historii „AI” nie jest jednym urządzeniem ani jednym mo
 </p>
 
 <div class="box">
-<h3>Buckmaster i Alpöge</h3>
+<h3 id="buckmaster-i-alpoge">Buckmaster i Alpöge</h3>
 <p>
 Według publicznego oświadczenia Tristana Buckmastera prywatna praca badawcza jego i Leventa Alpöge
 korzystała z kilku modeli i narzędzi:
@@ -640,7 +640,7 @@ Buckmaster podaje też, że wszystkie szkice projektu trafiały do ich sesji Cod
 </div>
 
 <div class="box">
-<h3>OpenAI</h3>
+<h3 id="openai">OpenAI</h3>
 <p>
 OpenAI używało nowego wewnętrznego modelu badawczego,
 według firmy znacząco mocniejszego matematycznie od GPT‑6 Astra,
@@ -651,7 +651,7 @@ oraz GPT‑6 Astra przy późniejszej formalizacji i weryfikacji Lean.
 </div>
 
 <div class="box">
-<h3>Córdoba i Martínez-Zoroa</h3>
+<h3 id="cordoba-i-martinez-zoroa">Córdoba i Martínez-Zoroa</h3>
 <p>
 Ich wcześniejsze prace są kluczową częścią genealogii programu matematycznego.
 W źródłach wykorzystanych do tego researchu nie ma podstaw, by przypisywać AI istotną rolę w ich wcześniejszych publikacjach.
@@ -775,7 +775,7 @@ oraz instrukcję niezależnego zbudowania formalizacji.
 <a href="https://github.com/openai/NavierStokesAndEuler">[S3]</a>
 </p>
 
-<h3>Jak wielki był eksperyment</h3>
+<h3 id="jak-wielki-byl-eksperyment">Jak wielki był eksperyment</h3>
 
 <p>
 OpenAI opisuje około 10 000 agentów pracujących równolegle nad Navierem–Stokesem.
@@ -834,7 +834,7 @@ natomiast pochodzenie konkretnego dowodu OpenAI jest przedmiotem sporu.</strong>
 
 <h2 id="spor">13. Spór o dane i autorstwo: tutaj zaczyna się część, której nie rozstrzyga Lean</h2>
 
-<h3>Czy OpenAI „ukradło” badania?</h3>
+<h3 id="czy-openai-ukradlo-badania">Czy OpenAI „ukradło” badania?</h3>
 
 <p>
 Na podstawie publicznych danych nie można uczciwie powiedzieć, że zostało to wykazane.
@@ -862,7 +862,7 @@ To właśnie dlatego odpowiedź „model nie wyszukiwał prywatnych sesji” nie
 „czy treści z takich sesji mogły kiedyś wejść do procesu uczenia”.
 </p>
 
-<h3>Polityka danych</h3>
+<h3 id="polityka-danych">Polityka danych</h3>
 
 <p>
 Aktualna polityka OpenAI mówi, że w indywidualnych usługach ChatGPT i Codex treści mogą być używane do trenowania modeli,
@@ -877,7 +877,7 @@ Nie znamy publicznie dokładnych ustawień konta Buckmastera.
 Nie wolno więc przeskoczyć od „taki mechanizm może istnieć” do „jego szkice na pewno wytrenowały ten model”.
 </p>
 
-<h3>Trzy różne mechanizmy, których nie należy mieszać</h3>
+<h3 id="trzy-rozne-mechanizmy-ktorych-nie-nalezy-mieszac">Trzy różne mechanizmy, których nie należy mieszać</h3>
 
 <ol>
 <li><strong>Bezpośredni dostęp agentów do prywatnych sesji podczas rozwiązywania.</strong> OpenAI temu zaprzecza.</li>
@@ -892,7 +892,7 @@ informacja o tym, <em>gdzie warto teraz rzucić ogromny compute</em>,
 sama w sobie ma wartość badawczą.
 </p>
 
-<h3>Levent Alpöge i autorstwo</h3>
+<h3 id="levent-alpoge-i-autorstwo">Levent Alpöge i autorstwo</h3>
 
 <p>
 Według Buckmastera podczas rozmów z OpenAI pojawiła się propozycja,
@@ -914,7 +914,7 @@ To subtelne, ale ważne rozróżnienie:
 <a href="https://www.wired.com/story/openai-navier-stokes-math-discovery-academics">[S12]</a>
 </p>
 
-<h3>Presja</h3>
+<h3 id="presja">Presja</h3>
 
 <p>
 Buckmaster relacjonuje również wypowiedzi,
@@ -928,7 +928,7 @@ więc pozostaje to relacją jednego uczestnika, a nie niezależnie zarejestrowan
 
 <h2 id="trzy">14. Trzy publiczne narracje: Olejnik, OpenAI i Keruac</h2>
 
-<h3>Łukasz Olejnik: najpierw znaczenie społeczne</h3>
+<h3 id="lukasz-olejnik-najpierw-znaczenie-spoleczne">Łukasz Olejnik: najpierw znaczenie społeczne</h3>
 
 <p>
 Olejnik pisał jeszcze na etapie plotek i zachował właściwą ostrożność:
@@ -947,7 +947,7 @@ i wskazuje na przyszłe skutki dla edukacji, recenzowania, autorstwa i wyboru te
 <a href="https://cims.nyu.edu/~tristanb/statement.pdf">[S6]</a>
 </p>
 
-<h3>OpenAI: prawdziwy przełom, ale komunikacja dużo prostsza niż rzeczywistość</h3>
+<h3 id="openai-prawdziwy-przelom-ale-komunikacja-duzo-prostsza-niz">OpenAI: prawdziwy przełom, ale komunikacja dużo prostsza niż rzeczywistość</h3>
 
 <p>
 OpenAI ma bardzo mocny materiał naukowy:
@@ -975,7 +975,7 @@ a minimalizowała złożoność pochodzenia kierunku, rolę plotki, wcześniejsz
 Ocena tego zachowania może jeszcze długo być przedmiotem sporu historyków matematyki, nauki i technologii.
 </p>
 
-<h3>Christopher Keruac: mocny rdzeń faktów, zbyt twardy wyrok</h3>
+<h3 id="christopher-keruac-mocny-rdzen-faktow-zbyt-twardy-wyrok">Christopher Keruac: mocny rdzeń faktów, zbyt twardy wyrok</h3>
 
 <p>
 Wątek Keruaca wygląda początkowo jak sensacyjna historia o korporacyjnym thrillerze.
@@ -1002,7 +1002,7 @@ zależy to od rodzaju usługi, konta i ustawień treningu.
 <h2 id="wiemy">15. Co wiemy, a czego nadal nie wiemy</h2>
 
 <div class="box">
-<h3>Wiemy</h3>
+<h3 id="co-wiemy">Wiemy</h3>
 <ul>
 <li>OpenAI opublikowało konkretny, długi dowód i formalizację Lean.</li>
 <li>Dowód celuje w oficjalne gałęzie C i D Clay, w których gładki forcing jest dozwolony.</li>
@@ -1017,7 +1017,7 @@ zależy to od rodzaju usługi, konta i ustawień treningu.
 </div>
 
 <div class="box">
-<h3>Nie wiemy</h3>
+<h3 id="czego-nie-wiemy">Nie wiemy</h3>
 <ul>
 <li>czy prywatne szkice Buckmastera i Alpöge faktycznie znalazły się w danych treningowych konkretnego modelu użytego przez OpenAI;</li>
 <li>czy ewentualne dane treningowe miały jakikolwiek wykrywalny wpływ na rozwiązanie;</li>
@@ -1029,7 +1029,7 @@ zależy to od rodzaju usługi, konta i ustawień treningu.
 
 <h2 id="znaczenie">16. Dlaczego ta historia może być ważniejsza niż sam Navier–Stokes</h2>
 
-<h3>Po pierwsze: matematyka</h3>
+<h3 id="po-pierwsze-matematyka">Po pierwsze: matematyka</h3>
 
 <p>
 Jeżeli dowód przejdzie pełną kontrolę,
@@ -1038,7 +1038,7 @@ przy zasadniczym udziale systemu AI.
 Już sam ten fakt byłby historyczny.
 </p>
 
-<h3>Po drugie: nowa skala pracy badawczej</h3>
+<h3 id="po-drugie-nowa-skala-pracy-badawczej">Po drugie: nowa skala pracy badawczej</h3>
 
 <p>
 Największa zmiana może jednak nie polegać na tym, że model „jest mądry”.
@@ -1054,7 +1054,7 @@ w której człowiek zarządza kierunkami,
 a ogromna liczba agentów masowo przeszukuje przestrzeń możliwych rozwiązań.
 </p>
 
-<h3>Po trzecie: wiedza, gdzie szukać, staje się aktywem</h3>
+<h3 id="po-trzecie-wiedza-gdzie-szukac-staje-sie-aktywem">Po trzecie: wiedza, gdzie szukać, staje się aktywem</h3>
 
 <p>
 W tradycyjnej nauce ogromna część pracy polega na ustaleniu,
@@ -1071,7 +1071,7 @@ Nawet bez jakiegokolwiek dostępu do prywatnego dokumentu
 może wykorzystać informację o <em>wartości kierunku</em>.
 </p>
 
-<h3>Po czwarte: autorstwo przestaje być oczywiste</h3>
+<h3 id="po-czwarte-autorstwo-przestaje-byc-oczywiste">Po czwarte: autorstwo przestaje być oczywiste</h3>
 
 <p>
 Kto jest autorem wyniku, jeśli:
@@ -1087,7 +1087,7 @@ Dotychczasowe normy akademickie nie zostały stworzone dla takiego przypadku.
 I właśnie dlatego odpowiedź nie sprowadza się do prostego „AI jest autorem” albo „AI jest tylko kalkulatorem”.
 </p>
 
-<h3>Po piąte: prywatność narzędzi staje się częścią metodologii naukowej</h3>
+<h3 id="po-piate-prywatnosc-narzedzi-staje-sie-czescia-metodologii">Po piąte: prywatność narzędzi staje się częścią metodologii naukowej</h3>
 
 <p>
 Badacz używający AI do nieopublikowanej pracy musi dziś rozumieć nie tylko matematykę.
@@ -1105,7 +1105,7 @@ danych i informacji o kierunku badań.
 </p>
 
 <div class="box">
-<h3>Najkrótsza uczciwa wersja całej historii</h3>
+<h3 id="najkrotsza-uczciwa-wersja-calej-historii">Najkrótsza uczciwa wersja całej historii</h3>
 <p>
 OpenAI opublikowało poważny i formalizowany kandydat na rozwiązanie Naviera–Stokesa.
 System AI rzeczywiście wykonał ogromną część pracy twórczej i formalnej.
@@ -1137,7 +1137,7 @@ Dwa i pół miesiąca później ten sam duet, który wtedy „przegrał”, ogł
 dla wersji bez siły zewnętrznej, czyli tej, o którą większość ludzi pytała od początku.
 </p>
 
-<h3>Wrzesień: dochodzenie, Clay i list medalistów</h3>
+<h3 id="wrzesien-dochodzenie-clay-i-list-medalistow">Wrzesień: dochodzenie, Clay i list medalistów</h3>
 
 <p>
 Pierwsze dni po ogłoszeniu wyglądały jak przesłuchanie. 10 września OpenAI ogłosiło, że po wewnętrznym dochodzeniu
@@ -1158,7 +1158,7 @@ Tego samego dnia 24 laureatów Medalu Fieldsa opublikowało list otwarty
 <a href="https://doi.org/10.5281/zenodo.22737750">[S14]</a>
 </p>
 
-<h3>Październik: Lean się zgadza, ale nie wszystko</h3>
+<h3 id="pazdziernik-lean-sie-zgadza-ale-nie-wszystko">Październik: Lean się zgadza, ale nie wszystko</h3>
 
 <p>
 Niezależni użytkownicy przebudowali formalizację OpenAI od zera. Przeszła przez Comparator,
@@ -1188,7 +1188,7 @@ Najgłośniejszy z nich to dowód quasi-hipotezy Riemanna, czyli słabszej wersj
 Tempo z września okazało się więc normą, a nie wyjątkiem.
 </p>
 
-<h3>20 listopada: trzy wyniki jednego dnia</h3>
+<h3 id="20-listopada-trzy-wyniki-jednego-dnia">20 listopada: trzy wyniki jednego dnia</h3>
 
 <p>
 Terence Tao uporządkował ogłoszenia z tego dnia według tego, jak dobrze zostały już „przetrawione”.
@@ -1215,7 +1215,7 @@ Dla większości matematyków i fizyków prawdziwym pytaniem było jednak zawsze
 Jeśli nowa praca się obroni, odpowiedź brzmi: tak.
 </p>
 
-<h3>Co właściwie twierdzi nowy dowód</h3>
+<h3 id="co-wlasciwie-twierdzi-nowy-dowod">Co właściwie twierdzi nowy dowód</h3>
 
 <p>
 Rozwiązanie startuje z gładkich danych i pozostaje gładkie aż do skończonego czasu T.
@@ -1236,7 +1236,7 @@ a potem rygorystyczną teorią zaburzeń zamienić je w rozwiązanie dokładne.
 <a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/">[S18]</a>
 </p>
 
-<h3>Kto używał którego AI — ciąg dalszy rozdziału 9</h3>
+<h3 id="kto-uzywal-ktorego-ai-ciag-dalszy-rozdzialu-9">Kto używał którego AI — ciąg dalszy rozdziału 9</h3>
 
 <p>
 Autorzy piszą, że przez cały czas korzystali z Claude'a i Codexa.
@@ -1255,7 +1255,7 @@ dostała tu potwierdzenie od strony praktyki. Badacze publikują szybciej,
 niż by chcieli, bo mają uzasadnione powody bać się, że ktoś ich ubiegnie.
 </p>
 
-<h3>Czego jeszcze brakuje</h3>
+<h3 id="czego-jeszcze-brakuje">Czego jeszcze brakuje</h3>
 
 <ul>
 <li>Kluczowy certyfikat numeryczny nie został opublikowany. Praca podaje tylko jego skrót kryptograficzny
@@ -1278,7 +1278,7 @@ W tym przypadku najważniejsza część, czyli liczby, na których opiera się i
 </p>
 
 <div class="box">
-<h3>Najkrótsza uczciwa wersja — stan na 21 listopada 2026</h3>
+<h3 id="najkrotsza-uczciwa-wersja-stan-na-21-listopada-2026">Najkrótsza uczciwa wersja — stan na 21 listopada 2026</h3>
 <p>
 We wrześniu OpenAI pokazało blow-up z gładką siłą zewnętrzną: formalnie mieszczący się w regułach Clay, ale nie o to wszyscy pytali.
 Lean tego wyniku się kompiluje, ale co najmniej jedna praca zarzuca mu błędy w przekładzie z języka naturalnego.
@@ -1306,7 +1306,7 @@ Wszystko to dzieje się w tym samym tygodniu, w którym Anthropic zadebiutował 
 <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-mathematician-claims-to-have-solved-167-year-old-math-problem-with-claude-riemann-hypothesis-proof-allegedly-discovered-but-remains-unconfirmed">[S22]</a>
 </p>
 
-<h3>Akta sprawy</h3>
+<h3 id="akta-sprawy">Akta sprawy</h3>
 
 <ul>
 <li><strong>Co ogłoszono.</strong> Dowód uogólnionej hipotezy Riemanna (GRH), czyli mocniejszego twierdzenia,
@@ -1340,7 +1340,7 @@ Wszystkie pytania z rozdziału 16 — o autorstwo, priorytet i to, kto ma intere
 Zmieniły się tylko strony.
 </p>
 
-<h3>Ile to jest? Jednostka miary: 1 Proust</h3>
+<h3 id="ile-to-jest-jednostka-miary-1-proust">Ile to jest? Jednostka miary: 1 Proust</h3>
 
 <p>
 Liczby z tej historii są tak duże, że strony przestają cokolwiek mówić. Potrzebna jest jednostka z ludzkiej skali.
@@ -1389,7 +1389,7 @@ kompilatorem, a potem oceniając, czy zapisano właściwe twierdzenie.
 </p>
 
 <div class="box">
-<h3>Najkrótsza uczciwa wersja rozdziału</h3>
+<h3 id="najkrotsza-uczciwa-wersja-rozdzialu">Najkrótsza uczciwa wersja rozdziału</h3>
 <p>
 Tego samego dnia, w którym ogłoszono drugi dowód dla Naviera–Stokesa, ten sam matematyk ogłosił dowód uogólnionej hipotezy Riemanna,
 zrobiony z Claude'em i zapisany wyłącznie w Leanie: około 71 Proustów kodu, bez czytelnego tekstu.

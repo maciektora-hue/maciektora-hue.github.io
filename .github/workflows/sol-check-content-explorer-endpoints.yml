@@ -12,17 +12,21 @@ jobs:
   check-endpoints:
     runs-on: ubuntu-latest
     steps:
-      - name: Check Rosja and AuDHD explorer endpoints
+      - name: Check explorer endpoints of every collection
         run: |
           python - <<'PY'
           import json
           import time
           import urllib.request
 
-          expected = {
-              'rosja': 620,
-              'audhd': 338,
-          }
+          # Liczby sekcji bierzemy z SQL (GET /api/content), a nie z tego pliku.
+          with urllib.request.urlopen('https://piosenki-api.onrender.com/api/content', timeout=120) as response:
+              expected = {
+                  c['collection_id']: c['sections']
+                  for c in json.load(response)['collections'] if c['sections']
+              }
+          if not {'rosja', 'audhd'} <= set(expected):
+              raise RuntimeError(f'missing collections: {sorted(expected)}')
           PROUST_CHARS = 9_609_000
           PAGE_CHARS = 1800
           PROUST_PAGES = PROUST_CHARS / PAGE_CHARS
@@ -98,7 +102,7 @@ jobs:
                   if not (0 <= word_count <= letter_count <= char_count):
                       raise RuntimeError(f"{collection}: bad metrics section_id={row.get('section_id')}")
                   expected_pages = char_count / PAGE_CHARS
-                  if abs(normalized_pages - expected_pages) > 1e-9:
+                  if abs(float(normalized_pages) - expected_pages) > 1e-9:
                       raise RuntimeError(f"{collection}: bad normalized_pages section_id={row.get('section_id')}")
                   metrics_ready += 1
 

@@ -24,7 +24,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <div class="top"><a href="../">← strona główna</a><a class="lang lang-switch" href="index-en.html" lang="en">English</a></div>
   <header>
     <div class="eyebrow">Wektory kontra tagi · proza kontra piosenki</div>
-    <h1>RAG na dwa sposoby</h1>
+    <h1 id="rag-na-dwa-sposoby">RAG na dwa sposoby</h1>
     <p class="lead">Dwa zbiory tekstów i dwa sposoby, żeby coś w nich znaleźć. Długą prozę o Rosji i słowa piosenek można przeszukiwać tak samo: po słowach kluczowych (tagach) albo po znaczeniu (wektorach). Strona pokazuje, gdzie który sposób wygrywa i dlaczego RAG nie musi mieć wektorów.</p>
     <p class="ver">Wersja: 01.07 · Data: 2026-12-27</p>
   </header>
@@ -78,16 +78,16 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <tr><th scope="row">Wektory, cięcie po sekcjach</th><td><strong>7 z 9</strong></td><td>2 z 9</td><td><strong>7 z 9</strong></td></tr>
     </tbody>
   </table></div>
-  <h3>Gdzie tagi przegrały</h3>
+  <h3 id="gdzie-tagi-przegraly">Gdzie tagi przegrały</h3>
   <p class="lead">„Czemu Rosjanie przestali zasłaniać się cywilami na drogach?” Tekst mówi o tarczy i przepustowości, więc słowa się nie spotkały. Tagi: miejsce 23. Wektory po sekcjach: miejsce 2, a z rerankerem 1.</p>
-  <h3>Gdzie tagi wygrały</h3>
+  <h3 id="gdzie-tagi-wygraly">Gdzie tagi wygrały</h3>
   <p class="lead">„Dlaczego Saudyjczycy nie mogą już wykończyć konkurencji tanią ropą?” Temat miał dobrą nazwę, więc tagi, tytuły i streszczenia dały właściwy tekst od razu na 1. miejscu. Wektory: miejsce 2.</p>
 
   <div class="flow"><strong>Uczciwie:</strong><br>Dziewięć pytań to wskazówka, a nie dowód. Tagi sprawdzał tu automat dopasowujący słowa, a nie model, który sam dobiera tagi w rozmowie. Ten drugi wariant nie był testowany.</div>
 
   <h2 class="section-title" id="piosenki">Piosenki: tu pracują tagi</h2>
   <p class="lead">Piosenka o samotności potrafi ani razu nie użyć słowa „samotność”. Dlatego ktoś musiał ją najpierw przeczytać i nazwać. Słownik ma 165 tagów ułożonych na 17 osiach znaczeń, w 5 rodzinach.</p>
-  <h3>Przykład: samotność i ulga naraz</h3>
+  <h3 id="przyklad-samotnosc-i-ulga-naraz">Przykład: samotność i ulga naraz</h3>
   <pre><code>select lyrics_id from tag_snapshots
 where tags ~ '(^|; *)samotnosc(:|;|$)'
   and tags ~ '(^|; *)ulga(:|;|$)';</code></pre>
@@ -148,7 +148,7 @@ where tags ~ '(^|; *)samotnosc(:|;|$)'
       <tr><th scope="row">„Zegarmistrz światła” (Woźniak) i „Noc komety” (Andrzejczak)</th><td>wizja końca i światło</td><td>14%</td><td>72 i 89</td></tr>
     </tbody>
   </table></div>
-  <h3>Ta sama piosenka, inne wykonanie</h3>
+  <h3 id="ta-sama-piosenka-inne-wykonanie">Ta sama piosenka, inne wykonanie</h3>
   <p class="lead">Wektory same zebrały wersje i covery: „Your Woman” w czterech wersjach, „Jolene” w trzech, „Summer Wine” w trzech, „The Sound of Silence” od Carmen McRae i od Disturbed. Znalazły też „La Vie en rose” po angielsku i po francusku.</p>
 
   <div class="flow"><strong>Wystarczy sam SQL:</strong><br>Pytanie słowami trzeba zamienić na wektor poza bazą. Piosenka swój wektor już ma, więc podobnych można szukać od razu, także z telefonu. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PODOBNE_PIOSENKI.md">Zapytania i pełna lista</a>.</div>

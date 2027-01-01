@@ -66,7 +66,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
 <main>
 <p class="meta"><a href="index-en.html">← Song analysis</a> · <a href="slowa-en.html">Lyrics</a> · <a class="lang-switch" href="audio.html" lang="pl">Polski</a></p>
 
-<h1>Sound map: Depth, Light and Motion</h1>
+<h1 id="mapa-brzmienia-glebia-swiatlo-i-ruch">Sound map: Depth, Light and Motion</h1>
 <p class="meta">An analysis of how the tracks actually sound, independently of lyrics and semantic tags.</p>
 
 <div class="hero">
@@ -74,107 +74,107 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <p>The library did not split into three airtight boxes. Instead, three stable sound cores emerged — <strong>Depth, Light and Motion</strong> — connected by bridges and a broad transition zone.</p>
 </div>
 
-<h2>What is this about?</h2>
+<h2 id="o-co-tu-chodzi">What is this about?</h2>
 <p>We treated the recordings in the library as signals rather than as a list of titles, genres or lyrics. The analysis therefore focuses on the sound itself: where the energy sits, how much low- and high-frequency content there is, how the spectrum changes, how concentrated the harmony is, what the attacks look like, how the dynamics behave, what happens in the midrange, and how the stereo field is built.</p>
 <p>After cleaning the data, <strong>856 recordings</strong> remained. In that space, three clear cores appeared, together with bridges, a transition region and a periphery.</p>
 
 <section class="listen" aria-label="Playlists to listen to">
-  <h2>Listen to the map</h2>
+  <h2 id="posluchaj-mapy">Listen to the map</h2>
   <p>The islands, bridges and periphery have their own playlists. Current Spotify and YouTube Music links are collected in one place together with the track lists.</p>
   <a class="cta" href="playlisty-en.html">Open playlists →</a>
 </section>
 
-<h2>What we did</h2>
+<h2 id="co-zrobilismy">What we did</h2>
 <div class="grid">
   <div class="card">
-    <h3>1. We cleaned the audio</h3>
+    <h3 id="oczyscilismy-audio">1. We cleaned the audio</h3>
     <p>Starting point: 891 analysed files. After removing wrong downloads and incorrect versions, 856 recordings remained for the actual analysis.</p>
   </div>
   <div class="card">
-    <h3>2. We measured the sound</h3>
+    <h3 id="zmierzylismy-brzmienie">2. We measured the sound</h3>
     <p>For every file we calculated a broad set of features: dynamics, spectrum, frequency bands, MFCCs, chroma, onsets, tempo and stereo.</p>
   </div>
   <div class="card">
-    <h3>3. We looked for geometry</h3>
+    <h3 id="szukalismy-geometrii">3. We looked for geometry</h3>
     <p>We did not assume in advance that every track had to belong to one neat cluster. We tested whether stable cores existed and how the rest of the library connected to them.</p>
   </div>
   <div class="card">
-    <h3>4. Three islands emerged</h3>
+    <h3 id="wyszly-trzy-wyspy">4. Three islands emerged</h3>
     <p><strong>Depth</strong>, <strong>Light</strong> and <strong>Motion</strong> are acoustically distinct, but not isolated from one another. The topology of the transitions between them is one of the most interesting parts of the result.</p>
   </div>
 </div>
 
-<h2>What emerged</h2>
+<h2 id="co-wyszlo">What emerged</h2>
 <div class="grid">
   <div class="card">
-    <h3>Depth <span class="n">166</span></h3>
+    <h3 id="glebia">Depth <span class="n">166</span></h3>
     <p>Darker, heavier at the bottom, bass-rich and more tonally concentrated. Less bright, with more room for quiet passages and stronger individual attacks.</p>
   </div>
   <div class="card">
-    <h3>Light <span class="n">60</span></h3>
+    <h3 id="swiatlo">Light <span class="n">60</span></h3>
     <p>The brightest, most broadband, grainy and airy island. It carries a lot of high-frequency energy and many small spectral changes.</p>
   </div>
   <div class="card">
-    <h3>Motion <span class="n">117</span></h3>
+    <h3 id="ruch">Motion <span class="n">117</span></h3>
     <p>The most midrange-centred and fluid. More harmonic movement, less bass dominance and somewhat wider stereo. It is the main mediator between the two extremes.</p>
   </div>
 </div>
 
 <p><strong>The most striking fact:</strong> there is almost no direct Depth ↔ Light bridge. These two ends of the landscape usually transition into one another through <strong>Motion</strong>.</p>
 
-<h2>Map of the whole landscape</h2>
+<h2 id="mapa-calego-krajobrazu">Map of the whole landscape</h2>
 <p>The islands are only the cores. The rest of the library forms bridges, a broad transition zone and a periphery.</p>
 <div class="grid">
-  <div class="card"><h3>Islands</h3><p>343 tracks: Depth 166 · Light 60 · Motion 117.</p></div>
-  <div class="card"><h3>Bridges</h3><p>149 tracks: Depth↔Motion 101 · Motion↔Light 46 · Depth↔Light 2.</p></div>
-  <div class="card"><h3>Transition zone</h3><p>297 tracks with no single dominant island.</p></div>
-  <div class="card"><h3>Periphery</h3><p>67 tracks in the acoustically sparsest parts of the library.</p></div>
+  <div class="card"><h3 id="wyspy">Islands</h3><p>343 tracks: Depth 166 · Light 60 · Motion 117.</p></div>
+  <div class="card"><h3 id="mosty">Bridges</h3><p>149 tracks: Depth↔Motion 101 · Motion↔Light 46 · Depth↔Light 2.</p></div>
+  <div class="card"><h3 id="strefa-przejsciowa">Transition zone</h3><p>297 tracks with no single dominant island.</p></div>
+  <div class="card"><h3 id="peryferia">Periphery</h3><p>67 tracks in the acoustically sparsest parts of the library.</p></div>
 </div>
 <p><a href="SOL-klastrowanie-audio-mapa-3-wysp-opis.html">→ See a more detailed map description (PL)</a></p>
 
-<h2>How we did it</h2>
+<h2 id="jak-to-zrobilismy">How we did it</h2>
 <p>The audio files were brought into a common analytical form and described using measurable features. We then compared the tracks in several representations and checked whether the same cores reappeared independently of how the data were viewed. They did. The islands are separated most strongly by <strong>spectral shape and the distribution of energy</strong>; tempo turned out to matter surprisingly little.</p>
 <p>The three-island model gives stable, interpretable cores without pretending that every track has to belong to one pure category.</p>
 
-<h2>What exactly was measured?</h2>
+<h2 id="co-wlasciwie-zostalo-policzone">What exactly was measured?</h2>
 <p>For every recording we calculated a set of <strong>signal quantities and descriptors derived mathematically from the audio waveform</strong>. Some describe amplitude and signal energy, others the distribution of that energy across frequency, and others variation over time, stereo, tonality and rhythm.</p>
 <div class="grid">
   <div class="card">
-    <h3>Level and dynamics</h3>
+    <h3 id="poziom-i-dynamika">Level and dynamics</h3>
     <p>RMS and level in dBFS, peak values, crest factor and the distribution of loudness over time.</p>
   </div>
   <div class="card">
-    <h3>Frequency spectrum</h3>
+    <h3 id="widmo-czestotliwosci">Frequency spectrum</h3>
     <p>Spectral centroid, roll-off, bandwidth, spectral flatness, spectral slope and energy split into bands from 20 Hz to 20 kHz.</p>
   </div>
   <div class="card">
-    <h3>Spectral change over time</h3>
+    <h3 id="zmiany-widma-w-czasie">Spectral change over time</h3>
     <p>Spectral flux, spectral variability and frame-by-frame statistics.</p>
   </div>
   <div class="card">
-    <h3>Contrast and timbre</h3>
+    <h3 id="kontrast-i-barwa">Contrast and timbre</h3>
     <p>Spectral contrast across multiple frequency ranges and MFCC coefficients together with their variability.</p>
   </div>
   <div class="card">
-    <h3>Harmony and tonality</h3>
+    <h3 id="harmonia-i-tonalnosc">Harmony and tonality</h3>
     <p>Chroma, harmonic concentration, tuning, key candidate, major/minor mode and confidence in the estimate.</p>
   </div>
   <div class="card">
-    <h3>Attacks and rhythm</h3>
+    <h3 id="ataki-i-rytm">Attacks and rhythm</h3>
     <p>Onset strength and rate, intervals between attacks, several BPM estimates and rhythm-confidence measures.</p>
   </div>
   <div class="card">
-    <h3>Stereo</h3>
+    <h3 id="stereo">Stereo</h3>
     <p>Channel levels, L/R balance, channel correlation and the Mid/Side relationship.</p>
   </div>
   <div class="card">
-    <h3>Signal grain</h3>
+    <h3 id="ziarnistosc-sygnalu">Signal grain</h3>
     <p>Zero-crossing rate, spectral flatness and high-frequency descriptors.</p>
   </div>
 </div>
 
 <div class="technical">
-<h2>If you want to go deeper</h2>
+<h2 id="jesli-chcesz-wejsc-glebiej">If you want to go deeper</h2>
 <p>Three documents lead from the result to the method without exposing working files, scripts or old exports on the public page.</p>
 <ul>
   <li><a href="SOL-audio-clustering-three-island-signatures-two-voices-en.html">Full result: three islands in two voices</a></li>

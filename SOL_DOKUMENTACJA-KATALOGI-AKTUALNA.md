@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.05 · 2026-12-31
+Wersja 02.06 · 2026-12-31
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -472,6 +472,8 @@ Pierwotna migracja V1 zakładała:
 - 18 dokumentów,
 - 338 sekcji typu `heading`.
 
+Stan 2026-12-31: 20 dokumentów, 378 sekcji.
+
 Późniejsze operacje uzupełniły opisy i tłumaczenia, które są obsługiwane przez aktualny model `content_sections` i Content Explorer.
 
 Dane `audhd` są wystawiane przez te same wspólne endpointy `/api/content/...` co `rosja`.
@@ -605,7 +607,7 @@ Główne pliki:
 
 ## `content-explorer.html`
 
-Publiczna, read-only przeglądarka wspólnej warstwy treści `rosja + audhd`.
+Publiczna, read-only przeglądarka wspólnej warstwy treści: wszystkie kolekcje z `GET /api/content`.
 
 Czyta dane z:
 
