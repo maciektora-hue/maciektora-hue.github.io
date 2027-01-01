@@ -23,12 +23,12 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <div class="top"><a href="../index-en.html">← accounting system</a><a class="lang lang-switch" href="index.html" lang="pl">Polski</a></div>
   <header>
     <div class="eyebrow">PostgreSQL · Python · LangGraph</div>
-    <h1 id="inside-the-accounting-system">Inside the accounting system</h1>
+    <h1 id="system-ksiegowy-od-srodka"><span id="inside-the-accounting-system"></span>Inside the accounting system</h1>
     <p class="lead">Full accounting: chart of accounts, double entry, balance sheet and profit and loss account, not a simplified tax ledger (KPiR). This page shows how a document becomes an entry, an entry becomes a balance sheet, and an invoice becomes a JPK_VAT file. The SQL excerpts come from the working system.</p>
     <p class="ver">Version: 01.04 · Date: 2026-12-28</p>
   </header>
   <main>
-  <h2 class="section-title" id="architecture">Architecture</h2>
+  <h2 class="section-title" id="architektura"><span id="architecture"></span>Architecture</h2>
   <div class="wrap"><table>
     <thead><tr><th scope="col">Layer</th><th scope="col">Technology</th><th scope="col">Role</th></tr></thead>
     <tbody>
@@ -51,7 +51,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <tr><th scope="row">Shared dictionaries</th><td><code>dkw_podmioty</code>, <code>dkw_rachunki</code>, <code>dkw_slownik_tagow</code></td><td>entities, bank accounts and tag definitions</td></tr>
     </tbody>
   </table></div>
-  <h3 id="one-journal-line">One journal line</h3>
+  <h3 id="jeden-zapis-ksiegowy"><span id="one-journal-line"></span>One journal line</h3>
   <p class="lead">The rules live in the table itself. A line belongs to a voucher and has exactly one side: debit (<code>wn</code>) or credit (<code>ma</code>).</p>
   <pre><code>create table public.pkr_zapisy (
   id        bigint generated always as identity primary key,
@@ -64,7 +64,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   unique (dowod_id, lp),
   check ((wn &lt;&gt; 0) &lt;&gt; (ma &lt;&gt; 0))
 );</code></pre>
-  <h2 class="section-title" id="ledger">From voucher to balance sheet</h2>
+  <h2 class="section-title" id="zapis"><span id="ledger"></span>From voucher to balance sheet</h2>
   <ol class="steps">
     <li><strong>Voucher</strong>Journal, number, dates and source.</li>
     <li><strong>Lines</strong>Entries on general and subsidiary accounts.</li>
@@ -74,7 +74,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   </ol>
   <p class="lead">The same balances are summed by two templates: the financial statements and CIT. A subsidiary account inherits its mapping from the parent account, so a new counterparty account lands in the right place at once.</p>
   <div class="flow"><strong>Statement versions:</strong><br>One function call freezes account balances, item amounts and their components. Control views then compare the frozen version with the current ledger.</div>
-  <h2 class="section-title" id="invoice">From invoice to JPK_VAT</h2>
+  <h2 class="section-title" id="faktura"><span id="invoice"></span>From invoice to JPK_VAT</h2>
   <ol class="steps">
     <li><strong>Import</strong>XML or ZIP from KSeF. A SHA-256 hash and the KSeF number prevent duplicate imports.</li>
     <li><strong>Reading</strong>Code parses the FA(3) structure. The original stays in the database unchanged.</li>
@@ -83,7 +83,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <li><strong>Export</strong>The program copies the values into XML and checks totals and the XSD schema.</li>
   </ol>
   <p class="lead">Calculation and export are separate by design. The exporter computes nothing, and it stops if a value is missing or a total does not match.</p>
-  <h2 class="section-title" id="tags">Tags: one language for invoices, banks and the ledger</h2>
+  <h2 class="section-title" id="tagi"><span id="tags"></span>Tags: one language for invoices, banks and the ledger</h2>
   <p class="lead">A tag is its own row with a key, value, origin and author. It can be searched, counted and changed without rebuilding tables. The dictionary also defines how many tags of each family a transaction may have. The names below are translated; in the database they are in Polish.</p>
   <div class="wrap"><table>
     <thead><tr><th scope="col">Family</th><th scope="col">The question it answers</th></tr></thead>
@@ -98,7 +98,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     </tbody>
   </table></div>
   <p class="lead">For cash flow, this means grouping by meaning instead of by the bank’s description. It shows not only whether a flow is operating or financing, but exactly what the money goes to and where it comes from. An internal transfer does not pose as income, and a loan instalment does not blend into costs.</p>
-  <h3 id="tag-inheritance">Tag inheritance</h3>
+  <h3 id="dziedziczenie-tagow"><span id="tag-inheritance"></span>Tag inheritance</h3>
   <p class="lead">A voucher’s tag applies to all its lines unless a line has its own tag with the same key. The database resolves this on the fly, without copying data.</p>
   <pre><code>create view public.pkr_v_tagi_zapisow_obowiazujace with (security_invoker = true) as
 select tz.id_zapisu, tz.klucz, tz.wartosc, tz.pochodzenie, 'zapis'::text as skad
@@ -109,7 +109,7 @@ from public.pkr_zapisy z
 join public.pkr_tagi_dowodow td on td.id_dowodu = z.dowod_id
 where not exists (select 1 from public.pkr_tagi_zapisow w
                   where w.id_zapisu = z.id and w.klucz = td.klucz);</code></pre>
-  <h2 class="section-title" id="controls">Controls</h2>
+  <h2 class="section-title" id="kontrole"><span id="controls"></span>Controls</h2>
   <p class="lead">A control is a view that shows only problems. An empty result means everything agrees.</p>
   <pre><code>create view public.pkr_v_kontrola_dowodow with (security_invoker = true) as
 select d.id, d.podmiot, d.rok, d.dziennik, d.numer,
@@ -125,9 +125,9 @@ having sum(z.wn) &lt;&gt; sum(z.ma);</code></pre>
     <div class="tool"><div class="no">05</div><div class="name">Versions</div><div class="desc">A frozen statement is compared with the current ledger.</div></div>
     <div class="tool"><div class="no">06</div><div class="name">JPK_VAT</div><div class="desc">Row counts, tax totals and GTU codes are checked before the file is written.</div></div>
   </div>
-  <h2 class="section-title" id="access">Access and security</h2>
+  <h2 class="section-title" id="dostep"><span id="access"></span>Access and security</h2>
   <p class="lead">The pages are behind a login, with separate access to each module. The application reads ledger and invoice tables through a read-only role and saves an invoice only through a checked SQL function. The database enforces permissions too (Row Level Security).</p>
-  <h2 class="section-title" id="documentation">Documentation and changes</h2>
+  <h2 class="section-title" id="dokumentacja"><span id="documentation"></span>Documentation and changes</h2>
   <p class="lead">Each module was written by one AI agent from documentation prepared by another. The same documentation lets any agent enter data: it describes the tables, rules, tags and the controls an entry must pass.</p>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">Design</div><div class="desc">The data model and accounting rules, and for decisions, the reasons behind them.</div></div>
@@ -136,7 +136,7 @@ having sum(z.wn) &lt;&gt; sum(z.ma);</code></pre>
     <div class="tool"><div class="no">04</div><div class="name">Tests</div><div class="desc">They cover import, pages, permissions and SQL, and run when the code changes.</div></div>
     <div class="tool"><div class="no">05</div><div class="name">Agent instructions</div><div class="desc">Shared rules for every AI model working in the repository.</div></div>
   </div>
-  <h2 class="section-title" id="next">Next</h2>
+  <h2 class="section-title" id="dalej"><span id="next"></span>Next</h2>
   <a class="viewer" href="../index-en.html"><strong>Project overview</strong><span>In short: why the system exists and what my role was.</span></a>
   <a class="viewer" href="../../cv/business-analyst/"><strong>CV</strong><span>Business Analyst: experience, projects and contact.</span></a>
 
