@@ -1,6 +1,6 @@
 # RAG — czasy kroków i stan prac
 
-Wersja: 01.14 · Data: 2027-01-01
+Wersja: 01.15 · Data: 2027-01-01
 
 Kroki w tabeli z 2026-12-27. Godziny w UTC; w Polsce o godzinę później. Źródło: zapis sesji
 i znaczniki czasu plików w kontenerze.
@@ -170,9 +170,9 @@ order by embedding <=> '[...]'::vector limit 20;
 ## Przykłady pytań i podobne fragmenty — 2027-01-01
 
 Podstrona [`rag/pytania/`](https://maciektora-hue.github.io/rag/pytania/) ma po 9 przykładów pytań w każdym języku.
-Kliknięcie pokazuje 5 najbliższych fragmentów, a „Podobne fragmenty” szuka od wybranego kawałka dalej.
+Kliknięcie pokazuje odpowiedź i 5 fragmentów, a „Podobne fragmenty” szuka od wybranego kawałka dalej.
 
-- **Bez modelu i kosztów:** wektory pytań leżą w tabeli `rag_demo_questions`, a porównuje je baza.
+- **Bez modelu na serwerze i bez kosztów:** wektory pytań leżą w tabeli `rag_demo_questions`, a porównuje je baza.
   Zapytanie trwa średnio 10 ms. Skrypt pytań: [`pytania_strony.py`](pytania_strony.py).
 - **API:** [`piosenki/rag_teksty.py`](../../piosenki/rag_teksty.py), trzy adresy tylko do odczytu.
 - **Język:** wyniki są w języku pytania albo fragmentu, na podstawie kolumny `lang`.
@@ -187,5 +187,10 @@ Kliknięcie pokazuje 5 najbliższych fragmentów, a „Podobne fragmenty” szuk
   pytaniach bez odpowiedzi, od 0,019 do 0,999 przy pozostałych. Oceny leżą w tabeli `rag_demo_reranked`,
   a strona pozwala przełączyć kolejność. Po zmianie pytań albo tekstów policz je od nowa:
   [`reranker_pytan.py`](reranker_pytan.py). Trafności nikt nie oceniał.
+- **Odpowiedzi, 2027-01-01:** napisał je Claude w sesji Claude Code, tylko z 5 fragmentów najwyżej ocenionych przez
+  reranker. Leżą w tabeli `rag_demo_answers`; `[n]` w tekście to n-ty numer z `chunk_ids`. Sprawdzono, że każda
+  liczba z odpowiedzi jest w tych fragmentach. Niezależnej oceny nie było.
+- **Po zmianie tekstów:** podmiana chunków kasuje ich oceny w `rag_demo_reranked`. Gdy pierwsza piątka przestaje zgadzać się
+  z `chunk_ids`, API nie podaje odpowiedzi. Policz wtedy reranker i napisz odpowiedź od nowa.
 - **Kotwice:** angielskie strony mają te same kotwice co polskie. Tam, gdzie wcześniej były inne, stare zostały obok,
   w pustym `<span id>` w nagłówku, bo mogą prowadzić do nich rozesłane linki.

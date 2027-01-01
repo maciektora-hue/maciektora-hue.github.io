@@ -7,12 +7,14 @@
     found: 'Closest passages', like: 'Passages from other texts similar to:', more: 'Similar passages',
     back: '← back to the results', open: 'Read in the text', sim: 'similarity', none: 'Nothing similar in other texts.',
     vec: 'Vectors', rer: 'Reranker', order: 'Order', score: 'reranker score', was: 'by vectors: place',
+    answer: 'Answer', src: 'Show passage', by: 'Claude wrote this earlier, using only the five passages the reranker put first. The numbers lead to them.',
     trap: 'A trick question: the texts do not contain the answer. Vectors always return something, so look at what, and not at the fact that they did.'
   } : {
     wait: 'Szukam…', fail: 'Baza nie odpowiedziała. Spróbuj za chwilę.',
     found: 'Najbliższe fragmenty', like: 'Fragmenty innych tekstów podobne do:', more: 'Podobne fragmenty',
     back: '← wróć do wyników', open: 'Czytaj w tekście', sim: 'podobieństwo', none: 'Nic podobnego w innych tekstach.',
     vec: 'Wektory', rer: 'Reranker', order: 'Kolejność', score: 'ocena rerankera', was: 'z wektorów: miejsce',
+    answer: 'Odpowiedź', src: 'Pokaż fragment', by: 'Napisał ją wcześniej Claude, tylko z pięciu fragmentów, które reranker dał na górę. Numery prowadzą do nich.',
     trap: 'Podchwytliwe: odpowiedzi w tekstach nie ma. Wektory zawsze coś zwrócą, więc patrz, co zwróciły, a nie że zwróciły.'
   };
   const list = document.getElementById('lista-pytan'), out = document.getElementById('wyniki-pytan');
@@ -33,7 +35,7 @@
   const focus = () => { out.focus({ preventScroll: true }); asked.scrollIntoView({ block: 'start' }); };
   let turn = 0;   // odpowiedź na starsze kliknięcie nie nadpisuje nowszej
 
-  let mode = 'results';   // kolejność z wektorów albo 'reranked'
+  let mode = 'reranked';   // na tej kolejności stoi odpowiedź; druga to 'results', z wektorów
   const num = x => x.toFixed(3).replace('.', en ? '.' : ',');
 
   const card = (f, i, back) => {
@@ -49,10 +51,31 @@
     return c;
   };
 
+  // Tekst odpowiedzi; [n] zamienia się w przycisk, który pokazuje n-ty fragment z rerankera.
+  const answer = (d, self) => {
+    const box = el('div', 'odpowiedz'), p = el('p');
+    d.answer.split(/(\[\d\])/).forEach(part => {
+      const n = /^\[(\d)\]$/.exec(part);
+      if (!n) { p.append(part); return; }
+      const b = button('zrodlo', n[1], () => {
+        if (mode !== 'reranked') { mode = 'reranked'; self(); }
+        const c = out.querySelectorAll('.wynik')[n[1] - 1];
+        c.tabIndex = -1;
+        c.focus({ preventScroll: true });
+        c.scrollIntoView({ block: 'start' });
+      });
+      b.setAttribute('aria-label', `${T.src} ${n[1]}`);
+      p.append(b);
+    });
+    box.append(el('div', 'wyniki-tytul', T.answer), p, el('p', 'ver', T.by));
+    return box;
+  };
+
   const draw = (d, back) => {
     const self = () => { turn++; draw(d, back); focus(); };
     out.replaceChildren();
     if (back) out.append(button('podobne', T.back, back));
+    if (d.answer) out.append(answer(d, self));
     out.append(el('p', 'wyniki-tytul', d.source ? `${T.like} ${d.source.heading_path.at(-1)}` : `${T.found}: ${d.question}`));
     if (d.source) out.append(el('p', 'cytat', d.source.excerpt));
     if (d.has_answer === false) out.append(el('p', 'flow', T.trap));

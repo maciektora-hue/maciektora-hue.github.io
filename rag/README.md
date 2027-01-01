@@ -1,6 +1,6 @@
 # RAG na dwa sposoby
 
-Wersja: 01.11 · Data: 2027-01-01
+Wersja: 01.12 · Data: 2027-01-01
 
 Wektory kontra tagi: różne podejścia do przeszukiwania i analizy prozy oraz słów piosenek.
 
@@ -26,8 +26,8 @@ językiem: [opis](../techniczne/rag/CZASY_KROKOW.md). Test trafności objął ty
 
 ## Gdzie można zadać pytanie
 
-- **Podstrona `rag/pytania/`:** przykłady pytań do kliknięcia i przycisk „Podobne fragmenty”. Samo wyszukiwanie, bez odpowiedzi
-  modelu: [jak to działa](../techniczne/rag/CZASY_KROKOW.md#przykłady-pytań-i-podobne-fragmenty--2027-01-01).
+- **Podstrona `rag/pytania/`:** przykłady pytań do kliknięcia, odpowiedzi Claude napisane z góry, ich źródła
+  i przycisk „Podobne fragmenty”: [jak to działa](../techniczne/rag/CZASY_KROKOW.md#przykłady-pytań-i-podobne-fragmenty--2027-01-01).
 - **Przeglądarka treści:** własnego pytania zadać nie można. Przeglądarka treści pokazuje dokumenty, sekcje i słowa kluczowe z SQL, ale to nie RAG.
 - **Rozmowa z Claude:** można, ale tylko na prywatnym koncie autora (telefon, laptop). Claude dobiera słowa
   kluczowe do pytania, wyszukuje w bazie właściwe sekcje i odpowiada na ich podstawie.
