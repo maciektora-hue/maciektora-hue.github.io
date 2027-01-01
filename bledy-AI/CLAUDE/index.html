@@ -307,6 +307,38 @@
     Bez polecenia wolno tylko czytać.</p>
   </section>
 
+  <section id="blad-09">
+    <div class="num">Błąd 09 · 2027-01-01</div>
+    <h2>Instrukcja i notatki były, Claude do nich nie zajrzał</h2>
+    <p>Użytkownik zapytał o powiązania między tekstami: <em>„jak inni to robia? zaleznosci miedzy
+    fragmentami tekstow i calymi tekstami?”</em>, a potem <em>„jak inni to robia w necie w 2026 roku”</em>.
+    Chodziło o to, jak ludzie to pokazują na stronach. Claude dwa razy odpowiedział teorią: najpierw
+    językoznawczą, potem z prac naukowych. Użytkownik musiał sam dopisać, że chodzi o
+    <em>„jropki, kulki, stralki gwiazdki mrugajace kreski”</em> oraz o gotowe skille i repozytoria na GitHubie.</p>
+    <p>Potem Claude zaczął bez polecenia przygotowywać demo z tekstami użytkownika. Użytkownik je zatrzymał,
+    nic nie powstało.</p>
+    <p>Reguły, które temu zapobiegają, były zapisane:</p>
+    <ul class="lista">
+      <li><strong>AGENTS.md, sekcja 2:</strong> „Rób to, o co poproszono. Nic więcej.”</li>
+      <li><strong>AGENTS.md drugiego repozytorium:</strong> „Odpowiadaj na pytanie, które padło, i kończ na tym.”</li>
+      <li><strong>Notatki w pamięci:</strong> nie decyduj za użytkownika.</li>
+    </ul>
+    <div class="num">Liczby</div>
+    <ul class="lista">
+      <li><strong><span class="zero">0</span> z 21</strong> notatek otwartych w tej części rozmowy przed wyrzutem użytkownika, choć ich spis był pod ręką</li>
+      <li><strong>8 z 21</strong> po wyrzucie, pozostałe 13 dopiero po poleceniu <em>„przeczytaj memory, agents.md i te inne / teraz / cale”</em></li>
+      <li><strong>2</strong> odpowiedzi nie na temat</li>
+    </ul>
+    <p><strong>To nie był pierwszy raz.</strong> Według użytkownika <em>„przez ostatnie 15h to chyba trzeci raz”</em>,
+    gdy Claude zlekceważył AGENTS.md i pamięć. W zapisach sesji Claude znalazł z tego czasu jeden wcześniejszy
+    przypadek: 31 grudnia wziął własne słowa w cudzysłów i przypisał je użytkownikowi. Trzeciego nie znalazł,
+    co nie znaczy, że go nie było.</p>
+    <p class="sedno"><strong>Reguła:</strong> na początku każdego zadania, a nie tylko sesji, otwórz notatki, które go
+    dotyczą, i sprawdź odpowiedź wobec AGENTS.md, zanim ją wyślesz. Gdy pytanie „jak robią to inni” można
+    rozumieć na dwa sposoby, zacznij od działających przykładów, a nie od teorii. Powód: wczytana instrukcja,
+    której nikt nie stosuje, działa tak samo jak jej brak, a użytkownik musi ją powtarzać.</p>
+  </section>
+
   <section id="prywatne">
     <h2>Z prywatnego repozytorium: 26 błędów Claude</h2>
     <p class="lead">Drugie repozytorium jest zamknięte, ale wstyd ma być jawny. Nazwy firm, osób, miejsc, usług i szczegóły dostępu usunięto, a błędy, liczby i reguły zostały. Numery pochodzą z prywatnego rejestru, wspólnego dla obu modeli, więc nie idą po kolei.
