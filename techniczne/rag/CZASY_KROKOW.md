@@ -1,6 +1,6 @@
 # RAG — czasy kroków i stan prac
 
-Wersja: 01.06 · Data: 2027-01-01
+Wersja: 01.07 · Data: 2027-01-01
 
 Kroki w tabeli z 2026-12-27. Godziny w UTC; w Polsce o godzinę później. Źródło: zapis sesji
 i znaczniki czasu plików w kontenerze.
@@ -95,24 +95,24 @@ Pierwsza piątka na każde pytanie: `WYNIKI_PYTAN.md`. Wektory pytań: `wektory_
 
 ## Wektory w SQL
 
-Tabela `content_chunks`: 2921 chunków z 55 dokumentów. Migracje
-`create_content_chunks_with_vectors` i `content_chunks_add_variant`, rozszerzenie `vector` 0.8.2.
+Tabela `content_chunks`: 3645 chunków ze 113 plików, 16 MB. Migracje `create_content_chunks_with_vectors`,
+`content_chunks_add_variant` i `content_chunks_add_lang_and_source_file`, rozszerzenie `vector` 0.8.2.
 
 | `chunk_variant` | Wariant | Chunki |
 |---|---|---|
-| `sections` | B, po sekcjach (lepszy w teście) | 2004: Rosja 1186, AuDHD 432, teksty 247, piosenki (opisy) 139 |
+| `sections` | B, po sekcjach (lepszy w teście) | 2728: Rosja 1186, pozostałe teksty 1542 |
 | `fixed` | A, stała długość, tylko Rosja | 917 |
 
 W wierszu: numer w wariancie (`chunk_no`, jak „nr” w `WYNIKI_PYTAN.md`), dokument, sekcja, w której
 chunk się zaczyna, wszystkie objęte sekcje (`section_ids`), ścieżka nagłówków, tekst, liczba tokenów,
-nazwa modelu i wektor `vector(384)`. W wariancie A 465 chunków obejmuje więcej niż jedną sekcję.
+nazwa modelu, wektor `vector(384)`, język treści (`lang`) i plik w repozytorium (`source_file`). W wariancie A 465 chunków obejmuje więcej niż jedną sekcję.
 
 **Zawsze filtruj po `chunk_variant`.** Bez tego ten sam fragment wróci dwa razy, raz z każdego cięcia.
 
 - **Sprawdzone:** suma kontrolna importu, liczba wierszy, zgodność sekcji z dokumentem. Pierwsza
   piątka dla wszystkich 10 pytań policzona w SQL jest w obu wariantach identyczna z `WYNIKI_PYTAN.md`.
 - **Dostęp:** RLS włączone, bez polityk; role `anon` i `authenticated` nie mają uprawnień.
-- **Indeks wektorowy:** brak; przy 2921 wierszach baza porównuje wszystkie.
+- **Indeks wektorowy:** brak; przy 3645 wierszach baza porównuje wszystkie.
 - **Zapytanie:** pytanie trzeba najpierw zamienić na wektor tym samym modelem, z przedrostkiem
   `query: `. Baza tego nie robi. Potem:
 
@@ -124,17 +124,45 @@ order by embedding <=> '[...]'::vector limit 20;
 
 - **Tekst i wektory są pochodną plików HTML.** Po zmianie tekstu trzeba je policzyć i wgrać od nowa.
 
-## Teksty spoza Rosji — 2027-01-01
+## Pozostałe teksty — 2027-01-01
 
-39 dokumentów z kolekcji `audhd`, `teksty` i `piosenki`, 818 chunków, `chunk_no` od 1187 do 2004.
-Ten sam model i to samo cięcie po sekcjach, skrypt `chunki_tekstow.py`. Liczenie z cięciem trwało
-65 sekund.
+Wektor ma każdy kawałek każdego aktualnego tekstu strony, także gdy jeden tekst jest tłumaczeniem
+drugiego. Ten sam model i to samo cięcie po sekcjach, skrypt `chunki_tekstow.py`, 1542 chunki:
 
-- **Bez wektorów:** dokumenty 17, 19 i 20, czyli stare wersje. Ich pliki są już tylko
-  przekierowaniami, a skrypt pomija takie dokumenty sam. Spisy treści też są pominięte.
-- **Sprawdzone:** suma kontrolna importu, zgodność wszystkich tekstów z kontenerem i najbliższy sąsiad
-  każdego chunka w innym dokumencie, liczony w SQL i w kontenerze.
-- **Test trafności:** na nowych tekstach nie było. Stare pytania o Rosję na całym zbiorze dają nadal
-  7 z 9, choć w pytaniach 2, 6 i 7 do pierwszej piątki weszły nowe teksty. W pytaniu 2 to strona
-  `rag/`, która samo to pytanie cytuje. Dawną piątkę daje ograniczenie do `chunk_no <= 1186`.
-- **Język:** teksty angielskie (dokumenty 36, 37 i 45) trudno znaleźć po polsku. Pytaj w obu językach.
+- **AuDHD, teksty ogólne i opisy analiz piosenek:** 39 dokumentów ze spisu w SQL, 818 chunków.
+- **Angielskie wersje:** 12 tekstów, 236 chunków. Mają ten sam `document_id` i `section_id` co polskie,
+  różni je `lang` i `source_file`. Adres angielskiej strony to adres polskiej plus `index-en.html`.
+- **Strony spoza spisu:** Półka wstydu z notatkami `.md`, strona główna, strony działów, CV, inżynieria,
+  techniczne i mapy tematów o Rosji, 434 chunki. `document_id` i `section_id` są puste, wskazuje je
+  `source_file`.
+- **Sutra Serca:** 54 chunki, każda wersja osobno: sanskryt, zapis wymowy, dwa polskie przekłady
+  i tybetański.
+
+Język (`lang`: `pl`, `en`, `sa`, `bo`) opisuje treść kawałka, a nie plik. Polskie teksty mają angielskie
+bibliografie, więc 46 kawałków z polskich stron ma `en`. Jakość wektorów tybetańskich i sanskryckich
+nie była sprawdzana.
+
+**Bez wektorów:**
+
+- stare wersje i przekierowania (w tym dokumenty 17, 19 i 20), archiwum i `osierocone-html/`,
+- kopie tekstów o Rosji bez kotwic, bo ta sama treść jest w plikach `-anchory`,
+- spisy treści; ich nagłówki są i tak w ścieżce każdego kawałka,
+- szablony, przeglądarki danych i wykresy bez tekstu do czytania,
+- dokumentacja techniczna repozytorium (`.md` poza `bledy-AI/`).
+
+**Tłumaczenia nie mają takich samych wektorów.** Na 187 parach sekcji średnie podobieństwo to 0,884,
+a różnych sekcji 0,775; żadna para nie jest identyczna. W całym zbiorze tłumaczenie jest najbliższe
+polskiemu oryginałowi w 10 parach na 187, a po ograniczeniu do `lang = 'en'` w 142. Dlatego pytaj
+osobno w każdym języku:
+
+```sql
+select source_file, heading_path, 1 - (embedding <=> '[...]'::vector) as podobienstwo
+from content_chunks where chunk_variant = 'sections' and lang = 'pl'
+order by embedding <=> '[...]'::vector limit 20;
+```
+
+- **Sprawdzone:** sumy kontrolne importu i zgodność wszystkich tekstów w bazie z kontenerem.
+- **Test trafności:** na nowych tekstach nie było. `PYTANIA_TESTOWE.md` dotyczy tylko Rosji; dawną
+  pierwszą piątkę daje ograniczenie do `chunk_no <= 1186`.
+- **Po zmianie tekstu:** uruchom skrypt, porównaj chunki według `source_file` i podmień wiersze zmienionych
+  plików. `chunk_no` nie musi być ciągły.

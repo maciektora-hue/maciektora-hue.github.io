@@ -1,6 +1,6 @@
 # RAG na dwa sposoby
 
-Wersja: 01.06 · Data: 2026-12-27
+Wersja: 01.07 · Data: 2027-01-01
 
 Wektory kontra tagi: różne podejścia do przeszukiwania i analizy prozy oraz słów piosenek.
 
@@ -18,6 +18,9 @@ Wektory kontra tagi: różne podejścia do przeszukiwania i analizy prozy oraz s
 
 RAG to wyszukanie i odpowiedź na jego podstawie. Wektory są jednym ze sposobów szukania, a nie
 warunkiem. Statystyki i wykresy tagów RAG-iem nie są, bo żaden model nie pisze tam odpowiedzi.
+
+Od 2027-01-01 wektory mają też wszystkie pozostałe teksty strony, po polsku i po angielsku, z zapisanym
+językiem: [opis](../techniczne/rag/CZASY_KROKOW.md). Test trafności objął tylko teksty o Rosji.
 
 ## Gdzie można zadać pytanie
 
