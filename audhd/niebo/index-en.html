@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AuDHD Sky</title>
+<meta name="description" content="A 3D map of Maciej Tora’s texts on AuDHD: every section is a star, every text a constellation, and arcs link sections that share keywords.">
+<link rel="canonical" href="https://maciektora-hue.github.io/audhd/niebo/index-en.html">
+<link rel="alternate" hreflang="pl" href="https://maciektora-hue.github.io/audhd/niebo/"><link rel="alternate" hreflang="en" href="https://maciektora-hue.github.io/audhd/niebo/index-en.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../niebo/niebo.css?v=0301"></head><body>
+<div id="sky" aria-hidden="true"></div><div id="lab"></div>
+<header><a class="dom" href="../index-en.html" aria-label="Texts on AuDHD">←</a><h1>AuDHD Sky</h1><a class="dom jez" href="./" hreflang="pl" lang="pl" aria-label="Wersja polska">PL</a><input id="szukaj" type="search" placeholder="Search, e.g. masking" aria-label="Search the sections"><span id="ile" role="status"></span></header>
+<nav><button id="spisb">Texts</button><button id="wycb">Tour</button><button id="pow" aria-pressed="true">Links</button><button id="calosc">Whole sky</button><div id="kol"></div></nav>
+<!-- Wersja: 01.00 · Data: 2027-01-01 · dane na żywo z SQL przez publiczne API; opis: SOL_DOKUMENTACJA-KATALOGI-AKTUALNA.md, sekcja o niebo/ -->
+<aside id="pan" hidden aria-live="polite"></aside>
+<div id="podp" hidden></div>
+<div id="stan" role="status"><p>A star is a section of a text, a constellation is a whole text.<br><span id="co">Lighting up the sky…</span></p><button id="znow" hidden>Try again</button></div>
+<script>
+// Jak w index.html, tylko po angielsku. Nie ma STRONY, bo wszystkie teksty w tej kolekcji są po polsku.
+window.NIEBO={KOLEKCJE:['audhd'],GR:['What AuDHD is','Diagnosis, therapy, research','Relationships and speaking','Memory, IT and AI'],domyslna:()=>0,
+OPIS:{AU10:['AuDHD in plain language',0],AU11:['Traits and patterns',0],AU13:['What it means',0],
+AU02:['After a late diagnosis',1],AU08:['20 papers in plain language',1],AU14:['Publication list',1],AU15:['How many of us',1],AU19:['The patient has ADHD',1],AU20:['Psychodynamics and CBT',1],
+AU07:['Helping at your own expense',2],AU12:['Regulation of speech',2],AU17:['Objectivity',2],AU18:['Love languages',2],
+AU05:['Memory architectures: essay',3],AU06:['Memory architectures: story',3],AU09:['Founders in IT',3],AU16:['Cognitive science and AI',3]}};
+</script>
+<script src="../../niebo/lib.js"></script>
+<script src="../../niebo/niebo.js?v=0400"></script>
+</body></html>
