@@ -1,6 +1,6 @@
 # SOL — DOKUMENTACJA SQL / SUPABASE — AKTUALNA
 
-Wersja: 01.02 · Data: 2027-01-01  
+Wersja: 01.03 · Data: 2027-01-01  
 Status: AKTUALNY STAN TECHNICZNY  
 Data zebrania: 2026-09-12  
 Repozytorium: `maciektora-hue/maciektora-hue.github.io`  
@@ -121,6 +121,16 @@ Cała baza 2026-09-15: 892 koncepty, 1798 nazw/aliasów, 3402 przypisania (Rosja
 ### Metryki sekcji
 
 28. `content_section_metrics`
+
+### Sutra Serca — 9 tabel, od 2027-01-01
+
+Poza liczbą 28 z nagłówka, która opisuje stan z migracji we wrześniu 2026.
+
+- `sanskrit_sources` 3, `sanskrit_texts` 1, `sanskrit_text_versions` 4, `sanskrit_text_version_sources` 5
+- `sanskrit_text_segments` 12, `sanskrit_segment_readings` 48, `sanskrit_segment_assets` 17
+- `tibetan_lines` 45, `tibetan_syllables` 1140
+
+RLS włączone, bez uprawnień dla `anon` i `authenticated`. Migracje: `sutra-serca/migrations/`.
 
 ## 4. Ważne elementy zachowane z aktualnego modelu
 
