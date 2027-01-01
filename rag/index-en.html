@@ -27,7 +27,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Vectors versus tags · prose versus songs</div>
     <h1 id="rag-na-dwa-sposoby">RAG, Two Ways</h1>
     <p class="lead">Two collections of texts and two ways of finding something in them. The prose on this site and the song lyrics can be searched in the same two ways: by keyword (tag) or by meaning (vector). This page shows where each method wins, and why RAG does not need vectors.</p>
-    <p class="ver">Version: 01.15 · Date: 2027-01-01</p>
+    <p class="ver">Version: 01.16 · Date: 2027-01-01</p>
   </header>
 
   <h2 class="section-title" id="przyklady-pytan">Example questions</h2>
@@ -50,7 +50,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <tbody>
       <tr><th scope="row"><a href="../techniczne/content-explorer.html?ui=en">Content browser on the website</a></th><td>you click through documents, sections and keywords, and the SQL database shows them</td><td>no: nothing answers a question</td></tr>
       <tr><th scope="row"><a href="pytania/index-en.html">Example questions</a></th><td>you click a question and get an answer prepared in advance, with the passages it was written from</td><td>yes, but only for the prepared questions</td></tr>
-      <tr><th scope="row">A conversation with Claude on the author’s account</th><td>you ask in plain language; Claude picks the keywords, finds the right sections or songs in the database and answers from them</td><td>yes</td></tr>
+      <tr><th scope="row">A conversation with Claude on the author’s account</th><td>you ask in plain language and Claude turns the question into SQL queries. It searches prose by keywords, songs by tags, and songs similar to a chosen one by vectors. Then it reads what it found and answers from that</td><td>yes</td></tr>
     </tbody>
   </table></div>
 

@@ -1,6 +1,6 @@
 # RAG na dwa sposoby
 
-Wersja: 01.14 · Data: 2027-01-01
+Wersja: 01.15 · Data: 2027-01-01
 
 Wektory kontra tagi: różne podejścia do przeszukiwania i analizy prozy oraz słów piosenek.
 
@@ -29,8 +29,9 @@ i po angielsku, z zapisanym językiem: [opis](../techniczne/rag/CZASY_KROKOW.md)
 - **Podstrona `rag/pytania/`:** przykłady pytań do kliknięcia, odpowiedzi Claude napisane z góry, ich źródła
   i przycisk „Podobne fragmenty”: [jak to działa](../techniczne/rag/CZASY_KROKOW.md#przykłady-pytań-i-podobne-fragmenty--2027-01-01).
 - **Przeglądarka treści:** własnego pytania zadać nie można. Przeglądarka treści pokazuje dokumenty, sekcje i słowa kluczowe z SQL, ale to nie RAG.
-- **Rozmowa z Claude:** można, ale tylko na prywatnym koncie autora (telefon, laptop). Claude dobiera słowa
-  kluczowe do pytania, wyszukuje w bazie właściwe sekcje i odpowiada na ich podstawie.
+- **Rozmowa z Claude:** można, ale tylko na prywatnym koncie autora (telefon, laptop). Claude układa
+  z pytania zapytania SQL: prozy szuka po słowach kluczowych, piosenek po tagach, a podobnych do wybranej po
+  wektorach. Wektora z samego pytania baza nie policzy, bo model działa poza nią. Odpowiada na podstawie tego, co znalazł.
 - **Okienko „Wyszukaj” na WWW:** nie jest podłączone. Wymagałoby klucza do API z wykupionymi tokenami
   (rozliczane osobno od abonamentu) i programu na serwerze, który ten klucz ukryje.
 
