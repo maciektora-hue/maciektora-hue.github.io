@@ -23,21 +23,21 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <div class="top"><a href="../index-en.html">← home</a><a class="lang lang-switch" href="index.html" lang="pl">Polski</a></div>
   <header>
     <div class="eyebrow">Full accounting · SQL · AI</div>
-    <h1 id="an-accounting-system-built-from-scratch">An accounting system built from scratch</h1>
+    <h1 id="system-ksiegowy-zbudowany-od-zera"><span id="an-accounting-system-built-from-scratch"></span>An accounting system built from scratch</h1>
     <p class="lead"><strong>It works, and I use it myself.</strong> For full double-entry company accounting, not the simplified tax ledgers used by small businesses in Poland (KPiR or lump-sum tax). In SQL, documented, with an AI agent doing the entry work and me approving it. It keeps the ledger, computes financial statements, prepares Polish VAT files and brings order to cash flows with a shared tag dictionary.</p>
     <p class="ver">Version: 01.04 · Date: 2026-12-28</p>
   </header>
   <main>
-  <h2 class="section-title" id="why">Why I built it</h2>
+  <h2 class="section-title" id="po-co"><span id="why"></span>Why I built it</h2>
   <p class="lead">The books of the companies I run were spread across spreadsheets, separate files and an accounting program. Every question meant digging. Today the entries, invoices and tax returns sit in one database, and any figure in a statement can be traced to the account and voucher behind it.</p>
-  <h2 class="section-title" id="what">What it does</h2>
+  <h2 class="section-title" id="co-robi"><span id="what"></span>What it does</h2>
   <div class="tiles">
-    <section class="tile"><h3 id="general-ledger">General ledger</h3><p>Every voucher has its journal lines, and the database checks that debits equal credits. The trial balance and the financial statements come from those same lines.</p></section>
-    <section class="tile"><h3 id="financial-statements">Financial statements</h3><p>The balance sheet, the profit and loss account and the corporate income tax (CIT) calculation are computed directly from the ledger. A statement version can be frozen and compared with the ledger later.</p></section>
-    <section class="tile"><h3 id="vat-reporting-jpk-vat">VAT reporting (JPK_VAT)</h3><p>Invoices from KSeF, the Polish national e-invoicing system, are stored with their original XML. Tags say how to settle them, and the system prepares the VAT records, the return and the JPK file.</p></section>
-    <section class="tile"><h3 id="bank-statements-and-cash-flow">Bank statements and cash flow</h3><p>Bank transactions are tagged from a shared dictionary. Tags say who pays whom and name the type of cost (such as rent, payroll, materials, marketing) or the type of income (such as sales of services or goods, rental). Financing flows, such as loans, are marked separately. The same SQL dictionary serves invoices, banks and the ledger, so a cost means the same thing everywhere.</p></section>
+    <section class="tile"><h3 id="zapisy-ksiegowe"><span id="general-ledger"></span>General ledger</h3><p>Every voucher has its journal lines, and the database checks that debits equal credits. The trial balance and the financial statements come from those same lines.</p></section>
+    <section class="tile"><h3 id="sprawozdania-finansowe"><span id="financial-statements"></span>Financial statements</h3><p>The balance sheet, the profit and loss account and the corporate income tax (CIT) calculation are computed directly from the ledger. A statement version can be frozen and compared with the ledger later.</p></section>
+    <section class="tile"><h3 id="jpk-vat"><span id="vat-reporting-jpk-vat"></span>VAT reporting (JPK_VAT)</h3><p>Invoices from KSeF, the Polish national e-invoicing system, are stored with their original XML. Tags say how to settle them, and the system prepares the VAT records, the return and the JPK file.</p></section>
+    <section class="tile"><h3 id="wyciagi-bankowe-i-cashflow"><span id="bank-statements-and-cash-flow"></span>Bank statements and cash flow</h3><p>Bank transactions are tagged from a shared dictionary. Tags say who pays whom and name the type of cost (such as rent, payroll, materials, marketing) or the type of income (such as sales of services or goods, rental). Financing flows, such as loans, are marked separately. The same SQL dictionary serves invoices, banks and the ledger, so a cost means the same thing everywhere.</p></section>
   </div>
-  <h2 class="section-title" id="how">How it works</h2>
+  <h2 class="section-title" id="jak-dziala"><span id="how"></span>How it works</h2>
   <ol class="steps">
     <li><strong>Document</strong>An invoice, bank statement or other voucher.</li>
     <li><strong>Any AI agent</strong>Reads the document and proposes an entry or tags, following the documentation.</li>
@@ -46,19 +46,19 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <li><strong>Result</strong>Balance sheet, profit and loss account, CIT calculation, JPK_VAT.</li>
   </ol>
   <div class="flow"><strong>Who does what:</strong><br>AI reads and proposes. SQL and ordinary code do the arithmetic, so the same data always gives the same result. The decision belongs to a human.</div>
-  <h2 class="section-title" id="role">My role</h2>
+  <h2 class="section-title" id="moja-rola"><span id="role"></span>My role</h2>
   <p class="lead">I defined the requirements, accounting rules, data model and acceptance criteria. AI agents, Claude and Codex, wrote the code; I checked the results and decided what went live.</p>
-  <h2 class="section-title" id="documentation">Documentation that has to work</h2>
+  <h2 class="section-title" id="dokumentacja"><span id="documentation"></span>Documentation that has to work</h2>
   <p class="lead">The system was built module by module: one AI agent prepared the documentation and another wrote the code from it. The documentation had to be enough for someone who had not seen the earlier conversations.</p>
   <p class="lead">As a result, any AI agent can enter the data. It reads the rules and prepares an entry, and I approve it. The system is not tied to one model or one vendor.</p>
-  <h2 class="section-title" id="team">What this means for a team</h2>
+  <h2 class="section-title" id="co-wnosze"><span id="team"></span>What this means for a team</h2>
   <div class="tools">
     <div class="tool"><div class="no">01</div><div class="name">I understand both sides</div><div class="desc">I know accounting and tax, and I can write requirements that can be built and tested.</div></div>
     <div class="tool"><div class="no">02</div><div class="name">I see things through</div><div class="desc">From the problem, through the data model and rules, to a working system I use myself.</div></div>
     <div class="tool"><div class="no">03</div><div class="name">I use AI with controls</div><div class="desc">Written rules, human approval and checks run by the database.</div></div>
     <div class="tool"><div class="no">04</div><div class="name">I leave things in order</div><div class="desc">Documentation, schema history and tests are part of the job.</div></div>
   </div>
-  <h2 class="section-title" id="next">Next</h2>
+  <h2 class="section-title" id="dalej"><span id="next"></span>Next</h2>
   <a class="viewer" href="techniczny/index-en.html"><strong>Technical description</strong><span>Architecture, data model, controls and excerpts of the real SQL.</span></a>
   <a class="viewer" href="../cv/business-analyst/"><strong>CV</strong><span>Business Analyst: experience, projects and contact.</span></a>
 
