@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.10 · 2027-01-01
+Wersja 02.11 · 2027-01-01
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -692,6 +692,19 @@ Publiczny ruch WWW idzie przez Render/Flask.
 
 ---
 
+# 9b. `sutra-serca/`
+
+Sutra Serca: sanskryt, tybetański, polska wymowa i dwa polskie przekłady. Podstrona `sutra-serca/sznurek/`
+pokazuje tybetańskie sylaby pojedynczo. Obie strony są po polsku.
+
+- Treść strona czyta z `GET /api/teksty-sanskryckie/sutra-serca`; kod w `piosenki/teksty_sanskryckie.py`.
+- Dane są w tabelach `sanskrit_*` i `tibetan_*`, poza wspólną warstwą `content_*`. Content Explorer ich nie pokazuje.
+- Obrazki pasków leżą w `sutra-serca/assets/`, a ich ścieżki w tabeli `sanskrit_segment_assets`.
+- Pochodzenie kopii i źródła: `sutra-serca/README.md`.
+- Wejście ze strony głównej: wpis pod „AI wybucha, pęka czy pełga?”, po polsku i po angielsku.
+
+---
+
 # 10. Najkrótsza mapa katalogów
 
 ```text
@@ -703,6 +716,7 @@ Publiczny ruch WWW idzie przez Render/Flask.
 ├── audhd/                         treść + anchory + content_* SQL
 ├── piosenki/                      publiczny dział + backend Flask + SQL + viewer playlist
 ├── niebo/                         „Niebo z tekstów”: mapa 3D sekcji z kolekcji teksty + piosenki
+├── sutra-serca/                   Sutra Serca: strona, sznurek, obrazki, migracje; dane w SQL
 ├── techniczne/                    publiczne viewery wspólnej infrastruktury
 ├── bledy-AI/                      rejestr błędów AI
 └── .github/workflows/             automatyzacja
