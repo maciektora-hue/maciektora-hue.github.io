@@ -1,6 +1,6 @@
 # RAG na dwa sposoby
 
-Wersja: 01.13 · Data: 2027-01-01
+Wersja: 01.14 · Data: 2027-01-01
 
 Wektory kontra tagi: różne podejścia do przeszukiwania i analizy prozy oraz słów piosenek.
 
@@ -13,16 +13,16 @@ Wektory kontra tagi: różne podejścia do przeszukiwania i analizy prozy oraz s
 
 | | Proza | Słowa piosenek |
 |---|---|---|
-| Zbiór | 58 tekstów o Rosji, AuDHD, AI, finansach, równaniach i brzmieniu piosenek, w tym 16 długich o Rosji | 939 tekstów |
+| Zbiór | 58 tekstów | 939 tekstów |
 | Sposób szukania | słowa kluczowe, tabele `content_section_keywords` i `content_keyword_*`; wektory, tabela `content_chunks` | tagi, tabele `tag_snapshots` i `tag_catalog`; wektory, tabela `lyrics_chunks` |
-| Test | tylko teksty o Rosji: 7 z 9 cytatów w pierwszej piątce; tagi, tytuły i streszczenia: 3 z 9 | jeszcze nie było |
+| Test | cytat w pierwszej piątce, wektory z rerankerem: Rosja 7 z 9, pozostałe teksty 14 z 18; same tagi: 3 z 9 i 7 z 18 | jeszcze nie było |
 | Uwaga | słowa kluczowe wystarczą do rozmowy, wektory wymagają zamiany pytania na wektor | przy wektorach pytaj po polsku i po angielsku |
 
 RAG to wyszukanie i odpowiedź na jego podstawie. Wektory są jednym ze sposobów szukania, a nie
 warunkiem. Statystyki i wykresy tagów RAG-iem nie są, bo żaden model nie pisze tam odpowiedzi.
 
 Słowa kluczowe mają wszystkie teksty z bazy. Od 2027-01-01 wektory mają wszystkie teksty strony, po polsku
-i po angielsku, z zapisanym językiem: [opis](../techniczne/rag/CZASY_KROKOW.md). Test trafności objął tylko teksty o Rosji.
+i po angielsku, z zapisanym językiem: [opis](../techniczne/rag/CZASY_KROKOW.md). Test trafności objął teksty o Rosji i osobno pozostałe.
 
 ## Gdzie można zadać pytanie
 
@@ -37,6 +37,7 @@ i po angielsku, z zapisanym językiem: [opis](../techniczne/rag/CZASY_KROKOW.md)
 ## Źródła
 
 - Test na tekstach o Rosji: [pytania](../techniczne/rag/PYTANIA_TESTOWE.md), [wyniki i czasy](../techniczne/rag/CZASY_KROKOW.md), [pytanie po pytaniu](../techniczne/rag/WYNIKI_PYTAN.md)
+- Test na pozostałych tekstach: [pytania](../techniczne/rag/PYTANIA_TESTOWE_TEKSTY.md), [wyniki](../techniczne/rag/CZASY_KROKOW.md#wyniki-teksty-spoza-rosji--2027-01-01), [`test_rag_teksty.py`](../techniczne/rag/test_rag_teksty.py)
 - Podobne piosenki, wersje i covery: [zapytania i wyniki](../techniczne/rag/PODOBNE_PIOSENKI.md)
 - Podział długich piosenek: [analiza i reguły](../techniczne/rag/PIOSENKI_PODZIAL.md), [`chunki_piosenek.py`](../techniczne/rag/chunki_piosenek.py), [`wektory_piosenek.py`](../techniczne/rag/wektory_piosenek.py)
 - Skrypty: [`chunki.py`](../techniczne/rag/chunki.py), [`test_rag.py`](../techniczne/rag/test_rag.py)

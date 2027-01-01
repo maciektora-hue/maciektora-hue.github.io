@@ -27,7 +27,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Vectors versus tags · prose versus songs</div>
     <h1 id="rag-na-dwa-sposoby">RAG, Two Ways</h1>
     <p class="lead">Two collections of texts and two ways of finding something in them. The prose on this site and the song lyrics can be searched in the same two ways: by keyword (tag) or by meaning (vector). This page shows where each method wins, and why RAG does not need vectors.</p>
-    <p class="ver">Version: 01.14 · Date: 2027-01-01</p>
+    <p class="ver">Version: 01.15 · Date: 2027-01-01</p>
   </header>
 
   <h2 class="section-title" id="przyklady-pytan">Example questions</h2>
@@ -43,49 +43,46 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="tool"><div class="no">04</div><div class="name">Reranker</div><div class="desc">A second model reads the question together with each of the best results and puts them in a better order.</div></div>
   </div>
 
-  <div class="flow"><strong>Two ways:</strong><br>Both collections, the prose and the songs, have both: keywords (called tags for the songs) and vectors. In both cases something is retrieved first, and only then is the answer built on it.</div>
-
   <h2 class="section-title" id="dostep">Where you can ask a question</h2>
   <p class="lead">A question of your own works only in a conversation with Claude on the author’s private account, because only there does Claude have access to the database.</p>
   <div class="wrap"><table>
     <thead><tr><th scope="col"></th><th scope="col">What it does</th><th scope="col">Is it RAG</th></tr></thead>
     <tbody>
       <tr><th scope="row"><a href="../techniczne/content-explorer.html?ui=en">Content browser on the website</a></th><td>you click through documents, sections and keywords, and the SQL database shows them</td><td>no: nothing answers a question</td></tr>
-      <tr><th scope="row"><a href="pytania/index-en.html">Example questions</a></th><td>you click a question or “Similar passages”, and you get Claude’s answer with the passages it was written from; all prepared in advance</td><td>yes, but only for the prepared questions</td></tr>
+      <tr><th scope="row"><a href="pytania/index-en.html">Example questions</a></th><td>you click a question and get an answer prepared in advance, with the passages it was written from</td><td>yes, but only for the prepared questions</td></tr>
       <tr><th scope="row">A conversation with Claude on the author’s account</th><td>you ask in plain language; Claude picks the keywords, finds the right sections or songs in the database and answers from them</td><td>yes</td></tr>
     </tbody>
   </table></div>
-
-  <div class="flow"><strong>The difference between the two ways:</strong><br>With keywords and tags, an SQL query is enough, and Claude writes it. With vectors, the question must first be turned into a vector by the same model, outside the database, and only then can the search run.</div>
 
   <h2 class="section-title" id="proza-i-piosenki">Prose and songs are different animals</h2>
   <div class="wrap"><table>
     <thead><tr><th scope="col"></th><th scope="col">Prose</th><th scope="col">Song lyrics</th></tr></thead>
     <tbody>
-      <tr><th scope="row">How much</th><td>58 texts, 16 of them long ones about Russia</td><td>939 short texts</td></tr>
+      <tr><th scope="row">How much</th><td>58 texts</td><td>939 short texts</td></tr>
       <tr><th scope="row">Unit</th><td>a passage</td><td>usually the whole song</td></tr>
       <tr><th scope="row">How it speaks</th><td>directly: a claim, a number, an argument</td><td>in images: it rarely names what it is about</td></tr>
       <tr><th scope="row">Typical question</th><td>“where does it say that?”</td><td>“what is it about, and how often?”</td></tr>
     </tbody>
   </table></div>
-  <p class="lead">The prose covers Russia, AuDHD, AI, finance, equations and the sound of songs.</p>
 
   <h2 class="section-title" id="proza">Prose: vectors won here</h2>
-  <p class="lead">The test covered only the 16 Russia texts: nine questions with an answer and one deliberately without. A hit means that the right quotation is among the first five results.</p>
+  <p class="lead">A hit means that the right quotation is among the first five results.</p>
   <div class="wrap"><table>
-    <thead><tr><th scope="col">Search method</th><th scope="col">Quotation in the top five</th><th scope="col">Quotation in 1st place</th><th scope="col">In 1st place with a reranker</th></tr></thead>
+    <thead><tr><th scope="col">Search method</th><th scope="col">Texts about Russia</th><th scope="col">All other texts</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Tags, titles and summaries</th><td>3 of 9</td><td>2 of 9</td><td>2 of 9</td></tr>
-      <tr><th scope="row">Vectors, fixed-length pieces</th><td>5 of 9</td><td>2 of 9</td><td>5 of 9</td></tr>
-      <tr><th scope="row">Vectors, split by section</th><td><strong>7 of 9</strong></td><td>2 of 9</td><td><strong>7 of 9</strong></td></tr>
+      <tr><th scope="row">Tags</th><td>3 of 9</td><td>7 of 18</td></tr>
+      <tr><th scope="row">Tags with a reranker</th><td>4 of 9</td><td>11 of 18</td></tr>
+      <tr><th scope="row">Vectors</th><td>7 of 9</td><td>10 of 18</td></tr>
+      <tr><th scope="row">Vectors with a reranker</th><td><strong>7 of 9</strong></td><td><strong>14 of 18</strong></td></tr>
     </tbody>
   </table></div>
-  <h3 id="gdzie-tagi-przegraly">Where tags lost</h3>
-  <p class="lead">“Why did the Russians stop hiding behind civilians on the roads?” The text speaks of a shield and of throughput, so the words never met. Tags: 23rd place. Vectors by section: 2nd place, and 1st with the reranker.</p>
-  <h3 id="gdzie-tagi-wygraly">Where tags won</h3>
-  <p class="lead">“Why can the Saudis no longer finish off competitors with cheap oil?” The topic had a good name, so tags, titles and summaries put the right text in 1st place straight away. Vectors: 2nd place.</p>
 
-  <div class="flow"><strong>To be fair:</strong><br>Nine questions are a hint, not proof. The questions and most of the texts are in Polish. The tags were searched by an automatic word matcher, not by a model in a conversation.</div>
+  <h3 id="gdzie-tagi-przegraly">Where tags lost</h3>
+  <p class="lead">“Why did the Russians stop hiding behind civilians on the roads?” The text speaks of a shield and of throughput, so the words never met. Vectors found it by meaning.</p>
+
+  <h3 id="gdzie-tagi-wygraly">Where tags won</h3>
+  <p class="lead">“Why can the Saudis no longer finish off competitors with cheap oil?” The topic had a good name, so tags found the right text straight away.</p>
+  <div class="flow"><strong>To be fair:</strong><br>This is a small test: a hint, not proof.</div>
 
   <h2 class="section-title" id="piosenki">Songs: tags and vectors</h2>
   <p class="lead">A song about loneliness may never use the word “loneliness”. Tags name it instead, while vectors look for a similar meaning in the whole text. <a href="podobne-piosenki/index-en.html">See what each of them finds</a>.</p>
@@ -97,14 +94,14 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <tr><th scope="row">“How often?”, “since when?”, “what goes with what?”</th><td>tags in SQL</td><td>counting needs fixed labels</td></tr>
       <tr><th scope="row">“Where do you write that…?”</th><td>vectors with a reranker</td><td>meaning matches more often than words</td></tr>
       <tr><th scope="row">A proper name or an exact phrase</th><td>word matching</td><td>you want exactly what was written</td></tr>
-      <tr><th scope="row">“Something in the mood of this song”</th><td>vectors, with SQL alone</td><td>a mood rarely fits into one label</td></tr>
+      <tr><th scope="row">“Something in the mood of this song”</th><td>vectors</td><td>a mood rarely fits into one label</td></tr>
       <tr><th scope="row">“Sad but hopeful, and how many are there”</th><td>both</td><td>tags narrow down and count, vectors look for shades</td></tr>
     </tbody>
   </table></div>
 
   <h2 class="section-title" id="materialy">Materials</h2>
   <div class="tools">
-    <div class="tool"><div class="no">01</div><div class="name">The test on the Russia texts</div><div class="desc"><a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PYTANIA_TESTOWE.md">Questions</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/CZASY_KROKOW.md">results and timings</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/WYNIKI_PYTAN.md">results question by question</a> (all in Polish).</div></div>
+    <div class="tool"><div class="no">01</div><div class="name">The tests</div><div class="desc">Questions: <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PYTANIA_TESTOWE.md">Russia</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PYTANIA_TESTOWE_TEKSTY.md">all other texts</a>. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/CZASY_KROKOW.md">Results</a> (all in Polish).</div></div>
     <div class="tool"><div class="no">02</div><div class="name">Behind the scenes</div><div class="desc"><a href="../techniczne/index-en.html#modele-rag">What did what: embedder, reranker and the rest</a>.</div></div>
     <div class="tool"><div class="no">03</div><div class="name">The collections</div><div class="desc"><a href="../techniczne/content-explorer.html?ui=en">All the prose in the content browser</a> and <a href="../piosenki/index-en.html">song analysis</a>.</div></div>
     <div class="tool"><div class="no">04</div><div class="name">This page on GitHub</div><div class="desc"><a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/rag/README.md">Short description in the repository (in Polish)</a>.</div></div>

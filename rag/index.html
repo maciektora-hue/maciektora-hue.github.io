@@ -27,7 +27,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Wektory kontra tagi · proza kontra piosenki</div>
     <h1 id="rag-na-dwa-sposoby">RAG na dwa sposoby</h1>
     <p class="lead">Dwa zbiory tekstów i dwa sposoby, żeby coś w nich znaleźć. Prozę z tej witryny i słowa piosenek można przeszukiwać tak samo: po słowach kluczowych (tagach) albo po znaczeniu (wektorach). Strona pokazuje, gdzie który sposób wygrywa i dlaczego RAG nie musi mieć wektorów.</p>
-    <p class="ver">Wersja: 01.14 · Data: 2027-01-01</p>
+    <p class="ver">Wersja: 01.15 · Data: 2027-01-01</p>
   </header>
 
   <h2 class="section-title" id="przyklady-pytan">Przykłady pytań</h2>
@@ -43,49 +43,46 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="tool"><div class="no">04</div><div class="name">Reranker</div><div class="desc">Drugi model czyta pytanie razem z każdym z najlepszych wyników i ustawia je w lepszej kolejności.</div></div>
   </div>
 
-  <div class="flow"><strong>Dwa sposoby:</strong><br>Oba zbiory, proza i piosenki, mają jeden i drugi: słowa kluczowe (przy piosenkach zwane tagami) oraz wektory. W obu przypadkach najpierw coś zostaje wyszukane, a dopiero na tej podstawie powstaje odpowiedź.</div>
-
   <h2 class="section-title" id="dostep">Gdzie można zadać pytanie</h2>
   <p class="lead">Własne pytanie można zadać tylko w rozmowie z Claude na prywatnym koncie autora, bo tylko tam Claude ma dostęp do bazy.</p>
   <div class="wrap"><table>
     <thead><tr><th scope="col"></th><th scope="col">Co robi</th><th scope="col">Czy to RAG</th></tr></thead>
     <tbody>
       <tr><th scope="row"><a href="../techniczne/content-explorer.html?ui=pl">Przeglądarka treści na WWW</a></th><td>klikasz dokumenty, sekcje i słowa kluczowe, a baza SQL je pokazuje</td><td>nie: nikt nie odpowiada na pytanie</td></tr>
-      <tr><th scope="row"><a href="pytania/">Przykłady pytań</a></th><td>klikasz pytanie albo „Podobne fragmenty”, a dostajesz odpowiedź Claude i fragmenty, z których powstała; wszystko policzone wcześniej</td><td>tak, ale tylko dla gotowych pytań</td></tr>
+      <tr><th scope="row"><a href="pytania/">Przykłady pytań</a></th><td>klikasz pytanie i dostajesz przygotowaną wcześniej odpowiedź z fragmentami, z których powstała</td><td>tak, ale tylko dla gotowych pytań</td></tr>
       <tr><th scope="row">Rozmowa z Claude na koncie autora</th><td>piszesz pytanie zwykłym językiem, Claude dobiera słowa kluczowe, wyszukuje w bazie właściwe sekcje albo piosenki i odpowiada na ich podstawie</td><td>tak</td></tr>
     </tbody>
   </table></div>
-
-  <div class="flow"><strong>Różnica między sposobami:</strong><br>Przy słowach kluczowych i tagach wystarczy zapytanie SQL, które Claude układa sam. Przy wektorach pytanie trzeba najpierw zamienić na wektor tym samym modelem, poza bazą, i dopiero wtedy szukać.</div>
 
   <h2 class="section-title" id="proza-i-piosenki">Proza i piosenka to różne zwierzęta</h2>
   <div class="wrap"><table>
     <thead><tr><th scope="col"></th><th scope="col">Proza</th><th scope="col">Słowa piosenek</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Ile tego jest</th><td>58 tekstów, w tym 16 długich o Rosji</td><td>939 krótkich tekstów</td></tr>
+      <tr><th scope="row">Ile tego jest</th><td>58 tekstów</td><td>939 krótkich tekstów</td></tr>
       <tr><th scope="row">Jednostka</th><td>fragment</td><td>zwykle cały utwór</td></tr>
       <tr><th scope="row">Jak mówi</th><td>wprost: teza, liczba, argument</td><td>obrazem: rzadko nazywa to, o czym jest</td></tr>
       <tr><th scope="row">Typowe pytanie</th><td>„gdzie to jest napisane?”</td><td>„o czym to jest i jak często?”</td></tr>
     </tbody>
   </table></div>
-  <p class="lead">Proza to teksty o Rosji, AuDHD, AI, finansach, równaniach i brzmieniu piosenek.</p>
 
   <h2 class="section-title" id="proza">Proza: tu wygrały wektory</h2>
-  <p class="lead">Test objął tylko 16 tekstów o Rosji: dziewięć pytań z odpowiedzią i jedno celowo bez niej. Trafienie oznacza, że właściwy cytat jest w pierwszych pięciu wynikach.</p>
+  <p class="lead">Trafienie oznacza, że właściwy cytat jest w pierwszych pięciu wynikach.</p>
   <div class="wrap"><table>
-    <thead><tr><th scope="col">Sposób szukania</th><th scope="col">Cytat w pierwszej piątce</th><th scope="col">Cytat na 1. miejscu</th><th scope="col">Na 1. miejscu z rerankerem</th></tr></thead>
+    <thead><tr><th scope="col">Sposób szukania</th><th scope="col">Teksty o Rosji</th><th scope="col">Pozostałe teksty</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Tagi, tytuły i streszczenia</th><td>3 z 9</td><td>2 z 9</td><td>2 z 9</td></tr>
-      <tr><th scope="row">Wektory, stała długość kawałka</th><td>5 z 9</td><td>2 z 9</td><td>5 z 9</td></tr>
-      <tr><th scope="row">Wektory, cięcie po sekcjach</th><td><strong>7 z 9</strong></td><td>2 z 9</td><td><strong>7 z 9</strong></td></tr>
+      <tr><th scope="row">Tagi</th><td>3 z 9</td><td>7 z 18</td></tr>
+      <tr><th scope="row">Tagi z rerankerem</th><td>4 z 9</td><td>11 z 18</td></tr>
+      <tr><th scope="row">Wektory</th><td>7 z 9</td><td>10 z 18</td></tr>
+      <tr><th scope="row">Wektory z rerankerem</th><td><strong>7 z 9</strong></td><td><strong>14 z 18</strong></td></tr>
     </tbody>
   </table></div>
-  <h3 id="gdzie-tagi-przegraly">Gdzie tagi przegrały</h3>
-  <p class="lead">„Czemu Rosjanie przestali zasłaniać się cywilami na drogach?” Tekst mówi o tarczy i przepustowości, więc słowa się nie spotkały. Tagi: miejsce 23. Wektory po sekcjach: miejsce 2, a z rerankerem 1.</p>
-  <h3 id="gdzie-tagi-wygraly">Gdzie tagi wygrały</h3>
-  <p class="lead">„Dlaczego Saudyjczycy nie mogą już wykończyć konkurencji tanią ropą?” Temat miał dobrą nazwę, więc tagi, tytuły i streszczenia dały właściwy tekst od razu na 1. miejscu. Wektory: miejsce 2.</p>
 
-  <div class="flow"><strong>Uczciwie:</strong><br>Dziewięć pytań to wskazówka, a nie dowód. Tagi sprawdzał automat dopasowujący słowa, a nie model w rozmowie.</div>
+  <h3 id="gdzie-tagi-przegraly">Gdzie tagi przegrały</h3>
+  <p class="lead">„Czemu Rosjanie przestali zasłaniać się cywilami na drogach?” Tekst mówi o tarczy i przepustowości, więc słowa się nie spotkały. Wektory znalazły go po sensie.</p>
+
+  <h3 id="gdzie-tagi-wygraly">Gdzie tagi wygrały</h3>
+  <p class="lead">„Dlaczego Saudyjczycy nie mogą już wykończyć konkurencji tanią ropą?” Temat miał dobrą nazwę, więc tagi od razu dały właściwy tekst.</p>
+  <div class="flow"><strong>Uczciwie:</strong><br>To mały test: wskazówka, a nie dowód.</div>
 
   <h2 class="section-title" id="piosenki">Piosenki: tagi i wektory</h2>
   <p class="lead">Piosenka o samotności potrafi ani razu nie użyć słowa „samotność”. Tagi nazywają to za nią, a wektory szukają podobnego sensu w całym tekście. <a href="podobne-piosenki/">Zobacz, co znajduje jedno i drugie</a>.</p>
@@ -97,14 +94,14 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
       <tr><th scope="row">„Ile razy?”, „od kiedy?”, „co z czym?”</th><td>tagów w SQL</td><td>liczenie wymaga stałych etykiet</td></tr>
       <tr><th scope="row">„Gdzie piszesz, że…?”</th><td>wektorów z rerankerem</td><td>sens zgadza się częściej niż słowa</td></tr>
       <tr><th scope="row">Nazwa własna albo dokładny zwrot</th><td>dopasowania słów</td><td>szuka się dokładnie tego, co napisano</td></tr>
-      <tr><th scope="row">„Coś w klimacie tej piosenki”</th><td>wektorów, samym SQL</td><td>klimat trudno zamknąć w jednej etykiecie</td></tr>
+      <tr><th scope="row">„Coś w klimacie tej piosenki”</th><td>wektorów</td><td>klimat trudno zamknąć w jednej etykiecie</td></tr>
       <tr><th scope="row">„Smutne, ale z nadzieją, i ile ich jest”</th><td>obu naraz</td><td>tagi zawężają i liczą, wektory szukają odcieni</td></tr>
     </tbody>
   </table></div>
 
   <h2 class="section-title" id="materialy">Materiały</h2>
   <div class="tools">
-    <div class="tool"><div class="no">01</div><div class="name">Test na tekstach o Rosji</div><div class="desc"><a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PYTANIA_TESTOWE.md">Pytania</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/CZASY_KROKOW.md">wyniki i czasy</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/WYNIKI_PYTAN.md">odpowiedzi pytanie po pytaniu</a>.</div></div>
+    <div class="tool"><div class="no">01</div><div class="name">Testy</div><div class="desc">Pytania: <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PYTANIA_TESTOWE.md">Rosja</a>, <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PYTANIA_TESTOWE_TEKSTY.md">pozostałe teksty</a>. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/CZASY_KROKOW.md">Wyniki</a>.</div></div>
     <div class="tool"><div class="no">02</div><div class="name">Zaplecze</div><div class="desc"><a href="../techniczne/#modele-rag">Co czym zrobiono: embedder, reranker i reszta</a>.</div></div>
     <div class="tool"><div class="no">03</div><div class="name">Zbiory</div><div class="desc"><a href="../techniczne/content-explorer.html?ui=pl">Cała proza w przeglądarce treści</a> i <a href="../piosenki/">analiza piosenek</a>.</div></div>
     <div class="tool"><div class="no">04</div><div class="name">Ta strona na GitHubie</div><div class="desc"><a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/rag/README.md">Krótki opis w repozytorium</a>.</div></div>

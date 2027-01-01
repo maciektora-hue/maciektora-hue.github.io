@@ -27,7 +27,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Search and answer</div>
     <h1 id="przyklady-pytan">Example questions</h1>
     <p class="lead">Click a question and you get an answer and the five passages from the English texts on this site that it rests on. From each of them you can go on to similar places in other texts. The answers were written in advance, so you cannot ask a question of your own here.</p>
-    <p class="ver">Version: 02.00 · Date: 2027-01-01</p>
+    <p class="ver">Version: 02.01 · Date: 2027-01-01</p>
   </header>
 
   <div class="pytania" id="lista-pytan"><p class="ver">Loading questions from the database…</p></div>
@@ -38,9 +38,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <p class="lead">Vectors find 20 passages, the reranker picks five of them, and Claude writes the answer from those five alone and gives the source numbers. If the passages do not contain the answer, it has to say “I don’t know”.</p>
 
   <h2 class="section-title" id="reranker">What a reranker changes</h2>
-  <p class="lead">Above the results you can switch the order: by vectors or by the reranker. The reranker is a second model. It read each question together with the 20 best passages and put them in a new order. In 12 of the 18 questions, Polish and English, a different passage took first place.</p>
-  <p class="lead">For the Polish question about the Navier–Stokes equations, the vectors put a remark about the easier, two-dimensional case first. The reranker moved “The shortest honest version of the whole story” to the top.</p>
-  <p class="lead">The reranker also rates how well a passage answers the question, from 0 to 1. For questions with no answer in the texts, the best passage got 0.002 at most; for the others, from 0.019 to 0.999. Sometimes it is wrong: asked why a chatbot makes things up, it chose a passage about Lean, which is not a chatbot.</p>
+  <p class="lead">The reranker is a second model. It reads the question together with each passage found and puts them in a new order. In 12 of the 18 questions a different passage took first place. Above the results you can switch between the two orders.</p>
 
   <footer>Example questions · the passages come from the database</footer>
 </div>

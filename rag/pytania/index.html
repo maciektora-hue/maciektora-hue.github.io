@@ -27,7 +27,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
     <div class="eyebrow">Wyszukiwanie i odpowiedź</div>
     <h1 id="przyklady-pytan">Przykłady pytań</h1>
     <p class="lead">Kliknij pytanie, a zobaczysz odpowiedź i pięć fragmentów z polskich tekstów tej witryny, na których stoi. Od każdego możesz przejść do podobnych miejsc w innych tekstach. Odpowiedzi powstały z góry, więc własnego pytania tu nie zadasz.</p>
-    <p class="ver">Wersja: 02.00 · Data: 2027-01-01</p>
+    <p class="ver">Wersja: 02.01 · Data: 2027-01-01</p>
   </header>
 
   <div class="pytania" id="lista-pytan"><p class="ver">Wczytuję pytania z bazy…</p></div>
@@ -38,9 +38,7 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <p class="lead">Wektory wyszukują 20 fragmentów, reranker wybiera z nich pięć, a Claude pisze odpowiedź tylko na ich podstawie i podaje numery źródeł. Jeśli we fragmentach odpowiedzi nie ma, ma napisać „nie wiem”.</p>
 
   <h2 class="section-title" id="reranker">Co zmienia reranker</h2>
-  <p class="lead">Nad wynikami możesz przełączyć kolejność: z wektorów albo z rerankera. Reranker to drugi model. Przeczytał każde pytanie razem z 20 najlepszymi fragmentami i ułożył je od nowa. W 12 z 18 pytań, polskich i angielskich, na pierwsze miejsce wszedł inny fragment.</p>
-  <p class="lead">Na pytanie o równania Naviera–Stokesa wektory dały najpierw uwagę o łatwiejszym, dwuwymiarowym przypadku. Reranker postawił na czele „Najkrótszą uczciwą wersję całej historii”.</p>
-  <p class="lead">Reranker ocenia też, czy fragment odpowiada na pytanie, w skali od 0 do 1. Przy pytaniach bez odpowiedzi w tekstach najlepszy fragment dostał najwyżej 0,002, przy pozostałych od 0,019 do 0,999. Czasem się myli: na pytanie, dlaczego chatbot zmyśla, wybrał fragment o programie Lean, który chatbotem nie jest.</p>
+  <p class="lead">Reranker to drugi model. Czyta pytanie razem z każdym znalezionym fragmentem i układa je od nowa. W 12 z 18 pytań na pierwsze miejsce wszedł inny fragment. Nad wynikami możesz przełączać obie kolejności.</p>
 
   <footer>Przykłady pytań · fragmenty pochodzą z bazy</footer>
 </div>

@@ -1,6 +1,6 @@
 # RAG — czasy kroków i stan prac
 
-Wersja: 01.15 · Data: 2027-01-01
+Wersja: 01.16 · Data: 2027-01-01
 
 Kroki w tabeli z 2026-12-27. Godziny w UTC; w Polsce o godzinę później. Źródło: zapis sesji
 i znaczniki czasu plików w kontenerze.
@@ -76,12 +76,32 @@ Reranker `BAAI/bge-reranker-v2-m3` układa od nowa pierwsze 20 wyników każdego
 Tu „—” oznacza brak w dwudziestce, którą dostał reranker.
 
 - **Pytanie 10:** najwyższa ocena rerankera to 0,002 w A i w B; następne pytanie miało 0,097 w A
-  i 0,142 w B. Ocena rerankera nadaje się więc na próg „nie wiem”, ale to jedno pytanie bez odpowiedzi.
+  i 0,142 w B. To jedno pytanie bez odpowiedzi;
+  drugi test (niżej) pokazał, że na próg „nie wiem” ocena rerankera nie wystarcza.
 - **Pytanie 7:** nadal pudło (B: z 11. na 8. miejsce, A: z 10. na 15.).
 - **Pytanie 9:** liczone jako pudło, choć na 1. miejscu w A i B jest polski fragment z odpowiedzią.
 - Koszt rerankera to ok. 3 sekundy na pytanie na procesorze kontenera (4 rdzenie).
 
 Pierwsza piątka na każde pytanie: `WYNIKI_PYTAN.md`. Wektory pytań: `wektory_pytan.json`.
+
+## Wyniki: teksty spoza Rosji — 2027-01-01
+
+Pytania: `PYTANIA_TESTOWE_TEKSTY.md`, zapisane przed pomiarem; ułożył je Claude, Maciek ich nie zatwierdzał. Skrypt:
+`test_rag_teksty.py`. Zbiór: 1020 chunków po sekcjach (691 polskich, 329 angielskich). Trafienie jak wyżej,
+po 9 pytań z odpowiedzią w każdym języku.
+
+| Wariant | Piątka, polskie | Piątka, angielskie | Piątka razem | 1. miejsce razem |
+|---|---|---|---|---|
+| Tagi | 3/9 | 4/9 | 7/18 | 2/18 |
+| Tagi z rerankerem | 3/9 | 8/9 | 11/18 | 6/18 |
+| Wektory | 5/9 | 5/9 | 10/18 | 5/18 |
+| Wektory z rerankerem | 5/9 | 9/9 | **14/18** | 8/18 |
+
+- **Pudła wektorów z rerankerem:** pytania 3, 7, 8 i 9. Cytat był za daleko, żeby trafić do dwudziestki dla rerankera.
+- **Ocena rerankera nie wystarcza na próg „nie wiem”.** Pytanie 20, bez odpowiedzi, dostało 0,228, więcej niż 14 z 18 pytań
+  z odpowiedzią; drugie bez odpowiedzi, 10, dostało 0,004. Wcześniejszy wniosek z testu o Rosji się nie potwierdził.
+- Trafienie w sekcję z tagów jest łatwiejsze niż w chunk, bo liczy się cała sekcja. Wektory wygrały mimo to.
+- Tabela na stronie RAG podaje trafienia w pierwszej piątce.
 
 ## Stan
 
@@ -162,7 +182,7 @@ order by embedding <=> '[...]'::vector limit 20;
 ```
 
 - **Sprawdzone:** sumy kontrolne importu i zgodność wszystkich tekstów w bazie z kontenerem.
-- **Test trafności:** na nowych tekstach nie było. `PYTANIA_TESTOWE.md` dotyczy tylko Rosji; dawną
+- **Test trafności:** [wyniki dla tekstów spoza Rosji](#wyniki-teksty-spoza-rosji--2027-01-01). `PYTANIA_TESTOWE.md` dotyczy tylko Rosji; dawną
   pierwszą piątkę daje ograniczenie do `chunk_no <= 1186`.
 - **Po zmianie tekstu:** uruchom skrypt, porównaj chunki według `source_file` i podmień wiersze zmienionych
   plików. `chunk_no` nie musi być ciągły.
