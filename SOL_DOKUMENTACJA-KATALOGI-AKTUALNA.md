@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.18 · 2027-01-01
+Wersja 02.19 · 2027-01-01
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -747,7 +747,7 @@ Strona główna Sutry i sznurek działają inaczej:
 ├── piosenki/                      publiczny dział + backend Flask + SQL + viewer playlist
 ├── niebo/                         „Niebo z tekstów”: mapa 3D sekcji z kolekcji teksty + piosenki
 ├── sutra-serca/                   Sutra Serca: strona, sznurek, 6 prostych stron, migracje; dane w SQL
-├── rag/                           RAG na dwa sposoby; gotowe pytania w podstronie `rag/pytania/`
+├── rag/                           RAG na dwa sposoby; podstrony `rag/pytania/` i `rag/podobne-piosenki/`
 ├── techniczne/                    publiczne viewery wspólnej infrastruktury
 ├── bledy-AI/                      rejestr błędów AI
 └── .github/workflows/             automatyzacja

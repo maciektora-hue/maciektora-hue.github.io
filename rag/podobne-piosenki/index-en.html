@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Similar songs · Maciej Tora</title>
+<meta name="description" content="Pairs of songs connected by meaning rather than shared words: from “Space Oddity” to “Nie ma wody na pustyni”.">
+<style>
+:root{--bg:#0b1815;--bg2:#10251f;--panel:#13241e;--ink:#f2e7cf;--muted:#b7aa91;--amber:#e0aa43;--hot:#f1c363;--line:rgba(224,170,67,.28);--soft:rgba(242,231,207,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% 8%,rgba(224,170,67,.09),transparent 30%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}.shell{width:min(1050px,calc(100% - 30px));margin:auto;padding:26px 0 56px}a{color:inherit}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--soft)}.top a{color:var(--hot);text-decoration:none}.lang{padding:7px 11px;border:1px solid var(--line);border-radius:999px;font-size:.78rem;font-weight:800}header{padding:58px 0 34px}.eyebrow{color:var(--hot);font-size:.76rem;font-weight:850;letter-spacing:.17em;text-transform:uppercase}h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(3.2rem,9vw,6.8rem);line-height:.92;font-weight:500;letter-spacing:-.045em;margin:8px 0 20px}.lead{max-width:790px;color:var(--muted);font-size:1.08rem}.section-title{margin:42px 0 14px;font-family:Georgia,"Times New Roman",serif;font-size:2rem;font-weight:500}.viewer{display:block;padding:24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));text-decoration:none}.viewer+.viewer{margin-top:10px}.viewer strong{display:block;color:var(--hot);font-size:1.35rem;margin-bottom:5px}.viewer span{color:var(--muted)}.tools{display:grid;gap:10px}.tool{display:grid;grid-template-columns:54px 180px 1fr;gap:14px;padding:16px 18px;border:1px solid var(--soft);border-radius:12px;background:rgba(255,255,255,.025)}.no{color:var(--hot);font-weight:850}.name{font-weight:800}.desc{color:var(--muted)}code{color:var(--hot)}.flow{margin-top:18px;padding:18px;border-left:2px solid var(--amber);background:rgba(255,255,255,.025);color:var(--muted)}footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--soft);color:var(--muted);font-size:.82rem}@media(max-width:720px){.tool{grid-template-columns:40px 1fr}.desc{grid-column:2}.top{align-items:flex-start}header{padding-top:42px}}
+.ver{color:var(--muted);font-size:.85rem}.lead strong,.desc strong{color:var(--ink)}
+.wrap{overflow-x:auto;border:1px solid var(--soft);border-radius:12px;background:rgba(255,255,255,.025)}table{border-collapse:collapse;width:100%;min-width:560px}th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--soft)}tr:last-child td{border-bottom:0}thead th{color:var(--hot);font-size:.85rem}tbody th{font-weight:800}td{color:var(--muted)}
+pre{overflow-x:auto;padding:16px 18px;border:1px solid var(--soft);border-radius:12px;background:rgba(0,0,0,.25);font-size:.88rem;line-height:1.5}h3{margin:26px 0 8px;font-size:1.1rem}
+</style>
+<style id="lang-switch-big">
+/* Duży, jednolity przełącznik języka na stronach głównych kafelków — 2026-09-28 */
+a.lang-switch{display:inline-flex!important;align-items:center;justify-content:center;padding:10px 18px!important;margin:0!important;border:2px solid currentColor!important;border-radius:999px!important;font:800 1rem/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.04em;text-transform:none!important;text-decoration:none!important;white-space:nowrap}
+a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top"><a href="../index-en.html">← RAG, Two Ways</a><a class="lang lang-switch" href="index.html" lang="pl">Polski</a></div>
+  <header>
+    <div class="eyebrow">Tags and vectors</div>
+    <h1 id="piosenki-tagi-i-wektory">Similar songs</h1>
+    <p class="lead">There are two ways to look for similar songs: by tags, that is, named concepts, or by vectors, that is, the meaning of the whole text.</p>
+    <p class="ver">Version: 01.00 · Date: 2027-01-01</p>
+  </header>
+
+  <h2 class="section-title" id="piosenki">Songs: tags do the work here</h2>
+  <p class="lead">A song about loneliness may never use the word “loneliness”. That is why someone had to read it and name it first. The dictionary has 165 tags arranged on 17 semantic axes, in 5 families.</p>
+  <h3 id="przyklad-samotnosc-i-ulga-naraz">Example: loneliness and relief together</h3>
+  <pre><code>select lyrics_id from tag_snapshots
+where tags ~ '(^|; *)samotnosc(:|;|$)'
+  and tags ~ '(^|; *)ulga(:|;|$)';</code></pre>
+  <p class="lead">Loneliness (<code>samotnosc</code>) has 149 lyrics, relief (<code>ulga</code>) has 21, and only three have both: “Easy” (Son Lux), “2015” (Hey) and “Dream a Little Dream of Me” (The Mamas &amp; the Papas). When a language model receives those three lyrics and answers from them, that is RAG without vectors.</p>
+  <div class="tools">
+    <div class="tool"><div class="no">01</div><div class="name">What tags give</div><div class="desc">It is clear why a song was returned. You can also count: how often, since when, paired with what. Vector search alone does not do that.</div></div>
+    <div class="tool"><div class="no">02</div><div class="name">What they do not give</div><div class="desc">They cannot find anything that has no tag. They also depend on how consistently someone tagged.</div></div>
+    <div class="tool"><div class="no">03</div><div class="name">What is not RAG</div><div class="desc">Charts and tag statistics. That is data analysis: no model writes an answer there.</div></div>
+  </div>
+
+  <h2 class="section-title" id="podobne-piosenki">Similar songs: vectors win here</h2>
+  <p class="lead">Tags see only the concepts that someone put in the dictionary. A vector is made from the whole text, so it connects songs for which nobody invented a common label, even in two languages.</p>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col">Pair</th><th scope="col">What connects them</th><th scope="col">Words in common</th><th scope="col">Place by tags</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">“Major Tom” (Peter Schilling) and “Space Oddity” (David Bowie)</th><td>the same Major Tom, in German and in English</td><td>3%</td><td>2 and 2</td></tr>
+      <tr><th scope="row">“A Horse with No Name” (America) and “Nie ma wody na pustyni” (Bajm; “There is no water in the desert”)</th><td>a journey through the desert</td><td>0%</td><td>152 and 97</td></tr>
+      <tr><th scope="row">“Army Dreamers” (Gotye and others) and “Orszaki, dworaki” (Osiecka, Satanowski)</th><td>the young who die in war</td><td>0%</td><td>53 and 59</td></tr>
+      <tr><th scope="row">“Royals” (Lorde) and “Damą Być” (Maja Kleszcz; “To be a lady”)</th><td>dreaming of luxury without money</td><td>0%</td><td>1 and 1</td></tr>
+      <tr><th scope="row">“Zegarmistrz światła” (Woźniak) and “Noc komety” (Andrzejczak)</th><td>a vision of the end, and light</td><td>14%</td><td>72 and 89</td></tr>
+    </tbody>
+  </table></div>
+  <p class="lead">The last column shows where each song stands on the list of songs similar to the other one, when only shared tags are counted.</p>
+
+  <h3 id="ta-sama-piosenka-inne-wykonanie">The same song, a different recording</h3>
+  <p class="lead">The vectors gathered versions and covers by themselves, for example “Your Woman” and “Jolene”. They also found “La Vie en rose” in English and in French. These are examples, not a test of accuracy.</p>
+
+  <div class="flow"><strong>SQL alone is enough:</strong><br>A question in words has to be turned into a vector outside the database. A song already has its vector, so similar ones can be searched for straight away, also from a phone. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PODOBNE_PIOSENKI.md">Queries and the full list (in Polish)</a>.</div>
+
+  <h2 class="section-title" id="wektory-piosenek">Song vectors: they stick to the language of the question</h2>
+  <p class="lead">The model sticks to the language of the question. Twelve questions in Polish and the same ones in English, ten results each:</p>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col"></th><th scope="col">Questions in Polish</th><th scope="col">Questions in English</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Polish songs in the results</th><td>110 of 120</td><td>0 of 120</td></tr>
+      <tr><th scope="row">Different songs in the results</th><td>70</td><td>102</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="flow"><strong>Conclusion:</strong><br>The library is bilingual, so a question has to be asked in both languages, taking the top of each list separately. Tags do not have this problem: <code>samotnosc</code> (loneliness) means the same for a Polish and an English song. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Details of the measurement (in Polish)</a>.</div>
+
+  <h2 class="section-title" id="podzial-piosenek">How to split a song that is too long</h2>
+  <p class="lead">The model reads a limited piece of text at a time. Most songs fit whole, and the longer ones are cut into equal parts between stanzas, where they pause anyway. <a href="https://github.com/maciektora-hue/maciektora-hue.github.io/blob/main/techniczne/rag/PIOSENKI_PODZIAL.md">Full analysis (in Polish)</a>.</p>
+
+  <footer>Similar songs · figures from the database, as of 2026-12-27</footer>
+</div>
+</body>
+</html>
