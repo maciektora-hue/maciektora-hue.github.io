@@ -1,7 +1,8 @@
 # SOL — DOKUMENTACJA SQL / SUPABASE — AKTUALNA
 
+Wersja: 01.01 · Data: 2027-01-01  
 Status: AKTUALNY STAN TECHNICZNY  
-Data: 2026-09-12  
+Data zebrania: 2026-09-12  
 Repozytorium: `maciektora-hue/maciektora-hue.github.io`  
 Nowa baza: Supabase / PostgreSQL 17  
 Projekt Supabase: `maciekGithubHue`  
@@ -95,7 +96,7 @@ GitHub przechowuje kod i dokumentację. PostgreSQL przechowuje dane.
 19. `external_track_utwu`
 20. `playlist_item`
 
-### Wspólna treść Rosja + AuDHD
+### Wspólna treść: `rosja`, `audhd`, `teksty`, `piosenki`
 
 21. `content_meta`
 22. `content_collections`
@@ -104,9 +105,11 @@ GitHub przechowuje kod i dokumentację. PostgreSQL przechowuje dane.
 
 ### Keywordy / pojęcia
 
+Stan 2027-01-01, cała baza: 1034 koncepty, 2260 nazw i aliasów, 4804 przypisania do 1389 węzłów w 57 dokumentach.
+
 Stan 2026-09-15: Rosja ma 300 konceptów PL/EN w SQL i 2104 przypisania do 620 sekcji oraz 9 TOMÓW. Każda pozycja ma 1–5 keywordsów, wyłącznie z istniejących concept_id. Wykorzystano 298 z 300 konceptów. Odczyt PL/EN w Content Explorer został sprawdzony.
 
-Cała baza: 892 koncepty, 1798 nazw/aliasów, 3402 przypisania (Rosja 2104 + AuDHD 1298). To stan po uzupełnieniu Rosji, nie historyczne liczby z migracji 12 września.
+Cała baza 2026-09-15: 892 koncepty, 1798 nazw/aliasów, 3402 przypisania (Rosja 2104 + AuDHD 1298). To stan po uzupełnieniu Rosji, nie historyczne liczby z migracji 12 września.
 
 [Dokumentacja wdrożenia Rosji](../piosenki/SOL_rosja-keywords-wdrozenie-2026-09-15.md).
 
@@ -132,11 +135,13 @@ Zachowano m.in.:
 - `playlist_item.external_track_pk`,
 - `content_sections.section_title_en`,
 - `content_sections.description_en`,
-- `content_sections.content_html`,
 - `content_sections.structure_order`,
 - pola keywordów PL/EN,
 - `content_section_metrics`,
 - istniejące identyfikatory rekordów bez automatycznego przeliczania ID.
+
+Kolumny `content_sections.content_html` w Supabase nie ma (sprawdzone 2027-01-01). Zapytanie, które
+jej używało, wywracało `/api/content/<kolekcja>/structure` błędem 500.
 
 `playlist.tags` pozostaje polem zgodności historycznej. `playlist_tags` jest aktualnym polem tekstowym.
 

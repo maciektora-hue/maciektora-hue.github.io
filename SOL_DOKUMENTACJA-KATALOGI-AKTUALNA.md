@@ -2,7 +2,7 @@
 
 # SOL — DOKUMENTACJA KATALOGÓW — AKTUALNA
 
-Wersja 02.06 · 2026-12-31
+Wersja 02.07 · 2027-01-01
 Dokument nadrzędny: `SOT-SOA-AKTUALNA.md` — przy sprzeczności rozstrzyga on.
 Status: AKTUALNY OPIS STANU REPOZYTORIUM
 Data zebrania: 2026-09-11
@@ -472,7 +472,7 @@ Pierwotna migracja V1 zakładała:
 - 18 dokumentów,
 - 338 sekcji typu `heading`.
 
-Stan 2026-12-31: 20 dokumentów, 378 sekcji.
+Stan 2027-01-01: 20 dokumentów, 378 sekcji.
 
 Późniejsze operacje uzupełniły opisy i tłumaczenia, które są obsługiwane przez aktualny model `content_sections` i Content Explorer.
 
@@ -626,7 +626,7 @@ Pokazuje m.in.:
 - słowa kluczowe,
 - metryki tekstu.
 
-Źródłem tych danych są aktualne tabele `content_*` w Turso.
+Źródłem tych danych są aktualne tabele `content_*` w Supabase.
 
 ## `sql-viewer.html`
 
@@ -696,7 +696,7 @@ Publiczny ruch WWW idzie przez Render/Flask.
 
 Najważniejszy wyjątek od intuicji katalogowej:
 
-**kod wspólnej bazy treści Rosja/AuDHD i backend API mieszka w `piosenki/`, ponieważ właśnie ten katalog jest rootem usługi Render. Nie oznacza to, że dane `content_*` są „danymi piosenek”.**
+**kod wspólnej bazy treści (`rosja`, `audhd`, `teksty`, `piosenki`) i backend API mieszka w `piosenki/`, ponieważ właśnie ten katalog jest rootem usługi Render. Nie oznacza to, że dane `content_*` są „danymi piosenek”.**
 
 ---
 
