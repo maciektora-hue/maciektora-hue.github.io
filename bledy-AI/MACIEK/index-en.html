@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The human who commissions the work has a shelf too.">
+<title>Shelf of shame: Maciek’s mistakes</title>
+  <!-- Wersja: 01.00 · Data: 2027-01-02 -->
+  <link rel="alternate" hreflang="pl" href="index.html">
+  <link rel="alternate" hreflang="en" href="index-en.html">
+<style>
+    :root{
+      --bg:#1d1a16; --panel:#2a2520; --text:#ead7a8; --strong:#f3d796;
+      --muted:#b9aa82; --border:#544636; --bad:#d98a6a;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);line-height:1.6;
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    main{max-width:900px;margin:0 auto;padding:48px 20px 72px}
+    h1,h2{color:var(--strong);line-height:1.2}
+    h1{font-size:clamp(2rem,5vw,3.3rem);margin:0 0 .4rem}
+    h2{font-size:1.25rem;margin:0 0 .6rem}
+    .lead{color:var(--muted);margin:0 0 1.2rem}
+    .backlink{display:inline-block;color:var(--muted);text-decoration:none;
+      border-bottom:1px solid var(--border);margin-bottom:2rem;font-size:.9rem}
+    .backlink:hover{color:var(--strong)}
+    section{background:var(--panel);border:1px solid var(--border);
+      border-radius:14px;padding:24px;margin:0 0 20px}
+    .num{color:var(--bad);font-variant-numeric:tabular-nums;font-weight:700;
+      letter-spacing:.06em;font-size:.8rem;text-transform:uppercase}
+    strong{color:var(--strong)}
+    table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+    th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--border)}
+    th{color:var(--muted);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
+    td.n{text-align:right;font-variant-numeric:tabular-nums}
+    .zero{color:var(--bad);font-weight:700}
+    .big{font-size:clamp(2.4rem,8vw,4rem);color:var(--bad);font-weight:700;
+      line-height:1;margin:.2rem 0 .4rem;font-variant-numeric:tabular-nums}
+    .sedno{border-left:3px solid var(--bad);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0 0;color:var(--strong)}
+    a.file{color:var(--strong);text-decoration:none;border-bottom:1px solid var(--border);font-size:.9rem}
+    a.file:hover{border-color:var(--strong)}
+    footer{color:var(--muted);font-size:.85rem;margin-top:2.4rem;
+      padding-top:1.2rem;border-top:1px solid var(--border)}
+    ul{margin:.4rem 0 0;padding-left:1.2rem}
+    li{margin:0 0 .5rem}
+  </style>
+<style id="lang-switch-big">
+/* Duży, jednolity przełącznik języka na stronach głównych kafelków — 2026-09-28 */
+a.lang-switch{display:inline-flex!important;align-items:center;justify-content:center;padding:10px 18px!important;margin:0!important;border:2px solid currentColor!important;border-radius:999px!important;font:800 1rem/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.04em;text-transform:none!important;text-decoration:none!important;white-space:nowrap}
+a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
+</style>
+</head>
+<body>
+<main>
+  <p style="margin:0 0 2rem;display:flex;gap:1.2rem;align-items:baseline"><a style="color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border);font-size:.9rem" href="../index-en.html">← shelf of shame</a><a class="lang-switch" style="color:var(--muted)" href="index.html" lang="pl">Polski</a></p>
+
+<h1>Maciek’s mistakes</h1>
+<p class="lead">A register of the mistakes made by <strong>Maciek</strong>, the human who
+commissions all this. Kept apart from <a class="file" href="../CLAUDE/index-en.html">Claude’s mistakes</a>
+and <a class="file" href="../SOL/index-en.html">the mistakes of SOL / ChatGPT</a>.</p>
+<p class="lead">This drawer was added on 2026-09-20, because a shelf that holds only the mistakes of
+models measures half the system. The model carries out an instruction whose content is set by a human.
+When the instruction says something other than what its author means, the result is wrong no matter
+how carefully it was carried out, and a register that files such cases under the model does not
+describe what happened.</p>
+
+<section>
+<div class="num">Mistake 01 · 2026-09-20</div>
+<h2>I was thinking of web addresses and writing about file names</h2>
+
+<p>The rule given to the model was:</p>
+<blockquote>“Keep the version number XX.YY and the date in the header inside the document, not
+in the file name. <strong>File names stay constant.</strong>”</blockquote>
+
+<p>The rule I actually meant is:</p>
+<blockquote><strong>It is the ADDRESS that stays constant</strong>, the one sent out to people. The file
+name underneath is internal and may contain a version, a date, an author or the note
+<code>NIE-PUBLIKOWAC</code> (“do not publish”).</blockquote>
+
+<p>These are two different sentences. The first is about <strong>files</strong>, the second about
+<strong>addresses</strong>. The model was given the first and carried it out literally, because that is
+what it said.</p>
+
+<div class="num">What came of it</div>
+
+<table>
+<tr><th>effect</th><th class="n">count</th></tr>
+<tr><td>files renamed against the intention (2026-09-19)</td><td class="n">19</td></tr>
+<tr><td>files already done correctly, declared violations</td><td class="n">34</td></tr>
+<tr><td>entries on the CI exception list, so that the rule would not glow red</td><td class="n">45</td></tr>
+<tr><td><code>*-AKTUALNA.md</code> documents describing the rule the wrong way round</td><td class="n">2</td></tr>
+<tr><td>entries on the exception list after the repair (2026-09-20)</td><td class="n zero">12</td></tr>
+</table>
+
+<p>The clearest symptom: the CI guard was given a rule that <strong>declared the dominant pattern in its
+own repository a violation</strong>. Forty-five files had to go on the exception list at once for the
+build to pass. A rule that needs an exception for the majority is not a rule with an exception. It is a
+rule written the wrong way round.</p>
+
+<p>The original diagnosis was right: the Navier–Stokes essays really had no stable address, and every new
+edition killed the link already sent out. The remedy was wrong. Instead of <strong>adding the missing
+entrance</strong>, the files were stripped of their version. The symptom was repaired on the side where it
+did not exist.</p>
+
+<div class="num">Conclusion</div>
+
+<p><strong>A rule written down once, in the wrong words, outlives the memory of what was meant.</strong>
+This one survived dozens of commits, two documents marked as BINDING, a CI guard and a whole clean-up
+session. Nobody questioned it along the way, because on paper it was consistent. It was just not about
+the right thing.</p>
+
+<p>A practical rule for the future: <strong>when writing a rule, name the thing it applies to.</strong>
+“A constant file name” and “a constant address” sound interchangeable only as long as the file is the
+address. The moment it stops being one, one of the two sentences becomes false, and it is the one that
+was written down.</p>
+</section>
+
+<section class="note">
+<h2>What part of this is the model’s</h2>
+<p>A separate matter, noted separately: on 2026-09-20 the model was told “add a version number to the
+file”, <strong>quoted</strong> the user’s rule that contradicted it, and then carried out the instruction
+anyway instead of asking which of the two sentences applied. One question at that point would have
+shortened the whole story by several hours. That goes on the
+<a class="file" href="../CLAUDE/index-en.html">neighbouring shelf</a>, not on this one.</p>
+</section>
+</main>
+</body>
+</html>

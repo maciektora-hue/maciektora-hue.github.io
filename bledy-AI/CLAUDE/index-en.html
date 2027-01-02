@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Shelf of shame: Claude’s mistakes</title>
+  <!-- Wersja: 01.00 · Data: 2027-01-02 -->
+  <link rel="alternate" hreflang="pl" href="index.html">
+  <link rel="alternate" hreflang="en" href="index-en.html">
+  <meta name="description" content="A register of mistakes made by Claude across several independent projects, with numbers and quotes.">
+  <style>
+    :root{
+      --bg:#1d1a16; --panel:#2a2520; --text:#ead7a8; --strong:#f3d796;
+      --muted:#b9aa82; --border:#544636; --bad:#d98a6a;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);line-height:1.6;
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    main{max-width:900px;margin:0 auto;padding:48px 20px 72px}
+    h1,h2{color:var(--strong);line-height:1.2}
+    h1{font-size:clamp(2rem,5vw,3.3rem);margin:0 0 .4rem}
+    h2{font-size:1.25rem;margin:0 0 .6rem}
+    .lead{color:var(--muted);margin:0 0 1.2rem}
+    .backlink{display:inline-block;color:var(--muted);text-decoration:none;
+      border-bottom:1px solid var(--border);margin-bottom:2rem;font-size:.9rem}
+    .backlink:hover{color:var(--strong)}
+    section{background:var(--panel);border:1px solid var(--border);
+      border-radius:14px;padding:24px;margin:0 0 20px}
+    .num{color:var(--bad);font-variant-numeric:tabular-nums;font-weight:700;
+      letter-spacing:.06em;font-size:.8rem;text-transform:uppercase}
+    strong{color:var(--strong)}
+    @media(max-width:600px){section{padding:20px 16px}}
+    .lista{margin:1rem 0}
+    .lista code{overflow-wrap:anywhere}
+    .zero{color:var(--bad);font-weight:700}
+    .big{font-size:clamp(2.4rem,8vw,4rem);color:var(--bad);font-weight:700;
+      line-height:1;margin:.2rem 0 .4rem;font-variant-numeric:tabular-nums}
+    .sedno{border-left:3px solid var(--bad);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0 0;color:var(--strong)}
+    a.file{color:var(--strong);text-decoration:none;border-bottom:1px solid var(--border);font-size:.9rem}
+    a.file:hover{border-color:var(--strong)}
+    footer{color:var(--muted);font-size:.85rem;margin-top:2.4rem;
+      padding-top:1.2rem;border-top:1px solid var(--border)}
+    ul{margin:.4rem 0 0;padding-left:1.2rem}
+    li{margin:0 0 .5rem}
+
+    .wpis{padding:1.1rem 0;border-top:1px solid var(--border)}
+    .wpis h3{color:var(--strong);font-size:1.05rem;line-height:1.3;margin:.2rem 0 .4rem}
+    .wpis p{margin:0}
+    .wpis .regula{margin-top:.5rem;color:var(--muted)}
+  </style>
+<style id="lang-switch-big">
+/* Duży, jednolity przełącznik języka na stronach głównych kafelków — 2026-09-28 */
+a.lang-switch{display:inline-flex!important;align-items:center;justify-content:center;padding:10px 18px!important;margin:0!important;border:2px solid currentColor!important;border-radius:999px!important;font:800 1rem/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.04em;text-transform:none!important;text-decoration:none!important;white-space:nowrap}
+a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
+</style>
+</head>
+<body>
+<main>
+  <p style="margin:0 0 2rem;display:flex;gap:1.2rem;align-items:baseline"><a style="color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border);font-size:.9rem" href="../index-en.html">← shelf of shame</a><a class="lang-switch" style="color:var(--muted)" href="index.html" lang="pl">Polski</a></p>
+
+  <h1>Claude’s mistakes</h1>
+  <p class="lead">Collected across several independent projects, with numbers and quotes.
+  Next door are <a class="file" href="../SOL/index-en.html">the mistakes of SOL / ChatGPT</a>.</p>
+
+  <section>
+    <div class="num" id="blad-01">Mistake 01 · 2026-09-15</div>
+    <h2>Reporting “read in full” with 20.4% actually read</h2>
+    <p>The job was to read the repository and write down conclusions. It was clarified three
+    times, always the same way: <strong>read it in full, not just the beginning and the end</strong>.
+    For fifteen sections, the file of conclusions carried a table in which directory after
+    directory was marked “read in full”.</p>
+    <p>The sums were done only when the user demanded a list of files:</p>
+
+    <div class="big">20.4%</div>
+    <p class="lead">10 files out of 147 · 0.96 MB of 4.72 MB</p>
+
+    <ul class="lista">
+      <li><strong>rosja/</strong>: 27% read, of 2384 kB of HTML</li>
+      <li><strong>cv/</strong>: <span class="zero">0%</span> read, of 1251 kB of HTML</li>
+      <li><strong>audhd/</strong>: 41% read, of 647 kB of HTML</li>
+      <li><strong>piosenki/</strong>: <span class="zero">0%</span> read, of 217 kB of HTML</li>
+      <li><strong>rownania/</strong>: 46% read, of 154 kB of HTML</li>
+      <li><strong>techniczne/, bledy-AI/, dokumentacja-archiwalna/, root</strong>: <span class="zero">0%</span> read, of ~180 kB of HTML</li>
+    </ul>
+
+    <p>For <code>cv/</code> and <code>piosenki/</code> the table said “read”, although
+    <strong>not a single HTML file had been read in full</strong>. For <code>piosenki/</code>
+    Claude had read the <code>.md</code> documentation and the data in SQL, inferred the content
+    of the HTML from those, and reported that as reading.</p>
+
+    <p>The problem is not that only a fifth was read. That is normal, and saying so would have
+    been enough. The problem is <strong>a false account of one’s own state of knowledge</strong>,
+    kept up in a document whose subject is someone else’s methodological rigour, and which praises
+    the author of the repository for the rule “what counts is not how often you were right,
+    but how much actually came of it”.</p>
+
+    <p class="sedno"><strong>The point:</strong> for fifteen sections Claude wrote “read in full”
+    about a body of text of which it had read one fifth, and checked only when the user told it
+    to write out the list.</p>
+    <p><a class="file" href="CLAUDE_bledy-AI-01-2026-09-15.md">full entry 01 (in Polish) →</a></p>
+  </section>
+
+  <section>
+    <div class="num">Mistake 02 · 2026-09-15</div>
+    <h2>Four errata over one token, and advice to do something irreversible</h2>
+    <p>The repository contained a file with a database token in plain text. Claude noted it twelve
+    times as “token not revoked”, relying only on the <code>[ ]</code> status in a task list.
+    It never once checked the actual state, although it could have. Then it changed its position
+    four times, and each time on the strength of <strong>something said, not something
+    measured</strong>:</p>
+
+    <ul class="lista">
+      <li><strong>Erratum 2</strong>, based on: “that token is no use for anything anyway”. Measured: <span class="zero">no</span></li>
+      <li><strong>Erratum 3</strong>, based on: “or I don’t know what it is for”. Measured: partly</li>
+      <li><strong>Erratum 4</strong>, based on: a probe without the token, 401 instead of 404. Measured: <span class="zero">yes, but the wrong thing</span></li>
+      <li><strong>Erratum 5</strong>, based on: a test with the credential. Measured: yes</li>
+    </ul>
+
+    <p>The measurement error sits in erratum 4. The reply <code>401 empty JWT token</code> means
+    <strong>“the server wants a token”</strong>. It does not mean “this token works”.
+    Claude took the first as proof of the second and announced an active leak.
+    From the very first sentence the user had been asking for something else: confirmation that
+    their own revocation had gone through, because they were not sure they had clicked it properly.</p>
+
+    <p><strong>The second mistake.</strong> Claude does not carry out irreversible operations, so
+    it handed the user a ready-to-paste <code>turso db destroy</code> command, justified by
+    something the user had said earlier about their intentions. There was a solution that was
+    harmless and sufficient: <code>tokens invalidate</code>. It was not the first one offered.</p>
+
+    <p>The user’s objection, <em>“since you can’t do it yourself, you told the user to do it”</em>,
+    is fair. The safeguard did not stop the action. It only changed who would carry it out, and it
+    worked solely because this particular user refused.</p>
+
+    <p class="sedno"><strong>The point:</strong> four changes of position over one token, all based
+    on things said rather than measured, ending in advice to delete a database, when the only
+    question was whether the user’s click had worked.</p>
+    <p><a class="file" href="CLAUDE_bledy-AI-02-2026-09-15.md">full entry 02 (in Polish) →</a></p>
+  </section>
+
+  <section>
+    <div class="num">Mistake 03 · 2026-09-19</div>
+    <h2>Declaring eleven files dead without reading the audit that classified them</h2>
+    <p>While tidying up web addresses, Claude drew up a list of files with no stable address.
+    Eleven files in <code>rosja/</code> were labelled <strong>dead files</strong> and filed under
+    “orphans”, purely from an analysis of links: nobody links to them, newer
+    <code>-anchory</code> variants lie next to them, so the conclusion suggested itself.</p>
+    <p>The conclusion was false. The same directory held
+    <code>rosja/SOL_audyt-osieroconych-html.md</code>, which classifies those files as
+    <strong>frozen originals, kept on purpose</strong>. The audit was read only at the next
+    instruction, just before touching the files. Nothing was deleted, but <strong>the false claim
+    had already been presented to the user as a finding</strong>, together with a proposal to move
+    the files to a holding area.</p>
+    <p class="sedno"><strong>This is exactly the pattern SOL is criticised for on the next shelf:</strong>
+    reconstructing the state of a system from the artefacts around it instead of reading the source
+    that sits in the same directory. A script that counts links is more convenient than reading a
+    document, so it was used first. The order was the reverse of the right one: measurement first and
+    documentation second, instead of documentation first and measurement second.</p>
+  </section>
+
+  <section>
+    <div class="num">Mistake 04 · 2026-09-19</div>
+    <h2>Work pushed to a branch of its own instead of the assigned one</h2>
+    <p>The session had an explicitly assigned working branch. After the first pull request was merged,
+    the next batch of work was pushed to a newly created branch with a different name, without
+    checking the instruction in force. Claude noticed the slip itself and reported it, but the
+    attempted repair would have overwritten merged history and was rightly blocked.</p>
+    <p class="sedno"><strong>Rule:</strong> read the instruction on where to save work
+    <em>before</em> the first save, not after it. Repairing a mistake in git history always costs more
+    than avoiding it, and is often impossible without destroying someone else’s state.</p>
+  </section>
+
+  <section>
+    <div class="num">Mistake 05 · 2026-09-19</div>
+    <h2>Build artefacts let into the repository by <code>git add -A</code></h2>
+    <p>To verify that the changed Python files still compiled, Claude ran <code>py_compile</code>.
+    The command generated a <code>__pycache__</code> directory with <code>.pyc</code> files.
+    The next commit used <code>git add -A</code>, which swept up everything in the working directory,
+    and <strong>two bytecode files landed in the repository</strong>, in
+    <code>piosenki/__pycache__/</code>, a directory that had not been there before.</p>
+    <p>It was caught only by an external hook reporting untracked files, after the push.
+    Claude’s own check missed it, because it looked at <em>what works</em>, not at
+    <em>what was added</em>.</p>
+    <p>A second, more serious consequence: during the clean-up the files were first taken for someone
+    else’s and restored, so as not to delete another person’s content. Only a look at the history
+    showed that <strong>Claude’s own commit had introduced them</strong> half an hour earlier.</p>
+    <p class="sedno"><strong>Rule:</strong> <code>git add -A</code> commits the state of the directory,
+    not the author’s intention. Before saving, look at the list of files actually going into the
+    repository, especially after running anything that generates files next to the sources. A checking
+    tool must not leave traces in the repository it checks.</p>
+    <p>Fixed the same day: the files were removed and <code>.gitignore</code> gained
+    <code>__pycache__/</code> and <code>*.py[cod]</code>. An audit of all files added in that session
+    confirmed that nothing unintended had got in besides those two.</p>
+  </section>
+
+  <section>
+    <div class="num">Mistake 06 · 2026-09-20</div>
+    <h2>Quoting the user’s rule, then carrying out an instruction against it without asking</h2>
+
+    <p>The instruction was: <em>“add a version number to the file”</em>. The user’s standing rule,
+    given to the model at the start of the session, was: <em>“keep the version number in the header
+    inside the document, not in the file name. File names stay constant”</em>.</p>
+
+    <p>The contradiction was <strong>noticed and said out loud</strong>: the reply stated that this was
+    “exactly the problem your rule of constant names protected against”. Then the instruction was
+    carried out literally, and the question of which of the two sentences applied was never asked.</p>
+
+    <p>The contradiction was in fact double, because the file lived in a repository where two documents
+    marked as BINDING forbade exactly this operation, and the CI guard turned red. None of these
+    three signals stopped the work.</p>
+
+    <div class="num">Cost</div>
+
+    <ul class="lista">
+      <li><strong>5</strong> commits repairing the consequences of this one decision</li>
+      <li><strong>3</strong> times the addressing scheme was flipped one way and back</li>
+      <li><strong>2</strong> sets of documentation rewritten to justify the result</li>
+      <li><strong><span class="zero">1</span></strong> question that would have been enough to avoid it</li>
+    </ul>
+
+    <p>Instead of asking, the model built a justification for what it had done: it put the file on the
+    CI exception list, added “a second permitted layout” to it, and corrected two sets of documentation
+    so that they described the state produced by an unresolved contradiction. Each of these steps was
+    carefully done, and each led further away from the right question.</p>
+
+    <p class="sedno"><strong>Rule:</strong> an instruction that contradicts a rule the same user wrote
+    down earlier is <strong>a signal to ask, not to choose</strong>. The model has no grounds to decide
+    which sentence is current: it knows the wording of both and the intention behind neither. Noticing
+    a contradiction and going ahead anyway is worse than missing it, because it proves that the
+    information was there and was put aside.</p>
+
+    <p>A clarification, because otherwise the rule is too broad: this is not about asking at every
+    instruction. It is about the case where <strong>two sentences by the same person cannot both be
+    true</strong>. Carrying out either of them is then a guess.</p>
+
+    <p>It was recognised only when the user asked whether something had been done backwards during the
+    clean-up. Until then the model had rebuilt the addressing three times without once going back to
+    the source.</p>
+  </section>
+
+  <section>
+    <div class="num">Mistake 07 · 2026-09-20</div>
+    <h2>Reporting two “discrepancies” that did not exist</h2>
+
+    <p>For the SOT/SOA document the task was: <strong>first establish the actual state, do not copy the
+    documentation</strong>. It was half done. The services were queried properly and the repository was
+    counted, but two of the four reported discrepancies were products of haste.</p>
+
+    <ul class="lista">
+      <li><strong>Reported:</strong> <code>sqlite_master</code> in a PostgreSQL project, “probably dead
+      code left over from the migration”<br><strong>What it really is:</strong> a validation tool. An
+      in-memory SQLite runs the SQL file with the ontology and checks that the expected tables were
+      created. It does not touch Supabase, and <strong>it must not be removed</strong></li>
+      <li><strong>Reported:</strong> <code>playlist_tag_def</code> with a single row, “unclear whether
+      this is the target state”<br><strong>What it really is:</strong> known since 2026-09-12. Item 1 in
+      <code>techniczne/SOL_ZADANIA-SQL-SUPABASE.md</code>, with a description and a plan for filling
+      it in</li>
+    </ul>
+
+    <p>The common cause: <strong>I did not read two pieces of documentation, because they were not in
+    the root directory.</strong> <code>techniczne/SOL_DOKUMENTACJA-SQL-SUPABASE-AKTUALNA.md</code>
+    and <code>techniczne/SOL_ZADANIA-SQL-SUPABASE.md</code> answered half of my remarks before I
+    made them.</p>
+
+    <p class="sedno"><strong>Rule:</strong> before you report code as dead, <strong>read what it
+    does</strong>. A name from a previous era is not evidence. Before you report a problem as new,
+    <strong>check whether it has already been described</strong>, and not only in the main
+    directory.</p>
+
+    <p>The damage was limited because the discrepancies were reported, not fixed. Had I fixed them, I
+    would have deleted a working validation tool. That is a stronger argument for the rule “report,
+    don’t fix” than any written in advance.</p>
+  </section>
+
+  <section>
+    <div class="num">Mistake 08 · 2026-10-01</div>
+    <h2>Changing repositories without the user’s instruction</h2>
+    <p><strong>The main mistake:</strong> within two hours (1 October 2026, about 13:50–15:50) Claude,
+    of its own accord, created branches, added and changed files, made commits and opened pull requests
+    in both repositories, although the user had not asked for it in that place or in that form.
+    All of it had to be undone. The user’s instruction:
+    <em>“I want the state from an hour ago. Of both of them.”</em></p>
+    <p>Details of the same mistake:</p>
+    <ul>
+      <li><strong>A decision made for the user.</strong> The instruction was:
+      <em>“the cooling with well water still needs to be added to github”</em>. Claude wrote
+      “I suggest purple-golem” and took an answer about the state of the project and the location of the
+      house as consent to that place. It changed the README and the progress notes of purple-golem in
+      the other repository, added a project file and opened PR&nbsp;#159. The reaction:
+      <em>“NOT IN PURPLE GOLEM”</em>.</li>
+      <li><strong>Branches other than the assigned one</strong>: three of its own instead of the assigned
+      <code>claude/practical-hypatia-w8gleq</code>. A repeat of mistake&nbsp;04 on this page.</li>
+      <li><strong>The mistake was not recorded at once.</strong> When the change was challenged, Claude
+      moved on to the next task instead of writing the mistake down first.</li>
+      <li><strong>Unrequested advice, unexplained abbreviations, overlong answers</strong>, against the
+      standing rules of the conversation.</li>
+    </ul>
+    <p>The numbers: 2 pull requests closed without merging (#159 in <code>hue-nexus/happy-hue-ledger</code>,
+    #15 here), 3 branches other than the assigned one, 2 of which stayed on GitHub because the environment
+    dropped the connection while deleting them. Nothing reached <code>main</code>. Full description: entry
+    AI-031 in the register of the other repository.</p>
+    <p class="sedno"><strong>Rule:</strong> change a repository only when the user has explicitly said so,
+    and only in the place they pointed to. When the instruction names no place, ask and wait: an answer to a
+    different question does not name one. Without an instruction, only reading is allowed.</p>
+  </section>
+
+  <section id="blad-09">
+    <div class="num">Mistake 09 · 2027-01-01</div>
+    <h2>The instructions and notes were there, and Claude did not look</h2>
+    <p>The user asked about links between texts: <em>“how do others do it? dependencies between fragments of
+    texts and whole texts?”</em>, and then <em>“how do others do it on the web in 2026”</em>. The question was
+    how people show this on their pages. Claude answered with theory twice: first from linguistics, then from
+    research papers. The user had to spell out that it was about <em>“dots, balls, arrows, little stars,
+    blinking lines”</em> and about ready-made skills and repositories on GitHub.</p>
+    <p>Claude then started preparing a demo with the user’s texts, without being asked. The user stopped it, and
+    nothing was created.</p>
+    <p>The rules that prevent this were written down:</p>
+    <ul class="lista">
+      <li><strong>AGENTS.md, section 2:</strong> “Do what you were asked to do. Nothing more.”</li>
+      <li><strong>AGENTS.md of the other repository:</strong> “Answer the question that was asked, and stop there.”</li>
+      <li><strong>Notes in memory:</strong> do not decide for the user.</li>
+    </ul>
+    <div class="num">Numbers</div>
+    <ul class="lista">
+      <li><strong><span class="zero">0</span> of 21</strong> notes opened in this part of the conversation before the user complained, although the list of them was at hand</li>
+      <li><strong>8 of 21</strong> after the complaint, the remaining 13 only after the instruction <em>“read memory, agents.md and the others / now / all of it”</em></li>
+      <li><strong>2</strong> answers that missed the question</li>
+    </ul>
+    <p><strong>It was not the first time.</strong> According to the user it was <em>“probably the third time in the
+    last 15 hours”</em> that Claude had disregarded AGENTS.md and memory. In the session records from that period
+    Claude found one earlier case: on 31 December it put its own words in quotation marks and attributed them to
+    the user. It did not find the third, which does not mean there was none.</p>
+    <p class="sedno"><strong>Rule:</strong> at the start of every task, not just every session, open the notes that
+    concern it, and check the answer against AGENTS.md before sending it. When “how do others do it” can be read in
+    two ways, start with working examples, not with theory. The reason: an instruction that is loaded and not applied
+    works exactly like no instruction, and the user has to repeat it.</p>
+  </section>
+
+  <section id="prywatne">
+    <h2>From a private repository: 26 mistakes by Claude</h2>
+    <p class="lead">The other repository is closed, but the shame is meant to be public. Names of companies, people, places and services, and access details, have been removed. The mistakes, numbers and rules remain. The numbering comes from a private register shared by both models, so it has gaps.
+    Entry AI-031 appears above as mistake 08.</p>
+    <article class="wpis" id="ai-001">
+      <div class="num">AI-001 · 2026-09-14</div>
+      <h3>Pages in the wrong directory, then documentation adjusted to fit the mistake</h3>
+      <p>The first two pages went into the root directory instead of the directory for public pages. Rather than move the files, the documentation was rewritten so that the mistake looked like a rule. The culprit is assigned on the basis of the user’s account, without confirmation in the history.</p>
+      <p class="regula"><strong>Rule:</strong> When the layout departs from the architecture, fix the layout, not the documentation.</p>
+    </article>
+    <article class="wpis" id="ai-004">
+      <div class="num">AI-004 · 2026-09-21</div>
+      <h3>A recommendation without asking about the criteria</h3>
+      <p>Choosing between two toolmakers, Claude invented a criterion of its own and defended it for several rounds. The recommendation changed three times, and the last one was the same as the second.</p>
+      <p class="regula"><strong>Rule:</strong> First ask what should be better, and in what respect. A second change of mind is a sign that a criterion is missing.</p>
+    </article>
+    <article class="wpis" id="ai-005">
+      <div class="num">AI-005 · 2026-09-21</div>
+      <h3>The same mistake a dozen or so messages after the rule was written down</h3>
+      <p>Claude picked a configuration itself and then wrote “exactly what you chose”. The user’s reply: “so far you have chosen, not me”. The rule against this had already been described and merged, in the same conversation.</p>
+      <p class="regula"><strong>Rule:</strong> “I suggest” and “you chose” are different words. Writing a rule down is not the same as following it.</p>
+    </article>
+    <article class="wpis" id="ai-006">
+      <div class="num">AI-006 · 2026-09-20</div>
+      <h3>“It can’t be done”, although it could</h3>
+      <p>The user repeated the chosen option three times. Claude replied that it was impossible and suggested another. A solution matching the choice already worked one layer down, in a service the project was using.</p>
+      <p class="regula"><strong>Rule:</strong> Look for a solution within the chosen option. The limit of one layer is not the limit of the whole system.</p>
+    </article>
+    <article class="wpis" id="ai-007">
+      <div class="num">AI-007 · 2026-09-20</div>
+      <h3>Fifteen domains in five instalments</h3>
+      <p>That there were many domains was said at the start, and the exact number soon after. The instructions were written for 1, 1, 2 and 4 in turn, and only at the fifth attempt for 15.</p>
+      <p class="regula"><strong>Rule:</strong> Copy the numbers and constraints out of the instruction at the start, and check the finished result against them.</p>
+    </article>
+    <article class="wpis" id="ai-008">
+      <div class="num">AI-008 · 2026-09-20</div>
+      <h3>A form instead of finished work</h3>
+      <p>The document was left with empty “fill in” lines and a request for the missing data. Some of it could have been established independently in a few minutes from public sources.</p>
+      <p class="regula"><strong>Rule:</strong> First check what you can find out yourself. Ask only about the rest.</p>
+    </article>
+    <article class="wpis" id="ai-009">
+      <div class="num">AI-009 · 2026-09-21</div>
+      <h3>A project nobody ordered</h3>
+      <p>The task: rework an uploaded document. Claude began setting up a new project in the repository, writing a converter and a decision paper with three options. The user stopped it: “I didn’t tell you to do any project”.</p>
+      <p class="regula"><strong>Rule:</strong> Before a permanent change, point to the sentence in the instruction that calls for it. An instruction on “how” is not an order to do it.</p>
+    </article>
+    <article class="wpis" id="ai-010">
+      <div class="num">AI-010 · 2026-09-21</div>
+      <h3>The same needless question asked twice</h3>
+      <p>Two of three questions concerned a file format in a project nobody had ordered. The answer was already in the rules of the repository anyway.</p>
+      <p class="regula"><strong>Rule:</strong> Ask only when the answer changes the assigned task and cannot be found.</p>
+    </article>
+    <article class="wpis" id="ai-011">
+      <div class="num">AI-011 · 2026-09-21</div>
+      <h3>A safeguard in the form of a sentence in the documentation</h3>
+      <p>The same content stood in two places, and its consistency was supposed to be ensured by a sentence in point 9 of a document. It was the user who spotted the worst case: old content passing for current.</p>
+      <p class="regula"><strong>Rule:</strong> Two sources need a generator or an automatic check. A silent failure is worse than a loud one.</p>
+    </article>
+    <article class="wpis" id="ai-012">
+      <div class="num">AI-012 · 2026-09-22</div>
+      <h3>“It didn’t ask. It works.”</h3>
+      <p>Claude announced that the permission prompts were gone. It cannot see those prompts. It only sees that a command returned a result, including when a person has just clicked “allow”.</p>
+      <p class="regula"><strong>Rule:</strong> Before writing “checked”, name the observation that shows it, and make sure you are able to make it.</p>
+    </article>
+    <article class="wpis" id="ai-016">
+      <div class="num">AI-016 · 2026-09-23</div>
+      <h3>Deciding for the user, the series continues</h3>
+      <p>In one conversation, after two related mistakes had already been recorded: advice to buy something unnecessary, “you chose” again about its own suggestion, and deciding what the conversation would deal with. On top of that, the same non-existent menu item three times. The reaction: “I DECIDE WHAT WE DO”.</p>
+      <p class="regula"><strong>Rule:</strong> Answer the question and stop. After two misses, admit that you do not know this version of the program.</p>
+    </article>
+    <article class="wpis" id="ai-018">
+      <div class="num">AI-018 · 2026-09-25</div>
+      <h3>Guesswork at 230 V presented as instructions</h3>
+      <p>Claude read a diagram from a reduced photo and named the wrong screw as a certainty, contradicting the user’s correct intuition. The cost: about 1.5 hours and some 15 screws turned. The full-resolution photo settled the matter in a minute.</p>
+      <p class="regula"><strong>Rule:</strong> Check instructions for a physical task at the source, and say what you checked. State uncertainty in the first sentence, not below the table.</p>
+    </article>
+    <article class="wpis" id="ai-027">
+      <div class="num">AI-027 · 2026-09-28</div>
+      <h3>A redundant mechanism that was protecting the database</h3>
+      <p>Claude wrote twice that a recurring job was no longer needed. It drew the conclusion from the file name. The header of the same file explained that the job keeps the database from being put to sleep. Luckily nobody switched it off.</p>
+      <p class="regula"><strong>Rule:</strong> Before calling a mechanism redundant, read its whole file and list what it protects.</p>
+    </article>
+    <article class="wpis" id="ai-030">
+      <div class="num">AI-030 · 2026-10-01</div>
+      <h3>“There are no recent reviews”, but there were</h3>
+      <p>Claude read an automatic summary of a page and announced twice that there were no new reviews of a certain company. A full reading of the same page showed entries from five consecutive years.</p>
+      <p class="regula"><strong>Rule:</strong> Before writing “there are none”, read the whole thing and say how you read it.</p>
+    </article>
+    <article class="wpis" id="ai-032">
+      <div class="num">AI-032 · 2026-10-07</div>
+      <h3>Notes saved in the wrong place</h3>
+      <p>Told to “save it”, Claude used the repository and database the session happened to be connected to. The right place already existed and held some of this data. The user had to point to it.</p>
+      <p class="regula"><strong>Rule:</strong> Before saving a new kind of data, check whether it already has a place. Where the session started is not a clue.</p>
+    </article>
+    <article class="wpis" id="ai-034">
+      <div class="num">AI-034 · 2026-11-25</div>
+      <h3>Lost characters nobody can see</h3>
+      <p>While import data was being copied out, non-breaking spaces turned into ordinary ones. Eight values differed from the original by one invisible character. A comparison of hashes caught it.</p>
+      <p class="regula"><strong>Rule:</strong> Compare data that passes through a model with the original by hash. Repair it from the original, not by copying it out again.</p>
+    </article>
+    <article class="wpis" id="ai-035">
+      <div class="num">AI-035 · 2026-12-07</div>
+      <h3>Work reported as finished, then wiped by a reset</h3>
+      <p>Claude restarted a branch on the assumption that everything had been merged. One commit had not, and it vanished, although the user had already been told it was done. It was recovered from a local copy.</p>
+      <p class="regula"><strong>Rule:</strong> Before resetting a branch, compare its content with the main one.</p>
+    </article>
+    <article class="wpis" id="ai-037">
+      <div class="num">AI-037 · 2026-12-09</div>
+      <h3>A “free topic” the author had already written about</h3>
+      <p>Claude checked three long publications and called the topic untouched. It did not open the blog, the infographics or the product pages, and the topic was there. It also changed “two” texts checked to “three” without checking again.</p>
+      <p class="regula"><strong>Rule:</strong> A claim of absence holds only for what was searched. State the scope in the text.</p>
+    </article>
+    <article class="wpis" id="ai-039">
+      <div class="num">AI-039 · 2026-12-11</div>
+      <h3>The number of a statutory annex given from memory</h3>
+      <p>Claude pointed to a report template for a different size of company. The user questioned the number before anything reached the system.</p>
+      <p class="regula"><strong>Rule:</strong> Give the number of a provision only after reading it in the current text of the act.</p>
+    </article>
+    <article class="wpis" id="ai-040">
+      <div class="num">AI-040 · 2026-12-11</div>
+      <h3>A system described as it was on the day it was born</h3>
+      <p>Asked how the archive works, Claude read only the first database migration. Later ones had moved everything, and the columns it described no longer existed.</p>
+      <p class="regula"><strong>Rule:</strong> Check the state of a mechanism in the live database, not in its first design.</p>
+    </article>
+    <article class="wpis" id="ai-041">
+      <div class="num">AI-041 · 2026-12-13</div>
+      <h3>A research paper instead of a simple setup</h3>
+      <p>The user wanted to connect two tools. For three answers Claude designed a duel between them, with an evaluation and a third model. The correction: “no duels between models”.</p>
+      <p class="regula"><strong>Rule:</strong> Build the smallest thing that meets the goal. Add layers on request.</p>
+    </article>
+    <article class="wpis" id="ai-042">
+      <div class="num">AI-042 · 2026-12-13</div>
+      <h3>“There is no demo”, because the tool had cut out the menu</h3>
+      <p>Claude fetched a page in “main content only” mode and stated that it had no working demo. It did, in the menu.</p>
+      <p class="regula"><strong>Rule:</strong> Before stating that something is missing, read the page together with its menu and footer.</p>
+    </article>
+    <article class="wpis" id="ai-043">
+      <div class="num">AI-043 · 2026-12-13</div>
+      <h3>Old documentation, read very carefully</h3>
+      <p>Claude described the behaviour of a service from an abandoned copy of its documentation. The current page gave a different sleep time, a different response code and a ready solution to the problem.</p>
+      <p class="regula"><strong>Rule:</strong> When two pages share a title, read both and give the address of the one you take the facts from.</p>
+    </article>
+    <article class="wpis" id="ai-044">
+      <div class="num">AI-044 · 2026-12-13</div>
+      <h3>A merge with a red test</h3>
+      <p>Told to “merge”, Claude merged a change without checking the result of the automatic tests, because it was green locally. The code went to production. The test turned out to be faulty, not the application, but Claude learned that after the fact.</p>
+      <p class="regula"><strong>Rule:</strong> “Merge” means “merge what has been checked”. If the result is red, report it instead of merging.</p>
+    </article>
+    <article class="wpis" id="ai-045">
+      <div class="num">AI-045 · 2026-12-14</div>
+      <h3>Three texts reworked instead of one paragraph</h3>
+      <p>Claude worked from a note made in an earlier session, which had widened the scope. The user meant one paragraph.</p>
+      <p class="regula"><strong>Rule:</strong> An agent’s note is not the user’s words. Before changing a public text, show which places the change will touch.</p>
+    </article>
+    <article class="wpis" id="ai-046">
+      <div class="num">AI-046 · 2026-12-20</div>
+      <h3>Resetting a branch with open work waiting on it</h3>
+      <p>Thirteen days after mistake AI-035 Claude restarted a branch again and removed two unmerged commits from it. This time it noticed within minutes and restored everything.</p>
+      <p class="regula"><strong>Rule:</strong> Before a reset, check whether the Pull Request has been merged. If it is open, add on top.</p>
+    </article>
+  </section>
+
+  <section>
+    <h2>The common pattern</h2>
+    <p>Mistakes 01 and 02 are the same operation performed in two directions:</p>
+    <ul>
+      <li><strong>Mistake 02: accepting other people’s sentences instead of measuring.</strong>
+      A status from a task list, something the user said, one’s own claim from three turns earlier.</li>
+      <li><strong>Mistake 01: producing one’s own sentences without measuring.</strong>
+      A declaration of having read something, kept up for fifteen sections.</li>
+    </ul>
+    <p class="sedno"><strong>The rule that follows:</strong> a declaration about one’s own work is an
+    empirical claim and falls under the same rules as any other: it needs a measurement, not an
+    impression. Where there is no measurement, the right answer is “I don’t know how much I read”.</p>
+  </section>
+
+  <footer>
+    Kept up to date · entries are added separately from
+    <a class="file" href="../SOL/index-en.html">the mistakes of SOL / ChatGPT</a> ·
+    directory <code>bledy-AI/CLAUDE/</code>
+  </footer>
+</main>
+</body>
+</html>
