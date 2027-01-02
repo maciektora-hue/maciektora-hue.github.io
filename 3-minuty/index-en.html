@@ -75,7 +75,6 @@
 
     .back{padding:10px 0;color:var(--ink);text-decoration:none}
     .back:hover,.back:focus-visible{text-decoration:underline}
-    .topline .lang-switch{margin-left:auto!important}
     .hero{padding:58px 0 44px}
     h1{font-size:clamp(2.8rem,6.5vw,5.2rem)}
     .ver{margin:14px 0 0;color:var(--muted);font-size:.85rem}
@@ -96,7 +95,7 @@
     .steps p{margin:8px 0 0;max-width:480px}
     footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:.9rem}
     @media(max-width:720px){.steps{grid-template-columns:1fr}.hero{padding:40px 0 32px}article{grid-template-columns:1fr;padding:24px 0}.state{padding-top:0}}
-    @media(max-width:560px){.shell{width:min(100% - 32px,1180px);padding-top:18px}}
+    @media(max-width:560px){.shell{width:min(100% - 32px,1180px);padding-top:18px}.topline{flex-wrap:wrap;gap:4px 12px}.back{flex-basis:100%}.top-cv{margin-left:0;padding-left:0}.topline a.lang-switch{margin-left:auto!important}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 <style id="lang-switch-big">
@@ -109,12 +108,14 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <div class="shell">
     <div class="topline">
       <a class="back" href="../index-en.html">← home</a>
+      <a class="top-cv" href="../cv/index-en.html">CV →</a>
+      <a class="top-mail" href="https://www.linkedin.com/in/maciektora">LinkedIn</a>
       <a class="lang-switch" href="index.html" lang="pl" onclick="try{localStorage.setItem('jezyk','pl')}catch(e){}">Polski</a>
     </div>
     <header class="hero">
       <h1 id="masz-3-minuty">Got 3 minutes?</h1>
       <p class="hero-copy">I am a mathematician. The topics differ, the way of working does not. Below are five things: first what works, then what there is to read. For each one I say what I did and what the AI did.</p>
-      <p class="ver">Version: 01.04 · Date: 2026-12-28</p>
+      <p class="ver">Version: 01.05 · Date: 2027-01-02</p>
     </header>
     <main>
     <section>
