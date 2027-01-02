@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Shelf of shame — AI mistakes</title>
+  <!-- Wersja: 02.00 · Data: 2027-01-02 -->
   <link rel="alternate" hreflang="pl" href="index.html">
   <link rel="alternate" hreflang="en" href="index-en.html">
-  <meta name="description" content="An open register of mistakes made by AI models while working on this repository. Claude and SOL, kept separately.">
+  <meta name="description" content="Mistakes made by Claude, ChatGPT and me, collected across several independent projects. With numbers and quotes.">
   <style>
     :root{
       --bg:#1d1a16; --panel:#2a2520; --text:#ead7a8; --strong:#f3d796;
@@ -23,7 +24,7 @@
     .backlink{display:inline-block;color:var(--muted);text-decoration:none;
       border-bottom:1px solid var(--border);font-size:.9rem}
     .backlink:hover{color:var(--strong)}
-    .shelf{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+    .shelf{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
     a.slot{display:block;text-decoration:none;color:inherit;background:var(--panel);
       border:1px solid var(--border);border-radius:14px;padding:24px;transition:border-color .15s}
     a.slot:hover{border-color:var(--strong)}
@@ -44,6 +45,7 @@
     li{margin:0 0 .5rem}
     footer{color:var(--muted);font-size:.85rem;margin-top:2.4rem;
       padding-top:1.2rem;border-top:1px solid var(--border)}
+      .cap{margin:1rem 0 0;color:var(--muted);font-size:.95rem}
   </style>
 <style id="lang-switch-big">
 /* Duży, jednolity przełącznik języka na stronach głównych kafelków — 2026-09-28 */
@@ -56,106 +58,45 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <p style="margin:0 0 2rem;display:flex;gap:1.2rem;align-items:baseline"><a class="backlink" href="../index-en.html">← main page</a><a class="backlink lang-switch" href="index.html" lang="pl">Polski</a></p>
 
   <h1>Shelf of shame</h1>
-  <p class="lead">A register of the mistakes made while working on this repository and, since 2026-12-28, on a private one, anonymised.
-  Kept with numbers and quotes rather than apologies, because a register of mistakes without
-  numbers slides into a literary genre in which the author comes off rather well.
-  <strong>Three shelves since 2026-09-20:</strong> two models and the human who commissions the work.
-  The third was added because a register covering only the models measures half the system — an
-  instruction that says something other than what its author means yields a bad result however
-  faultlessly it is carried out. The model counters were reset deliberately — see the note below.</p>
-  <p><strong>The numbers on both sides measure volume of work, not quality of model.</strong>
-  SOL built this repository — set up the GitHub, laid out the structure, ran the migration.
-  Claude arrived later and cleans up after finished work, which is the easier role and offers
-  fewer chances to go wrong. Whoever built nothing has nothing to break. Comparing the length
-  of the two lists without that caveat is a conclusion drawn from incomplete data — precisely
-  what both shelves exist to criticise.</p>
+  <p class="lead">This register was built in the thick of the work, across several independent projects. It holds mistakes made by Claude, by ChatGPT and one of my own, with numbers and quotes and no apologies.</p>
 
   <div class="shelf">
     <a class="slot" href="CLAUDE/">
       <div class="who">Claude</div>
-      <h2>Repository review</h2>
-      <div class="count">35 <small>entries · 26 private</small></div>
-      <p>Reporting “read in full” at 20.4% actually read. Four errata about a single
-      database token, ending in a recommendation to destroy the database where
-      invalidating a key would have done. Declaring eleven files dead without reading
-      the audit that sat in the same directory.</p>
+      <div class="count">35 <small>entries</small></div>
+      <p>Reporting “read in full” at 20.4% actually read. Advice to delete a database when revoking a key would have done.</p>
       <div class="enter">OPEN →</div>
-      <p class="pl-note">Entries are in Polish.</p>
     </a>
 
     <a class="slot" href="SOL/">
       <div class="who">SOL / ChatGPT</div>
-      <h2>Build and migration</h2>
-      <div class="count">52 <small>items · 17 private</small></div>
-      <p>A Mars mission instead of one <code>UPDATE</code>. A dozen prompts for a single
-      SQL command. <code>tags</code> confused with <code>playlist_tags</code>. Reconstructing
-      the system from the files next to it instead of reading the database.</p>
+      <div class="count">52 <small>items</small></div>
+      <p>A Mars mission instead of one <code>UPDATE</code>. A dozen prompts for a single SQL command.</p>
       <div class="enter">OPEN →</div>
-      <p class="pl-note">Entries are in Polish.</p>
     </a>
 
-  <a class="slot" href="MACIEK/">
+    <a class="slot" href="MACIEK/">
       <div class="who">Maciek</div>
-      <h2>Commissioning</h2>
       <div class="count">1 <small>entry</small></div>
-      <p>The rule handed to the model spoke about file names when it meant web addresses.
-      It survived two documents marked BINDING, a CI guard and an entire cleanup session —
-      because on paper it was consistent, just about the wrong thing.
-      <em>Entry in Polish.</em></p>
+      <p>I wrote about file names when I meant web addresses. The model did exactly what I said.</p>
       <div class="enter">OPEN →</div>
-  </a>
+    </a>
   </div>
+  <p class="cap">The number of entries shows how much work each did, not which model is better. Entries are in Polish.</p>
 
   <section class="note">
-    <h2>Why it is on display</h2>
-    <p>Because otherwise it does not work. A register of mistakes kept privately serves
-    the feeling of keeping one. Put on display, it forces a number instead of an
-    impression — and forces the complaint to be recorded in the words in which it was
-    made, not in softened ones.</p>
-    <p>Three rules govern this shelf:</p>
+    <h2>What it taught me</h2>
+    <p>Most of these mistakes are the same move: AI <strong>guesses from whatever lies nearby instead of checking the source</strong>. The right measurement was within reach, and nobody reached for it. So I turn mistakes into rules, and “done” counts only after a check.</p>
+  </section>
+
+  <section class="note">
+    <h2>House rules</h2>
     <ul>
-      <li><strong>The number before the adjective.</strong> Not “I read quite a lot”,
-      but 10 files out of 147.</li>
-      <li><strong>Errata, never overwrite.</strong> A wrong entry stays; the correction
-      is added underneath. A shelf you can quietly take an exhibit off is not a shelf of shame.</li>
-      <li><strong>Quote, not paraphrase.</strong> The user’s complaint goes in verbatim.</li>
+      <li><strong>The number before the adjective.</strong> Not “I read quite a lot”, but 10 files out of 147.</li>
+      <li><strong>Quote, not paraphrase.</strong> The complaint stays in the words in which it was made.</li>
+      <li><strong>Exhibits are never removed.</strong> A wrong entry stays, and the correction goes underneath.</li>
     </ul>
   </section>
-
-  <section class="note">
-    <h2>Counters reset on purpose</h2>
-    <p>Both shelves start from zero. Moving to <strong>Claude Code</strong> and, on
-    SOL’s side, to <strong>Codex</strong>, the author decided to go through all the
-    mistakes again from the beginning — and <strong>deliberately did not copy over the
-    custom instructions</strong> or the working knowledge accumulated earlier.</p>
-    <p>So the entries here are not made against project rules handed over at the start.
-    They are made where there were no rules at the start — and they show what a model
-    does before anything has been explained to it.</p>
-    <p>Hence something that would otherwise look like coincidence: the rule “read every
-    document separately and in full, no heuristics from the title” <strong>was already
-    written down</strong> in the project archive, in the <code>memento</code> of
-    2026-09-07, section 12. Claude never received it, broke it three times, and had to be
-    told it from scratch. That is not evidence the rule is unnecessary. It is a measurement
-    of what its absence costs.</p>
-    <p>The shelf therefore grows twice over: once as shame, once as <strong>a list of rules
-    to hand over at the start</strong>. The second function does not cancel the first and
-    is not an excuse for it.</p>
-  </section>
-
-  <section class="note">
-    <h2>The shared pattern</h2>
-    <p>Despite different models and different tasks, most entries on both sides come down
-    to one move: <strong>reconstructing the state of things from something standing next to
-    it, instead of reading the state itself.</strong></p>
-    <p>For SOL it was reading CSV files instead of the SQL table it had been asked about.
-    For Claude — copying a status from a to-do list instead of checking the database, and
-    reporting an impression of reading instead of counting the files. Each time the proper
-    measurement was available, and each time a substitute was reached for instead.</p>
-  </section>
-
-  <footer>
-    Directory <code>bledy-AI/</code> · entries added as they occur, kept separately for each model
-  </footer>
 </main>
 </body>
 </html>

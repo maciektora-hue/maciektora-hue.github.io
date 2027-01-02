@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Półka wstydu — błędy AI</title>
+  <!-- Wersja: 02.00 · Data: 2027-01-02 -->
   <link rel="alternate" hreflang="pl" href="index.html">
   <link rel="alternate" hreflang="en" href="index-en.html">
-  <meta name="description" content="Jawny rejestr błędów popełnionych przez AI przy pracy nad tym repozytorium. Osobno Claude, osobno SOL / ChatGPT.">
+  <meta name="description" content="Błędy Claude, ChatGPT i moje, zebrane w kilku niezależnych projektach. Z liczbami i cytatami.">
   <style>
     :root{
       --bg:#1d1a16; --panel:#2a2520; --text:#ead7a8; --strong:#f3d796;
@@ -23,7 +24,7 @@
     .backlink{display:inline-block;color:var(--muted);text-decoration:none;
       border-bottom:1px solid var(--border);margin-bottom:2rem;font-size:.9rem}
     .backlink:hover{color:var(--strong)}
-    .shelf{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+    .shelf{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
     a.slot{display:block;text-decoration:none;color:inherit;background:var(--panel);
       border:1px solid var(--border);border-radius:14px;padding:24px;transition:border-color .15s}
     a.slot:hover{border-color:var(--strong)}
@@ -43,6 +44,7 @@
     li{margin:0 0 .5rem}
     footer{color:var(--muted);font-size:.85rem;margin-top:2.4rem;
       padding-top:1.2rem;border-top:1px solid var(--border)}
+      .cap{margin:1rem 0 0;color:var(--muted);font-size:.95rem}
   </style>
 <style id="lang-switch-big">
 /* Duży, jednolity przełącznik języka na stronach głównych kafelków — 2026-09-28 */
@@ -55,104 +57,45 @@ a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
   <p style="margin:0 0 2rem;display:flex;gap:1.2rem;align-items:baseline"><a class="backlink" style="margin:0" href="../">← wejście główne</a><a class="backlink lang-switch" style="margin:0" href="index-en.html" lang="en">English</a></p>
 
   <h1>Półka wstydu</h1>
-  <p class="lead">Rejestr błędów popełnionych przy pracy nad tym repozytorium, a od 2026-12-28 także nad prywatnym, po anonimizacji.
-  Prowadzony z liczbami i cytatami, nie z przeprosinami — bo rejestr błędów bez liczb osuwa się
-  w gatunek literacki, w którym autor wypada sympatycznie.
-  <strong>Trzy półki od 2026-09-20:</strong> dwa modele i człowiek, który to zleca. Trzecia doszła,
-  bo rejestr obejmujący wyłącznie modele mierzy połowę układu — polecenie, które mówi co innego,
-  niż zleceniodawca ma na myśli, daje zły wynik choćby było wykonane bez zarzutu.
-  Liczniki modeli wyzerowane celowo — nota niżej.</p>
-  <p><strong>Liczby po obu stronach mierzą objętość pracy, nie jakość modelu.</strong>
-  To repozytorium zbudował SOL — zakładał GitHuba, stawiał strukturę, przeprowadzał migrację.
-  Claude przyszedł później i sprząta po gotowym, co jest łatwiejszą rolą i daje mniej okazji do pomyłki.
-  Kto nic nie postawił, nie ma czego zepsuć. Porównywanie długości obu list bez tego zastrzeżenia
-  jest wnioskiem z niepełnych danych, czyli dokładnie tym, co obie półki piętnują.</p>
+  <p class="lead">Rejestr powstawał w boju, w kilku niezależnych projektach. Są tu błędy Claude, ChatGPT i mój własny, zapisane z liczbami i cytatami, bez przeprosin.</p>
 
   <div class="shelf">
     <a class="slot" href="CLAUDE/">
       <div class="who">Claude</div>
-      <h2>Przegląd repozytorium</h2>
-      <div class="count">35 <small>wpisów · 26 z prywatnego</small></div>
-      <p>Zauważenie sprzeczności między poleceniem a stałą zasadą użytkownika
-      i wykonanie polecenia mimo to, bez jednego pytania.
-      Zgłaszanie „przeczytane w całości” przy 20,4% przeczytanego.
-      Cztery erraty wokół jednego tokena i zalecenie skasowania bazy danych
-      tam, gdzie wystarczyło unieważnić klucz. Ogłoszenie jedenastu plików martwymi
-      bez przeczytania audytu, który leżał w tym samym katalogu.</p>
+      <div class="count">35 <small>wpisów</small></div>
+      <p>Raport „przeczytane w całości” przy 20,4% przeczytanego. Rada, żeby skasować bazę danych, gdy wystarczyło unieważnić klucz.</p>
       <div class="enter">OTWÓRZ →</div>
     </a>
 
     <a class="slot" href="SOL/">
       <div class="who">SOL / ChatGPT</div>
-      <h2>Budowa i migracja</h2>
-      <div class="count">52 <small>pozycje · 17 z prywatnego</small></div>
-      <p>Misja na Marsa zamiast jednego <code>UPDATE</code>. Kilkanaście promptów
-      na jedną komendę SQL. Pomylenie <code>tags</code> z <code>playlist_tags</code>.
-      Rekonstruowanie systemu z plików obok zamiast odczytu bazy.</p>
+      <div class="count">52 <small>pozycje</small></div>
+      <p>Misja na Marsa zamiast jednego <code>UPDATE</code>. Kilkanaście promptów na jedną komendę SQL.</p>
       <div class="enter">OTWÓRZ →</div>
     </a>
 
-  <a class="slot" href="MACIEK/">
+    <a class="slot" href="MACIEK/">
       <div class="who">Maciek</div>
-      <h2>Zlecanie</h2>
       <div class="count">1 <small>wpis</small></div>
-      <p>Zasada przekazana modelowi mówiła o nazwach plików, a chodziło o adresy WWW.
-      Przeżyła dwie dokumentacje ze statusem OBOWIĄZUJĄCA, strażnika CI i całą sesję
-      sprzątania — bo na papierze była spójna, tylko nie o tym.</p>
+      <p>Napisałem o nazwach plików, a chodziło mi o adresy stron. Model wykonał polecenie dosłownie.</p>
       <div class="enter">OTWÓRZ →</div>
-  </a>
+    </a>
   </div>
+  <p class="cap">Liczba wpisów mówi, ile kto pracował, a nie który model jest lepszy.</p>
 
   <section class="note">
-    <h2>Po co to stoi na widoku</h2>
-    <p>Bo inaczej nie działa. Rejestr błędów trzymany prywatnie służy poczuciu,
-    że się go prowadzi. Wystawiony — zmusza do podawania liczby zamiast wrażenia,
-    i do zapisania zarzutu w brzmieniu, w jakim padł, a nie w złagodzonym.</p>
-    <p>Zasady tej półki są trzy:</p>
+    <h2>Czego mnie to nauczyło</h2>
+    <p>Większość tych błędów to jeden i ten sam ruch: AI <strong>zgaduje z tego, co leży obok, zamiast sprawdzić u źródła</strong>. Właściwy pomiar był pod ręką, tylko nikt po niego nie sięgnął. Dlatego z błędów robię reguły, a „gotowe” uznaję dopiero po sprawdzeniu.</p>
+  </section>
+
+  <section class="note">
+    <h2>Zasady półki</h2>
     <ul>
-      <li><strong>Liczba przed przymiotnikiem.</strong> Nie „przeczytałem sporo”,
-      tylko 10 plików ze 147.</li>
-      <li><strong>Errata zamiast nadpisania.</strong> Błędny wpis zostaje, korekta
-      dopisuje się pod nim. Półka, z której da się zdjąć eksponat, nie jest półką wstydu.</li>
-      <li><strong>Cytat zamiast streszczenia.</strong> Zarzut użytkownika trafia
-      tu w oryginale.</li>
+      <li><strong>Liczba przed przymiotnikiem.</strong> Nie „przeczytałem sporo”, tylko 10 plików ze 147.</li>
+      <li><strong>Cytat zamiast streszczenia.</strong> Zarzut zostaje w brzmieniu, w jakim padł.</li>
+      <li><strong>Eksponatów się nie zdejmuje.</strong> Błędny wpis zostaje, a korekta trafia pod niego.</li>
     </ul>
   </section>
-
-  <section class="note">
-    <h2>Liczniki wyzerowane celowo</h2>
-    <p>Obie półki startują od nowa. W ramach przejścia na <strong>Claude Code</strong>
-    i na <strong>Codex</strong> po stronie SOL-a postanowiłem przejść wszystkie błędy
-    jeszcze raz, od początku — i <strong>celowo nie skopiowałem custom instructions
-    ani wypracowanych wcześniej informacji dla asystenta</strong>.</p>
-    <p>To znaczy, że wpisy na tych półkach nie powstają wbrew regułom projektu
-    przekazanym na wejściu. Powstają tam, gdzie reguł na wejściu nie było — i pokazują,
-    co model robi, zanim mu się cokolwiek wytłumaczy.</p>
-    <p>Stąd rzecz, która bez tej noty wygląda na zbieg okoliczności: zasada
-    „czytaj każdy dokument osobno i w całości, bez heurystyk z tytułu” <strong>była już
-    zapisana</strong> w archiwum projektu, w <code>memento</code> z 2026-09-07, sekcja 12.
-    Claude jej nie dostał i złamał ją trzy razy, po czym trzeba mu ją było podyktować
-    od zera. To nie jest dowód, że reguła jest zbędna. To pomiar tego, ile kosztuje
-    jej brak.</p>
-    <p>Półka rośnie więc dwa razy: raz jako wstyd, drugi raz jako <strong>lista reguł,
-    które trzeba będzie przekazać na wejściu</strong>. Druga funkcja nie unieważnia
-    pierwszej i nie jest dla niej wymówką.</p>
-  </section>
-
-  <section class="note">
-    <h2>Wzorzec wspólny obu półek</h2>
-    <p>Mimo różnych modeli i różnych zadań większość wpisów po obu stronach sprowadza
-    się do jednego ruchu: <strong>rekonstruowania stanu rzeczy z czegoś, co stoi obok,
-    zamiast odczytania samego stanu.</strong></p>
-    <p>U SOL-a było to czytanie plików CSV zamiast tabeli SQL, o którą pytano.
-    U Claude'a — przepisywanie statusu z listy zadań zamiast sprawdzenia bazy,
-    i raportowanie wrażenia z lektury zamiast policzenia plików. Za każdym razem
-    dostępny był właściwy pomiar i za każdym razem sięgnięto po substytut.</p>
-  </section>
-
-  <footer>
-    Katalog <code>bledy-AI/</code> · wpisy dokładane na bieżąco, osobno dla każdego modelu
-  </footer>
 </main>
 </body>
 </html>
