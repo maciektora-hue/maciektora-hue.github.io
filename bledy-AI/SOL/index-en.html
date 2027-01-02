@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shelf of shame: the mistakes of SOL / ChatGPT</title>
+  <!-- Wersja: 01.00 · Data: 2027-01-02 -->
+  <link rel="alternate" hreflang="pl" href="index.html">
+  <link rel="alternate" hreflang="en" href="index-en.html">
+  <meta name="description" content="A register of mistakes made by SOL / ChatGPT across several independent projects.">
+  <style>
+    :root {
+      --bg: #18231f;
+      --panel: #223129;
+      --text: #ead7a8;
+      --strong: #f3d796;
+      --muted: #b9aa82;
+      --border: #44564b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+    h1, h2 { color: var(--strong); line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 5vw, 3.3rem); margin-bottom: .4rem; }
+    .lead { color: var(--muted); margin: 0 0 2rem; }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    ol { margin: 0; padding-left: 1.5rem; }
+    li { margin: 0 0 1rem; }
+    strong { color: var(--strong); }
+    .summary {
+      margin-top: 2rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .wpis{padding:1.1rem 0;border-top:1px solid var(--border)}
+    .wpis h3{color:var(--strong);font-size:1.05rem;line-height:1.3;margin:.2rem 0 .4rem}
+    .wpis p{margin:0}
+    .wpis .regula{margin-top:.5rem;color:var(--muted)}
+    .num{color:var(--muted);font-weight:700;letter-spacing:.06em;font-size:.8rem}
+    section + section{margin-top:1.6rem}
+  </style>
+<style id="lang-switch-big">
+/* Duży, jednolity przełącznik języka na stronach głównych kafelków — 2026-09-28 */
+a.lang-switch{display:inline-flex!important;align-items:center;justify-content:center;padding:10px 18px!important;margin:0!important;border:2px solid currentColor!important;border-radius:999px!important;font:800 1rem/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.04em;text-transform:none!important;text-decoration:none!important;white-space:nowrap}
+a.lang-switch:hover,a.lang-switch:focus-visible{opacity:.8}
+</style>
+</head>
+<body>
+<main>
+  <p style="margin:0 0 2rem;display:flex;gap:1.2rem;align-items:baseline"><a style="color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border);font-size:.9rem" href="../index-en.html">← shelf of shame</a><a class="lang-switch" style="color:var(--muted)" href="index.html" lang="pl">Polski</a></p>
+
+  <h1>The mistakes of SOL / ChatGPT</h1>
+  <p class="lead">Collected across several independent projects. The list is long because SOL built a lot,
+  not because it is the worse model. Next door are <a href="../CLAUDE/index-en.html" style="color:var(--strong)">Claude’s mistakes</a>.</p>
+
+  <section>
+    <ol>
+      <li><strong>Not reading the whole first message carefully.</strong> It caught a technical fragment and lost the overall sense: fitting the “Song analysis” project into the existing architecture of the site.</li>
+      <li><strong>Inventing a technical solution too early.</strong> Instead of looking at the structure of the repository first, it started tinkering with extra directories and mechanisms.</li>
+      <li><strong>Proposing the directories <code>piosenki/slowa/</code> and <code>piosenki/audio/</code>.</strong> There was no need for them.</li>
+      <li><strong>Heading for a “stable latest URL” mechanism.</strong> The task was mainly about navigation and joining two existing landing pages. The mistake was building a mechanism of its own instead of the navigation that was ordered, not the idea of stable addresses itself. That one is a binding rule, as the last items on this list show.</li>
+      <li><strong>Trying to use <code>create_tree</code>.</strong> It was out of proportion to the simple task of editing a few files.</li>
+      <li><strong>Using <code>create_tree</code> incorrectly.</strong> The operation ended with error 422.</li>
+      <li><strong>Blocking its own further work with an error.</strong> After the error the Failure Latch kicked in and further operations had to be abandoned.</li>
+      <li><strong>Treating a 404 for <code>piosenki/index.html</code> as a problem.</strong> The absence of that file was expected and part of the task, because the file was yet to be created.</li>
+      <li><strong>Fixating on the question “does the file exist?”.</strong> The question to keep in mind was “what needs to be done with the whole structure?”.</li>
+      <li><strong>Reading the instruction “look at what is on GitHub” too narrowly.</strong> It checked single items instead of quickly comparing the main sections and their index pages.</li>
+      <li><strong>No simple comparison at the start:</strong> root / <code>cv/</code> / <code>audhd/</code> / <code>rosja/</code> / <code>piosenki/</code>.</li>
+      <li><strong>Needlessly returning to the fact that <code>piosenki/index.html</code> does not exist.</strong> It should have gone on to create it, following the existing patterns.</li>
+      <li><strong>Reducing the whole task to “a pair of PL/EN index pages is missing”.</strong> The task also covered a description of the project, two existing landing pages, links from the main index pages, language switches and sensible navigation.</li>
+      <li><strong>Not respecting straight away the ban on using the name Spotify in the public description of the project.</strong></li>
+      <li><strong>Not taking into account straight away the history of a single “Liked songs” list and its natural chronological axis.</strong></li>
+      <li><strong>The wrong order of work.</strong> Understanding the task should have come first, then a look at a few model files, and only then changes.</li>
+      <li><strong>Overcomplicating a simple task.</strong> A few simple file operations were turned into a needlessly elaborate procedure.</li>
+      <li><strong>Answering a problem created by the AI instead of the user’s problem.</strong> This was the overriding mistake of the whole episode.</li>
+      <li><strong>Not checking fresh information about the solution of the Navier–Stokes problem.</strong> Shown current information, I answered from outdated knowledge and scepticism instead of first verifying the present state. As a result I wrongly suggested that there was no published proof, although OpenAI had just announced its publication.</li>
+      <li id="misja-na-marsa"><strong>Designing a Mars mission instead of a simple <code>UPDATE</code>.</strong> The task was to add two translations to each existing row, matched by <code>section_id</code>. What came out instead was a procedural plan on the scale of a Mars programme: <ol><li>file preflight,</li><li>live SQL preflight,</li><li>comparison of source fields,</li><li>planning a schema migration although nothing confirmed the need for one,</li><li>verification of the new columns,</li><li>verification that they are empty,</li><li>a separate transaction,</li><li>verification before commit,</li><li>commit,</li><li>full read-back,</li><li>1:1 comparison after commit.</li></ol> In practice a simple export of about a thousand pairs of values was treated like this: first the flight to Mars, then colonisation, then an analysis of the atmosphere, and finally a commission to check whether Mars still exists. The mistake was not caution. It was a complete loss of proportion between the risk of the task and the size of the procedure.</li>
+      <li><strong>Sending 958 remote <code>UPDATE</code>s without batching and without a progress counter.</strong> The export of translations was launched through free GitHub Actions to a free Turso as a single <code>executemany</code> covering 958 records, which is in practice about 980 commands, with one <code>COMMIT</code> at the very end. No counter was added, no progress logging and no division into batches of, say, 50–100 records. So for many minutes nobody knew whether the process was really carrying out further updates, waiting for the network, being throttled by the service or hanging. This is a design mistake: a long remote operation should have been observable and sensibly portioned from the start.</li>
+      <li><strong>Describing a playlist import in a way that suggested adding songs by hand, one at a time.</strong> From the start the user had talked about whole playlists and about exporting and importing files. The answer with “one URL per line” was put so that it sounded like handling every song separately, instead of saying clearly: one file = one whole playlist.</li>
+      <li><strong>Creating an empty dummy playlist file before collecting the data.</strong> <code>SOL_playlista-wyspa-glebi-FreeYourMusic-v01-2026-09-09.csv</code>, 11 bytes in size, appeared on GitHub before the actual set of records had been settled and assembled. It was saved too early and without finished content.</li>
+      <li><strong>Starting to produce a file before finishing the survey of sources.</strong> Instead of first establishing exactly where to get the mapping island → audio → song → URL, I started creating the file and only later looked for the data needed to fill it.</li>
+      <li><strong>Needlessly going for the 3-megabyte <code>audio_features_v08.csv</code>.</strong> After being told that the right mappings already existed in the data structure, I started on re-reading a large audio file instead of first checking the ready-made keys and the SQL database.</li>
+      <li><strong>Confusing the term “Middle End” with a CSV file of a similar name.</strong> The user was talking about the <code>middleend</code> table in SQL. I opened <code>sol-middleend-CSV-v08-11.csv</code> on GitHub and treated it as the real Middle End. That was a category mistake: an export or working file is not a table in a live database.</li>
+      <li><strong>Drawing conclusions about the Middle End schema from the wrong object.</strong> After reading the CSV I stated that “the Middle End has no columns with YouTube or Spotify URLs”. That claim had not been verified for the SQL table and should not have been presented as fact.</li>
+      <li><strong>Not reading the actual SQL table despite the user’s literal instruction.</strong> The user said explicitly: write nothing to the Middle End, only read it and check its current state. Instead of running a <code>SELECT</code> on the SQL table, I went back to the files on GitHub.</li>
+      <li><strong>Building a further explanation of the architecture on a false basis.</strong> I described the relation “YouTube ID on the audio side, Spotify ID on the Middle End side, <code>utwu_id</code> as the bridge” from working files, although the task concerned the state of the actual SQL table. Even if part of that relation may be true, it had not been verified in the right source at the time.</li>
+      <li><strong>Repeating the old pattern: instead of reading the right source first, I began reconstructing the system from the artefacts around it.</strong> With hundreds of files in the repository, this approach produces false certainty and ever more side branches of work. Here the right source was the SQL table, not the neighbouring CSV, TSV and Python files.</li>
+      <li><strong>Verifying the same fact and the same data over and over.</strong> After a correct reading of the source came further, needless rounds of checks: checking the same file again, separately counting records a query had already returned, checking whether records taken from SQL had really ended up in the file, and then checking the same thing again after further operations. This did not make anything noticeably safer. It multiplied tool calls, waiting time and the risk of the conversation hanging. For simple operations the rule is: one reading of the right source, one change, and extra verification only when there is a specific reason or a real risk of error.</li>
+      <li><strong>Importing three bridge playlists against the project’s current documentation.</strong> The first dry run did not handle empty <code>id</code> values as the existing instructions require. The final write partly used the old <code>playlist.tags</code>/<code>external_url</code> layer instead of the active <code>playlist.playlist_tags</code>, and the source files also stayed in <code>piosenki/</code> instead of only in <code>dane-robocze</code>. The import did not create any <code>middle_end</code> records. A separate mistake was the later suggestion that unrecognised songs should then be added to <code>middle_end</code>, which this procedure does not allow.</li>
+      <li><strong>No stable web address for the Navier–Stokes essays.</strong> The texts were published at addresses with the version number and date in the file name: <code>navier-stokes-esej-dla-niematematyka-v02_00-2026-09-09.html</code> and its English counterpart. Every correction of the text therefore invalidated the link sent out earlier, because a file with a new name was created and the old one either disappeared or stayed as an outdated copy. The binding rule is the opposite: the file name is constant, and the version number and date live in the header inside the document. The stable entrance <code>rownania/navier-stokes/</code> came only later, as a patch for this mistake and not as the original design of the addresses.</li>
+      <li><strong>THE STABLE ADDRESS OF THE CV WAS A PHYSICAL COPY OF THE FILE, NOT A REDIRECT.</strong>
+      At <code>cv/seventeen-and-seventeen/index.html</code> there was no redirect but
+      <strong>a second, full copy of the content</strong>: 96 kilobytes of duplicated HTML, living in parallel
+      with the source file in <code>cv/</code>.
+      <strong>THAT IS NOT A STABLE ADDRESS. THAT IS TWO DOCUMENTS PRETENDING TO BE ONE.</strong>
+      A stable address should point to content, never duplicate it: the moment it is duplicated there are two
+      sources of truth, and the first edit of either one makes them drift apart silently, with no sign of an error.
+      From the outside the two addresses cannot be told apart, and nobody knows which one is binding.
+      The drift had already begun: the copies differed in the <code>robots: noindex</code> tag, present in only one of them.
+      The mistake weighs more because this is a <strong>CV</strong>, a document sent out to other people,
+      where the question “which version is the recipient actually reading” is not academic.
+      Right next to it, in the same directory, <code>cv/cv/index.html</code> had been done correctly from the start,
+      as a redirect. So what was missing was not a pattern to copy, but an understanding of why it exists.
+      Corrected 2026-09-19: the copy was replaced with a redirect.</li>
+      <li><strong>A one-off migration workflow left switched on for good, with a bare <code>on: push</code>.</strong>
+      <code>unpack-walkaosql.yml</code> unpacked a dump of the old database and cut it into one file per table for
+      the migration to Supabase. The migration ended on <strong>2026-09-12</strong>, as recorded in its own file
+      <code>dane-archiwalne/walkaosql/SOL-import-supabase-wynik-koncowy-2026-09-12.md</code>: 27/27 tables, 15071/15071 rows, difference zero.
+      The workflow was not switched off then. For another <strong>78 commits</strong> it fired at every save,
+      unpacked 2.3 MB, ground through three Python scripts and ended with the message <code>No changes to commit</code>.
+      Eighty runs with zero result.
+      It was also the only workflow in the repository with <strong>a bare <code>on: push</code> and no filter on paths or branches</strong>,
+      so it woke at every push to every branch, working ones included, while holding the
+      <code>contents: write</code> permission for a job that had had nothing to do for a week.
+      Separately: the same database dump sits in the repository in three copies with an identical checksum, as <code>.sql</code>,
+      <code>.zip</code> and the generated <code>rozpakowane/</code>, which makes 29 MB for the directory of a finished migration.
+      <strong>A one-off job must switch itself off or be removed once it is done.</strong>
+      This is the second such case in this repository: <code>sol-build-navier-stokes-zip-once.yml</code> had the opposite fault
+      and never ran, because it was waiting for a file that did not exist.
+      Workflow removed 2026-09-19; the generated files stay.</li>
+    </ol>
+
+    <p class="summary"><strong>The biggest overriding mistake:</strong> not sticking to the user’s goal, and starting to design its own version of the task instead of literally doing what was ordered.</p>
+  </section>
+
+  <section id="prywatne">
+    <h2 style="margin-top:0">From a private repository: 17 mistakes by SOL</h2>
+    <p class="lead">The other repository is closed, but the shame is meant to be public. Names of companies, people, places and services, and access details, have been removed. The mistakes, numbers and rules remain. The numbering comes from a private register shared by both models, so it has gaps.
+    For AI-002 and AI-003 the culprit was established from circumstantial evidence.</p>
+    <article class="wpis" id="ai-002">
+      <div class="num">AI-002 · 2026-09-14</div>
+      <h3>The first identifier that came along</h3>
+      <p>SOL took from a tool’s response the first string that looked like an identifier. It was the number of the technical wrapper, not of the record. The database rejected the whole batch, so nothing was lost.</p>
+      <p class="regula"><strong>Rule:</strong> Read a value from a named field, not by matching a pattern against the whole response.</p>
+    </article>
+    <article class="wpis" id="ai-003">
+      <div class="num">AI-003 · 2026-09-14</div>
+      <h3>An hour of configuration nobody needed</h3>
+      <p>A temporary key was enough for a one-off import. SOL led the user through accounts, e-mail invitations and mail limits, and then had them paste the key again every time the window was closed.</p>
+      <p class="regula"><strong>Rule:</strong> Keep a one-off import apart from ordinary sign-in. Run a long process in the background from the start, with its progress saved.</p>
+    </article>
+    <article class="wpis" id="ai-013">
+      <div class="num">AI-013 · 2026-09-23</div>
+      <h3>A list of permissions joined by name</h3>
+      <p>The panel linked people to pages by a name that can be changed. Two identical names would have given a misleading list. Access itself worked correctly, and the mistake was caught before deployment.</p>
+      <p class="regula"><strong>Rule:</strong> Join on a constant key. A name is only a description.</p>
+    </article>
+    <article class="wpis" id="ai-014">
+      <div class="num">AI-014 · 2026-09-23</div>
+      <h3>A valid file with incomplete content</h3>
+      <p>The package exceeded the response limit and one of the files arrived altered. The format was valid, so nothing protested. A check after saving caught it, before deployment.</p>
+      <p class="regula"><strong>Rule:</strong> Compare file hashes before sending and after. Valid syntax does not prove completeness.</p>
+    </article>
+    <article class="wpis" id="ai-015">
+      <div class="num">AI-015 · 2026-09-23</div>
+      <h3>A connection tested everywhere except the target</h3>
+      <p>SOL assumed that the system certificates were enough for a secure connection to the database. Tests on a local database could not reveal otherwise. Only a test against the real server did, still before deployment.</p>
+      <p class="regula"><strong>Rule:</strong> Test the real connection to the target service. Fix the certificate, do not switch off verification.</p>
+    </article>
+    <article class="wpis" id="ai-017">
+      <div class="num">AI-017 · 2026-09-24</div>
+      <h3>A test that broke two things at once</h3>
+      <p>The test was meant to check one database rule, but its data also broke another, which fired first. The database was right and the test was not.</p>
+      <p class="regula"><strong>Rule:</strong> A negative case should violate exactly one constraint.</p>
+    </article>
+    <article class="wpis" id="ai-019">
+      <div class="num">AI-019 · 2026-09-27</div>
+      <h3>A test that did not clean up after itself</h3>
+      <p>The test removed its database but left behind the technical accounts it had created. The next tests tripped over them, although they were correct themselves.</p>
+      <p class="regula"><strong>Rule:</strong> Remove everything the test created, and only that.</p>
+    </article>
+    <article class="wpis" id="ai-020">
+      <div class="num">AI-020 · 2026-09-27</div>
+      <h3>A mandatory field, contrary to what was agreed</h3>
+      <p>The agreed design allowed an empty field in a special case. SOL made it mandatory. Three records would not have passed the import without making up data. It was caught before the import.</p>
+      <p class="regula"><strong>Rule:</strong> Before an import, compare the table’s constraints with all the source records.</p>
+    </article>
+    <article class="wpis" id="ai-021">
+      <div class="num">AI-021 · 2026-09-27</div>
+      <h3>Tags readable only by a parser</h3>
+      <p>Instead of short names SOL stored technical XML paths in the database, 778 of them. The data was complete and practically useless to a human, although readability had been an explicit requirement.</p>
+      <p class="regula"><strong>Rule:</strong> Before an import, look at the result through the user’s eyes. A matching checksum does not mean it is useful.</p>
+    </article>
+    <article class="wpis" id="ai-022">
+      <div class="num">AI-022 · 2026-09-27</div>
+      <h3>A database as a copy of an official form</h3>
+      <p>SOL turned every field of an official schema into a column before looking at real documents. The result was wide tables full of fields nobody uses. The user stopped the design before deployment.</p>
+      <p class="regula"><strong>Rule:</strong> Design from real documents, and leave the official schema for export and validation.</p>
+    </article>
+    <article class="wpis" id="ai-023">
+      <div class="num">AI-023 · 2026-09-28</div>
+      <h3>A question that had already been answered</h3>
+      <p>SOL asked again about a settled fact, because nobody had saved the answer in the database. The user pointed out that they were answering this question yet again.</p>
+      <p class="regula"><strong>Rule:</strong> Save a finding at once where the next conversation will find it, and read the findings before asking.</p>
+    </article>
+    <article class="wpis" id="ai-024">
+      <div class="num">AI-024 · 2026-09-28</div>
+      <h3>A nickname in place of the full name</h3>
+      <p>Five working files were given a short name from the dictionary instead of the full one. The validator did not reject them, because it checks the format, not the truth. While repairing this SOL made the opposite mistake and put the full name where the short one was meant to stay.</p>
+      <p class="regula"><strong>Rule:</strong> A working name and a full name are two separate fields. Validating the format does not check the content.</p>
+    </article>
+    <article class="wpis" id="ai-025">
+      <div class="num">AI-025 · 2026-09-28</div>
+      <h3>Almost the same copy</h3>
+      <p>SOL described five local files as exact copies of the documents that had been sent. The hashes differed. The culprit was the creation time, changed on sending. The originals were restored and confirmed to the byte.</p>
+      <p class="regula"><strong>Rule:</strong> A file’s identity is confirmed by its hash, not by its name or matching amounts.</p>
+    </article>
+    <article class="wpis" id="ai-026">
+      <div class="num">AI-026 · 2026-09-28</div>
+      <h3>An export both valid and incomplete</h3>
+      <p>A program that restored archived documents omitted a whole section in one of them and two fields in eight. It finished successfully and passed schema validation.</p>
+      <p class="regula"><strong>Rule:</strong> Compare the result with the original field by field. A schema lets many valid versions through, and only one of them is right.</p>
+    </article>
+    <article class="wpis" id="ai-028">
+      <div class="num">AI-028 · 2026-09-28</div>
+      <h3>A test that was green in another directory</h3>
+      <p>SOL announced the result of tests run in a trial directory. Once moved to the repository, the test could not even find the program it was meant to check.</p>
+      <p class="regula"><strong>Rule:</strong> Run the tests in the target directory layout before announcing the result.</p>
+    </article>
+    <article class="wpis" id="ai-029">
+      <div class="num">AI-029 · 2026-09-28</div>
+      <h3>A column, contrary to the decision on tags</h3>
+      <p>The user had decided that the labels are tags. SOL added a column for one of them, because that made it easier to reconcile two requirements. Two sources of truth appeared. The column was removed.</p>
+      <p class="regula"><strong>Rule:</strong> When two requirements conflict, say so out loud instead of quietly choosing.</p>
+    </article>
+    <article class="wpis" id="ai-033">
+      <div class="num">AI-033 · 2026-10-28</div>
+      <h3>A counter that did not know about manual entries</h3>
+      <p>SOL inserted historical records with manually assigned numbers and did not move the counter forward. A month later a new entry was given a number already taken. The database rejected it and no data was damaged. Claude caught it.</p>
+      <p class="regula"><strong>Rule:</strong> When you assign numbers by hand, move the counter in the same transaction.</p>
+    </article>
+  </section>
+</main>
+</body>
+</html>
